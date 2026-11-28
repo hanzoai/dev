@@ -73,6 +73,56 @@ export function getDiffLineStat(files: ReadonlyArray<FileDiffMetadata>): DiffLin
   );
 }
 
+function stripTrailingLineEnding(line: string): string {
+  return line.replace(/\r?\n$/, "");
+}
+
+/** Reconstructs a unified patch string from parsed file diff metadata for clipboard copy. */
+export function formatFileDiffPatch(fileDiff: FileDiffMetadata): string | null {
+  if (fileDiff.hunks.length === 0) return null;
+
+  const prevName = fileDiff.prevName ?? fileDiff.name;
+  const oldPath = fileDiff.type === "new" ? "/dev/null" : `a/${prevName}`;
+  const newPath = fileDiff.type === "deleted" ? "/dev/null" : `b/${fileDiff.name}`;
+  const lines: string[] = [
+    `diff --git a/${prevName} b/${fileDiff.name}`,
+    `--- ${oldPath}`,
+    `+++ ${newPath}`,
+  ];
+
+  for (const hunk of fileDiff.hunks) {
+    const header = hunk.hunkSpecs
+      ? hunk.hunkSpecs
+      : `@@ -${hunk.deletionStart},${hunk.deletionCount} +${hunk.additionStart},${hunk.additionCount} @@${
+          hunk.hunkContext ? ` ${hunk.hunkContext}` : ""
+        }`;
+    lines.push(header);
+
+    for (const segment of hunk.hunkContent) {
+      if (segment.type === "context") {
+        for (let offset = 0; offset < segment.lines; offset += 1) {
+          const line =
+            fileDiff.additionLines[segment.additionLineIndex + offset] ??
+            fileDiff.deletionLines[segment.deletionLineIndex + offset] ??
+            "";
+          lines.push(` ${stripTrailingLineEnding(line)}`);
+        }
+      } else {
+        for (let offset = 0; offset < segment.deletions; offset += 1) {
+          const line = fileDiff.deletionLines[segment.deletionLineIndex + offset] ?? "";
+          lines.push(`-${stripTrailingLineEnding(line)}`);
+        }
+        for (let offset = 0; offset < segment.additions; offset += 1) {
+          const line = fileDiff.additionLines[segment.additionLineIndex + offset] ?? "";
+          lines.push(`+${stripTrailingLineEnding(line)}`);
+        }
+      }
+    }
+  }
+
+  return lines.join("\n");
+}
+
 interface RenderablePatchOptions {
   ignoreWhitespace?: boolean;
   /** Compact Pierre source offsets for partial-patch rows; retain collapsedBefore for separators. */

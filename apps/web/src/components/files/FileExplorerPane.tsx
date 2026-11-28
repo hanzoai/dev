@@ -32,12 +32,13 @@ export function FileExplorerPane({
   resizeLabel?: string;
 }) {
   const gt = useGT();
+  const [effectiveMinWidth, setEffectiveMinWidth] = useState(minWidth);
   const [maxWidth, setMaxWidth] = useState(MAX_WIDTH);
   const [responsiveDefaultWidth, setResponsiveDefaultWidth] = useState(defaultWidth);
   const { width, setWidth, handlers } = useResizableWidth({
     storageKey,
     defaultWidth: responsiveDefaultWidth,
-    minWidth,
+    minWidth: effectiveMinWidth,
     maxWidth,
     edge: "left",
   });
@@ -48,16 +49,21 @@ export function FileExplorerPane({
         const row = host?.parentElement;
         if (!row || !resizable) return;
         const measure = () => {
+          const nextMinWidth =
+            row.clientWidth > 0
+              ? Math.min(minWidth, Math.max(120, Math.floor(row.clientWidth * 0.45)))
+              : minWidth;
           const initialWidth = Math.max(
-            minWidth,
+            nextMinWidth,
             Math.min(defaultWidth, row.clientWidth * (defaultWidthFraction ?? 1)),
           );
           // A responsive default must not shrink to make room for the content reserve.
           const availableWidth = Math.max(
             row.clientWidth - FILE_CONTENT_MIN_WIDTH,
-            defaultWidthFraction === undefined ? minWidth : initialWidth,
+            defaultWidthFraction === undefined ? nextMinWidth : initialWidth,
           );
-          setMaxWidth(Math.max(minWidth, Math.min(MAX_WIDTH, availableWidth)));
+          setEffectiveMinWidth(nextMinWidth);
+          setMaxWidth(Math.max(nextMinWidth, Math.min(MAX_WIDTH, availableWidth)));
           setResponsiveDefaultWidth(initialWidth);
         };
         measure();
@@ -83,7 +89,7 @@ export function FileExplorerPane({
           label={resizeLabel ?? gt("Resize file explorer")}
           tabIndex={0}
           aria-valuenow={width}
-          aria-valuemin={minWidth}
+          aria-valuemin={effectiveMinWidth}
           aria-valuemax={maxWidth}
           onKeyDown={(event) => {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -96,7 +102,7 @@ export function FileExplorerPane({
                 nextWidth = width - 16;
                 break;
               case "Home":
-                nextWidth = minWidth;
+                nextWidth = effectiveMinWidth;
                 break;
               case "End":
                 nextWidth = maxWidth;

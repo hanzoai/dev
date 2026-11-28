@@ -74,7 +74,10 @@ vi.mock("~/state/entities", () => ({
 vi.mock("~/state/filesystem", () => ({
   useFilesystemReadAccess: () => ({ canReadFiles: true, isPending: false, error: null }),
 }));
-vi.mock("~/hooks/useThreadRouteTarget", () => ({ useThreadRouteRef: () => state.threadRef }));
+vi.mock("~/hooks/useThreadRouteTarget", () => ({
+  useThreadRouteRef: () => state.threadRef,
+  useThreadRouteTarget: () => null,
+}));
 vi.mock("~/hooks/useSettings", () => ({
   useClientSettings: (select: (settings: ClientSettings) => unknown) =>
     select({ ...DEFAULT_CLIENT_SETTINGS, diffFilesCollapsed: state.diffFilesCollapsed }),
@@ -414,4 +417,69 @@ it("opens a file from a tool call's diff by the path its agent recorded", async 
       selectThreadRightPanelState(useRightPanelStore.getState().byThreadKey, context.threadRef),
     ).toMatchObject({ activeSurfaceId: "file:src/a.ts" }),
   );
+});
+
+it("auto-collapses large files with line counts, copies patch text, and avoids horizontal overflow on 320px viewports", async () => {
+  using context = setup("origin/orphan");
+  const added = Array.from({ length: 410 }, (_, index) => `+const line${index} = ${index};`).join(
+    "\n",
+  );
+  state.checkpoints = [
+    {
+      runId: "run",
+      checkpointTurnCount: 1,
+      checkpointRef: "ref",
+      status: "ready",
+      files: [],
+      assistantMessageId: null,
+      completedAt: "2026-01-01T00:00:00Z",
+    },
+  ];
+  state.checkpointDiff = {
+    diff: [
+      "diff --git a/big.ts b/big.ts",
+      "new file mode 100644",
+      "--- /dev/null",
+      "+++ b/big.ts",
+      "@@ -0,0 +1,410 @@",
+      added,
+      "",
+    ].join("\n"),
+  };
+  useDiffPanelStore.getState().selectTurn(context.threadRef, RunId.make("run"));
+  using writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
+  await using screen = await render(
+    <RegistryContext.Provider value={context.registry}>
+      <div
+        data-testid="narrow-host"
+        style={{ width: 320, height: 600, display: "flex", flexDirection: "column" }}
+      >
+        <DiffPanel
+          mode="sheet"
+          composerDraftTarget={context.threadRef}
+          workspaceMutationId={null}
+          visible
+        />
+      </div>
+    </RegistryContext.Provider>,
+  );
+
+  const expandToggle = screen.getByRole("button", { name: "Expand big.ts", exact: true });
+  await expect.element(expandToggle).toHaveAttribute("aria-expanded", "false");
+  await expect.element(screen.getByText("410 lines")).toBeVisible();
+
+  const copyPatch = screen.getByRole("button", { name: "Copy diff", exact: true });
+  await userEvent.click(copyPatch);
+  await vi.waitFor(() =>
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining("+const line0 = 0;")),
+  );
+  await expect.element(expandToggle).toHaveAttribute("aria-expanded", "false");
+
+  const host = screen.getByTestId("narrow-host").element();
+  expect(host.scrollWidth).toBeLessThanOrEqual(host.clientWidth);
+
+  await userEvent.click(expandToggle);
+  await expect
+    .element(screen.getByRole("button", { name: "Collapse big.ts", exact: true }))
+    .toHaveAttribute("aria-expanded", "true");
 });

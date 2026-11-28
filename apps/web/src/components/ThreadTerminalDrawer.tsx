@@ -11,12 +11,16 @@ import {
 import {
   INITIAL_TERMINAL_OUTPUT_CURSOR,
   readTerminalOutputUpdate,
+  terminalOutputText,
   type TerminalOutputCursor,
   type TerminalOutputUpdate,
   type TerminalSessionState,
 } from "@hanzodev/client-runtime/state/terminal";
 import {
+  Copy,
+  Eraser,
   Plus,
+  RotateCw,
   Square,
   SquareSplitHorizontal,
   SquareSplitVertical,
@@ -109,6 +113,7 @@ import {
 } from "../appearanceFonts";
 
 const MIN_DRAWER_HEIGHT = 180;
+const MIN_CONVERSATION_HEIGHT = 120;
 const MAX_DRAWER_HEIGHT_RATIO = 0.75;
 
 interface DrawerLayout {
@@ -118,25 +123,37 @@ interface DrawerLayout {
   composerHeight?: number;
 }
 
-function resolveTerminalDrawerMaxHeight(input: DrawerLayout): number {
+export function resolveTerminalDrawerMaxHeight(input: DrawerLayout): number {
+  const safeViewportHeight =
+    Number.isFinite(input.viewportHeight) && input.viewportHeight > 0
+      ? input.viewportHeight
+      : Math.round(DEFAULT_THREAD_TERMINAL_HEIGHT / MAX_DRAWER_HEIGHT_RATIO);
   const windowCap = Math.max(
     MIN_DRAWER_HEIGHT,
-    Math.floor(input.viewportHeight * MAX_DRAWER_HEIGHT_RATIO),
+    Math.floor(safeViewportHeight * MAX_DRAWER_HEIGHT_RATIO),
   );
-  if (input.chatColumnHeight === undefined) return windowCap;
+  if (input.chatColumnHeight === undefined || input.chatColumnHeight <= 0) return windowCap;
   // The composer overlays the timeline, so flex layout cannot reserve its
-  // height; without this cap a tall drawer pushes it into the header.
-  return Math.min(
-    windowCap,
-    Math.max(0, input.chatColumnHeight - (input.headerHeight ?? 0) - (input.composerHeight ?? 0)),
+  // height; also reserve a readable slice of the conversation pane.
+  const available = Math.max(
+    0,
+    input.chatColumnHeight - (input.headerHeight ?? 0) - (input.composerHeight ?? 0),
   );
+  const conversationBudget = Math.max(
+    Math.min(MIN_DRAWER_HEIGHT, available),
+    available - MIN_CONVERSATION_HEIGHT,
+  );
+  return Math.min(windowCap, conversationBudget);
 }
 
 const DRAG_HEIGHT_PROPERTY = "--terminal-drawer-drag-height";
 
-function clampDrawerHeight(height: number, maxHeight: number): number {
+export function clampDrawerHeight(height: number, maxHeight: number): number {
   const safeHeight = Number.isFinite(height) ? height : DEFAULT_THREAD_TERMINAL_HEIGHT;
-  return Math.min(Math.max(Math.round(safeHeight), MIN_DRAWER_HEIGHT), maxHeight);
+  const safeMax =
+    Number.isFinite(maxHeight) && maxHeight > 0 ? Math.round(maxHeight) : MIN_DRAWER_HEIGHT;
+  const effectiveMin = Math.min(MIN_DRAWER_HEIGHT, safeMax);
+  return Math.min(Math.max(Math.round(safeHeight), effectiveMin), safeMax);
 }
 
 function chatColumnOf(drawer: HTMLElement | null): HTMLElement | null {
@@ -467,6 +484,12 @@ export function shouldHandleTerminalExit(
   );
 }
 
+interface TerminalViewportActions {
+  readonly clear: () => void;
+  readonly copy: () => Promise<void>;
+  readonly reconnect: () => void;
+}
+
 interface TerminalViewportProps {
   advancedTypography: boolean;
   threadRef: ScopedThreadRef;
@@ -479,6 +502,7 @@ interface TerminalViewportProps {
   providerInstanceId?: ProviderInstanceId;
   onSessionExited: () => void;
   onAddTerminalContext?: (selection: TerminalContextSelection) => void;
+  onRegisterActions?: (terminalId: string, actions: TerminalViewportActions | null) => void;
   /** Focuses the viewport when it mounts; otherwise focus arrives through `focusTerminal`. */
   autoFocus?: boolean;
   visible: boolean;
@@ -492,6 +516,7 @@ interface TerminalLaunchLocation {
 }
 
 export function TerminalViewport(props: TerminalViewportProps) {
+  const [reconnectNonce, setReconnectNonce] = useState(0);
   const sessionKey = JSON.stringify([
     props.threadRef.environmentId,
     props.threadId,
@@ -499,8 +524,15 @@ export function TerminalViewport(props: TerminalViewportProps) {
     props.cwd,
     props.worktreePath ?? null,
     runtimeEnvSignature(props.runtimeEnv),
+    reconnectNonce,
   ]);
-  return <TerminalSessionViewport key={sessionKey} {...props} />;
+  return (
+    <TerminalSessionViewport
+      key={sessionKey}
+      {...props}
+      onReconnect={() => setReconnectNonce((count) => count + 1)}
+    />
+  );
 }
 
 function TerminalSessionViewport({
@@ -515,14 +547,19 @@ function TerminalSessionViewport({
   providerInstanceId,
   onSessionExited,
   onAddTerminalContext,
+  onRegisterActions,
+  onReconnect,
   autoFocus = false,
   visible,
   keybindings,
-}: TerminalViewportProps) {
+}: TerminalViewportProps & { onReconnect: () => void }) {
+  const gt = useGT();
   const containerRef = useRef<HTMLDivElement>(null);
   const autoFocusedRef = useRef(false);
   const terminalRef = useRef<GhosttyTerminalSurface | null>(null);
   const visibleRef = useRef(visible);
+  const [surfaceError, setSurfaceError] = useState<string | null>(null);
+  const [sessionError, setSessionError] = useState<string | null>(null);
   const environmentId = threadRef.environmentId;
   const canOperateTerminal = useEnvironmentScope(environmentId, AuthTerminalOperateScope);
   const hasTerminalWriteAccess = useEffectEvent(() =>
@@ -773,6 +810,7 @@ function TerminalSessionViewport({
       }
       outputCursorRef.current = initialOutput.cursor;
       if (latestSession.error !== null) writeSystemMessage(terminal, latestSession.error);
+      setSessionError(latestSession.error);
       synchronizedStatusRef.current = "closed";
       synchronizeTerminalStatus(terminal, latestSession.status, latestSession.version);
       // Read and subscribe in one synchronous step so no output lands between them.
@@ -789,6 +827,9 @@ function TerminalSessionViewport({
           }
           const previous = previousSession;
           previousSession = session;
+          if (session.error !== previous.error) {
+            setSessionError(session.error);
+          }
           terminal.setSharedGrid(session.grid);
           synchronizeTerminalStatus(terminal, session.status, session.version);
           outputCursorRef.current = synchronizeTerminalSession(
@@ -1171,9 +1212,7 @@ function TerminalSessionViewport({
         if (cancelled) return;
         const message =
           thrownErrorMessage(error, m) ?? m(msg("Unable to initialize libghostty-vt"));
-        mount.textContent = m(
-          msg("{message}. Close and reopen the terminal to retry.", { message }),
-        );
+        setSurfaceError(message);
       });
 
     return () => {
@@ -1185,6 +1224,52 @@ function TerminalSessionViewport({
       }
     };
   }, [cwd, environmentId, terminalId, terminalSessionAtom, threadId]);
+
+  const clearTerminal = useEffectEvent(() => {
+    const session = readTerminalSession();
+    if (writableSessionGeneration(session, hasTerminalWriteAccess()) === null) return;
+    void retainedTerminalWrite.current({
+      environmentId,
+      input: { threadId, terminalId, data: "\u000c" },
+    });
+    terminalRef.current?.focus();
+  });
+
+  const copyTerminal = useEffectEvent(async () => {
+    const activeTerminal = terminalRef.current;
+    const selectedText = activeTerminal?.hasSelection() ? activeTerminal.getSelection() : "";
+    const textToCopy =
+      selectedText.length > 0 ? selectedText : terminalOutputText(readTerminalSession().output);
+    if (textToCopy.length === 0) return;
+    try {
+      await writeTextToClipboard(textToCopy, {
+        target: "terminal output",
+        unavailableMessage: msg("Clipboard API is unavailable while copying terminal selection."),
+        failureMessage: msg("Failed to copy terminal selection to the clipboard."),
+      });
+    } catch (error) {
+      toastManager.add(
+        stackedThreadToast({
+          type: "error",
+          title: m(msg("Unable to copy terminal selection")),
+          description: thrownErrorMessage(error, m) ?? m(msg("An error occurred.")),
+        }),
+      );
+    }
+  });
+
+  const reconnectTerminal = useEffectEvent(() => {
+    setSurfaceError(null);
+    setSessionError(null);
+    try {
+      appAtomRegistry.refresh(terminalSessionAtom);
+    } catch {}
+    onReconnect();
+  });
+
+  const registerViewportActions = useEffectEvent((actions: TerminalViewportActions | null) => {
+    onRegisterActions?.(terminalId, actions);
+  });
 
   const attachContainer = (mount: HTMLDivElement) => {
     containerRef.current = mount;
@@ -1208,17 +1293,48 @@ function TerminalSessionViewport({
       element: mount,
       focus,
     });
+    registerViewportActions({
+      clear: () => clearTerminal(),
+      copy: () => copyTerminal(),
+      reconnect: () => reconnectTerminal(),
+    });
     return () => {
+      registerViewportActions(null);
       unregister();
       containerRef.current = null;
     };
   };
   return (
-    <div
-      ref={attachContainer}
-      tabIndex={-1}
-      className="relative h-full w-full overflow-hidden bg-(--terminal-background)"
-    />
+    <div className="relative h-full w-full overflow-hidden bg-(--terminal-background)">
+      <div
+        ref={attachContainer}
+        tabIndex={-1}
+        className="relative h-full w-full overflow-hidden bg-(--terminal-background)"
+      />
+      {surfaceError !== null ? (
+        <div
+          role="alert"
+          className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-background/95 px-4 text-center text-xs text-muted-foreground"
+        >
+          <p className="max-w-sm break-words">{surfaceError}</p>
+          <Button type="button" size="xs" variant="outline" onClick={() => reconnectTerminal()}>
+            <RotateCw className="size-3" aria-hidden />
+            {gt("Reconnect")}
+          </Button>
+        </div>
+      ) : sessionError !== null ? (
+        <div
+          role="status"
+          className="absolute inset-x-2 bottom-2 z-10 flex flex-wrap items-center justify-between gap-2 rounded-md border border-border/80 bg-background/95 px-2.5 py-1.5 text-xs text-muted-foreground shadow-xs"
+        >
+          <span className="min-w-0 flex-1 truncate">{sessionError}</span>
+          <Button type="button" size="xs" variant="outline" onClick={() => reconnectTerminal()}>
+            <RotateCw className="size-3" aria-hidden />
+            {gt("Reconnect")}
+          </Button>
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -1305,6 +1421,7 @@ function TerminalSplitPanes({
   resolveLaunchLocation,
   onActiveTerminalChange,
   onCloseTerminal,
+  onRegisterActions,
   advancedTypography,
   threadRef,
   threadId,
@@ -1319,6 +1436,7 @@ function TerminalSplitPanes({
   resolveLaunchLocation: (terminalId: string) => TerminalLaunchLocation;
   onActiveTerminalChange: (terminalId: string) => void;
   onCloseTerminal: (terminalId: string, threadRef?: ScopedThreadRef) => void;
+  onRegisterActions: (terminalId: string, actions: TerminalViewportActions | null) => void;
   advancedTypography: boolean;
   threadRef: ScopedThreadRef;
   threadId: ThreadId;
@@ -1372,6 +1490,7 @@ function TerminalSplitPanes({
                   : {})}
                 onSessionExited={() => onCloseTerminal(terminalId, threadRef)}
                 onAddTerminalContext={onAddTerminalContext}
+                onRegisterActions={onRegisterActions}
                 visible={visible}
                 keybindings={keybindings}
               />
@@ -1525,6 +1644,16 @@ export default function ThreadTerminalDrawer({
     Schema.Boolean,
   );
   const drawerRef = useRef<HTMLElement | null>(null);
+  const terminalActionsByIdRef = useRef<Map<string, TerminalViewportActions>>(new Map());
+  const registerTerminalActions = useEffectEvent(
+    (terminalId: string, actions: TerminalViewportActions | null) => {
+      if (actions === null) {
+        terminalActionsByIdRef.current.delete(terminalId);
+      } else {
+        terminalActionsByIdRef.current.set(terminalId, actions);
+      }
+    },
+  );
   const [drawerLayout, setDrawerLayout] = useState(() => readDrawerLayout(null));
   const maxDrawerHeight = resolveTerminalDrawerMaxHeight({ ...drawerLayout, composerHeight });
   const drawerHeight = clampDrawerHeight(height, maxDrawerHeight);
@@ -1801,14 +1930,56 @@ export default function ThreadTerminalDrawer({
     };
   }, [isPanel, visible]);
 
+  const clearTerminalActionLabel = gt("Clear terminal");
+  const copyTerminalActionLabel = gt("Copy");
+  const onClearTerminalAction = () => {
+    if (!canOperateTerminal) return;
+    terminalActionsByIdRef.current.get(resolvedActiveTerminalId)?.clear();
+  };
+  const onCopyTerminalAction = () => {
+    void terminalActionsByIdRef.current.get(resolvedActiveTerminalId)?.copy();
+  };
+  const minDrawerHeight = Math.min(MIN_DRAWER_HEIGHT, maxDrawerHeight);
   const resizeHandle = isPanel ? null : (
     <div
-      className="absolute inset-x-0 top-0 z-20 h-1.5 cursor-row-resize touch-none any-pointer-coarse:h-4"
+      role="separator"
+      aria-orientation="horizontal"
+      aria-label={gt("Resize terminal drawer")}
+      tabIndex={0}
+      aria-valuenow={drawerHeight}
+      aria-valuemin={minDrawerHeight}
+      aria-valuemax={maxDrawerHeight}
+      className="absolute inset-x-0 top-0 z-20 h-1.5 cursor-row-resize touch-none outline-none focus-visible:bg-primary/60 any-pointer-coarse:h-4"
       onPointerDown={handleResizePointerDown}
       onPointerMove={handleResizePointerMove}
       onPointerUp={handleResizePointerEnd}
       onPointerCancel={handleResizePointerEnd}
       onLostPointerCapture={handleResizePointerEnd}
+      onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        let nextHeight: number;
+        switch (event.key) {
+          case "ArrowUp":
+            nextHeight = clampDrawerHeight(drawerHeight + 16, maxDrawerHeight);
+            break;
+          case "ArrowDown":
+            nextHeight = clampDrawerHeight(drawerHeight - 16, maxDrawerHeight);
+            break;
+          case "Home":
+            nextHeight = minDrawerHeight;
+            break;
+          case "End":
+            nextHeight = maxDrawerHeight;
+            break;
+          default:
+            return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        if (nextHeight !== drawerHeight) {
+          onHeightChange(nextHeight);
+        }
+      }}
     />
   );
 
@@ -1830,6 +2001,11 @@ export default function ThreadTerminalDrawer({
           <p>
             <T>No terminal sessions for this thread yet.</T>
           </p>
+          {!canOperateTerminal ? (
+            <p className="max-w-sm text-xs text-muted-foreground/80">
+              {gt("Reconnect to the environment and try again.")}
+            </p>
+          ) : null}
           <Button
             size="xs"
             variant="outline"
@@ -1860,6 +2036,23 @@ export default function ThreadTerminalDrawer({
       {!hasTerminalSidebar && (
         <div className="pointer-events-none absolute right-2 top-2 z-20">
           <div className="pointer-events-auto inline-flex items-center overflow-hidden rounded-md border border-border/80 bg-background shadow-xs">
+            <TerminalActionButton
+              className="p-1 text-foreground/90 transition-colors hover:bg-accent"
+              onClick={onCopyTerminalAction}
+              label={copyTerminalActionLabel}
+            >
+              <Copy className="size-3.25" />
+            </TerminalActionButton>
+            <div className="h-4 w-px bg-border/80" />
+            <TerminalActionButton
+              disabled={!canOperateTerminal}
+              className="p-1 text-foreground/90 transition-colors hover:bg-accent"
+              onClick={onClearTerminalAction}
+              label={clearTerminalActionLabel}
+            >
+              <Eraser className="size-3.25" />
+            </TerminalActionButton>
+            <div className="h-4 w-px bg-border/80" />
             <TerminalActionButton
               disabled={!canOperateTerminal}
               className={`p-1 text-foreground/90 transition-colors ${
@@ -1923,6 +2116,7 @@ export default function ThreadTerminalDrawer({
               resolveLaunchLocation={resolveTerminalLaunchLocation}
               onActiveTerminalChange={onActiveTerminalChange}
               onCloseTerminal={onCloseTerminal}
+              onRegisterActions={registerTerminalActions}
               advancedTypography={advancedTypography}
               threadRef={threadRef}
               threadId={threadId}
@@ -1933,13 +2127,31 @@ export default function ThreadTerminalDrawer({
           </div>
 
           {hasTerminalSidebar && (
-            <aside className="flex w-36 min-w-36 flex-col border border-border/70 bg-muted/10">
-              <div className="flex h-[22px] items-stretch justify-end border-b border-border/70">
+            <aside
+              aria-label={gt("Terminal")}
+              className="flex w-28 min-w-28 max-w-[40%] shrink-0 flex-col border border-border/70 bg-muted/10 sm:w-36 sm:min-w-36"
+            >
+              <div className="flex h-[22px] items-stretch justify-end overflow-x-auto border-b border-border/70 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {/* Sits above the taller touch resize handle so its buttons keep their taps. */}
                 <div className="inline-flex h-full items-stretch any-pointer-coarse:relative any-pointer-coarse:z-30">
                   <TerminalActionButton
+                    className="inline-flex h-full items-center px-1 text-foreground/90 transition-colors hover:bg-accent/70"
+                    onClick={onCopyTerminalAction}
+                    label={copyTerminalActionLabel}
+                  >
+                    <Copy className="size-3.25" />
+                  </TerminalActionButton>
+                  <TerminalActionButton
                     disabled={!canOperateTerminal}
-                    className={`inline-flex h-full items-center px-1 text-foreground/90 transition-colors ${
+                    className="inline-flex h-full items-center border-l border-border/70 px-1 text-foreground/90 transition-colors hover:bg-accent/70"
+                    onClick={onClearTerminalAction}
+                    label={clearTerminalActionLabel}
+                  >
+                    <Eraser className="size-3.25" />
+                  </TerminalActionButton>
+                  <TerminalActionButton
+                    disabled={!canOperateTerminal}
+                    className={`inline-flex h-full items-center border-l border-border/70 px-1 text-foreground/90 transition-colors ${
                       hasReachedSplitLimit
                         ? "cursor-not-allowed opacity-64 hover:bg-transparent"
                         : "hover:bg-accent/70"

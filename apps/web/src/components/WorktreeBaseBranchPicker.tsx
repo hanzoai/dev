@@ -104,7 +104,11 @@ export function WorktreeBaseBranchPicker({
       onLoadNext={branches.loadNext}
       statusText={statusText}
       originControl={{ checked: startFromOrigin, onCheckedChange: onStartFromOriginChange }}
-      popupProps={{ align: "start", side: "bottom", className: "flex w-80 flex-col" }}
+      popupProps={{
+        align: "start",
+        side: "bottom",
+        className: "flex w-[min(20rem,calc(100vw-1rem))] flex-col",
+      }}
       renderItem={(name, index) => {
         const branch = branchByName.get(name);
         return branch ? (
@@ -124,7 +128,7 @@ export function WorktreeBaseBranchPicker({
         id={id}
         disabled={disabled || !cwd}
         render={<Button variant="outline" size="sm" />}
-        className="w-full justify-between "
+        className="w-full min-w-0 justify-between"
       >
         <GitBranchIcon className="size-3.5 shrink-0 text-muted-foreground" />
         <MiddleTruncate value={label} className="flex-1 text-left" />

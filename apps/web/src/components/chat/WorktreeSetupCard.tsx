@@ -253,7 +253,7 @@ function OutputTail({ lines, failed }: { lines: ReadonlyArray<string>; failed: b
 
 function SetupDetails({ snapshot }: { snapshot: WorktreeSetupSnapshot }) {
   return (
-    <dl className="mt-1 mb-1.5 ml-8 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
+    <dl className="mt-1 mb-1.5 ml-8 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
       {snapshot.branch ? (
         <>
           <dt className="text-foreground/80">
@@ -289,7 +289,7 @@ function SetupDetails({ snapshot }: { snapshot: WorktreeSetupSnapshot }) {
           <dt className="text-foreground/80">
             <T context="setup script">Setup</T>
           </dt>
-          <dd className="truncate font-mono">{snapshot.setupScript.command}</dd>
+          <dd className="min-w-0 truncate font-mono">{snapshot.setupScript.command}</dd>
         </>
       ) : null}
     </dl>
@@ -346,7 +346,11 @@ export function WorktreeSetupCard({
       (setupStage.status === "running" && setupStage.tail.length > 0));
 
   return (
-    <section aria-label={gt("Worktree setup")} data-worktree-setup-phase={snapshot.phase}>
+    <section
+      aria-label={gt("Worktree setup")}
+      data-worktree-setup-phase={snapshot.phase}
+      className="min-w-0 max-w-full overflow-hidden"
+    >
       {showHeader ? <SetupHeaderRow snapshot={snapshot} /> : null}
       {collapsed ? (
         <CollapsedSummaryRow snapshot={snapshot} />
@@ -369,7 +373,7 @@ export function WorktreeSetupCard({
       )}
 
       {snapshot.phase === "failed" && snapshot.error ? (
-        <p className="mt-1 ml-8 text-xs text-muted-foreground">{snapshot.error}</p>
+        <p className="mt-1 ml-8 wrap-anywhere text-xs text-muted-foreground">{snapshot.error}</p>
       ) : null}
 
       <div className="mt-0.5 ml-[calc(--spacing(6)+2px-(--spacing(2)-1px))] flex flex-wrap items-center gap-0.5">

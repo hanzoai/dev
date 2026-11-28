@@ -557,3 +557,53 @@ it("resends a failed resize once in each writable session", async () => {
   };
   expect(resizes).toEqual([resize, resize, resize]);
 });
+
+it("supports accessible clear, copy, and keyboard drawer resize actions", async () => {
+  const { other: threadRef } = setup();
+  const onHeightChange = vi.fn();
+  using writeClipboard = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
+
+  await using screen = await render(
+    <ThreadTerminalDrawer
+      threadRef={threadRef}
+      threadId={threadRef.threadId}
+      cwd="/repo"
+      height={240}
+      terminalIds={["term-1"]}
+      activeTerminalId="term-1"
+      terminalGroups={[{ id: "group-1", terminalIds: ["term-1"] }]}
+      activeTerminalGroupId="group-1"
+      onSplitTerminal={() => {}}
+      onSplitTerminalVertical={() => {}}
+      onNewTerminal={() => {}}
+      onActiveTerminalChange={() => {}}
+      onCloseTerminal={() => {}}
+      onHeightChange={onHeightChange}
+      onAddTerminalContext={() => {}}
+      keybindings={[]}
+    />,
+  );
+  await act(async () => {
+    fixture.pendingSurfaces.shift()?.();
+  });
+  await act(() => {
+    fixture.sessionEvent(threadRef, "snapshot");
+  });
+
+  const clearButton = screen.getByRole("button", { name: "Clear terminal" });
+  await clearButton.click();
+  expect(fixture.writes).toContainEqual({ threadId: threadRef.threadId, data: "\u000c" });
+
+  const copyButton = screen.getByRole("button", { name: "Copy" });
+  await expect.element(copyButton).toBeVisible();
+  await copyButton.click();
+  expect(writeClipboard).not.toHaveBeenCalled();
+
+  const separator = screen.getByRole("separator", { name: "Resize terminal drawer" });
+  await act(() => separator.element().focus());
+  await expect.element(separator).toHaveFocus();
+  separator
+    .element()
+    .dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+  expect(onHeightChange).toHaveBeenCalledWith(256);
+});

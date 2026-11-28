@@ -132,7 +132,11 @@ export const BranchToolbarEnvironmentSelector = memo(function BranchToolbarEnvir
           {shortcutLabel ? ` · ${shortcutLabel}` : null}
         </TooltipPopup>
       </Tooltip>
-      <SelectPopup alignItemWithTrigger={false} {...composerFloatingLayerProps}>
+      <SelectPopup
+        alignItemWithTrigger={false}
+        className="max-w-[calc(100vw-1rem)]"
+        {...composerFloatingLayerProps}
+      >
         <SelectGroup>
           <SelectGroupLabel>
             <T>Run on</T>
@@ -144,9 +148,11 @@ export const BranchToolbarEnvironmentSelector = memo(function BranchToolbarEnvir
                 if (autoEnvironmentLabel) onAutoEnvironment?.();
               }}
             >
-              <span className="inline-flex items-center gap-1.5">
-                <ScaleIcon className="size-3" aria-hidden="true" />
-                {autoEnvironmentLabel ?? gt("Auto balance")}
+              <span className="flex min-w-0 items-center gap-1.5">
+                <ScaleIcon className="size-3 shrink-0" aria-hidden="true" />
+                <span className="min-w-0 truncate">
+                  {autoEnvironmentLabel ?? gt("Auto balance")}
+                </span>
               </span>
             </SelectItem>
           )}
@@ -156,17 +162,19 @@ export const BranchToolbarEnvironmentSelector = memo(function BranchToolbarEnvir
               value={environmentValue(env.environmentId)}
               disabled={onEnvironmentChange === undefined && env.environmentId !== environmentId}
             >
-              <span className="inline-flex items-center gap-1.5">
-                <EnvironmentMachineIcon kind={env.machine} className="size-3" />
-                {env.label}
+              <span className="flex min-w-0 items-center gap-1.5">
+                <EnvironmentMachineIcon kind={env.machine} className="size-3 shrink-0" />
+                <span className="min-w-0 truncate">{env.label}</span>
               </span>
             </SelectItem>
           ))}
           {onAddToMachine ? (
             <SelectItem value={ADD_MACHINE_VALUE}>
               <span className={ADD_TO_MACHINE_LABEL_CLASS}>
-                <PlusIcon aria-hidden="true" className="size-3" />
-                <T>Add to another machine</T>
+                <PlusIcon aria-hidden="true" className="size-3 shrink-0" />
+                <span className="min-w-0 truncate">
+                  <T>Add to another machine</T>
+                </span>
               </span>
             </SelectItem>
           ) : null}

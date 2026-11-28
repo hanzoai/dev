@@ -60,7 +60,13 @@ import {
   resolveFileDiffPath,
 } from "../lib/diffRendering";
 import { PREFERRED_HIGHLIGHTER } from "../lib/syntaxHighlighting";
-import { areAllDiffFilesCollapsed, toggleAllDiffFiles } from "../lib/diffCollapse";
+import {
+  areAllDiffFilesCollapsed,
+  getDiffFileChangedLineCount,
+  isLargeDiffFile,
+  resolveDefaultCollapsedDiffFileKeys,
+  toggleAllDiffFiles,
+} from "../lib/diffCollapse";
 import { LIVE_REFRESH_MIN_INTERVAL_MS, useLiveRefresh } from "../hooks/useLiveRefresh";
 import {
   useProject,
@@ -70,6 +76,7 @@ import {
 } from "../state/entities";
 import { useClientSettings, updateClientSettings } from "../hooks/useSettings";
 import { formatRelativeTimeLabel, formatShortTimestamp } from "../timestampFormat";
+import { DiffFilePatchCopyButton } from "./DiffFilePatchCopyButton";
 import { DiffFilePathCopyButton } from "./DiffFilePathCopyButton";
 import { DiffPanelLoadingState, DiffPanelShell, type DiffPanelMode } from "./DiffPanelShell";
 import { DiffStatLabel } from "./chat/DiffStatLabel";
@@ -121,8 +128,6 @@ import { useOpenLink } from "../browser/useOpenLink";
 type DiffThemeType = "light" | "dark";
 const AUTOMATIC_BASE_REF = "__automatic_base_ref__";
 const DIFF_FILE_TREE_STORAGE_KEY = "hanzodev.diffFileTreeOpen";
-
-const EMPTY_COLLAPSED_DIFF_FILE_KEYS: ReadonlySet<string> = new Set();
 
 function DiffFileCollapseToggle({
   filePath,
@@ -182,25 +187,40 @@ function DiffFileCollapseToggle({
 }
 
 function DiffFileHeaderSuffix({
+  fileDiff,
   filePath,
   workspaceRoot,
   hasStat,
   error,
   truncated,
+  collapsed,
+  largeFileLineCount,
   onRetry,
 }: {
+  fileDiff: FileDiffMetadata;
   filePath: string;
   workspaceRoot: string | undefined;
   hasStat: boolean;
   error: boolean;
   truncated: boolean;
+  collapsed: boolean;
+  largeFileLineCount: number | null;
   onRetry: (path: string) => void;
 }) {
+  const gt = useGT();
   return (
     <>
       <span data-diff-copy-path className="inline-flex">
         <DiffFilePathCopyButton filePath={filePath} workspaceRoot={workspaceRoot} />
       </span>
+      <span data-diff-copy-patch className="inline-flex">
+        <DiffFilePatchCopyButton fileDiff={fileDiff} />
+      </span>
+      {collapsed && largeFileLineCount !== null ? (
+        <span className="shrink-0 rounded bg-muted/70 px-1.5 py-0.5 font-mono text-3xs tabular-nums text-muted-foreground">
+          {gt("{count} lines", { count: largeFileLineCount })}
+        </span>
+      ) : null}
       {hasStat ? (
         <DiffFileStatus error={error} truncated={truncated} retry={() => onRetry(filePath)} />
       ) : null}
@@ -675,9 +695,13 @@ export default function DiffPanel({
   };
   const shownFileEntries = renderableFileEntries.filter(({ fileDiff }) => isFileShown(fileDiff));
   const shownFileKeys = shownFileEntries.map((file) => file.fileKey);
-  const defaultCollapsedDiffFileKeys = settings.diffFilesCollapsed
-    ? new Set(diffFileKeys)
-    : EMPTY_COLLAPSED_DIFF_FILE_KEYS;
+  const defaultCollapsedDiffFileKeys = resolveDefaultCollapsedDiffFileKeys({
+    entries: renderableFileEntries,
+    diffFilesCollapsed: settings.diffFilesCollapsed,
+    fileStats,
+    selectedFilePath,
+    resolvePath: resolveFileDiffPath,
+  });
   const storedCollapsedDiffFileKeys = useDiffPanelSessionStore((state) =>
     collapseScopeKey ? state.collapsedFileKeysByScopeKey[collapseScopeKey] : undefined,
   );
@@ -723,7 +747,7 @@ export default function DiffPanel({
     codeViewScroll.flush();
     codeViewReveal.flush();
   });
-  const revealDiffFile = (filePath: string) => {
+  const revealDiffFile = useStableCallback((filePath: string) => {
     const index = renderableFileEntries.findIndex(
       (candidate) => resolveFileDiffPath(candidate.fileDiff) === filePath,
     );
@@ -738,7 +762,7 @@ export default function DiffPanel({
     if (lazySource) requestFile(filePath);
     codeViewReveal.request(file.fileKey);
     return true;
-  };
+  });
 
   // A file another view asked to reveal (a chat diff link): retried as the diff loads until it
   // holds the file, then not again until a new request, so it does not undo what the user did since.
@@ -850,7 +874,7 @@ export default function DiffPanel({
 
   const headerRow = (
     <>
-      <div className="@container/diff-refs flex min-w-0 flex-1 items-center gap-3 [-webkit-app-region:no-drag]">
+      <div className="@container/diff-refs flex min-w-0 flex-1 items-center gap-1.5 sm:gap-3 [-webkit-app-region:no-drag]">
         <DropdownMenu>
           <DropdownMenuTrigger
             render={<Button size="xs" variant="secondary" />}
@@ -944,7 +968,7 @@ export default function DiffPanel({
               <DropdownMenuSubTrigger>
                 <T>Commits</T>
               </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent className="max-h-80 max-w-96">
+              <DropdownMenuSubContent className="max-h-80 max-w-[min(24rem,calc(100vw-1rem))]">
                 <DropdownMenuRadioGroup
                   value={selectedCommitValue}
                   onValueChange={selectScopeValue}
@@ -1086,7 +1110,7 @@ export default function DiffPanel({
             >
               <ComboboxTrigger
                 render={<Button variant="ghost-muted" size="xs" />}
-                className="min-w-9 max-w-48 shrink-0"
+                className="min-w-9 max-w-48 shrink"
                 aria-label={gt("Change comparison target. Currently {base}", {
                   base: comparisonBaseRef,
                 })}
@@ -1415,7 +1439,7 @@ export default function DiffPanel({
               </p>
             )}
             {selectedPatchError && !renderablePatch && (
-              <div className="px-3">
+              <div className="px-3 pt-2" role="alert">
                 <p className="mb-2 text-2xs text-error/80">{selectedPatchError}</p>
               </div>
             )}
@@ -1465,7 +1489,7 @@ export default function DiffPanel({
             ) : lazySource || renderablePatch?.kind === "files" ? (
               <div className="flex min-h-0 flex-1 overflow-hidden">
                 <div
-                  className="min-h-0 min-w-0 flex-1"
+                  className="min-h-0 min-w-0 flex-1 overflow-hidden"
                   onClickCapture={(event) => {
                     const action = getDiffHeaderClickAction(event.nativeEvent);
                     if (action?.type === "open") openDiffFile(action.filePath);
@@ -1508,13 +1532,23 @@ export default function DiffPanel({
                     renderHeaderFilenameSuffix={(fileDiff) => {
                       const path = resolveFileDiffPath(fileDiff);
                       const state = fileStates.get(path);
+                      const stat = fileStats.get(path);
+                      const fileEntry = codeViewFiles.find(
+                        (candidate) => candidate.fileDiff === fileDiff,
+                      );
+                      const largeFileLineCount = isLargeDiffFile(fileDiff, stat)
+                        ? getDiffFileChangedLineCount(fileDiff, stat)
+                        : null;
                       return (
                         <DiffFileHeaderSuffix
+                          fileDiff={fileDiff}
                           filePath={path}
                           workspaceRoot={activeCwd}
                           hasStat={fileStats.has(path)}
                           error={state?.error ?? false}
                           truncated={state?.truncated ?? false}
+                          collapsed={fileEntry?.collapsed ?? false}
+                          largeFileLineCount={largeFileLineCount}
                           onRetry={retry}
                         />
                       );
