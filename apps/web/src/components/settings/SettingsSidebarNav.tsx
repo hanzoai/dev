@@ -39,8 +39,13 @@ import { resolveEventKeys } from "@hanzodev/shared/keybindings";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { decodeMsg, msg, T, useGT, useMessages } from "gt-react";
 
-import { useEmbedSettingsHost, type DevSettingsExtraSection } from "../../embed/settingsHost";
-import { cn, normalizeSearchText } from "../../lib/utils";
+import {
+  searchHostSettings,
+  useEmbedSettingsHost,
+  type DevSettingsExtraSection,
+  type HostSettingsSearchResult,
+} from "../../embed/settingsHost";
+import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
 import { Kbd } from "../ui/kbd";
 import {
@@ -151,21 +156,13 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
   const searchableItems = useAvailableSettingsSearchItems();
   const builtInResults = searchSettings(query, searchableItems, m);
   const extraSections = host?.extraSections ?? [];
-  const normalizedQuery = normalizeSearchText(query);
-  const extraResults: ReadonlyArray<DevSettingsExtraSection> =
-    normalizedQuery.length === 0
-      ? []
-      : extraSections.filter((section) => {
-          const hay = normalizeSearchText(
-            [section.label, section.group ?? "Account", ...(section.searchTerms ?? [])].join(" "),
-          );
-          return normalizedQuery.split(" ").every((token) => hay.includes(token));
-        });
+  const extraSearchItems = host?.extraSearchItems ?? [];
+  const hostResults = searchHostSettings(query, extraSections, extraSearchItems, host?.scopeLabels);
   type CombinedResult =
-    | { readonly kind: "extra"; readonly section: DevSettingsExtraSection }
+    | { readonly kind: "host"; readonly result: HostSettingsSearchResult }
     | { readonly kind: "builtin"; readonly item: SettingsSearchItem };
   const results: ReadonlyArray<CombinedResult> = [
-    ...extraResults.map((section): CombinedResult => ({ kind: "extra", section })),
+    ...hostResults.map((result): CombinedResult => ({ kind: "host", result })),
     ...builtInResults.map((item): CombinedResult => ({ kind: "builtin", item })),
   ];
   const isSearching = query.trim().length > 0;
@@ -222,7 +219,7 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
   }, [compactSearchOpen]);
 
   const handleSectionClick = (to: SettingsPath) => {
-    host?.onSelectExtraPath(null);
+    host?.onSelectExtraPath(null, null);
     void navigate({
       to,
       hash: "",
@@ -233,7 +230,7 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
   };
 
   const handleExtraSectionClick = (section: DevSettingsExtraSection) => {
-    host?.onSelectExtraPath(section.path);
+    host?.onSelectExtraPath(section.path, null);
     host?.onPathChange?.(section.path);
   };
 
@@ -241,15 +238,36 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
     setQuery("");
     setActiveResultIndex(0);
   };
-  const handleSearchResultClick = (result: CombinedResult) => {
+  const handleSearchResultClick = (entry: CombinedResult) => {
     clearSearch();
     setCompactSearchOpen(false);
-    if (result.kind === "extra") {
-      handleExtraSectionClick(result.section);
+    if (entry.kind === "host") {
+      const target = entry.result;
+      const targetUrl = target.targetId ? `${target.path}#${target.targetId}` : target.path;
+      if (target.isExtraSection) {
+        host?.onSelectExtraPath(target.path, target.targetId);
+        if (target.targetId && pathname === target.path) {
+          scrollToSettingsTarget(target.targetId);
+        }
+        host?.onPathChange?.(targetUrl);
+        return;
+      }
+      host?.onSelectExtraPath(null, target.targetId);
+      if (target.targetId && pathname === target.path) {
+        scrollToSettingsTarget(target.targetId);
+      }
+      void navigate({
+        to: target.path as SettingsPath,
+        hash: target.targetId ?? "",
+        replace: true,
+        hashScrollIntoView: false,
+        state: { settingsTargetHighlight: true },
+      });
+      host?.onPathChange?.(targetUrl);
       return;
     }
-    const item = result.item;
-    host?.onSelectExtraPath(null);
+    const item = entry.item;
+    host?.onSelectExtraPath(null, null);
     const targetId = item.targetId ?? item.id;
     revealSettingsSearchTarget(targetId);
     if (pathname === item.to && currentHash.replace(/^#/, "") === targetId) {
@@ -263,7 +281,7 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
       hashScrollIntoView: false,
       state: { settingsTargetHighlight: true },
     });
-    host?.onPathChange?.(item.to);
+    host?.onPathChange?.(`${item.to}#${targetId}`);
   };
 
   const handleSearchKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -336,8 +354,8 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
                 aria-activedescendant={
                   isSearching && results[activeResultIndex]
                     ? `settings-search-result-${
-                        results[activeResultIndex].kind === "extra"
-                          ? results[activeResultIndex].section.path
+                        results[activeResultIndex].kind === "host"
+                          ? `${results[activeResultIndex].result.path}-${results[activeResultIndex].result.id}`
                           : results[activeResultIndex].item.id
                       }`
                     : undefined
@@ -376,8 +394,17 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
                 role={hasResults ? "listbox" : undefined}
                 aria-label={hasResults ? gt("Settings search results") : undefined}
               >
-                {results.map((result, index) => {
-                  const key = result.kind === "extra" ? result.section.path : result.item.id;
+                {results.map((entry, index) => {
+                  const key =
+                    entry.kind === "host"
+                      ? `${entry.result.path}-${entry.result.id}`
+                      : entry.item.id;
+                  const hostSubtitle =
+                    entry.kind === "host"
+                      ? entry.result.scopeLabel
+                        ? `${entry.result.sectionLabel} · ${entry.result.scopeLabel}`
+                        : entry.result.sectionLabel
+                      : null;
                   return (
                     <SidebarMenuItem
                       key={key}
@@ -393,23 +420,31 @@ export function SettingsSidebarNav({ pathname }: { pathname: string }) {
                         isActive={index === activeResultIndex}
                         className="h-auto min-h-10 items-start"
                         onMouseMove={() => setActiveResultIndex(index)}
-                        onClick={() => handleSearchResultClick(result)}
+                        onClick={() => handleSearchResultClick(entry)}
                       >
-                        {result.kind === "extra" ? (
-                          <span className="flex size-4 h-5 shrink-0 items-center justify-center text-(--sidebar-icon-color)">
-                            {result.section.icon ?? <Settings2Icon className="size-4" />}
-                          </span>
+                        {entry.kind === "host" ? (
+                          entry.result.icon ? (
+                            <span className="flex size-4 h-5 shrink-0 items-center justify-center text-(--sidebar-icon-color)">
+                              {entry.result.icon}
+                            </span>
+                          ) : entry.result.path in SETTINGS_SECTION_ICONS ? (
+                            <SettingsSectionIcon to={entry.result.path as SettingsPath} />
+                          ) : (
+                            <span className="flex size-4 h-5 shrink-0 items-center justify-center text-(--sidebar-icon-color)">
+                              <Settings2Icon className="size-4" />
+                            </span>
+                          )
                         ) : (
-                          <SettingsSectionIcon to={result.item.to} />
+                          <SettingsSectionIcon to={entry.item.to} />
                         )}
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-medium text-sidebar-foreground">
-                            {result.kind === "extra" ? result.section.label : m(result.item.title)}
+                            {entry.kind === "host" ? entry.result.title : m(entry.item.title)}
                           </span>
                           <span className="block truncate text-2xs text-sidebar-muted-foreground/75">
-                            {result.kind === "extra"
-                              ? (result.section.group ?? gt("Account"))
-                              : m(SETTINGS_SECTION_LABELS[result.item.to])}
+                            {entry.kind === "host"
+                              ? hostSubtitle
+                              : m(SETTINGS_SECTION_LABELS[entry.item.to])}
                           </span>
                         </span>
                       </SidebarMenuButton>

@@ -19,6 +19,40 @@ type TypeLayouts = Readonly<Record<string, TypeLayout>>;
 
 const textDecoder = new TextDecoder();
 
+/**
+ * Decode inlined `data:*;base64,...` WASM URLs directly in JS without `fetch()`,
+ * avoiding strict web CSP `connect-src` rejections on `data:` URIs.
+ */
+export async function loadWasmArrayBuffer(url: string, label: string): Promise<ArrayBuffer> {
+  if (url.startsWith("data:")) {
+    const commaIdx = url.indexOf(",");
+    if (commaIdx < 0) {
+      throw new Error(`Malformed data URI for ${label}`);
+    }
+    const header = url.slice(5, commaIdx);
+    const payload = url.slice(commaIdx + 1);
+    if (header.includes(";base64")) {
+      const binary = atob(payload);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+    const decoded = decodeURIComponent(payload);
+    const bytes = new Uint8Array(decoded.length);
+    for (let i = 0; i < decoded.length; i += 1) {
+      bytes[i] = decoded.charCodeAt(i) & 0xff;
+    }
+    return bytes.buffer;
+  }
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Unable to load ${label} (${response.status})`);
+  }
+  return response.arrayBuffer();
+}
+
 export class GhosttyRuntime {
   readonly memory: WebAssembly.Memory;
   readonly layouts: TypeLayouts;
@@ -46,10 +80,7 @@ export class GhosttyRuntime {
   }
 
   static async load(): Promise<GhosttyRuntime> {
-    const response = await fetch(ghosttyWasmUrl);
-    if (!response.ok) {
-      throw new Error(`Unable to load libghostty-vt (${response.status})`);
-    }
+    const wasmBytes = await loadWasmArrayBuffer(ghosttyWasmUrl, "libghostty-vt");
     let instance: WebAssembly.Instance | undefined;
     const imports = {
       env: {
@@ -62,7 +93,7 @@ export class GhosttyRuntime {
         },
       },
     };
-    const result = await WebAssembly.instantiate(await response.arrayBuffer(), imports);
+    const result = await WebAssembly.instantiate(wasmBytes, imports);
     instance = result.instance;
     const runtime = new GhosttyRuntime(result.instance);
     await runtime.installWritePtyTrampoline();
@@ -209,11 +240,11 @@ export class GhosttyRuntime {
   }
 
   private async installWritePtyTrampoline(): Promise<void> {
-    const response = await fetch(ghosttyWritePtyWasmUrl);
-    if (!response.ok) {
-      throw new Error(`Unable to load the libghostty-vt PTY trampoline (${response.status})`);
-    }
-    const result = await WebAssembly.instantiate(await response.arrayBuffer(), {
+    const wasmBytes = await loadWasmArrayBuffer(
+      ghosttyWritePtyWasmUrl,
+      "the libghostty-vt PTY trampoline",
+    );
+    const result = await WebAssembly.instantiate(wasmBytes, {
       env: {
         // Matches the import symbol compiled into vendor/ghostty-write-pty.wasm.
         t3_write_pty: (_terminal: number, userdata: number, pointer: number, length: number) => {

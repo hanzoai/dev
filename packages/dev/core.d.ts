@@ -145,20 +145,76 @@ export type DevSettingsNavGroup =
   | "Connections"
   | "More";
 
+export type DevSettingsScopeKind =
+  | "account"
+  | "organization"
+  | "environment"
+  | "project"
+  | "device";
+
+export type DevSettingsScopeLabels = Readonly<Partial<Record<DevSettingsScopeKind, string>>>;
+
+export interface DevSettingsNavigateOptions {
+  readonly replace?: boolean;
+}
+
+export interface DevSettingsSearchItem {
+  readonly id: string;
+  readonly title: string;
+  readonly path: string;
+  readonly sectionLabel?: string;
+  readonly targetId?: string;
+  readonly scope?: DevSettingsScopeKind;
+  readonly searchTerms?: readonly string[];
+}
+
+export type DevSettingsSectionSearchItem = Omit<DevSettingsSearchItem, "path" | "sectionLabel">;
+
 export interface DevSettingsExtraSection {
   readonly path: string;
   readonly label: string;
   readonly group?: DevSettingsNavGroup;
+  readonly scope?: DevSettingsScopeKind;
   readonly icon?: ReactNode;
   readonly searchTerms?: readonly string[];
+  readonly searchItems?: readonly DevSettingsSectionSearchItem[];
   readonly render: () => ReactNode;
 }
 
+export interface HostSettingsSearchResult {
+  readonly kind: "section" | "item";
+  readonly id: string;
+  readonly title: string;
+  readonly path: string;
+  readonly targetId: string | null;
+  readonly sectionLabel: string;
+  readonly group: DevSettingsNavGroup;
+  readonly scope: DevSettingsScopeKind | null;
+  readonly scopeLabel: string | null;
+  readonly icon?: ReactNode;
+  readonly isExtraSection: boolean;
+}
+
+export interface ParsedDevSettingsLocation {
+  readonly pathname: string;
+  readonly search: string;
+  readonly hash: string;
+}
+
+export type DevSettingsPathResolution =
+  | { readonly kind: "builtin"; readonly path: string; readonly redirectedFrom?: string }
+  | { readonly kind: "extra"; readonly path: string; readonly redirectedFrom?: string }
+  | { readonly kind: "unknown"; readonly path: string };
+
 export interface DevSettingsProps {
   readonly pathname?: string;
-  readonly onNavigate?: (pathname: string) => void;
+  readonly search?: string;
+  readonly hash?: string;
+  readonly onNavigate?: (pathname: string, options?: DevSettingsNavigateOptions) => void;
   readonly onClose?: () => void;
   readonly extraSections?: readonly DevSettingsExtraSection[];
+  readonly extraSearchItems?: readonly DevSettingsSearchItem[];
+  readonly scopeLabels?: DevSettingsScopeLabels;
   readonly usageHeader?: ReactNode;
   readonly sidebarFooter?: ReactNode;
   readonly providersFallback?: ReactNode;
@@ -166,11 +222,40 @@ export interface DevSettingsProps {
 }
 
 export const DEV_SETTINGS_PATHS: ReadonlySet<string>;
+export const DEV_SETTINGS_REDIRECTS: Readonly<Record<string, string>>;
 export function isDevSettingsPath(pathname: string): boolean;
 export function normalizeDevSettingsPath(
   pathname: string,
   extraPaths?: ReadonlySet<string>,
 ): string;
+export function resolveDevSettingsPath(
+  pathname: string,
+  extraPaths?: ReadonlySet<string>,
+  hash?: string,
+): DevSettingsPathResolution;
+export function parseDevSettingsLocation(
+  pathname?: string,
+  search?: string,
+  hash?: string,
+): ParsedDevSettingsLocation;
+export function buildDevSettingsHostUrl(
+  nextPathname: string,
+  options?: {
+    readonly currentSearch?: string;
+    readonly scopeSearch?: Readonly<Record<string, unknown>>;
+    readonly hash?: string;
+  },
+): string;
+export function formatDevSettingsScopeLabel(
+  scope: DevSettingsScopeKind | null | undefined,
+  scopeLabels?: DevSettingsScopeLabels,
+): string | null;
+export function searchHostSettings(
+  query: string,
+  extraSections: readonly DevSettingsExtraSection[],
+  extraSearchItems?: readonly DevSettingsSearchItem[],
+  scopeLabels?: DevSettingsScopeLabels,
+): ReadonlyArray<HostSettingsSearchResult>;
 
 /** Hanzo Dev's canonical Settings UI for host apps (hanzo.app, Desktop, etc.). */
 export function DevSettings(props: DevSettingsProps): ReactNode;

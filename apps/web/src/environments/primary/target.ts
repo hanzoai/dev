@@ -4,6 +4,7 @@ import {
 } from "@hanzodev/contracts";
 import * as Schema from "effect/Schema";
 
+import { isEmbedded } from "../../embed/context";
 import { isLocalEnvironmentDisabled } from "../../localEnvironment";
 import { msg } from "gt-react";
 import { m } from "../../i18n/messages";
@@ -294,9 +295,9 @@ export function resolvePrimaryEnvironmentHttpUrl(
   return url.toString();
 }
 
-/** Null only for desktop with its local environment disabled; other hosts fall back to page origin. */
+/** Null for desktop with local environment disabled and for embedded hosts (which pass explicit runtimes). */
 export function readPrimaryEnvironmentTarget(): PrimaryEnvironmentTarget | null {
-  if (isLocalEnvironmentDisabled()) {
+  if (isLocalEnvironmentDisabled() || isEmbedded()) {
     return null;
   }
   return (
