@@ -18,7 +18,12 @@ import {
 import { useEnvironments } from "../state/environments";
 import { SettingsScopeNotice } from "../components/settings/SettingsScopeNotice";
 import { SETTINGS_DEVICE_ONLY_PATHS } from "../components/settings/SettingsScopeSentence";
-import { SettingsPageContainer } from "../components/settings/settingsLayout";
+import {
+  scrollToSettingsTarget,
+  SettingsPageContainer,
+  SettingsRow,
+  SettingsSection,
+} from "../components/settings/settingsLayout";
 import {
   retainSettingsScope,
   validateSettingsRouteSearch,
@@ -39,7 +44,7 @@ function RestoreDeviceDefaultsButton({ onRestored }: { onRestored: () => void })
       disabled={changedSettingLabels.length === 0}
       onClick={() => void restoreDefaults()}
     >
-      <RotateCcwIcon className="mx-1 size-3.5" />
+      <RotateCcwIcon className="size-3.5 shrink-0" />
       <span className="max-sm:sr-only">
         <T>Restore device defaults</T>
       </span>
@@ -127,6 +132,34 @@ function SettingsScopeBoundary({ pathname, children }: { pathname: string; child
   return children;
 }
 
+function UnknownSettingsSectionNotice({
+  unknownPath,
+  onReturnToGeneral,
+}: {
+  readonly unknownPath: string;
+  readonly onReturnToGeneral: () => void;
+}) {
+  const gt = useGT();
+  return (
+    <SettingsPageContainer>
+      <SettingsSection title={gt("Settings section unavailable")} data-slot="settings-unknown-path">
+        <SettingsRow
+          title={gt("This settings panel is not available")}
+          description={gt(
+            "No settings panel is registered for {path} in this workspace. Choose a section from the sidebar or open General settings.",
+            { path: unknownPath },
+          )}
+          control={
+            <Button size="sm" variant="outline" onClick={onReturnToGeneral}>
+              {gt("Open General settings")}
+            </Button>
+          }
+        />
+      </SettingsSection>
+    </SettingsPageContainer>
+  );
+}
+
 function SettingsContentLayout() {
   const gt = useGT();
   const contentArea = workspaceAreaProps("settings", 1, gt("Settings content"));
@@ -137,12 +170,42 @@ function SettingsContentLayout() {
     host?.activeExtraPath != null
       ? (host.extraSections.find((section) => section.path === host.activeExtraPath) ?? null)
       : null;
-  const activePathname = activeExtra?.path ?? location.pathname;
+  const unknownPath = host?.unknownPath ?? null;
+  const activePathname = unknownPath ?? activeExtra?.path ?? location.pathname;
   const contentScopeKey =
     activePathname === "/settings/diagnostics" || activePathname === "/settings/providers"
       ? environment?.environmentId
       : JSON.stringify(search);
   const [restoreSignal, setRestoreSignal] = useState(0);
+
+  // Scroll to and pulse-highlight host-owned settings targets (inside extra sections or host slots
+  // on built-in pages such as Usage / Providers) when navigated to via search or deep-link hash.
+  const hostTargetId = host?.activeTargetId ?? (location.hash ? location.hash.replace(/^#/, "") : null);
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- scrolls to host-rendered setting DOM targets after mount/lazy load
+  useEffect(() => {
+    if (!hostTargetId) return;
+    // Built-in routes with non-host IDs are already handled by SettingsSearchTargetProvider.
+    if (!activeExtra && !hostTargetId.startsWith("host-")) return;
+    let cancelled = false;
+    let attempts = 0;
+    let frame = 0;
+    const tryScroll = () => {
+      if (cancelled) return;
+      if (scrollToSettingsTarget(hostTargetId, { highlight: true })) {
+        host?.onTargetHandled?.();
+        return;
+      }
+      attempts += 1;
+      if (attempts < 30) {
+        frame = window.requestAnimationFrame(tryScroll);
+      }
+    };
+    frame = window.requestAnimationFrame(tryScroll);
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+    };
+  }, [activeExtra, host, hostTargetId]);
 
   // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- binds Escape to close inline embedded settings when focus is outside inputs and nested dialogs
   useEffect(() => {
@@ -208,7 +271,15 @@ function SettingsContentLayout() {
           </div>
         </header>
         <div key={`${contentScopeKey}:${restoreSignal}`} className="min-h-0 flex flex-1 flex-col">
-          {activeExtra ? (
+          {unknownPath ? (
+            <UnknownSettingsSectionNotice
+              unknownPath={unknownPath}
+              onReturnToGeneral={() => {
+                host?.onSelectExtraPath(null, null);
+                host?.onPathChange?.("/settings/general", { replace: true });
+              }}
+            />
+          ) : activeExtra ? (
             <div
               data-settings-extra={activeExtra.path}
               className="min-h-0 flex flex-1 flex-col overflow-y-auto"

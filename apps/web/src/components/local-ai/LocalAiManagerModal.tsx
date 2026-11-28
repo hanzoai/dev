@@ -47,6 +47,7 @@ import {
   writeCustomHanzodUrl,
   writeCustomLocalEngines,
 } from "../../localAi/localAiState";
+import { isLoopbackHostname } from "../../environments/primary/target";
 import { usePrimaryEnvironmentId } from "../../state/environments";
 import { Button } from "../ui/button";
 import { SettingsRow, SettingsSection } from "../settings/settingsLayout";
@@ -70,8 +71,44 @@ async function discoverLanEngines(): Promise<LocalEngine[]> {
   }
 }
 
+/**
+ * True only when local loopback daemons (127.0.0.1:{36900,11434,1234,9630}) can be probed
+ * without violating public HTTPS web origin CSP `connect-src` or mixed-content policies.
+ */
+export function canProbeLocalLoopbackServices(
+  loc: Pick<Location, "protocol" | "hostname"> | undefined = typeof window !== "undefined"
+    ? window.location
+    : undefined,
+  hasDesktopBridge: boolean = typeof window !== "undefined" && Boolean(window.desktopBridge),
+): boolean {
+  if (hasDesktopBridge) return true;
+  if (!loc) return false;
+  if (isLoopbackHostname(loc.hostname) || loc.hostname.endsWith(".localhost")) return true;
+  return loc.protocol === "http:" && loc.hostname.length > 0;
+}
+
+function offlineHanzodStatus(): HanzodValidatorStatus {
+  const rpcBaseUrl = readCustomHanzodUrl() || LOCAL_HANZOD_RPC_BASE_URL;
+  return {
+    online: false,
+    healthy: false,
+    rpcBaseUrl,
+    stakingEndpoint: "127.0.0.1:9631",
+    chainId: null,
+    networkLabel: null,
+    blockHeight: null,
+    latencyMs: null,
+  };
+}
+
 /** One bounded probe round: built-ins, saved custom endpoints, and desktop mDNS discoveries. */
 async function probeEverything(): Promise<LocalAiSnapshot> {
+  if (!canProbeLocalLoopbackServices()) {
+    return {
+      engines: [],
+      hanzod: offlineHanzodStatus(),
+    };
+  }
   const known = [...BUILT_IN_LOCAL_ENGINES, ...readCustomLocalEngines()];
   const lan = (await discoverLanEngines()).filter(
     (node) => !known.some((engine) => engine.baseUrl === node.baseUrl),
@@ -84,15 +121,25 @@ async function probeEverything(): Promise<LocalAiSnapshot> {
 }
 
 function useLocalAiSnapshot() {
-  const [snapshot, setSnapshot] = useState<LocalAiSnapshot | null>(null);
+  const canProbe = canProbeLocalLoopbackServices();
+  const [snapshot, setSnapshot] = useState<LocalAiSnapshot | null>(() =>
+    canProbe
+      ? null
+      : {
+          engines: [],
+          hanzod: offlineHanzodStatus(),
+        },
+  );
   const [refreshing, setRefreshing] = useState(false);
   const refresh = async () => {
+    if (!canProbeLocalLoopbackServices()) return;
     setRefreshing(true);
     setSnapshot(await probeEverything());
     setRefreshing(false);
   };
-  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- one probe round when the surface mounts; later rounds are explicit refreshes
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- one probe round when the surface mounts on desktop/localhost; never fires loopback probes on public HTTPS web origins
   useEffect(() => {
+    if (!canProbe) return;
     let cancelled = false;
     void probeEverything().then((next) => {
       if (!cancelled) setSnapshot(next);
@@ -100,14 +147,14 @@ function useLocalAiSnapshot() {
     return () => {
       cancelled = true;
     };
-  }, []);
-  return { snapshot, refreshing, refresh };
+  }, [canProbe]);
+  return { snapshot, refreshing, refresh, canProbe };
 }
 
 export function LocalAiSettingsSection() {
   const gt = useGT();
   const searchableSetting = useSearchableSetting();
-  const { snapshot } = useLocalAiSnapshot();
+  const { snapshot, canProbe } = useLocalAiSnapshot();
   const online = snapshot?.engines.filter((status) => status.online) ?? [];
   const modelCount = online.reduce((total, status) => total + status.models.length, 0);
   const hanzodOnline = snapshot?.hanzod.online ?? false;
@@ -118,44 +165,62 @@ export function LocalAiSettingsSection() {
         {...searchableSetting("local-ai-models")}
         devicePreference
         title={gt("Local AI engines")}
-        description={gt(
-          "Run models on this Mac or your network: Hanzo Engine, Ollama, LM Studio, or any OpenAI-compatible endpoint.",
-        )}
+        description={
+          canProbe
+            ? gt(
+                "Run models on this device or your network: Hanzo Engine, Ollama, LM Studio, or any OpenAI-compatible endpoint.",
+              )
+            : gt(
+                "Connect Hanzo Desktop or run locally to discover Hanzo Engine, Ollama, LM Studio, or OpenAI-compatible endpoints.",
+              )
+        }
         status={
-          snapshot === null
-            ? gt("Checking local engines...")
-            : gt("{engines} online · {count} models", {
-                engines: online.length,
-                count: modelCount,
-              })
+          !canProbe
+            ? gt("Requires Hanzo Desktop or localhost")
+            : snapshot === null
+              ? gt("Checking local engines...")
+              : gt("{engines} online · {count} models", {
+                  engines: online.length,
+                  count: modelCount,
+                })
         }
         control={
-          <Button variant="outline" size="sm" onClick={() => openLocalAiManager("engines")}>
-            <T>Manage engines</T>
-          </Button>
+          canProbe ? (
+            <Button variant="outline" size="sm" onClick={() => openLocalAiManager("engines")}>
+              <T>Manage engines</T>
+            </Button>
+          ) : null
         }
       />
       <SettingsRow
         {...searchableSetting("local-ai-validator")}
         devicePreference
         title={gt("Hanzo validator node (hanzod)")}
-        description={gt(
-          "Monitor local hanzod RPC (:9630), EVM block height, and P2P staking mesh (:9631).",
-        )}
+        description={
+          canProbe
+            ? gt("Monitor local hanzod RPC (:9630), EVM block height, and P2P staking mesh (:9631).")
+            : gt(
+                "Monitor local hanzod RPC (:9630), EVM block height, and P2P staking mesh (:9631) from Hanzo Desktop or a local host.",
+              )
+        }
         status={
-          snapshot === null
-            ? gt("Checking local node...")
-            : hanzodOnline
-              ? gt("Online · {network} · Block #{block}", {
-                  network: snapshot.hanzod.networkLabel ?? "Hanzo Chain",
-                  block: snapshot.hanzod.blockHeight ?? 0,
-                })
-              : gt("Offline on 127.0.0.1:9630")
+          !canProbe
+            ? gt("Unavailable on cloud web origin")
+            : snapshot === null
+              ? gt("Checking local node...")
+              : hanzodOnline
+                ? gt("Online · {network} · Block #{block}", {
+                    network: snapshot.hanzod.networkLabel ?? "Hanzo Chain",
+                    block: snapshot.hanzod.blockHeight ?? 0,
+                  })
+                : gt("Offline on 127.0.0.1:9630")
         }
         control={
-          <Button variant="outline" size="sm" onClick={() => openLocalAiManager("node")}>
-            <T>Node status</T>
-          </Button>
+          canProbe ? (
+            <Button variant="outline" size="sm" onClick={() => openLocalAiManager("node")}>
+              <T>Node status</T>
+            </Button>
+          ) : null
         }
       />
     </SettingsSection>

@@ -162,6 +162,12 @@ function isThemePreferenceMode(value: string | null): value is ThemePreferenceMo
 
 export function readAppearanceModePreference(theme: Theme): ThemePreferenceMode {
   if (typeof window !== "undefined") {
+    // In embedded host apps (hanzo.app, Desktop, Studio), prefer the host's unified
+    // `hanzo.appearance` theme preference when present so reload never splits host & Dev theme.
+    if (isEmbedded()) {
+      const hostPref = readEmbeddedHostThemePreference();
+      if (isThemePreferenceMode(hostPref)) return hostPref;
+    }
     try {
       const raw = window.localStorage.getItem(THEME_APPEARANCE_MODE_STORAGE_KEY);
       if (isThemePreferenceMode(raw)) return raw;
@@ -222,18 +228,53 @@ function syncEmbeddedHostAppearance(
   root.classList.toggle("t_light", resolvedAppearance === "light");
   root.classList.toggle("t_dark", resolvedAppearance === "dark");
   root.dataset.theme = resolvedAppearance;
+  root.setAttribute("data-scheme", appearanceMode);
   root.style.colorScheme = resolvedAppearance;
   try {
     const raw = window.localStorage.getItem("hanzo.appearance");
     const existing = raw ? (JSON.parse(raw) as Record<string, unknown>) : {};
-    const next = {
+    const next: Record<string, unknown> = {
       ...existing,
       theme: appearanceMode,
       profile:
         resolvedAppearance === "light" ? "light" : existing.profile === "clay" ? "clay" : "zen",
       userSelected: true,
     };
+    // Clear dark-only contrast/background overrides when switching to light so @hanzo/appearance
+    // effectiveScheme() never forces dark mode back on reload.
+    if (resolvedAppearance === "light") {
+      delete next.contrast;
+      delete next.background;
+    }
     window.localStorage.setItem("hanzo.appearance", JSON.stringify(next));
+
+    // Also update per-org appearance overrides and the painted boot-script cache (`hanzo.appearance.painted.v2`)
+    // so full page reloads paint the exact same light/dark/system scheme with zero split-brain.
+    try {
+      const paintedRaw = window.localStorage.getItem("hanzo.appearance.painted.v2");
+      const paintedExisting = paintedRaw ? (JSON.parse(paintedRaw) as { vars?: Record<string, string> }) : {};
+      window.localStorage.setItem(
+        "hanzo.appearance.painted.v2",
+        JSON.stringify({
+          vars: resolvedAppearance === "light" ? {} : (paintedExisting.vars ?? {}),
+          theme: appearanceMode,
+        }),
+      );
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const key = window.localStorage.key(i);
+        if (!key || !key.startsWith("hanzo.appearance@")) continue;
+        const orgRaw = window.localStorage.getItem(key);
+        if (!orgRaw) continue;
+        const orgPref = JSON.parse(orgRaw) as Record<string, unknown>;
+        const updatedOrg: Record<string, unknown> = { ...orgPref, theme: appearanceMode };
+        if (resolvedAppearance === "light") {
+          delete updatedOrg.contrast;
+          delete updatedOrg.background;
+        }
+        window.localStorage.setItem(key, JSON.stringify(updatedOrg));
+      }
+    } catch {}
+
     window.dispatchEvent(
       new CustomEvent("hanzo:appearance-change", {
         detail: { theme: appearanceMode, profile: next.profile },
@@ -394,6 +435,13 @@ function applyTheme(theme: Theme, { suppressTransitions = false, preservePreview
   );
   applyThemePalette(resolveThemeHalf(theme, themeHalves, resolvedAppearance), resolvedAppearance);
   document.documentElement.classList.toggle("dark", resolvedAppearance === "dark");
+  if (isEmbedded()) {
+    document.documentElement.classList.toggle("light", resolvedAppearance === "light");
+    document.documentElement.classList.toggle("t_light", resolvedAppearance === "light");
+    document.documentElement.classList.toggle("t_dark", resolvedAppearance === "dark");
+    document.documentElement.dataset.theme = resolvedAppearance;
+    document.documentElement.style.colorScheme = resolvedAppearance;
+  }
   lastAppliedTheme = { theme, systemDark, followSystem, appearanceMode, themeHalves };
   syncBrowserChromeTheme();
   syncDesktopTheme(theme, followSystem, appearanceMode);
@@ -522,6 +570,19 @@ function handleStorageChange(e: StorageEvent) {
 
 let removeWindowListeners: (() => void) | null = null;
 
+function handleEmbeddedAppearanceEvent() {
+  if (!isEmbedded()) return;
+  const hostPref = readEmbeddedHostThemePreference();
+  if (isThemePreferenceMode(hostPref)) {
+    try {
+      window.localStorage.setItem(THEME_APPEARANCE_MODE_STORAGE_KEY, hostPref);
+    } catch {}
+  }
+  lastAppliedTheme = null;
+  applyTheme(getStored(), { suppressTransitions: true });
+  emitChange();
+}
+
 function subscribe(listener: () => void): () => void {
   if (typeof window === "undefined") return () => {};
   listeners.push(listener);
@@ -530,9 +591,11 @@ function subscribe(listener: () => void): () => void {
     const mq = typeof window.matchMedia === "function" ? window.matchMedia(MEDIA_QUERY) : null;
     mq?.addEventListener("change", handleSystemAppearanceChange);
     window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("hanzo:appearance", handleEmbeddedAppearanceEvent);
     removeWindowListeners = () => {
       mq?.removeEventListener("change", handleSystemAppearanceChange);
       window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("hanzo:appearance", handleEmbeddedAppearanceEvent);
     };
   }
 

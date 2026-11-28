@@ -69,11 +69,13 @@ const DIFF_PREVIEW_PATCH = [
 ].join("\n");
 
 // FileDiff remounts can retain unhighlighted frames after a race; use static highlighted HTML in shadow DOM.
-function loadDiffPreviewHtml(theme: DiffThemeName): Promise<readonly string[]> {
+function loadDiffPreviewHtml(theme: DiffThemeName): Promise<readonly string[] | null> {
   return preloadPatchFile({
     patch: DIFF_PREVIEW_PATCH,
     options: { diffStyle: "unified", theme, preferredHighlighter: PREFERRED_HIGHLIGHTER },
-  }).then((results) => results.map((result) => result.prerenderedHTML));
+  })
+    .then((results) => results.map((result) => result.prerenderedHTML))
+    .catch(() => null);
 }
 
 // Unlayered shadow-root rules override Pierre surfaces with app code tokens to match the diff panel.
@@ -158,6 +160,7 @@ export function TerminalFontPreview({ family, size }: { family: string; size: nu
   const gt = useGT();
   const mountRef = useRef<HTMLDivElement>(null);
   const [surface, setSurface] = useState<GhosttyTerminalSurface | null>(null);
+  const [surfaceUnavailable, setSurfaceUnavailable] = useState(false);
   const [initialFont] = useState(() => previewTerminalFont(family, size));
   const { theme, resolvedTheme } = useTheme();
 
@@ -223,15 +226,20 @@ export function TerminalFontPreview({ family, size }: { family: string; size: nu
       onSelectionChange: noop,
       beforeKey: (event) => event.key !== "Tab",
       onLinkActivate: noop,
-    }).then((next) => {
-      if (cancelled) {
-        next.dispose();
-        return;
-      }
-      created = next;
-      next.write(TERMINAL_PREVIEW_TRANSCRIPT);
-      setSurface(next);
-    });
+    })
+      .then((next) => {
+        if (cancelled) {
+          next.dispose();
+          return;
+        }
+        created = next;
+        next.write(TERMINAL_PREVIEW_TRANSCRIPT);
+        setSurface(next);
+      })
+      .catch(() => {
+        // Gracefully degrade to a static monospace preview when WASM is blocked by CSP or unsupported.
+        if (!cancelled) setSurfaceUnavailable(true);
+      });
 
     return () => {
       cancelled = true;
@@ -240,6 +248,22 @@ export function TerminalFontPreview({ family, size }: { family: string; size: nu
       setSurface(null);
     };
   };
+
+  if (surfaceUnavailable) {
+    return (
+      <pre
+        className="mt-1 mb-2 overflow-x-auto rounded-lg border border-border bg-card px-3 py-2.5 text-foreground"
+        style={{
+          fontFamily: family.trim() || "var(--font-mono)",
+          fontSize: `${size}px`,
+          lineHeight: 1.45,
+        }}
+        aria-label={gt("Terminal font preview")}
+      >
+        {"→ hanzodev git:(main) ✗ vpr dev\n  ✓ 85 passed   △ 2 warnings   ✗ 0 failed"}
+      </pre>
+    );
+  }
 
   return (
     <div
