@@ -194,3 +194,44 @@ it("swaps the collapsed composer's send button for Stop while a turn can be stop
   await screen.rerender(collapsed({ canInterrupt: false }));
   await expect.element(screen.getByRole("button", { name: "Send message" })).toBeVisible();
 });
+
+it("exposes clear disabled, busy, and steer states on the primary submit button", async () => {
+  const props = setup();
+  await using screen = await render(
+    <ComposerPrimaryActions
+      {...props}
+      isRunning
+      canInterrupt
+      canSteer
+      followUpBehavior="steer"
+      hasSendableContent
+    />,
+  );
+
+  const steerButton = screen.getByRole("button", { name: "Steer message" });
+  await expect.element(steerButton).toBeEnabled();
+
+  await screen.rerender(
+    <ComposerPrimaryActions
+      {...props}
+      isRunning={false}
+      canInterrupt={false}
+      isSendBusy
+      hasSendableContent
+    />,
+  );
+  const busyButton = screen.getByRole("button", { name: "Submitting message" });
+  await expect.element(busyButton).toBeDisabled();
+  await expect.element(busyButton).toHaveAttribute("aria-busy", "true");
+
+  await screen.rerender(
+    <ComposerPrimaryActions
+      {...props}
+      isRunning={false}
+      canInterrupt={false}
+      sendDisabledReason="Provider unavailable"
+      hasSendableContent
+    />,
+  );
+  await expect.element(screen.getByRole("button", { name: "Provider unavailable" })).toBeDisabled();
+});

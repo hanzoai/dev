@@ -181,3 +181,46 @@ it("opens the mobile sheet without a transition while panel animations are off",
   expect(popup).not.toBeNull();
   expect(getComputedStyle(popup!).transitionDuration).toBe("0s");
 });
+
+it("restores focus to the trigger when the mobile drawer closes via Escape or backdrop click and fits 320px", async () => {
+  await page.viewport(320, 640);
+  await using screen = await render(
+    <SidebarProvider>
+      <Sidebar aria-label="Threads">
+        <button type="button">Thread row</button>
+      </Sidebar>
+      <SidebarTrigger />
+    </SidebarProvider>,
+    { router: false /* no routes involved */ },
+  );
+
+  const trigger = screen.getByRole("button", { name: "Toggle Sidebar" });
+  await userEvent.click(trigger);
+
+  const dialog = screen.getByRole("dialog", { name: "Threads" });
+  await expect.element(dialog).toHaveAttribute("aria-modal", "true");
+  const dialogRect = dialog.element().getBoundingClientRect();
+  expect(dialogRect.width).toBeLessThanOrEqual(320 - 64);
+
+  // Escape during IME composition must not close the drawer.
+  const composingEscape = new KeyboardEvent("keydown", {
+    key: "Escape",
+    bubbles: true,
+    cancelable: true,
+    isComposing: true,
+  });
+  window.dispatchEvent(composingEscape);
+  await expect.element(dialog).toHaveAttribute("data-state", "open");
+
+  await userEvent.keyboard("{Escape}");
+  await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element()));
+  expect(dialog.element().getAttribute("data-state")).toBe("closed");
+
+  // Reopen and close via backdrop scrim click; focus returns to trigger.
+  await userEvent.click(trigger);
+  await expect.element(dialog).toHaveAttribute("data-state", "open");
+  const scrim = document.querySelector<HTMLElement>('[data-slot="drawer-scrim"]')!;
+  scrim.click();
+  await vi.waitFor(() => expect(document.activeElement).toBe(trigger.element()));
+  expect(dialog.element().getAttribute("data-state")).toBe("closed");
+});

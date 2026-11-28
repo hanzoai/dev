@@ -222,6 +222,9 @@ export function composerCommandKeyHandler(input: {
   };
 
   const onComposerCommandKey = (key: string, event: KeyboardEvent, isTaskItem = false) => {
+    if (event.isComposing || event.keyCode === 229 || event.key === "Process") {
+      return false;
+    }
     const submissionIntent = composerSubmissionIntentForKey({
       event,
       keybindings,

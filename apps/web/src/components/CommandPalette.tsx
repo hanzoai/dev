@@ -385,7 +385,7 @@ function CommandPaletteDialog(props: {
             ? gt("Search project contents")
             : gt("Command palette")
       }
-      className={cn("overflow-hidden", props.mode === "content" && "h-105")}
+      className={cn("overflow-hidden", props.mode === "content" && "h-[min(26.25rem,80dvh)]")}
       data-command-palette="true"
       data-palette-mode={props.mode}
       data-testid="command-palette"
@@ -2714,9 +2714,18 @@ function OpenCommandPaletteDialog(props: {
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>): void {
-    if (event.key === "Enter" && (event.nativeEvent.isComposing || event.keyCode === 229)) {
-      // Confirming an IME candidate must not submit a path or select a row.
-      (event as typeof event & { preventBaseUIHandler?: () => void }).preventBaseUIHandler?.();
+    if (event.nativeEvent.isComposing || event.keyCode === 229 || event.key === "Process") {
+      // Confirming or navigating an IME candidate must not submit a path or move/select a row.
+      if (
+        event.key === "Enter" ||
+        event.key === "ArrowDown" ||
+        event.key === "ArrowUp" ||
+        event.key === "Home" ||
+        event.key === "End" ||
+        event.key === "Tab"
+      ) {
+        (event as typeof event & { preventBaseUIHandler?: () => void }).preventBaseUIHandler?.();
+      }
       return;
     }
 
@@ -2822,6 +2831,29 @@ function OpenCommandPaletteDialog(props: {
     if (event.key === "Backspace" && query === "" && isSubmenu) {
       event.preventDefault();
       popView();
+      return;
+    }
+
+    if (
+      (event.key === "Home" || event.key === "End") &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.metaKey &&
+      (query === "" || event.altKey) &&
+      resultRows.itemValues.length > 0
+    ) {
+      (event as typeof event & { preventBaseUIHandler?: () => void }).preventBaseUIHandler?.();
+      event.preventDefault();
+      const targetIndex = event.key === "Home" ? 0 : resultRows.itemValues.length - 1;
+      const targetValue = resultRows.itemValues[targetIndex];
+      if (targetValue !== undefined) {
+        highlightClearedRef.current = false;
+        setHighlightedItemValue(targetValue);
+        const rowIndex = resultRows.rowIndexByItemIndex[targetIndex];
+        if (rowIndex !== undefined) {
+          scrollCommandPaletteRowIntoView(resultListRef.current, rowIndex, targetIndex === 0);
+        }
+      }
       return;
     }
 
@@ -3146,16 +3178,16 @@ function OpenCommandPaletteDialog(props: {
               startAddon: (
                 <button
                   type="button"
-                  className="flex cursor-pointer items-center"
+                  className="flex cursor-pointer items-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   aria-label={gt("Back")}
                   onClick={popView}
                 >
-                  <ArrowLeftIcon />
+                  <ArrowLeftIcon aria-hidden="true" />
                 </button>
               ),
             }
           : isBrowsing
-            ? { startAddon: <FolderPlusIcon /> }
+            ? { startAddon: <FolderPlusIcon aria-hidden="true" /> }
             : {}),
         onKeyDown: handleKeyDown,
       }}

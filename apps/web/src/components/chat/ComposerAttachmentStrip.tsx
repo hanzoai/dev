@@ -191,7 +191,7 @@ export function ComposerAttachmentMediaRow({
         pendingSnapShotIds.length > 0 ||
           expandedImages.some((image) => image.source?.kind === "snap-shot")
           ? "snap-x snap-proximity overflow-x-auto overscroll-x-contain pb-1 scrollbar-thumb-foreground/18 scrollbar-track-transparent [scrollbar-width:thin] [&::-webkit-scrollbar]:h-2.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-3 [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-foreground/18 [&::-webkit-scrollbar-thumb]:bg-clip-content [&::-webkit-scrollbar-thumb:hover]:bg-foreground/28 [&::-webkit-scrollbar-track]:mx-1 [&::-webkit-scrollbar-track]:bg-transparent"
-          : "flex-wrap",
+          : "max-h-36 flex-wrap overflow-y-auto overscroll-y-contain",
       )}
     >
       {/* A preparing image renders through the same tile, keyed by the id its compressed image
@@ -472,7 +472,7 @@ export function ComposerAttachmentFileList({
   const messages = useMessages();
   const uploadsByImageId = useAttachmentUploadStore((state) => state.uploadsByImageId);
   return (
-    <div className="mb-3 flex flex-col gap-1">
+    <div className="mb-3 flex max-h-[min(10rem,25dvh)] flex-col gap-1 overflow-y-auto overscroll-y-contain">
       {files.map((file) => {
         const fileCanUpload =
           supportsAttachmentUploads &&
@@ -490,7 +490,7 @@ export function ComposerAttachmentFileList({
             <button
               type="button"
               disabled={needsReattach}
-              className="min-w-0 flex-1 truncate text-left hover:underline focus-visible:outline-2"
+              className="min-w-0 flex-1 truncate rounded-sm text-left hover:underline focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default disabled:no-underline disabled:opacity-70"
               onClick={() => onPreviewFile(file.id)}
             >
               {file.name}
@@ -703,17 +703,17 @@ export function ComposerQueuedAttachmentRow({
 }) {
   const gt = useGT();
   return (
-    <div className="mb-3 flex flex-wrap gap-2">
+    <div className="mb-3 flex max-h-36 flex-wrap gap-2 overflow-y-auto overscroll-y-contain">
       {attachments.map(({ attachment, url }) => (
         <div
           key={attachment.id}
-          className="relative h-16 w-16 overflow-hidden rounded-lg border border-border/80 bg-background"
+          className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border/80 bg-background"
         >
           {attachment.type === "image" && url ? (
             <img src={url} alt={attachment.name} className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full w-full items-center justify-center px-1 text-center text-3xs text-secondary-label">
-              {attachment.name}
+              <span className="line-clamp-3 break-all">{attachment.name}</span>
             </div>
           )}
           <Button

@@ -3412,7 +3412,10 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
             snoozedThreads.length ===
             0 &&
           (settledCount === 0 || scopedProjectGroups.length > 0) ? (
-            <div className="flex flex-col items-center gap-2 px-2 py-6 text-center text-xs text-muted-foreground/60">
+            <div
+              role="status"
+              className="flex flex-col items-center gap-2 px-2 py-6 text-center text-xs text-sidebar-muted-foreground"
+            >
               {projects.length === 0 ? (
                 <>
                   <span>
@@ -3421,9 +3424,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                   <button
                     type="button"
                     onClick={openAddProjectCommandPalette}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-sidebar-border px-2.5 py-1 text-2xs font-medium text-sidebar-muted-foreground transition-colors hover:bg-sidebar-row-hover hover:text-sidebar-foreground"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-sidebar-border px-2.5 py-1 text-2xs font-medium text-sidebar-muted-foreground outline-none transition-colors hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   >
-                    <PlusIcon className="-mx-0.5 size-3" />
+                    <PlusIcon aria-hidden="true" className="-mx-0.5 size-3" />
                     <T>Add project</T>
                   </button>
                 </>
@@ -3445,7 +3448,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                   <button
                     type="button"
                     onClick={() => setProjectScopeKeys([])}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-sidebar-border px-2.5 py-1 text-2xs font-medium text-sidebar-muted-foreground transition-colors hover:bg-sidebar-row-hover hover:text-sidebar-foreground"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-sidebar-border px-2.5 py-1 text-2xs font-medium text-sidebar-muted-foreground outline-none transition-colors hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   >
                     <T>Show all projects</T>
                   </button>
@@ -3716,24 +3719,25 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                           items.push(renderThreadRow(threadByKey.get(item.key)!, item.section));
                           if (isLeader && fold && leaderKey !== null) {
                             items.push(
-                              <button
-                                key={`similar:${leaderKey}`}
-                                type="button"
-                                data-slot="similar-threads"
-                                aria-expanded={openRuns.has(leaderKey)}
-                                className="text-muted-foreground hover:text-foreground w-full px-3 py-1 text-left text-xs"
-                                onClick={() =>
-                                  setOpenRuns((current) => {
-                                    const next = new Set(current);
-                                    if (!next.delete(leaderKey)) next.add(leaderKey);
-                                    return next;
-                                  })
-                                }
-                              >
-                                {openRuns.has(leaderKey)
-                                  ? gt("Hide {count} similar", { count: String(fold.size - 1) })
-                                  : gt("{count} similar", { count: String(fold.size - 1) })}
-                              </button>,
+                              <li key={`similar:${leaderKey}`} className="list-none">
+                                <button
+                                  type="button"
+                                  data-slot="similar-threads"
+                                  aria-expanded={openRuns.has(leaderKey)}
+                                  className="w-full cursor-pointer rounded-md px-3 py-1 text-left text-xs text-sidebar-muted-foreground outline-none hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                                  onClick={() =>
+                                    setOpenRuns((current) => {
+                                      const next = new Set(current);
+                                      if (!next.delete(leaderKey)) next.add(leaderKey);
+                                      return next;
+                                    })
+                                  }
+                                >
+                                  {openRuns.has(leaderKey)
+                                    ? gt("Hide {count} similar", { count: String(fold.size - 1) })
+                                    : gt("{count} similar", { count: String(fold.size - 1) })}
+                                </button>
+                              </li>,
                             );
                           }
                           continue;
@@ -3887,7 +3891,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                             olderSettledShelf.retry();
                             showMoreSettled();
                           }}
-                          className="flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-left text-sm text-sidebar-muted-foreground hover:bg-sidebar-row-hover hover:text-sidebar-foreground aria-disabled:cursor-default"
+                          className="flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-left text-sm text-sidebar-muted-foreground outline-none hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-disabled:cursor-default"
                         >
                           {/* Plus means "add", so revealing more uses a chevron. */}
                           <ChevronDownIcon aria-hidden className="size-4 shrink-0" />

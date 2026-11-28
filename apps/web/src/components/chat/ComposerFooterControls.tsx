@@ -119,7 +119,10 @@ export function ComposerPermissionsSection(props: {
     resolveRuntimeModeOption("approval-required", messages);
   const descriptionId = useId();
   return (
-    <div data-composer-permissions className="grid w-72 gap-1.5 px-2 py-1.5">
+    <div
+      data-composer-permissions
+      className="grid w-[min(18rem,calc(100vw-3rem))] gap-1.5 px-2 py-1.5"
+    >
       <div className="font-medium text-muted-foreground text-xs">
         <T>Permissions</T>
       </div>

@@ -1,3 +1,4 @@
+import appCss from "../index.css?inline";
 import { threadKey } from "@hanzodev/client-runtime/state/entities";
 import { EnvironmentId, ProjectId, ThreadId } from "@hanzodev/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -265,5 +266,57 @@ describe("CommandPalette open intents", () => {
         projectId: ProjectId.make("lima"),
       }),
     );
+  });
+
+  it("fits within 320x480 mobile viewport and supports Home/End, IME guards, and accessible empty state", async () => {
+    const previous = { width: window.innerWidth, height: window.innerHeight };
+    using stack = new DisposableStack();
+    const style = document.createElement("style");
+    style.textContent = appCss;
+    document.head.append(style);
+    stack.defer(() => style.remove());
+    await page.viewport(320, 480);
+    try {
+      setup({
+        projects: [makeProject("alpha"), makeProject("beta"), makeProject("gamma")],
+      });
+      await using _screen = await render(<CommandPalette>{null}</CommandPalette>);
+
+      openCommandPalette({ open: "new-thread-in" });
+      const input = page.getByRole("combobox");
+      await expect.element(input).toHaveFocus();
+
+      const popup = document.querySelector<HTMLElement>('[data-slot="command-dialog-popup"]')!;
+      expect(popup).not.toBeNull();
+      const rect = popup.getBoundingClientRect();
+      expect(rect.width).toBeLessThanOrEqual(320 - 32 + 1);
+      expect(rect.height).toBeLessThanOrEqual(480 * 0.8 + 1);
+
+      // Home/End jump between first and last items when the query is empty.
+      await userEvent.keyboard("{End}");
+      await vi.waitFor(() =>
+        expect(page.getByRole("option").last().element().getAttribute("data-active")).toBe("true"),
+      );
+      await userEvent.keyboard("{Home}");
+      await vi.waitFor(() =>
+        expect(page.getByRole("option").first().element().getAttribute("data-active")).toBe("true"),
+      );
+
+      // IME composition navigation must not execute the highlighted item.
+      const composingEnter = new KeyboardEvent("keydown", {
+        key: "Enter",
+        bubbles: true,
+        cancelable: true,
+        isComposing: true,
+      });
+      input.element().dispatchEvent(composingEnter);
+      expect(entities.handleNewThread).not.toHaveBeenCalled();
+
+      // Filtering with no match renders an accessible status empty state.
+      await userEvent.fill(input, "zzzz-no-such-project");
+      await expect.element(page.getByRole("status")).toBeVisible();
+    } finally {
+      await page.viewport(previous.width, previous.height);
+    }
   });
 });
