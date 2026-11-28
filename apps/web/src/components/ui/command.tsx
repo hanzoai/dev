@@ -74,7 +74,7 @@ function CommandDialogPopup({
           ref={popupRef}
           className={cn(
             DIALOG_POPUP_CLASS,
-            "pointer-events-auto max-h-105 max-w-xl text-foreground data-ending-style:pointer-events-none",
+            "pointer-events-auto max-h-[min(26.25rem,80dvh)] max-w-[min(36rem,calc(100vw-2rem))] text-foreground data-ending-style:pointer-events-none",
             className,
           )}
           data-slot="command-dialog-popup"
@@ -118,7 +118,7 @@ function CommandInput({
         )}
         placeholder={placeholder}
         size="lg"
-        startAddon={<SearchIcon className="translate-x-0.5 text-icon-muted" />}
+        startAddon={<SearchIcon aria-hidden="true" className="translate-x-0.5 text-icon-muted" />}
         {...props}
       />
     </div>
@@ -212,7 +212,7 @@ function CommandShortcut({ className, ...props }: React.ComponentProps<"kbd">) {
   return (
     <kbd
       className={cn(
-        "ms-auto font-medium font-sans text-secondary-label text-xs tracking-widest",
+        "ms-auto shrink-0 whitespace-nowrap font-medium font-sans text-secondary-label text-xs tracking-widest",
         className,
       )}
       data-slot="command-shortcut"

@@ -321,6 +321,7 @@ function Sidebar({
         {/* Children stay mounted while closed so their window shortcuts, like thread jumps, keep working. */}
         <MobileDrawer
           animated={panelAnimationsActive}
+          aria-label={props["aria-label"]}
           className={cn("pb-safe pt-safe pl-safe", SIDEBAR_TITLEBAR_CONTROL_SIZE, className)}
           onOpenChange={setOpenMobile}
           onSettled={(open) => {
@@ -328,7 +329,7 @@ function Sidebar({
           }}
           open={openMobile}
         >
-          <div className="flex h-full w-full flex-col" {...props}>
+          <div className="flex h-full w-full min-w-0 flex-col overflow-x-hidden" {...props}>
             {children}
           </div>
         </MobileDrawer>
@@ -376,7 +377,7 @@ function Sidebar({
           {...props}
         >
           <div
-            className="flex h-full w-full flex-col bg-sidebar surface-grain group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-sm/5"
+            className="flex h-full w-full min-w-0 flex-col overflow-x-hidden bg-sidebar surface-grain group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-sm/5"
             data-sidebar="sidebar"
             data-slot="sidebar-inner"
           >

@@ -121,7 +121,9 @@ export function ComposerPlusMenu({
       }
       if (entry.id === "devices") {
         if (typeof window !== "undefined") {
-          window.dispatchEvent(new CustomEvent("hanzo:navigate", { detail: "/dev/settings/machines" }));
+          window.dispatchEvent(
+            new CustomEvent("hanzo:navigate", { detail: "/dev/settings/machines" }),
+          );
         }
         return;
       }
@@ -206,7 +208,7 @@ export function ComposerPlusMenu({
           align="start"
           side="top"
           sideOffset={8}
-          className="w-80 max-h-[min(32rem,70vh)] overflow-y-auto"
+          className="w-[min(20rem,calc(100vw-2rem))] max-h-[min(32rem,70dvh)] overflow-y-auto"
         >
           {entries.map((entry, index) => {
             const Icon = ICONS[entry.id];

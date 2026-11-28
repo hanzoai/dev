@@ -1098,6 +1098,7 @@ function ComposerPromptEditorTiptapInner(
   const editorAttributes = {
     class: cn(
       "composer-tiptap -m-1 block max-h-52 min-h-[calc(2lh+--spacing(2))] overflow-y-auto p-1 whitespace-pre-wrap wrap-break-word bg-transparent leading-relaxed text-foreground focus:outline-none",
+      disabled && "cursor-not-allowed opacity-60",
       className,
     ),
     "data-testid": "composer-editor",
@@ -1274,9 +1275,15 @@ function ComposerPromptEditorTiptapInner(
               }
             }
           }
-          if (event.key === "Enter" && (event.isComposing || event.keyCode === 229)) {
+          if (
+            event.key === "Enter" &&
+            (event.isComposing || event.keyCode === 229 || view.composing)
+          ) {
             event.stopPropagation();
             return true;
+          }
+          if (event.isComposing || event.keyCode === 229 || event.key === "Process") {
+            return false;
           }
           if (event.key === "Enter" && event.target instanceof HTMLInputElement) {
             event.preventDefault();

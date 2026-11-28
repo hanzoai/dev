@@ -82,11 +82,23 @@ export function MobileDrawer({
 
   const follow = useEffectEvent((nextOpen: boolean) => {
     if (openRef.current === nextOpen && panelRef.current?.style.transform) return;
-    if (nextOpen) returnFocusRef.current = document.activeElement as HTMLElement | null;
+    if (nextOpen) {
+      const active = document.activeElement;
+      returnFocusRef.current =
+        active instanceof HTMLElement && active !== document.body ? active : null;
+    }
     settle(nextOpen);
-    if (nextOpen) panelRef.current?.focus({ preventScroll: true });
-    else if (panelRef.current?.contains(document.activeElement)) {
-      returnFocusRef.current?.focus({ preventScroll: true });
+    if (nextOpen) {
+      panelRef.current?.focus({ preventScroll: true });
+    } else {
+      // `inert={!open}` commits before this effect runs and drops focus inside the panel to `body`.
+      const active = document.activeElement;
+      const focusWasInDrawer =
+        active === null || active === document.body || panelRef.current?.contains(active);
+      if (focusWasInDrawer && returnFocusRef.current?.isConnected) {
+        returnFocusRef.current.focus({ preventScroll: true });
+      }
+      returnFocusRef.current = null;
     }
   });
 
@@ -101,7 +113,15 @@ export function MobileDrawer({
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (
+        event.key !== "Escape" ||
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.keyCode === 229
+      ) {
+        return;
+      }
+      event.preventDefault();
       event.stopPropagation();
       handleOpenChange(false);
     };
@@ -198,6 +218,8 @@ export function MobileDrawer({
       />
       <div
         ref={panelRef}
+        role="dialog"
+        aria-modal={open || undefined}
         tabIndex={-1}
         inert={!open}
         data-mobile="true"

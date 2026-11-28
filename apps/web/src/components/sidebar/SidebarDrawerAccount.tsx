@@ -1,4 +1,5 @@
 import { T, useGT } from "gt-react";
+import { useState } from "react";
 
 import { useAuth, useHanzoWebAccounts } from "../../cloud/hanzoWebAuth";
 import { hasCloudPublicConfig } from "../../cloud/publicConfig";
@@ -17,6 +18,7 @@ function ConfiguredSidebarDrawerAccount() {
   const { isLoaded, isSignedIn } = useAuth();
   const { activeAccount, billing, openModal } = useHanzoWebAccounts();
   const { openAuthPrompt } = useHanzoConnectAuthPrompt();
+  const [avatarFailedForUrl, setAvatarFailedForUrl] = useState<string | null>(null);
 
   if (!isLoaded) return null;
   if (!isSignedIn || !activeAccount) {
@@ -36,6 +38,10 @@ function ConfiguredSidebarDrawerAccount() {
     owner: activeAccount.owner,
     planName: billing?.planName ?? null,
   });
+  const avatarUrl =
+    activeAccount.avatarUrl && avatarFailedForUrl !== activeAccount.avatarUrl
+      ? activeAccount.avatarUrl
+      : null;
   return (
     <SidebarMenuItem className="min-w-0 flex-1">
       <SidebarMenuButton
@@ -43,14 +49,22 @@ function ConfiguredSidebarDrawerAccount() {
         size="lg"
         onClick={() => openModal("accounts")}
       >
-        {activeAccount.avatarUrl ? (
-          <img alt="" className="size-8 rounded-full object-cover" src={activeAccount.avatarUrl} />
+        {avatarUrl ? (
+          <img
+            alt=""
+            className="size-8 shrink-0 rounded-full object-cover"
+            onError={() => setAvatarFailedForUrl(avatarUrl)}
+            src={avatarUrl}
+          />
         ) : (
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
+          <span
+            aria-hidden="true"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold text-foreground ring-1 ring-sidebar-border"
+          >
             {drawerAccountInitial(name)}
           </span>
         )}
-        <span className="flex min-w-0 flex-col text-left leading-tight">
+        <span className="flex min-w-0 flex-1 flex-col text-left leading-tight">
           <span className="truncate text-sm font-medium">{name}</span>
           {caption.kind === "superAdmin" ? (
             <span className="truncate text-xs text-muted-foreground">

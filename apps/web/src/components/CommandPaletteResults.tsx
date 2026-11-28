@@ -39,7 +39,11 @@ interface CommandPaletteResultsProps {
 
 function CommandPaletteEmptyState(props: { emptyStateMessage?: string; isActionsOnly: boolean }) {
   return (
-    <div className="py-10 text-center text-sm text-muted-foreground">
+    <div
+      role="status"
+      aria-live="polite"
+      className="px-4 py-10 text-center text-sm text-muted-foreground"
+    >
       {props.emptyStateMessage ??
         (props.isActionsOnly ? (
           <T>No matching actions.</T>
@@ -221,7 +225,7 @@ function DisabledCommandPaletteResultRow(props: {
           ) : props.item.matchHint ? (
             <SearchMatchHintLine hint={props.item.matchHint} />
           ) : props.item.description ? (
-            <span className="min-w-0 text-muted-foreground/70 text-xs">
+            <span className="min-w-0 truncate text-muted-foreground/70 text-xs">
               {props.item.description}
             </span>
           ) : null}
@@ -286,7 +290,7 @@ function CommandPaletteResultRow(props: {
           ) : props.item.matchHint ? (
             <SearchMatchHintLine hint={props.item.matchHint} />
           ) : props.item.description ? (
-            <span className="min-w-0 text-muted-foreground/70 text-xs">
+            <span className="min-w-0 truncate text-muted-foreground/70 text-xs">
               {props.item.description}
             </span>
           ) : null}
@@ -313,7 +317,10 @@ function CommandPaletteResultRow(props: {
       ) : null}
       {shortcutLabel ? <CommandShortcut>{shortcutLabel}</CommandShortcut> : null}
       {props.item.kind === "submenu" ? (
-        <ChevronRightIcon className="-me-0.5 ms-auto size-4 shrink-0 text-muted-foreground/70" />
+        <ChevronRightIcon
+          aria-hidden="true"
+          className="-me-0.5 ms-auto size-4 shrink-0 text-muted-foreground/70"
+        />
       ) : null}
     </CommandItem>
   );
