@@ -42,4 +42,23 @@ describe("FileExplorerPane", () => {
       }
     },
   );
+
+  it("clamps min width below 160px on narrow 320px rows so diff content stays readable", async () => {
+    const previous = localStorage.getItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY);
+    try {
+      await using screen = await render(
+        <div style={{ display: "flex", width: 320 }}>
+          <FileExplorerPane resizable storageKey={STORAGE_KEY} defaultWidthFraction={0.4}>
+            File tree
+          </FileExplorerPane>
+        </div>,
+        { router: false },
+      );
+      await expect.element(screen.getByRole("separator")).toHaveAttribute("aria-valuenow", "144");
+    } finally {
+      if (previous === null) localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, previous);
+    }
+  });
 });

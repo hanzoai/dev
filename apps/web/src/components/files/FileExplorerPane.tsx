@@ -50,8 +50,8 @@ export function FileExplorerPane({
         if (!row || !resizable) return;
         const measure = () => {
           const nextMinWidth =
-            row.clientWidth > 0
-              ? Math.min(minWidth, Math.max(120, Math.floor(row.clientWidth * 0.45)))
+            row.clientWidth > 0 && row.clientWidth < minWidth + 180
+              ? Math.max(120, Math.min(minWidth, Math.floor(row.clientWidth * 0.45)))
               : minWidth;
           const initialWidth = Math.max(
             nextMinWidth,
