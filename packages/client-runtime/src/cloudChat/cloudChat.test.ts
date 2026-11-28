@@ -593,3 +593,304 @@ describe("web search, abort, regenerate, and edit", () => {
     expect(controller.getState().messageModels[1]).toBe("enso-pro");
   });
 });
+
+function deferred<T>() {
+  let resolve!: (value: T | PromiseLike<T>) => void;
+  let reject!: (reason?: unknown) => void;
+  const promise = new Promise<T>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
+
+describe("busy-state queueing, steering, non-blocking navigation, and serialized persistence", () => {
+  it("queues follow-up submissions in strict FIFO order while a stream is active", async () => {
+    const promptsSent: string[] = [];
+    const gates = [deferred<Response>(), deferred<Response>(), deferred<Response>()];
+    let callIdx = 0;
+
+    const chat = createCloudChatController({
+      getAuth: async () => auth,
+      createKey: () => "k-fifo",
+      options: {
+        fetch: async (url, init) => {
+          if (String(url).endsWith("/conversations")) return json(200, { conversationId: "c-fifo" });
+          const body = JSON.parse(String(init?.body)) as {
+            messages: Array<{ role: string; content: string }>;
+          };
+          const lastUser = [...body.messages].reverse().find((m) => m.role === "user");
+          promptsSent.push(lastUser?.content ?? "");
+          return gates[callIdx++]!.promise;
+        },
+      },
+    });
+
+    const p1 = chat.send("first");
+    const p2 = chat.send("second");
+    const p3 = chat.send("third");
+
+    expect(chat.getState().sending).toBe(true);
+    expect(chat.getState().queuedTurns.map((q) => q.prompt)).toEqual(["second", "third"]);
+
+    gates[0]!.resolve(sse([frame("reply-1"), "data: [DONE]\n\n"]));
+    await p1;
+    expect(promptsSent).toEqual(["first", "second"]);
+    expect(chat.getState().queuedTurns.map((q) => q.prompt)).toEqual(["third"]);
+
+    gates[1]!.resolve(sse([frame("reply-2"), "data: [DONE]\n\n"]));
+    await p2;
+    expect(promptsSent).toEqual(["first", "second", "third"]);
+    expect(chat.getState().queuedTurns).toEqual([]);
+
+    gates[2]!.resolve(sse([frame("reply-3"), "data: [DONE]\n\n"]));
+    await p3;
+
+    expect(chat.getState().sending).toBe(false);
+    expect(chat.getState().messages).toEqual([
+      { role: "user", content: "first" },
+      { role: "assistant", content: "reply-1" },
+      { role: "user", content: "second" },
+      { role: "assistant", content: "reply-2" },
+      { role: "user", content: "third" },
+      { role: "assistant", content: "reply-3" },
+    ]);
+  });
+
+  it("supports steer dispatch while streaming: cleanly interrupts active stream and runs steering turn next", async () => {
+    const promptsSent: string[] = [];
+    let callIdx = 0;
+
+    const chat = createCloudChatController({
+      getAuth: async () => auth,
+      createKey: () => "k-steer",
+      options: {
+        fetch: async (url, init) => {
+          if (String(url).endsWith("/conversations")) return json(200, { conversationId: "c-steer" });
+          const body = JSON.parse(String(init?.body)) as {
+            messages: Array<{ role: string; content: string }>;
+          };
+          const lastUser = [...body.messages].reverse().find((m) => m.role === "user");
+          promptsSent.push(lastUser?.content ?? "");
+          callIdx++;
+          if (callIdx === 1) {
+            return new Promise<Response>((_, reject) => {
+              const onAbort = () => {
+                const err = new Error("aborted");
+                err.name = "AbortError";
+                reject(err);
+              };
+              if (init?.signal?.aborted) {
+                onAbort();
+                return;
+              }
+              init?.signal?.addEventListener("abort", onAbort, { once: true });
+            });
+          }
+          return sse([frame(`answered:${lastUser?.content}`), "data: [DONE]\n\n"]);
+        },
+      },
+    });
+
+    const p1 = chat.send("initial");
+    await Promise.resolve();
+    await Promise.resolve();
+    const pQueued = chat.send("later", [], { dispatchMode: "queue" });
+    const pSteer = chat.send("urgent steer", [], { dispatchMode: "steer" });
+
+    await Promise.all([p1, pSteer, pQueued]);
+
+    expect(promptsSent).toEqual(["initial", "urgent steer", "later"]);
+    expect(chat.getState().error).toBeNull();
+    expect(chat.getState().sending).toBe(false);
+    expect(chat.getState().messages.at(-1)?.content).toBe("answered:later");
+  });
+
+  it("cancels a queued follow-up without stopping the active stream", async () => {
+    const gate = deferred<Response>();
+    const chat = createCloudChatController({
+      getAuth: async () => auth,
+      createKey: () => "k-cancel-q",
+      options: {
+        fetch: async (url) => {
+          if (String(url).endsWith("/conversations")) return json(200, { conversationId: "c-cq" });
+          return gate.promise;
+        },
+      },
+    });
+
+    const p1 = chat.send("active");
+    const p2 = chat.send("drop me");
+    const queuedId = chat.getState().queuedTurns[0]!.id;
+    chat.cancelQueuedTurn(queuedId);
+    await p2;
+
+    expect(chat.getState().queuedTurns).toEqual([]);
+    expect(chat.getState().sending).toBe(true);
+
+    gate.resolve(sse([frame("done"), "data: [DONE]\n\n"]));
+    await p1;
+
+    expect(chat.getState().messages).toEqual([
+      { role: "user", content: "active" },
+      { role: "assistant", content: "done" },
+    ]);
+  });
+
+  it("switches conversations while streaming without blocking or losing execution ownership", async () => {
+    const store = memoryStore();
+    await store.save("anonymous", {
+      key: "k-b",
+      remoteId: "c-b",
+      title: "Thread B",
+      updatedAt: 1000,
+      synced: 2,
+      messages: [
+        { role: "user", content: "hello B" },
+        { role: "assistant", content: "hi from B" },
+      ],
+    });
+    const streamAGate = deferred<Response>();
+    const streamBGate = deferred<Response>();
+    const chat = createCloudChatController({
+      getAuth: async () => auth,
+      store,
+      createKey: () => "k-a",
+      options: {
+        fetch: async (url, init) => {
+          if (String(url).endsWith("/conversations")) {
+            const body = JSON.parse(String(init?.body)) as { conversationId?: string };
+            return json(200, { conversationId: body.conversationId ?? "c-a" });
+          }
+          const body = JSON.parse(String(init?.body)) as {
+            messages: Array<{ role: string; content: string }>;
+          };
+          const firstUser = body.messages.find((m) => m.role === "user")?.content;
+          if (firstUser === "start A") return streamAGate.promise;
+          return streamBGate.promise;
+        },
+      },
+    });
+    await chat.loadThreads();
+
+    // Start streaming on Thread A
+    const sendA = chat.send("start A");
+    expect(chat.getState().threadKey).toBe("k-a");
+    expect(chat.getState().sending).toBe(true);
+    expect(chat.getState().activeThreadKeys).toEqual(["k-a"]);
+
+    // Switch to Thread B while A is still streaming
+    await chat.openThread("k-b");
+    expect(chat.getState().threadKey).toBe("k-b");
+    expect(chat.getState().sending).toBe(false);
+    expect(chat.getState().activeThreadKeys).toEqual(["k-a"]);
+    expect(chat.getState().messages.map((m) => m.content)).toEqual(["hello B", "hi from B"]);
+
+    // Send on Thread B concurrently while Thread A is still streaming
+    const sendB = chat.send("follow-up on B");
+    expect(chat.getState().sending).toBe(true);
+    expect(new Set(chat.getState().activeThreadKeys)).toEqual(new Set(["k-a", "k-b"]));
+
+    // Finish Thread A while viewing Thread B: Thread B's state must not be overwritten!
+    streamAGate.resolve(sse([frame("answer A"), "data: [DONE]\n\n"]));
+    await sendA;
+    expect(chat.getState().threadKey).toBe("k-b");
+    expect(chat.getState().threadId).toBe("c-b");
+    expect(chat.getState().messages.map((m) => m.content)).toEqual([
+      "hello B",
+      "hi from B",
+      "follow-up on B",
+      "",
+    ]);
+
+    // Finish Thread B, then switch back to Thread A to verify A kept its completed reply & remote id
+    streamBGate.resolve(sse([frame("answer B"), "data: [DONE]\n\n"]));
+    await sendB;
+    expect(chat.getState().messages.at(-1)?.content).toBe("answer B");
+
+    await chat.openThread("k-a");
+    expect(chat.getState().threadKey).toBe("k-a");
+    expect(chat.getState().threadId).toBe("c-a");
+    expect(chat.getState().messages).toEqual([
+      { role: "user", content: "start A" },
+      { role: "assistant", content: "answer A" },
+    ]);
+  });
+
+  it("serializes recordTurns persistence across back-to-back turns and navigation without overlapping or duplicating conversations", async () => {
+    const recordCalls: Array<{ conversationId?: string; messages: unknown[] }> = [];
+    const firstRecordStarted = deferred<void>();
+    const firstRecordGate = deferred<Response>();
+    const secondCompletionStarted = deferred<void>();
+    let recordCount = 0;
+    let completionCount = 0;
+
+    const chat = createCloudChatController({
+      getAuth: async () => auth,
+      createKey: () => "k-ser",
+      options: {
+        fetch: async (url, init) => {
+          if (String(url).endsWith("/conversations")) {
+            const body = JSON.parse(String(init?.body)) as {
+              conversationId?: string;
+              messages: unknown[];
+            };
+            recordCalls.push(body);
+            recordCount++;
+            if (recordCount === 1) {
+              firstRecordStarted.resolve();
+              return firstRecordGate.promise;
+            }
+            return json(200, { conversationId: body.conversationId ?? "c-dup" });
+          }
+          completionCount++;
+          if (completionCount === 2) secondCompletionStarted.resolve();
+          return sse([frame("pong"), "data: [DONE]\n\n"]);
+        },
+      },
+    });
+
+    // Turn 1 finishes streaming while recordTurns #1 is still in flight
+    const p1 = chat.send("turn 1");
+    await firstRecordStarted.promise;
+    expect(chat.getState().sending).toBe(false);
+    expect(recordCalls).toHaveLength(1);
+    expect(recordCalls[0]?.conversationId).toBeUndefined();
+
+    // Turn 2 starts & finishes streaming BEFORE recordTurns #1 resolves
+    const secondSettled = deferred<void>();
+    const unsubscribe = chat.subscribe(() => {
+      if (!chat.getState().sending && chat.getState().messages.length === 4) {
+        secondSettled.resolve();
+      }
+    });
+    const p2 = chat.send("turn 2");
+    await secondCompletionStarted.promise;
+    await secondSettled.promise;
+    unsubscribe();
+    // recordTurns #2 must wait in syncChain for recordTurns #1 to finish first!
+    expect(recordCalls).toHaveLength(1);
+
+    // Navigate away to a fresh chat while both recordTurns settle
+    chat.reset();
+    expect(chat.getState().threadKey).toBeNull();
+    expect(chat.getState().threadId).toBeNull();
+
+    // Release recordTurns #1 -> assigns "c-ser" -> recordTurns #2 runs with conversationId: "c-ser" and ONLY turn 2's slice!
+    firstRecordGate.resolve(json(200, { conversationId: "c-ser" }));
+    await Promise.all([p1, p2]);
+
+    expect(recordCalls).toHaveLength(2);
+    expect(recordCalls[1]).toEqual({
+      conversationId: "c-ser",
+      messages: [
+        { role: "user", content: "turn 2" },
+        { role: "assistant", content: "pong" },
+      ],
+    });
+    // Reset view was never corrupted by Thread A's late recordTurns completion
+    expect(chat.getState().threadKey).toBeNull();
+    expect(chat.getState().threadId).toBeNull();
+    expect(chat.getState().messages).toEqual([]);
+  });
+});

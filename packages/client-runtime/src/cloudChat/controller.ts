@@ -36,6 +36,16 @@ import {
 
 export type ThreadSync = "local" | "synced";
 
+export type CloudChatDispatchMode = "auto" | "queue" | "steer";
+
+export interface CloudChatQueuedTurn {
+  readonly id: string;
+  readonly prompt: string;
+  readonly attachments: ReadonlyArray<CloudChatAttachment>;
+  readonly turn: CloudChatTurn;
+  readonly mode: CloudChatDispatchMode;
+}
+
 export interface CloudChatState {
   readonly messages: ReadonlyArray<CloudChatMessage>;
   /** Model id that produced each assistant message, keyed by message index. */
@@ -60,13 +70,19 @@ export interface CloudChatState {
   readonly error: CloudChatErrorKind | null;
   /** Private chat: the open conversation is kept in memory only, never saved, listed or recorded. */
   readonly ghost: boolean;
+  /** Follow-up turns queued FIFO on the currently selected thread. */
+  readonly queuedTurns: ReadonlyArray<CloudChatQueuedTurn>;
+  /** Keys of all threads with an active streaming/in-flight turn (including background threads). */
+  readonly activeThreadKeys: ReadonlyArray<string>;
 }
 
-/** What shapes one turn beyond its words: a persona's instructions, pinned model, and web search mode. */
+/** What shapes one turn beyond its words: a persona's instructions, pinned model, web search mode, and active-turn dispatch mode. */
 export interface CloudChatTurn {
   readonly system?: string | undefined;
   readonly model?: string | undefined;
   readonly webSearch?: WebSearchMode | undefined;
+  /** How a turn submitted while this thread is already streaming should behave (`queue` FIFO by default, or `steer` to interrupt and take over). */
+  readonly dispatchMode?: CloudChatDispatchMode | undefined;
 }
 
 export interface CloudChatController {
@@ -82,8 +98,10 @@ export interface CloudChatController {
     attachments?: ReadonlyArray<CloudChatAttachment>,
     turn?: CloudChatTurn,
   ): Promise<void>;
-  /** Stops an in-flight streaming reply cleanly without marking an error. */
-  abort(): void;
+  /** Stops an in-flight streaming reply on the selected (or specified) thread cleanly without marking an error. */
+  abort(key?: string): void;
+  /** Removes a pending queued follow-up turn by id without affecting the active stream. */
+  cancelQueuedTurn(id: string): void;
   /** Regenerates the most recent assistant reply using the current model and settings. */
   regenerate(turn?: CloudChatTurn): Promise<void>;
   /** Replaces the user message at `index`, trims subsequent turns, and sends again. */
@@ -99,13 +117,47 @@ export interface CloudChatController {
   deleteThread(key: string): Promise<void>;
   /** Private chat on or off for the open conversation; a ghost turn is never saved to the device or the cloud. */
   setGhost(on: boolean): void;
-  /** A new, empty conversation (a normal one: ghost is off). */
+  /** A new, empty conversation (a normal one: ghost is off). Background streams continue owned by their originating threads. */
   reset(): void;
 }
 
+interface PendingQueueEntry {
+  readonly id: string;
+  readonly prompt: string;
+  readonly attachments: ReadonlyArray<CloudChatAttachment>;
+  readonly turn: CloudChatTurn;
+  readonly mode: CloudChatDispatchMode;
+  readonly resolve: () => void;
+}
+
+interface ThreadSession {
+  readonly key: string;
+  remoteId: string | null;
+  messages: CloudChatMessage[];
+  messageModels: Record<number, string>;
+  attached: Map<number, ReadonlyArray<CloudChatAttachment>>;
+  synced: number;
+  sync: ThreadSync;
+  ghost: boolean;
+  sending: boolean;
+  error: CloudChatErrorKind | null;
+  activeAbort: AbortController | null;
+  /** True when the active stream was aborted specifically so a steering turn takes over immediately. */
+  steeredAbort: boolean;
+  queue: PendingQueueEntry[];
+  /** Serializes remote `recordTurns` persistence for this thread so turn N+1 never overlaps or races turn N. */
+  syncChain: Promise<void>;
+  deleted: boolean;
+}
+
+const EMPTY_MESSAGES: ReadonlyArray<CloudChatMessage> = [];
+const EMPTY_MESSAGE_MODELS: Readonly<Record<number, string>> = {};
+const EMPTY_QUEUED: ReadonlyArray<CloudChatQueuedTurn> = [];
+
 /**
- * One conversation. The thread lives in memory first; each completed turn is mirrored to the
- * hanzo.app thread store. A sync failure leaves `sync: "local"` and the next turn retries.
+ * Multi-thread cloud chat controller. Each thread owns its own messages, streaming lifecycle,
+ * FIFO follow-up queue, and serialized persistence chain, separate from which thread is currently
+ * selected for viewing.
  */
 export function createCloudChatController(input: {
   readonly getAuth: () => Promise<CloudChatAuth>;
@@ -121,65 +173,133 @@ export function createCloudChatController(input: {
     input.createKey ??
     (() => `t-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`);
   const now = input.now ?? Date.now;
-  const initial: CloudChatState = {
-    messages: [],
-    messageModels: {},
-    models: FALLBACK_MODELS,
-    localModels: [],
-    macOnline: false,
-    model: DEFAULT_MODEL_ID,
-    effort: null,
-    threadId: null,
-    threadKey: null,
-    threads: [],
-    sync: "local",
-    sending: false,
-    error: null,
-    ghost: false,
-  };
-  let state = initial;
+
+  let models: ReadonlyArray<CloudChatModel> = FALLBACK_MODELS;
+  let localModels: ReadonlyArray<LocalChatModel> = [];
+  let macOnline = false;
+  let model = DEFAULT_MODEL_ID;
+  let effort: string | null = null;
+  let threads: ReadonlyArray<ThreadSummary> = [];
   let modelChosen = false;
-  /** Attachments by message index, for the open conversation. */
-  let attached = new Map<number, ReadonlyArray<CloudChatAttachment>>();
-  /** Turns the remote store already holds for the open thread. */
-  let synced = 0;
+
+  /** Currently viewed thread key; null represents a fresh unsent draft. */
+  let selectedKey: string | null = null;
+  /** Private mode toggle while on a fresh unsent draft (selectedKey === null). */
+  let draftGhost = false;
+  /** Error shown while on a fresh unsent draft (e.g. failed open before any thread loaded). */
+  let draftError: CloudChatErrorKind | null = null;
+  /** Monotonic counter invalidating stale async navigation loads. */
+  let navigationSeq = 0;
+  let queueSeq = 0;
+
+  /** Live per-thread state & execution ownership. */
+  const sessions = new Map<string, ThreadSession>();
+  /** Serialized device ThreadStore writes so concurrent threads never race persistence. */
   let writes: Promise<void> = Promise.resolve();
-  let activeAbort: AbortController | null = null;
   /** Remote ids the user deleted: hidden even if the remote store still lists them. */
   const deleted = new Set<string>();
   const listeners = new Set<() => void>();
-  const set = (patch: Partial<CloudChatState>) => {
-    state = { ...state, ...patch };
+
+  const makeSession = (
+    key: string,
+    overrides: Partial<{
+      readonly remoteId: string | null;
+      readonly messages: ReadonlyArray<CloudChatMessage>;
+      readonly synced: number;
+      readonly sync: ThreadSync;
+      readonly ghost: boolean;
+    }> = {},
+  ): ThreadSession => ({
+    key,
+    remoteId: overrides.remoteId ?? null,
+    messages: overrides.messages ? [...overrides.messages] : [],
+    messageModels: {},
+    attached: new Map(),
+    synced: overrides.synced ?? 0,
+    sync: overrides.sync ?? "local",
+    ghost: overrides.ghost ?? false,
+    sending: false,
+    error: null,
+    activeAbort: null,
+    steeredAbort: false,
+    queue: [],
+    syncChain: Promise.resolve(),
+    deleted: false,
+  });
+
+  const buildState = (): CloudChatState => {
+    const active = selectedKey !== null ? (sessions.get(selectedKey) ?? null) : null;
+    const activeThreadKeys: string[] = [];
+    for (const session of sessions.values()) {
+      if (session.sending) activeThreadKeys.push(session.key);
+    }
+    return {
+      messages: active ? active.messages : EMPTY_MESSAGES,
+      messageModels: active ? active.messageModels : EMPTY_MESSAGE_MODELS,
+      models,
+      model,
+      localModels,
+      macOnline,
+      effort,
+      threadId: active ? active.remoteId : null,
+      threadKey: active ? active.key : null,
+      threads,
+      sync: active ? active.sync : "local",
+      sending: active ? active.sending : false,
+      error: active ? active.error : draftError,
+      ghost: active ? active.ghost : draftGhost,
+      queuedTurns: active
+        ? active.queue.map(({ id, prompt, attachments, turn, mode }) => ({
+            id,
+            prompt,
+            attachments,
+            turn,
+            mode,
+          }))
+        : EMPTY_QUEUED,
+      activeThreadKeys,
+    };
+  };
+
+  let state: CloudChatState = buildState();
+  const emit = () => {
+    state = buildState();
     for (const listener of listeners) listener();
   };
+
   const ownerOf = (auth: CloudChatAuth) => auth.userId ?? "anonymous";
-  /** Saves the open thread to the device and the list; failures never reach the chat. */
-  const persist = (auth: CloudChatAuth) => {
-    const key = state.threadKey;
-    if (state.ghost || key === null || state.messages.length === 0) return;
-    const last = state.messages.at(-1);
+
+  const sortThreads = (list: ReadonlyArray<ThreadSummary>): ReadonlyArray<ThreadSummary> =>
+    [...list].sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt);
+
+  /** Saves one thread to the device and updates the thread list; never reads `selectedKey`. */
+  const persistSession = (session: ThreadSession, auth: CloudChatAuth) => {
+    if (session.ghost || session.deleted || session.messages.length === 0) return;
+    const last = session.messages.at(-1);
     const settled =
       last?.role === "assistant" && last.content === ""
-        ? state.messages.slice(0, -1)
-        : state.messages;
-    const current = state.threads.find((entry) => entry.key === key);
+        ? session.messages.slice(0, -1)
+        : session.messages;
+    const current = threads.find((entry) => entry.key === session.key);
     const thread: StoredThread = {
-      key,
-      remoteId: state.threadId,
-      title: threadTitle(state.messages),
+      key: session.key,
+      remoteId: session.remoteId,
+      title: threadTitle(session.messages),
       updatedAt: now(),
       messages: settled,
-      synced,
+      synced: session.synced,
       pinned: current?.pinned === true,
       renamed: current?.renamed === true,
       ...(current?.renamed === true ? { title: current.title } : {}),
     };
-    const others = state.threads.filter((entry) => entry.key !== key);
-    set({ threads: [summaryOf(thread), ...others] });
+    const others = threads.filter((entry) => entry.key !== session.key);
+    threads = sortThreads([summaryOf(thread), ...others]);
+    emit();
     const { store } = input;
     if (store === undefined) return;
     writes = writes.then(() => store.save(ownerOf(auth), thread)).catch(() => undefined);
   };
+
   /** Writes a thread's flags onto its device copy, creating a message-less stub for a remote one. */
   const save = async (
     auth: CloudChatAuth,
@@ -189,48 +309,233 @@ export function createCloudChatController(input: {
   ) => {
     const { store } = input;
     if (store === undefined) return;
-    const existing = (await store.load(ownerOf(auth)).catch(() => [])).find((t) => t.key === key);
-    const base: StoredThread = existing ?? {
-      key,
-      remoteId: entry.remoteId,
-      title: entry.title,
-      updatedAt: entry.updatedAt,
-      messages: [],
-      synced: 0,
-    };
     writes = writes
-      .then(() => store.save(ownerOf(auth), { ...base, ...flags }))
+      .then(async () => {
+        const existing = (await store.load(ownerOf(auth)).catch(() => [])).find(
+          (t) => t.key === key,
+        );
+        const base: StoredThread = existing ?? {
+          key,
+          remoteId: entry.remoteId,
+          title: entry.title,
+          updatedAt: entry.updatedAt,
+          messages: [],
+          synced: 0,
+        };
+        await store.save(ownerOf(auth), { ...base, ...flags });
+      })
       .catch(() => undefined);
     await writes;
   };
+
   const patch = async (
     key: string,
     flags: { title?: string; pinned?: boolean; renamed?: boolean },
   ) => {
-    const entry = state.threads.find((thread) => thread.key === key);
+    const entry = threads.find((thread) => thread.key === key);
     if (entry === undefined) return;
     const next = { ...entry, ...flags };
-    set({
-      threads: state.threads
-        .map((thread) => (thread.key === key ? next : thread))
-        .sort((a, b) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt),
-    });
+    threads = sortThreads(threads.map((thread) => (thread.key === key ? next : thread)));
+    emit();
     const auth = await input.getAuth().catch(() => ({ accessToken: null }) as CloudChatAuth);
     await save(auth, key, entry, flags);
   };
+
   const pruneMessageModels = (
-    models: Readonly<Record<number, string>>,
+    currentModels: Readonly<Record<number, string>>,
     fromIndex: number,
   ): Record<number, string> => {
     const next: Record<number, string> = {};
-    for (const [key, value] of Object.entries(models)) {
+    for (const [key, value] of Object.entries(currentModels)) {
       const idx = Number(key);
       if (idx < fromIndex) next[idx] = value;
     }
     return next;
   };
+
   const kindOf = (cause: unknown): CloudChatErrorKind =>
     cause instanceof CloudChatError ? cause.kind : "failed";
+
+  const clearSessionQueue = (session: ThreadSession) => {
+    if (session.queue.length === 0) return;
+    const pending = session.queue.splice(0, session.queue.length);
+    for (const entry of pending) entry.resolve();
+  };
+
+  /** Serializes remote persistence for one thread so concurrent or back-to-back turns never overlap. */
+  const enqueueRemoteSync = (
+    session: ThreadSession,
+    authSnapshot: CloudChatAuth,
+    completedMessages: ReadonlyArray<CloudChatMessage>,
+  ): Promise<void> => {
+    if (session.ghost || session.deleted) return Promise.resolve();
+    const task = session.syncChain.then(async () => {
+      if (session.ghost || session.deleted) return;
+      const slice = completedMessages.slice(session.synced);
+      if (slice.length === 0) return;
+      const latestAuth = await input.getAuth().catch(() => ({ accessToken: null }));
+      if (session.ghost || session.deleted) return;
+      const threadId = await recordTurns({
+        auth: latestAuth,
+        threadId: session.remoteId,
+        messages: slice,
+        options: input.options,
+      });
+      if (session.ghost || session.deleted) return;
+      if (threadId !== null) {
+        session.remoteId = threadId;
+        session.synced = Math.max(session.synced, completedMessages.length);
+        session.sync = "synced";
+      } else {
+        session.sync = "local";
+      }
+      persistSession(session, authSnapshot);
+      emit();
+    });
+    session.syncChain = task.catch(() => undefined);
+    return session.syncChain;
+  };
+
+  const findLiveSession = (idOrKey: string): ThreadSession | null => {
+    const direct = sessions.get(idOrKey);
+    if (direct !== undefined && !direct.deleted) return direct;
+    for (const session of sessions.values()) {
+      if (!session.deleted && session.remoteId === idOrKey) return session;
+    }
+    return null;
+  };
+
+  const drainNext = (session: ThreadSession): void => {
+    if (session.deleted || session.queue.length === 0) {
+      session.sending = false;
+      emit();
+      return;
+    }
+    const next = session.queue.shift()!;
+    void executeTurn(session, next.prompt, next.attachments, next.turn).finally(next.resolve);
+  };
+
+  const executeTurn = async (
+    session: ThreadSession,
+    text: string,
+    attachments: ReadonlyArray<CloudChatAttachment>,
+    turn: CloudChatTurn,
+  ): Promise<void> => {
+    const user: CloudChatMessage = { role: "user", content: text };
+    const history = [...session.messages, user];
+    if (attachments.length > 0) session.attached.set(session.messages.length, attachments);
+    const request = history.map((message, index) => {
+      const files = session.attached.get(index);
+      return files === undefined ? message : { ...message, attachments: files };
+    });
+    const resolvedModel = turn.model ?? model;
+    const resolvedEffort = effort;
+    const assistantIndex = history.length;
+    const nextMessageModels = { ...session.messageModels, [assistantIndex]: resolvedModel };
+    const abortController = new AbortController();
+    session.activeAbort = abortController;
+    session.steeredAbort = false;
+    session.messages = [...history, { role: "assistant", content: "" }];
+    session.messageModels = nextMessageModels;
+    session.sending = true;
+    session.error = null;
+    emit();
+
+    let reply = "";
+    let auth: CloudChatAuth = { accessToken: null };
+    const onLocal = isLocalChatSlug(resolvedModel);
+    const onDelta = (chunk: string) => {
+      if (abortController.signal.aborted || session.deleted) return;
+      reply += chunk;
+      session.messages = [...history, { role: "assistant", content: reply }];
+      emit();
+    };
+    try {
+      auth = await input.getAuth();
+      if (abortController.signal.aborted) {
+        const abortedErr = new Error("Aborted");
+        abortedErr.name = "AbortError";
+        throw abortedErr;
+      }
+      persistSession(session, auth);
+      if (onLocal) {
+        const host = input.local?.() ?? null;
+        if (host === null) {
+          macOnline = false;
+          emit();
+          throw new CloudChatError("offline", "The Mac is not connected");
+        }
+        reply = await host.stream({
+          model: localChatModelId(resolvedModel),
+          messages: request,
+          onDelta,
+          signal: abortController.signal,
+        });
+      } else {
+        reply = await streamChatReply({
+          auth,
+          model: resolvedModel,
+          effort: resolvedEffort,
+          system: turn.system,
+          webSearch: turn.webSearch,
+          messages: request,
+          signal: abortController.signal,
+          options: input.options,
+          onDelta,
+        });
+      }
+    } catch (cause) {
+      const aborted =
+        abortController.signal.aborted || (cause instanceof Error && cause.name === "AbortError");
+      if (session.activeAbort === abortController) session.activeAbort = null;
+      const wasSteered = aborted && session.steeredAbort;
+      session.steeredAbort = false;
+      session.messages = reply === "" ? history : [...history, { role: "assistant", content: reply }];
+      if (reply === "") {
+        session.messageModels = pruneMessageModels(session.messageModels, assistantIndex);
+      }
+      session.error = aborted ? null : kindOf(cause);
+      persistSession(session, auth);
+      if (session.deleted) {
+        session.sending = false;
+        clearSessionQueue(session);
+        emit();
+        return;
+      }
+      if (wasSteered && session.queue.length > 0) {
+        drainNext(session);
+        return;
+      }
+      clearSessionQueue(session);
+      session.sending = false;
+      emit();
+      return;
+    }
+
+    if (session.activeAbort === abortController) session.activeAbort = null;
+    session.steeredAbort = false;
+    const answer: CloudChatMessage = { role: "assistant", content: reply };
+    const all = [...history, answer];
+    session.messages = all;
+    session.messageModels = nextMessageModels;
+    persistSession(session, auth);
+
+    const syncPromise =
+      onLocal || session.ghost || session.deleted
+        ? Promise.resolve()
+        : enqueueRemoteSync(session, auth, all);
+
+    if (!session.deleted && session.queue.length > 0) {
+      // Drain the next FIFO follow-up immediately; its remote sync chains onto session.syncChain.
+      drainNext(session);
+      await syncPromise;
+      return;
+    }
+
+    session.sending = false;
+    emit();
+    await syncPromise;
+  };
 
   return {
     getState: () => state,
@@ -240,8 +545,9 @@ export function createCloudChatController(input: {
     },
     async loadModels() {
       try {
-        const models = await listChatModels(await input.getAuth(), input.options);
-        set({ models, ...(modelChosen ? {} : { model: pickDefaultModel(models) }) });
+        models = await listChatModels(await input.getAuth(), input.options);
+        if (!modelChosen) model = pickDefaultModel(models);
+        emit();
       } catch {
         // The known live set stays; sending reports sign-in problems itself.
       }
@@ -249,160 +555,142 @@ export function createCloudChatController(input: {
     async loadLocalModels() {
       const host = input.local?.() ?? null;
       if (host === null) {
-        set({ macOnline: false });
+        macOnline = false;
+        emit();
         return;
       }
       try {
-        set({ localModels: await host.models(), macOnline: true });
+        localModels = await host.models();
+        macOnline = true;
+        emit();
       } catch {
-        set({ macOnline: false });
+        macOnline = false;
+        emit();
       }
     },
-    selectModel(id, effort = null) {
+    selectModel(id, nextEffort = null) {
       // A local model is chosen only while the Mac is there; the choice never falls back to cloud.
       if (isLocalChatSlug(id) && input.local?.() == null) return;
       modelChosen = true;
-      set({ model: id, effort });
+      model = id;
+      effort = nextEffort;
+      emit();
     },
     async send(prompt, attachments = [], turn = {}) {
       const text = prompt.trim();
-      if (text === "" || state.sending) return;
-      const user: CloudChatMessage = { role: "user", content: text };
-      const history = [...state.messages, user];
-      if (attachments.length > 0) attached.set(state.messages.length, attachments);
-      const request = history.map((message, index) => {
-        const files = attached.get(index);
-        return files === undefined ? message : { ...message, attachments: files };
-      });
-      const resolvedModel = turn.model ?? state.model;
-      const assistantIndex = history.length;
-      const nextMessageModels = { ...state.messageModels, [assistantIndex]: resolvedModel };
-      const abortController = new AbortController();
-      activeAbort = abortController;
-      set({
-        messages: [...history, { role: "assistant", content: "" }],
-        messageModels: nextMessageModels,
-        sending: true,
-        error: null,
-        ...(state.threadKey === null ? { threadKey: createKey() } : {}),
-      });
-      let reply = "";
-      let auth: CloudChatAuth = { accessToken: null };
-      const onLocal = isLocalChatSlug(resolvedModel);
-      const onDelta = (chunk: string) => {
-        if (abortController.signal.aborted) return;
-        reply += chunk;
-        set({
-          messages: [...history, { role: "assistant", content: reply }],
-        });
-      };
-      try {
-        auth = await input.getAuth();
-        persist(auth);
-        if (onLocal) {
-          const host = input.local?.() ?? null;
-          if (host === null) {
-            set({ macOnline: false });
-            throw new CloudChatError("offline", "The Mac is not connected");
-          }
-          reply = await host.stream({
-            model: localChatModelId(resolvedModel),
-            messages: request,
-            onDelta,
-          });
-        } else
-          reply = await streamChatReply({
-            auth,
-            model: resolvedModel,
-            effort: state.effort,
-            system: turn.system,
-            webSearch: turn.webSearch,
-            messages: request,
-            signal: abortController.signal,
-            options: input.options,
-            onDelta,
-          });
-      } catch (cause) {
-        const aborted =
-          abortController.signal.aborted || (cause instanceof Error && cause.name === "AbortError");
-        if (activeAbort === abortController) activeAbort = null;
-        set({
-          messages: reply === "" ? history : [...history, { role: "assistant", content: reply }],
-          ...(reply === ""
-            ? { messageModels: pruneMessageModels(state.messageModels, assistantIndex) }
-            : {}),
-          sending: false,
-          error: aborted ? null : kindOf(cause),
-        });
-        persist(auth);
-        return;
+      if (text === "" && attachments.length === 0) return;
+
+      let session: ThreadSession;
+      if (selectedKey !== null) {
+        const existing = sessions.get(selectedKey);
+        if (existing && !existing.deleted) {
+          session = existing;
+        } else {
+          session = makeSession(selectedKey, { ghost: draftGhost });
+          sessions.set(selectedKey, session);
+        }
+      } else {
+        const key = createKey();
+        session = makeSession(key, { ghost: draftGhost });
+        sessions.set(key, session);
+        selectedKey = key;
+        draftGhost = false;
+        draftError = null;
+        ++navigationSeq;
       }
-      if (activeAbort === abortController) activeAbort = null;
-      const answer: CloudChatMessage = { role: "assistant", content: reply };
-      const all = [...history, answer];
-      set({ messages: all, messageModels: nextMessageModels, sending: false });
-      persist(auth);
-      // A local conversation stays on the phone and the Mac, and a private one stays in memory:
-      // nothing is recorded at hanzo.app.
-      if (onLocal || state.ghost) return;
-      const threadId = await recordTurns({
-        auth: await input.getAuth().catch(() => ({ accessToken: null })),
-        threadId: state.threadId,
-        messages: all.slice(synced),
-        options: input.options,
-      });
-      if (threadId !== null) {
-        synced = all.length;
-        set({ threadId, sync: "synced" });
-      } else set({ sync: "local" });
-      persist(auth);
+
+      if (session.sending) {
+        const mode: CloudChatDispatchMode = turn.dispatchMode === "steer" ? "steer" : "queue";
+        return new Promise<void>((resolve) => {
+          const entry: PendingQueueEntry = {
+            id: `q-${++queueSeq}`,
+            prompt: text,
+            attachments,
+            turn,
+            mode,
+            resolve,
+          };
+          if (mode === "steer") {
+            session.queue.unshift(entry);
+            session.steeredAbort = true;
+            const current = session.activeAbort;
+            if (current && !current.signal.aborted) {
+              current.abort();
+            }
+          } else {
+            session.queue.push(entry);
+          }
+          emit();
+        });
+      }
+
+      await executeTurn(session, text, attachments, turn);
     },
-    abort() {
-      const current = activeAbort;
-      activeAbort = null;
+    abort(key) {
+      const targetKey = key ?? selectedKey;
+      if (targetKey === null) return;
+      const session = sessions.get(targetKey);
+      if (!session) return;
+      session.steeredAbort = false;
+      clearSessionQueue(session);
+      const current = session.activeAbort;
+      session.activeAbort = null;
       if (current && !current.signal.aborted) {
         current.abort();
       }
+      emit();
+    },
+    cancelQueuedTurn(id) {
+      for (const session of sessions.values()) {
+        const index = session.queue.findIndex((entry) => entry.id === id);
+        if (index < 0) continue;
+        const [removed] = session.queue.splice(index, 1);
+        removed?.resolve();
+        emit();
+        return;
+      }
     },
     async regenerate(turn = {}) {
-      if (state.sending) return;
+      if (selectedKey === null) return;
+      const session = sessions.get(selectedKey);
+      if (!session || session.sending) return;
       let lastUserIndex = -1;
-      for (let i = state.messages.length - 1; i >= 0; i--) {
-        if (state.messages[i]?.role === "user") {
+      for (let i = session.messages.length - 1; i >= 0; i--) {
+        if (session.messages[i]?.role === "user") {
           lastUserIndex = i;
           break;
         }
       }
       if (lastUserIndex < 0) return;
-      const lastUser = state.messages[lastUserIndex];
+      const lastUser = session.messages[lastUserIndex];
       if (!lastUser) return;
-      const priorAttachments = attached.get(lastUserIndex) ?? [];
-      for (const idx of attached.keys()) {
-        if (idx >= lastUserIndex) attached.delete(idx);
+      const priorAttachments = session.attached.get(lastUserIndex) ?? [];
+      for (const idx of session.attached.keys()) {
+        if (idx >= lastUserIndex) session.attached.delete(idx);
       }
-      synced = Math.min(synced, lastUserIndex);
-      set({
-        messages: state.messages.slice(0, lastUserIndex),
-        messageModels: pruneMessageModels(state.messageModels, lastUserIndex),
-        error: null,
-      });
-      await this.send(lastUser.content, priorAttachments, turn);
+      session.synced = Math.min(session.synced, lastUserIndex);
+      session.messages = session.messages.slice(0, lastUserIndex);
+      session.messageModels = pruneMessageModels(session.messageModels, lastUserIndex);
+      session.error = null;
+      emit();
+      await executeTurn(session, lastUser.content, priorAttachments, turn);
     },
     async editAndResend(index, prompt, turn = {}) {
       const text = prompt.trim();
-      if (state.sending || text === "" || index < 0 || index >= state.messages.length) return;
-      if (state.messages[index]?.role !== "user") return;
-      const priorAttachments = attached.get(index) ?? [];
-      for (const idx of attached.keys()) {
-        if (idx >= index) attached.delete(idx);
+      if (selectedKey === null || text === "") return;
+      const session = sessions.get(selectedKey);
+      if (!session || session.sending || index < 0 || index >= session.messages.length) return;
+      if (session.messages[index]?.role !== "user") return;
+      const priorAttachments = session.attached.get(index) ?? [];
+      for (const idx of session.attached.keys()) {
+        if (idx >= index) session.attached.delete(idx);
       }
-      synced = Math.min(synced, index);
-      set({
-        messages: state.messages.slice(0, index),
-        messageModels: pruneMessageModels(state.messageModels, index),
-        error: null,
-      });
-      await this.send(text, priorAttachments, turn);
+      session.synced = Math.min(session.synced, index);
+      session.messages = session.messages.slice(0, index);
+      session.messageModels = pruneMessageModels(session.messageModels, index);
+      session.error = null;
+      emit();
+      await executeTurn(session, text, priorAttachments, turn);
     },
     async loadThreads() {
       const auth = await input.getAuth().catch(() => ({ accessToken: null }) as CloudChatAuth);
@@ -410,54 +698,131 @@ export function createCloudChatController(input: {
       for (const thread of stored)
         if (thread.deleted === true && thread.remoteId !== null) deleted.add(thread.remoteId);
       const local = stored.filter((thread) => thread.deleted !== true).map(summaryOf);
-      set({
-        threads: mergeThreads(
-          local,
-          state.threads.filter((entry) => entry.local),
-        ),
-      });
+      threads = mergeThreads(
+        local,
+        threads.filter((entry) => entry.local),
+      );
+      emit();
       const remote = (await listRemoteThreads(auth, input.options)).filter(
         (entry) => entry.remoteId === null || !deleted.has(entry.remoteId),
       );
-      set({ threads: mergeThreads(state.threads, remote) });
+      threads = mergeThreads(threads, remote);
+      emit();
     },
     async open(threadId) {
-      if (state.sending) return;
+      const nav = ++navigationSeq;
+      const live = findLiveSession(threadId);
+      if (live !== null && (live.sending || live.messages.length > 0 || live.queue.length > 0)) {
+        selectedKey = live.key;
+        draftGhost = false;
+        draftError = null;
+        emit();
+        return;
+      }
       try {
         const messages = await loadChatThread(await input.getAuth(), threadId, input.options);
-        attached = new Map();
-        set({ messages, messageModels: {}, threadId, sync: "synced", error: null, ghost: false });
+        if (nav !== navigationSeq) return;
+        const alreadyLive = findLiveSession(threadId);
+        if (
+          alreadyLive !== null &&
+          (alreadyLive.sending || alreadyLive.messages.length > 0 || alreadyLive.queue.length > 0)
+        ) {
+          selectedKey = alreadyLive.key;
+          draftGhost = false;
+          draftError = null;
+          emit();
+          return;
+        }
+        const summary = threads.find(
+          (entry) => entry.remoteId === threadId || entry.key === threadId,
+        );
+        const key = summary?.key ?? threadId;
+        const session = makeSession(key, {
+          remoteId: threadId,
+          messages,
+          synced: messages.length,
+          sync: "synced",
+          ghost: false,
+        });
+        sessions.set(key, session);
+        selectedKey = key;
+        draftGhost = false;
+        draftError = null;
+        emit();
       } catch (cause) {
-        set({ error: kindOf(cause) });
+        if (nav !== navigationSeq) return;
+        if (selectedKey !== null) {
+          const current = sessions.get(selectedKey);
+          if (current) {
+            current.error = kindOf(cause);
+            emit();
+            return;
+          }
+        }
+        draftError = kindOf(cause);
+        emit();
       }
     },
     async openThread(key) {
-      if (state.sending) return;
+      const nav = ++navigationSeq;
+      const live = findLiveSession(key);
+      if (live !== null && (live.sending || live.messages.length > 0 || live.queue.length > 0)) {
+        selectedKey = live.key;
+        draftGhost = false;
+        draftError = null;
+        emit();
+        return;
+      }
       const auth = await input.getAuth().catch(() => ({ accessToken: null }) as CloudChatAuth);
-      const entry = state.threads.find((thread) => thread.key === key);
+      if (nav !== navigationSeq) return;
+      const entry = threads.find((thread) => thread.key === key || thread.remoteId === key);
       if (entry === undefined) return;
+      const liveByEntry = findLiveSession(entry.key);
+      if (
+        liveByEntry !== null &&
+        (liveByEntry.sending || liveByEntry.messages.length > 0 || liveByEntry.queue.length > 0)
+      ) {
+        selectedKey = liveByEntry.key;
+        draftGhost = false;
+        draftError = null;
+        emit();
+        return;
+      }
       const stored = entry.local
-        ? ((await input.store?.load(ownerOf(auth)).catch(() => []))?.find((t) => t.key === key) ??
-          null)
+        ? ((await input.store?.load(ownerOf(auth)).catch(() => []))?.find(
+            (t) => t.key === entry.key,
+          ) ?? null)
         : null;
+      if (nav !== navigationSeq) return;
       let messages = stored !== null && stored.messages.length > 0 ? stored.messages : null;
       if (messages === null && entry.remoteId !== null)
         messages = await readRemoteThread(auth, entry.remoteId, input.options);
+      if (nav !== navigationSeq) return;
       if (messages === null) {
-        set({ error: "unavailable" });
+        if (selectedKey !== null) {
+          const current = sessions.get(selectedKey);
+          if (current) {
+            current.error = "unavailable";
+            emit();
+            return;
+          }
+        }
+        draftError = "unavailable";
+        emit();
         return;
       }
-      synced = stored?.synced ?? messages.length;
-      attached = new Map();
-      set({
+      const session = makeSession(entry.key, {
+        remoteId: entry.remoteId,
         messages,
-        messageModels: {},
-        threadKey: key,
-        threadId: entry.remoteId,
+        synced: stored?.synced ?? messages.length,
         sync: entry.remoteId ? "synced" : "local",
-        error: null,
         ghost: false,
       });
+      sessions.set(entry.key, session);
+      selectedKey = entry.key;
+      draftGhost = false;
+      draftError = null;
+      emit();
     },
     async renameThread(key, title) {
       const text = title.trim();
@@ -467,48 +832,53 @@ export function createCloudChatController(input: {
       await patch(key, { pinned });
     },
     async deleteThread(key) {
-      const entry = state.threads.find((thread) => thread.key === key);
-      if (entry === undefined) return;
-      if (entry.remoteId !== null) deleted.add(entry.remoteId);
-      set({ threads: state.threads.filter((thread) => thread.key !== key) });
-      if (state.threadKey === key) {
-        synced = 0;
-        set({
-          messages: [],
-          messageModels: {},
-          threadId: null,
-          threadKey: null,
-          sync: "local",
-          error: null,
-        });
+      const entry = threads.find((thread) => thread.key === key);
+      const session = sessions.get(key);
+      if (entry === undefined && session === undefined) return;
+      const remoteId = entry?.remoteId ?? session?.remoteId ?? null;
+      if (remoteId !== null) deleted.add(remoteId);
+      if (session) {
+        session.deleted = true;
+        session.steeredAbort = false;
+        clearSessionQueue(session);
+        const current = session.activeAbort;
+        session.activeAbort = null;
+        if (current && !current.signal.aborted) current.abort();
+        sessions.delete(key);
       }
+      threads = threads.filter((thread) => thread.key !== key);
+      if (selectedKey === key) {
+        ++navigationSeq;
+        selectedKey = null;
+        draftGhost = false;
+        draftError = null;
+      }
+      emit();
       const auth = await input.getAuth().catch(() => ({ accessToken: null }) as CloudChatAuth);
-      if (entry.remoteId !== null) void deleteRemoteThread(auth, entry.remoteId, input.options);
-      await save(auth, key, entry, { deleted: true });
+      if (remoteId !== null) void deleteRemoteThread(auth, remoteId, input.options);
+      if (entry !== undefined) await save(auth, key, entry, { deleted: true });
     },
     setGhost(on) {
-      if (state.ghost === on) return;
-      // Turning it on drops the conversation from the list: it was not private until now.
-      const key = state.threadKey;
-      set({
-        ghost: on,
-        ...(on && key !== null
-          ? { threads: state.threads.filter((entry) => entry.key !== key) }
-          : {}),
-      });
+      const session = selectedKey !== null ? (sessions.get(selectedKey) ?? null) : null;
+      if (session !== null) {
+        if (session.ghost === on) return;
+        session.ghost = on;
+        if (on) {
+          threads = threads.filter((entry) => entry.key !== session.key);
+        }
+        emit();
+        return;
+      }
+      if (draftGhost === on) return;
+      draftGhost = on;
+      emit();
     },
     reset() {
-      synced = 0;
-      attached = new Map();
-      set({
-        messages: [],
-        messageModels: {},
-        threadId: null,
-        threadKey: null,
-        sync: "local",
-        error: null,
-        ghost: false,
-      });
+      ++navigationSeq;
+      selectedKey = null;
+      draftGhost = false;
+      draftError = null;
+      emit();
     },
   };
 }

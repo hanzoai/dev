@@ -2,30 +2,77 @@ import {
   cloudChatProviders,
   cloudChatSelection,
   type CloudChatAttachment,
+  type CloudChatDispatchMode,
   type CloudChatModel,
+  type CloudChatQueuedTurn,
   type LocalChatModel,
 } from "@hanzodev/client-runtime/cloud-chat";
+import { type ComposerDispatchMode } from "@hanzodev/client-runtime/state/composer-dispatch";
 import { EnvironmentId, ProjectId, ThreadId, type ModelSelection } from "@hanzodev/contracts";
 import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
 import { useAtomValue } from "@effect/atom-react";
-import { useRef, type ReactNode } from "react";
+import { useGT } from "gt-react";
+import { XIcon } from "lucide-react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { ChatComposer, type ChatComposerHandle } from "../components/chat/ChatComposer";
 import { ComposerSurface } from "../components/chat/ComposerSurface";
+import type { ComposerSubmissionIntent } from "../composer-logic";
 import { useEnvironmentSettings } from "../hooks/useSettings";
 import { useStableCallback } from "../hooks/useStableCallback";
 import { useTheme } from "../hooks/useTheme";
-import { DraftId, useComposerDraftStore } from "../composerDraftStore";
-import { readAttachments } from "./homeAttachments";
+import {
+  composerTargetKey,
+  DraftId,
+  useComposerDraftStore,
+  type ComposerFileAttachment,
+  type ComposerImageAttachment,
+} from "../composerDraftStore";
+import { readAttachmentsWithFailures } from "./homeAttachments";
 import { primaryServerKeybindingsAtom } from "../state/server";
-import type { ComposerImageAttachment, ComposerFileAttachment } from "../composerDraftStore";
 import type { TerminalContextDraft } from "../lib/terminalContext";
 
 const CLOUD_ENVIRONMENT = EnvironmentId.make("cloud");
 const HOME_DRAFT = DraftId.make("dev-home");
-const HOME_THREAD = ThreadId.make("dev-home");
+const MAX_CLOUD_FILE_ATTACHMENT_BYTES = 8 * 1024 * 1024;
 const NONE: readonly never[] = [];
 const noop = () => {};
+
+export interface HomeComposerAttachmentError {
+  readonly name: string;
+  readonly reason: string;
+}
+
+export type HomeComposerSendResult =
+  | { readonly ok: true }
+  | {
+      readonly ok: false;
+      readonly error?: string | undefined;
+      readonly uncertain?: boolean | undefined;
+      readonly attachmentErrors?: ReadonlyArray<HomeComposerAttachmentError> | undefined;
+    };
+
+export interface HomeComposerSendMeta {
+  readonly dispatchMode: CloudChatDispatchMode;
+  readonly submissionIntent?: ComposerSubmissionIntent | undefined;
+}
+
+function normalizeDispatchMode(mode: ComposerDispatchMode | undefined): CloudChatDispatchMode {
+  if (mode === "steer" || mode === "queue") return mode;
+  return "auto";
+}
+
+function snapshotFingerprint(
+  draftKey: string,
+  prompt: string,
+  images: ReadonlyArray<ComposerImageAttachment>,
+  files: ReadonlyArray<ComposerFileAttachment>,
+): string {
+  const imageSig = images.map((img) => `${img.id}:${img.name}:${img.sizeBytes}`).join(",");
+  const fileSig = files.map((file) => `${file.id}:${file.name}:${file.sizeBytes}`).join(",");
+  return `${draftKey}|${prompt}|${imageSig}|${fileSig}`;
+}
 
 /**
  * Dev's own composer (ChatComposer: the model picker with the Enso ring, the "+" menu, voice,
@@ -39,8 +86,19 @@ export function HomeComposer(props: {
   effort: string | null;
   sending: boolean;
   disabledReason: string | null;
+  /** Per-conversation draft target so thread switching preserves and restores each thread's draft. */
+  draftTarget?: DraftId | undefined;
+  /** Whether an active turn can be steered (default true). */
+  canSteer?: boolean | undefined;
+  /** Follow-up turns currently queued FIFO on the selected conversation. */
+  queuedTurns?: ReadonlyArray<CloudChatQueuedTurn> | undefined;
+  onCancelQueuedTurn?: ((id: string) => void) | undefined;
   onSelect: (model: string, effort: string | null) => void;
-  onSend: (prompt: string, attachments: ReadonlyArray<CloudChatAttachment>) => void;
+  onSend: (
+    prompt: string,
+    attachments: ReadonlyArray<CloudChatAttachment>,
+    meta?: HomeComposerSendMeta,
+  ) => HomeComposerSendResult | void | Promise<HomeComposerSendResult | void>;
   /** Aborts the active streaming reply when the user clicks Stop. */
   onStop?: () => void;
   /** Optional voice conversation control placed inside the composer footer beside the mic. */
@@ -54,29 +112,202 @@ export function HomeComposer(props: {
   /** Said under the composer while a send is being prepared (files uploading and being read). */
   preparing?: string | null | undefined;
 }) {
+  const gt = useGT();
   const settings = useEnvironmentSettings(CLOUD_ENVIRONMENT);
-  const keybindings = useAtomValue(primaryServerKeybindingsAtom);
+  const serverKeybindings = useAtomValue(primaryServerKeybindingsAtom);
+  const keybindings =
+    serverKeybindings.length > 0 ? serverKeybindings : DEFAULT_RESOLVED_KEYBINDINGS;
   const { resolvedTheme } = useTheme();
   const composerRef = useRef<ChatComposerHandle | null>(null);
   const promptRef = useRef("");
   const imagesRef = useRef<ComposerImageAttachment[]>([]);
   const filesRef = useRef<ComposerFileAttachment[]>([]);
   const terminalRef = useRef<TerminalContextDraft[]>([]);
+
+  const draftTarget = props.draftTarget ?? HOME_DRAFT;
+  const draftTargetKey = composerTargetKey(draftTarget);
+  const currentDraftTargetKeyRef = useRef(draftTargetKey);
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- tracks the committed draft target key so async send completion only clears/resets the originating draft
+  useLayoutEffect(() => {
+    currentDraftTargetKeyRef.current = draftTargetKey;
+  });
+
+  const inFlightDraftsRef = useRef(new Set<string>());
+  const [preparingDraftKeys, setPreparingDraftKeys] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
+  const [attachmentErrorsByDraft, setAttachmentErrorsByDraft] = useState<
+    Readonly<Record<string, ReadonlyArray<HomeComposerAttachmentError>>>
+  >({});
+  const [uncertainByDraft, setUncertainByDraft] = useState<
+    Readonly<
+      Record<
+        string,
+        {
+          readonly fingerprint: string;
+          readonly message: string;
+          readonly dispatchMode: CloudChatDispatchMode;
+        }
+      >
+    >
+  >({});
+
+  const isPreparingSend = preparingDraftKeys.has(draftTargetKey);
+  const attachmentErrors = attachmentErrorsByDraft[draftTargetKey] ?? NONE;
+  const uncertainEntry = uncertainByDraft[draftTargetKey] ?? null;
+
   const providers = cloudChatProviders(
     props.models,
     props.localModels.length > 0 ? props.localModels : undefined,
   );
   const selection: ModelSelection = cloudChatSelection(props.models, props.model, props.effort);
-  const threadRef = scopeThreadRef(CLOUD_ENVIRONMENT, HOME_THREAD);
-  const send = useStableCallback(() => {
-    const prompt = promptRef.current.trim();
-    if (prompt === "" && imagesRef.current.length === 0 && filesRef.current.length === 0) return;
-    const images = imagesRef.current;
-    const files = filesRef.current;
-    void readAttachments(images, files).then((attachments) => props.onSend(prompt, attachments));
-    useComposerDraftStore.getState().clearComposerContent?.(HOME_DRAFT);
-    promptRef.current = "";
-  });
+  const threadRef = scopeThreadRef(CLOUD_ENVIRONMENT, ThreadId.make(String(draftTarget)));
+
+  const setDraftPreparing = (key: string, active: boolean) => {
+    if (active) inFlightDraftsRef.current.add(key);
+    else inFlightDraftsRef.current.delete(key);
+    setPreparingDraftKeys(new Set(inFlightDraftsRef.current));
+  };
+
+  const clearDraftErrors = (key: string) => {
+    setAttachmentErrorsByDraft((prev) => {
+      if (!(key in prev)) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  };
+
+  const clearDraftUncertain = (key: string) => {
+    setUncertainByDraft((prev) => {
+      if (!(key in prev)) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+  };
+
+  const dispatchDraft = useStableCallback(
+    async (options: {
+      readonly dispatchMode: CloudChatDispatchMode;
+      readonly submissionIntent?: ComposerSubmissionIntent | undefined;
+      readonly allowUncertainRetry?: boolean | undefined;
+    }) => {
+      const originTarget = draftTarget;
+      const originKey = draftTargetKey;
+      if (inFlightDraftsRef.current.has(originKey)) return;
+
+      const rawPrompt = promptRef.current;
+      const prompt = rawPrompt.trim();
+      const images = [...imagesRef.current];
+      const files = [...filesRef.current];
+      if (prompt === "" && images.length === 0 && files.length === 0) return;
+
+      const fingerprint = snapshotFingerprint(originKey, prompt, images, files);
+      const existingUncertain = uncertainByDraft[originKey];
+      if (
+        existingUncertain !== undefined &&
+        existingUncertain.fingerprint === fingerprint &&
+        !options.allowUncertainRetry
+      ) {
+        // Guard against accidental duplicate submissions while recovery banner is active.
+        return;
+      }
+
+      clearDraftErrors(originKey);
+      if (existingUncertain !== undefined) clearDraftUncertain(originKey);
+
+      setDraftPreparing(originKey, true);
+      try {
+        const readResult = await readAttachmentsWithFailures(images, files);
+        if (readResult.failures.length > 0) {
+          // Preserve draft text and surviving attachments; report per-file read failures clearly.
+          setAttachmentErrorsByDraft((prev) => ({
+            ...prev,
+            [originKey]: readResult.failures.map((failure) => ({
+              name: failure.name,
+              reason: failure.reason,
+            })),
+          }));
+          return;
+        }
+
+        let outcome: HomeComposerSendResult | void;
+        try {
+          outcome = await props.onSend(prompt, readResult.attachments, {
+            dispatchMode: options.dispatchMode,
+            submissionIntent: options.submissionIntent,
+          });
+        } catch (cause) {
+          const message =
+            cause instanceof Error && cause.message.trim() !== ""
+              ? cause.message
+              : gt("The previous submission may have started. Confirm before retrying.");
+          setUncertainByDraft((prev) => ({
+            ...prev,
+            [originKey]: { fingerprint, message, dispatchMode: options.dispatchMode },
+          }));
+          return;
+        }
+
+        if (outcome && outcome.ok === false) {
+          if (outcome.attachmentErrors && outcome.attachmentErrors.length > 0) {
+            setAttachmentErrorsByDraft((prev) => ({
+              ...prev,
+              [originKey]: outcome.attachmentErrors!,
+            }));
+          }
+          if (outcome.uncertain) {
+            setUncertainByDraft((prev) => ({
+              ...prev,
+              [originKey]: {
+                fingerprint,
+                message:
+                  outcome.error ??
+                  gt("The previous submission may have started. Confirm before retrying."),
+                dispatchMode: options.dispatchMode,
+              },
+            }));
+          }
+          // Never clear draft text or surviving attachments on failure.
+          return;
+        }
+
+        // Preparation and dispatch succeeded: clear only if the user has not edited this draft meanwhile.
+        const store = useComposerDraftStore.getState();
+        const liveDraft = store.getComposerDraft(originTarget);
+        const draftUnchanged =
+          liveDraft === null ||
+          (liveDraft.prompt === rawPrompt &&
+            liveDraft.images.length === images.length &&
+            liveDraft.files.length === files.length);
+        if (draftUnchanged) {
+          store.clearComposerContent?.(originTarget);
+          if (currentDraftTargetKeyRef.current === originKey) {
+            promptRef.current = "";
+            composerRef.current?.resetCursorState();
+          }
+        }
+      } finally {
+        setDraftPreparing(originKey, false);
+      }
+    },
+  );
+
+  const send = useStableCallback(
+    (
+      e?: { preventDefault: () => void },
+      dispatchMode?: ComposerDispatchMode,
+      submissionIntent?: ComposerSubmissionIntent,
+    ) => {
+      e?.preventDefault();
+      void dispatchDraft({
+        dispatchMode: normalizeDispatchMode(dispatchMode),
+        submissionIntent,
+      });
+    },
+  );
+
   const select = useStableCallback((_instance: unknown, model: string) =>
     props.onSelect(model, null),
   );
@@ -85,23 +316,109 @@ export function HomeComposer(props: {
       window.dispatchEvent(new CustomEvent("hanzo:open-providers", { detail: { instanceId } }));
     }
   });
+
+  const queuedTurns = props.queuedTurns ?? NONE;
+
   return (
     <>
+      {queuedTurns.length > 0 ? (
+        <div
+          data-testid="queued-followups"
+          className="mb-2 flex flex-col gap-1 rounded-xl border border-border/70 bg-muted/40 px-3 py-2 text-xs text-muted-foreground"
+        >
+          <div className="font-medium text-foreground/80">
+            {gt("Queued follow-ups ({count})", { count: queuedTurns.length })}
+          </div>
+          {queuedTurns.map((queued) => (
+            <div key={queued.id} className="flex items-center justify-between gap-2">
+              <span className="min-w-0 flex-1 truncate text-foreground/90">{queued.prompt}</span>
+              {props.onCancelQueuedTurn ? (
+                <button
+                  type="button"
+                  aria-label={gt("Remove queued message")}
+                  onClick={() => props.onCancelQueuedTurn?.(queued.id)}
+                  className="inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+                >
+                  <XIcon className="size-3" />
+                </button>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {attachmentErrors.length > 0 ? (
+        <div
+          role="alert"
+          data-testid="composer-attachment-errors"
+          className="mb-2 flex items-start justify-between gap-2 rounded-xl border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive"
+        >
+          <div className="flex flex-col gap-1">
+            <span className="font-medium">
+              {gt("Some attachments could not be prepared. Your draft was kept.")}
+            </span>
+            <ul className="list-disc pl-4">
+              {attachmentErrors.map((err) => (
+                <li key={`${err.name}:${err.reason}`}>
+                  <span className="font-medium">{err.name}:</span> {err.reason}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <button
+            type="button"
+            aria-label={gt("Dismiss attachment error")}
+            onClick={() => clearDraftErrors(draftTargetKey)}
+            className="inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-destructive/10"
+          >
+            <XIcon className="size-3.5" />
+          </button>
+        </div>
+      ) : null}
+      {uncertainEntry ? (
+        <div
+          role="alert"
+          data-testid="composer-uncertain-recovery"
+          className="mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-muted/60 px-3 py-2 text-xs text-foreground"
+        >
+          <span className="min-w-0 flex-1">{uncertainEntry.message}</span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                void dispatchDraft({
+                  dispatchMode: uncertainEntry.dispatchMode,
+                  allowUncertainRetry: true,
+                });
+              }}
+              className="cursor-pointer rounded-md bg-foreground px-2.5 py-1 text-xs font-medium text-background hover:opacity-90"
+            >
+              {gt("Retry send")}
+            </button>
+            <button
+              type="button"
+              onClick={() => clearDraftUncertain(draftTargetKey)}
+              className="cursor-pointer rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              {gt("Dismiss")}
+            </button>
+          </div>
+        </div>
+      ) : null}
       <ComposerSurface.Shell>
         <ComposerSurface.Host>
           <ChatComposer
             composerRef={composerRef}
-            composerDraftTarget={HOME_DRAFT}
+            composerDraftTarget={draftTarget}
             environmentId={CLOUD_ENVIRONMENT}
             canOperateThread
             environmentless
             attachmentUploadsCapabilityKnown
             supportsAttachmentUploads
             supportsQuestionAttachments={false}
-            maxFileAttachmentBytes={null}
+            maxFileAttachmentBytes={MAX_CLOUD_FILE_ATTACHMENT_BYTES}
             routeKind="draft"
             routeThreadRef={threadRef}
-            draftId={HOME_DRAFT}
+            draftId={draftTarget}
             multipleModelSelections={null}
             supportsMultipleModels={false}
             onMultipleModelSelectionsChange={noop}
@@ -111,10 +428,10 @@ export function HomeComposer(props: {
             promptHistoryEntries={NONE}
             forceExpandedOnMobile={false}
             projectSelectionRequired={false}
-            phase={props.sending ? "running" : "disconnected"}
-            canSteer={false}
+            phase={props.sending ? "running" : "ready"}
+            canSteer={props.canSteer ?? true}
             canInterrupt={props.sending && Boolean(props.onStop)}
-            isSendBusy={props.sending}
+            isSendBusy={isPreparingSend}
             canResume={false}
             sendDisabledReason={props.disabledReason}
             isPreparingWorktree={false}
