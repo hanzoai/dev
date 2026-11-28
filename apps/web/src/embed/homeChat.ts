@@ -9,10 +9,39 @@ import {
   type LocalChatHost,
   type Persona,
   type PersonaRecord,
+  type ThreadSummary,
 } from "@hanzodev/client-runtime/cloud-chat";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
+import { DraftId } from "../composerDraftStore";
+import { threadFor } from "./chatOrder";
 import type { DevCloud, DevEnvironment } from "./runtime";
+
+const HOME_DRAFT_BASE = "dev-home";
+
+/**
+ * Resolves the stable canonical thread key for the currently selected conversation so composer
+ * drafts stay bound to that thread across remote id assignment (`null` -> remote `threadId`) and
+ * never collide with another thread's draft.
+ */
+function resolveConversationDraftKey(
+  threads: ReadonlyArray<ThreadSummary>,
+  stateThreadKey: string | null,
+  conversation: string | null | undefined,
+): string | null {
+  if (conversation) {
+    return threadFor(threads, conversation)?.key ?? stateThreadKey ?? conversation;
+  }
+  if (conversation === null) {
+    return stateThreadKey;
+  }
+  return stateThreadKey;
+}
+
+/** Per-conversation DraftId so switching threads preserves and restores each thread's own draft. */
+export function draftTargetForConversation(threadKey: string | null): DraftId {
+  return DraftId.make(threadKey ? `${HOME_DRAFT_BASE}:${threadKey}` : HOME_DRAFT_BASE);
+}
 
 /**
  * One cloud-chat controller per account (the one implementation, packages/client-runtime/cloudChat,
@@ -46,7 +75,11 @@ function controllerFor(cloud: DevCloud) {
   return held;
 }
 
-export function useHomeChat(cloud: DevCloud, machine: DevEnvironment | null) {
+export function useHomeChat(
+  cloud: DevCloud,
+  machine: DevEnvironment | null,
+  conversation?: string | null,
+) {
   const { controller } = controllerFor(cloud);
   const cloudApi = cloud.api;
   const cloudOrg = cloud.org ?? null;
@@ -111,18 +144,41 @@ export function useHomeChat(cloud: DevCloud, machine: DevEnvironment | null) {
     }
     return records.current.get(persona) ?? null;
   }, [cloud, persona]);
+
+  const selectedThreadKey = resolveConversationDraftKey(
+    state.threads,
+    state.threadKey,
+    conversation,
+  );
+  const draftTarget = draftTargetForConversation(selectedThreadKey);
+  const hasBackgroundActivity = state.activeThreadKeys.some((key) => key !== selectedThreadKey);
+
   // oxlint-disable-next-line hanzo/no-manual-memo -- the React Compiler skips useHomeChat (its effect writes the shared controller entry), so identity is kept by hand.
   return useMemo(
     () => ({
       state,
       controller,
       localSelected: isLocalChatSlug(state.model),
+      selectedThreadKey,
+      draftTarget,
+      activeThreadKeys: state.activeThreadKeys,
+      isSelectedSending: state.sending,
+      hasBackgroundActivity,
       personas,
       persona,
       selectPersona: setPersona,
       personaRecord,
     }),
-    [state, controller, personas, persona, personaRecord],
+    [
+      state,
+      controller,
+      selectedThreadKey,
+      draftTarget,
+      hasBackgroundActivity,
+      personas,
+      persona,
+      personaRecord,
+    ],
   );
 }
 
@@ -138,5 +194,10 @@ export function useCloudThreads(cloud: DevCloud) {
   useEffect(() => {
     void controller.loadThreads();
   }, [controller]);
-  return { controller, threads: state.threads, open: state.threadKey ?? state.threadId };
+  return {
+    controller,
+    threads: state.threads,
+    open: state.threadKey ?? state.threadId,
+    activeThreadKeys: state.activeThreadKeys,
+  };
 }

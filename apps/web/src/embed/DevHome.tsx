@@ -1,5 +1,5 @@
 import "./embedded";
-import { said } from "@hanzodev/client-runtime/cloud-chat";
+import { said, type CloudChatAttachment } from "@hanzodev/client-runtime/cloud-chat";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import {
   CheckIcon,
@@ -21,7 +21,11 @@ import { I18nProvider } from "../i18n/I18nProvider";
 import { m, type MessageResolver } from "../i18n/messages";
 import { startI18n, whenLocaleReady } from "../i18n/runtime";
 import { AppAtomRegistryProvider } from "../rpc/atomRegistry";
-import { HomeComposer } from "./HomeComposer";
+import {
+  HomeComposer,
+  type HomeComposerSendMeta,
+  type HomeComposerSendResult,
+} from "./HomeComposer";
 import { threadFor } from "./chatOrder";
 import { TalkMode } from "./TalkMode";
 import { useHomeChat } from "./homeChat";
@@ -59,6 +63,19 @@ const DEV_RECOMMENDATIONS: ReadonlyArray<{ readonly label: string; readonly prom
     prompt: "Simplify and refactor this module without changing behavior.",
   },
 ];
+
+interface DevHandoffBlocked {
+  readonly prompt: string;
+  readonly attachments: ReadonlyArray<CloudChatAttachment>;
+  readonly meta?: HomeComposerSendMeta | undefined;
+  readonly reason: string;
+  readonly destinationLabel: string | null;
+}
+
+function isExecutionEnvironmentReady(env: DevEnvironment | null): env is DevEnvironment {
+  if (env === null || !env.available) return false;
+  return env.kind === "machine" || env.runtime !== undefined;
+}
 
 function readSignedInFirstName(): string | null {
   try {
@@ -132,7 +149,7 @@ export interface DevHomeProps {
   environments: readonly DevEnvironment[];
   environment: string | null;
   onEnvironment: (id: string) => void;
-  onHandoff?: (environment: DevEnvironment, prompt: string) => void;
+  onHandoff?: (environment: DevEnvironment, prompt: string) => void | Promise<void>;
   conversation?: string | null;
   onConversation?: (id: string | null) => void;
   className?: string;
@@ -184,16 +201,28 @@ function Home(props: DevHomeProps): ReactNode {
   const [personaMenuOpen, setPersonaMenuOpen] = useState(false);
   const [webSearchOn, setWebSearchOn] = useState(false);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
-  const [editingIdx, setEditingIdx] = useState<number | null>(null);
-  const [editDraft, setEditDraft] = useState("");
+  const [editing, setEditing] = useState<{
+    readonly key: string | null;
+    readonly index: number;
+    readonly draft: string;
+  } | null>(null);
+  const [handoffBlocked, setHandoffBlocked] = useState<DevHandoffBlocked | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const stickToBottomRef = useRef(true);
+  const prevConversationRef = useRef<string | null | undefined>(props.conversation);
   const gt = useGT();
   const resolve = useMessages();
-  const machine =
-    props.environments.find((e) => e.id === props.environment && e.kind === "machine") ?? null;
-  const chat = useHomeChat(props.cloud, machine);
+  const selectedEnvironment =
+    props.environments.find((e) => e.id === props.environment) ?? null;
+  const machine = selectedEnvironment?.kind === "machine" ? selectedEnvironment : null;
+  const readyExecutionEnvironments = props.environments.filter((e) =>
+    isExecutionEnvironmentReady(e),
+  );
+  const chat = useHomeChat(props.cloud, machine, props.conversation);
   const { state, controller } = chat;
+  const activeEdit = editing && editing.key === chat.selectedThreadKey ? editing : null;
+  const editingIdx = activeEdit?.index ?? null;
+  const editDraft = activeEdit?.draft ?? "";
   const { onConversation, conversation } = props;
   const lastMessageLen = state.messages.at(-1)?.content.length ?? 0;
 
@@ -219,6 +248,7 @@ function Home(props: DevHomeProps): ReactNode {
   useEffect(() => {
     const onNewChat = () => {
       setPersonaMenuOpen(false);
+      setHandoffBlocked(null);
       controller.reset();
     };
     window.addEventListener("hanzo:new-chat", onNewChat);
@@ -235,15 +265,20 @@ function Home(props: DevHomeProps): ReactNode {
     return () => window.removeEventListener("keydown", onKey);
   }, [personaMenuOpen]);
 
-  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- drives the shared cloud-chat controller to the conversation the host's address names
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- drives the shared cloud-chat controller to the conversation the host's address names without blocking active background streams
   useEffect(() => {
-    const known = threadFor(state.threads, conversation ?? null);
+    const prev = prevConversationRef.current;
+    prevConversationRef.current = conversation;
+    if (conversation === undefined) return;
+    const known = threadFor(state.threads, conversation);
     if (conversation && conversation !== state.threadId && conversation !== state.threadKey) {
       if (known !== null) void controller.openThread(known.key);
       else void controller.open(conversation);
+      return;
     }
-    if (!conversation && state.threadId === null && state.messages.length > 0 && !state.sending)
+    if (conversation === null && prev !== null && prev !== undefined) {
       controller.reset();
+    }
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- follows the host's address only.
   }, [conversation]);
 
@@ -256,41 +291,145 @@ function Home(props: DevHomeProps): ReactNode {
 
   const error = state.error
     ? state.error === "offline"
-      ? "The linked Mac is not reachable."
+      ? gt("The linked Mac is not reachable.")
       : state.error === "signed-out" || state.error === "unauthorized"
-        ? "Sign in to chat."
-        : "That did not go through. Try again."
+        ? gt("Sign in to chat.")
+        : gt("That did not go through. Try again.")
     : null;
 
   const empty = state.messages.length === 0;
   const greeting = dynamicGreeting(props.mode, firstName, resolve);
   const recommendations = props.mode === "dev" ? DEV_RECOMMENDATIONS : CHAT_RECOMMENDATIONS;
 
-  const handleSend = (
+  const sendCloudTurn = async (
+    prompt: string,
+    attachments: ReadonlyArray<CloudChatAttachment>,
+    meta?: HomeComposerSendMeta,
+  ): Promise<HomeComposerSendResult> => {
+    stickToBottomRef.current = true;
+    try {
+      const auth = { accessToken: await props.cloud.token(), orgId: props.cloud.org ?? null };
+      const prepared = chat.localSelected
+        ? { prompt, attachments, turn: {}, uploaded: [], failedUploads: [] }
+        : await prepareTurn({
+            auth,
+            options: { baseUrl: props.cloud.api },
+            prompt,
+            attachments,
+            history: state.messages,
+            persona: await chat.personaRecord(),
+            say: setPreparing,
+          });
+      if (prepared.failedUploads.length > 0) {
+        return { ok: false, attachmentErrors: prepared.failedUploads };
+      }
+      const turn = chat.localSelected
+        ? {
+            ...prepared.turn,
+            ...(meta?.dispatchMode ? { dispatchMode: meta.dispatchMode } : {}),
+          }
+        : {
+            ...prepared.turn,
+            webSearch: webSearchOn ? ("on" as const) : ("auto" as const),
+            ...(meta?.dispatchMode ? { dispatchMode: meta.dispatchMode } : {}),
+          };
+      // Dispatch into controller without awaiting full SSE stream so the composer unlocks for follow-ups.
+      void controller.send(prepared.prompt, prepared.attachments, turn);
+      return { ok: true };
+    } catch (cause) {
+      return {
+        ok: false,
+        uncertain: true,
+        error:
+          cause instanceof Error && cause.message.trim() !== ""
+            ? cause.message
+            : gt("Submission status is uncertain. Check your conversation before retrying."),
+      };
+    }
+  };
+
+  const tryDevHandoff = async (
+    target: DevEnvironment | null,
+    prompt: string,
+    attachments: ReadonlyArray<CloudChatAttachment>,
+    meta?: HomeComposerSendMeta,
+  ): Promise<HomeComposerSendResult> => {
+    const canHandoff = isExecutionEnvironmentReady(target) && props.onHandoff !== undefined;
+    if (!canHandoff) {
+      const reason =
+        target && !target.available
+          ? (target.note ?? gt("{label} is currently unavailable.", { label: target.label }))
+          : props.onHandoff === undefined
+            ? gt("Dev execution handoff is not connected for this destination.")
+            : readyExecutionEnvironments.length > 0
+              ? gt("Select a ready Dev environment before running this task.")
+              : gt("No Dev execution environment is ready yet.");
+      setHandoffBlocked({
+        prompt,
+        attachments,
+        meta,
+        reason,
+        destinationLabel: target?.label ?? null,
+      });
+      return { ok: false, error: reason };
+    }
+    try {
+      setHandoffBlocked(null);
+      await props.onHandoff!(target, prompt);
+      return { ok: true };
+    } catch (cause) {
+      const reason =
+        cause instanceof Error && cause.message.trim() !== ""
+          ? cause.message
+          : gt("Could not hand off to {label}.", { label: target.label });
+      setHandoffBlocked({
+        prompt,
+        attachments,
+        meta,
+        reason,
+        destinationLabel: target.label,
+      });
+      return { ok: false, error: reason };
+    }
+  };
+
+  const sendPrompt = async (
+    prompt: string,
+    attachments: ReadonlyArray<CloudChatAttachment> = [],
+    meta?: HomeComposerSendMeta,
+  ): Promise<HomeComposerSendResult> => {
+    if (props.mode === "dev" && !chat.localSelected) {
+      return tryDevHandoff(selectedEnvironment, prompt, attachments, meta);
+    }
+    setHandoffBlocked(null);
+    return sendCloudTurn(prompt, attachments, meta);
+  };
+
+  const handleSend = async (
     rawPrompt: string,
-    attachments: Parameters<typeof controller.send>[1] = [],
-  ) => {
+    attachments: ReadonlyArray<CloudChatAttachment> = [],
+    meta?: HomeComposerSendMeta,
+  ): Promise<HomeComposerSendResult> => {
     const trimmed = rawPrompt.trim();
     if (/^\/private(?:\s|$)/i.test(trimmed)) {
       const rest = trimmed.replace(/^\/private\s*/i, "").trim();
       if (!rest) {
         controller.setGhost(!state.ghost);
-        return;
+        return { ok: true };
       }
       controller.setGhost(true);
-      void sendPrompt(rest, attachments);
-      return;
+      return sendPrompt(rest, attachments, meta);
     }
     if (/^\/persona(?:\s|$)/i.test(trimmed)) {
       const arg = trimmed.replace(/^\/persona\s*/i, "").trim();
       if (!arg) {
         setPersonaMenuOpen((open) => !open);
-        return;
+        return { ok: true };
       }
       if (/^(off|none|clear|reset)$/i.test(arg)) {
         chat.selectPersona(null);
         setPersonaMenuOpen(false);
-        return;
+        return { ok: true };
       }
       const lower = arg.toLowerCase();
       const matched =
@@ -302,36 +441,9 @@ function Home(props: DevHomeProps): ReactNode {
       } else {
         setPersonaMenuOpen(true);
       }
-      return;
+      return { ok: true };
     }
-    void sendPrompt(rawPrompt, attachments);
-  };
-
-  const sendPrompt = async (
-    prompt: string,
-    attachments: Parameters<typeof controller.send>[1] = [],
-  ) => {
-    if (machine && props.onHandoff && props.mode === "dev" && !chat.localSelected) {
-      props.onHandoff(machine, prompt);
-      return;
-    }
-    stickToBottomRef.current = true;
-    const auth = { accessToken: await props.cloud.token(), orgId: props.cloud.org ?? null };
-    const prepared = chat.localSelected
-      ? { prompt, attachments, turn: {} }
-      : await prepareTurn({
-          auth,
-          options: { baseUrl: props.cloud.api },
-          prompt,
-          attachments,
-          history: state.messages,
-          persona: await chat.personaRecord(),
-          say: setPreparing,
-        });
-    const turn = chat.localSelected
-      ? prepared.turn
-      : { ...prepared.turn, webSearch: webSearchOn ? ("on" as const) : ("auto" as const) };
-    await controller.send(prepared.prompt, prepared.attachments, turn);
+    return sendPrompt(rawPrompt, attachments, meta);
   };
 
   const modelLabelFor = (id: string | undefined): string | null => {
@@ -358,8 +470,7 @@ function Home(props: DevHomeProps): ReactNode {
   const handleSaveEdit = (index: number) => {
     const next = editDraft.trim();
     if (!next) return;
-    setEditingIdx(null);
-    setEditDraft("");
+    setEditing(null);
     stickToBottomRef.current = true;
     void controller.editAndResend(index, next, {
       webSearch: webSearchOn ? "on" : "auto",
@@ -468,6 +579,80 @@ function Home(props: DevHomeProps): ReactNode {
           ) : null}
         </div>
       ) : null}
+      {handoffBlocked ? (
+        <div
+          role="alert"
+          data-testid="dev-handoff-notice"
+          className="mb-2 flex flex-col gap-2 rounded-xl border border-border bg-muted/60 px-3 py-2.5 text-xs text-foreground"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex flex-col gap-0.5">
+              <span className="font-medium">
+                {handoffBlocked.destinationLabel
+                  ? gt("Dev execution not started on {destination}", {
+                      destination: handoffBlocked.destinationLabel,
+                    })
+                  : gt("Dev execution destination not ready")}
+              </span>
+              <span className="text-muted-foreground">{handoffBlocked.reason}</span>
+            </div>
+            <button
+              type="button"
+              aria-label={gt("Dismiss Dev handoff notice")}
+              onClick={() => setHandoffBlocked(null)}
+              className="inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              <XIcon className="size-3.5" />
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {readyExecutionEnvironments.map((env) => (
+              <button
+                key={env.id}
+                type="button"
+                onClick={() => {
+                  props.onEnvironment(env.id);
+                  void tryDevHandoff(
+                    env,
+                    handoffBlocked.prompt,
+                    handoffBlocked.attachments,
+                    handoffBlocked.meta,
+                  );
+                }}
+                className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground hover:bg-accent"
+              >
+                <LaptopIcon className="size-3" />
+                {gt("Run on {label}", { label: env.label })}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                void tryDevHandoff(
+                  selectedEnvironment,
+                  handoffBlocked.prompt,
+                  handoffBlocked.attachments,
+                  handoffBlocked.meta,
+                );
+              }}
+              className="cursor-pointer rounded-md bg-foreground px-2.5 py-1 text-xs font-medium text-background hover:opacity-90"
+            >
+              {gt("Retry")}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const pending = handoffBlocked;
+                setHandoffBlocked(null);
+                void sendCloudTurn(pending.prompt, pending.attachments, pending.meta);
+              }}
+              className="cursor-pointer rounded-md px-2.5 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+            >
+              {gt("Send in Cloud chat instead")}
+            </button>
+          </div>
+        </div>
+      ) : null}
       {error ? (
         <p role="alert" className="pb-2 text-sm text-destructive">
           {error}
@@ -478,8 +663,11 @@ function Home(props: DevHomeProps): ReactNode {
         localModels={state.localModels}
         model={state.model}
         effort={state.effort}
-        sending={state.sending}
+        sending={chat.isSelectedSending}
         disabledReason={null}
+        draftTarget={chat.draftTarget}
+        queuedTurns={state.queuedTurns}
+        onCancelQueuedTurn={(id) => controller.cancelQueuedTurn(id)}
         onSelect={(model, effort) => controller.selectModel(model, effort)}
         onStop={() => controller.abort()}
         preparing={preparing}
@@ -494,7 +682,7 @@ function Home(props: DevHomeProps): ReactNode {
               }
               aria-pressed={webSearchOn}
               data-testid="web-search-toggle"
-              disabled={state.sending}
+              disabled={chat.isSelectedSending}
               onClick={() => setWebSearchOn((on) => !on)}
               className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-pressed:bg-accent aria-pressed:text-foreground"
             >
@@ -538,7 +726,9 @@ function Home(props: DevHomeProps): ReactNode {
             <button
               key={rec.label}
               type="button"
-              onClick={() => handleSend(rec.prompt)}
+              onClick={() => {
+                void handleSend(rec.prompt);
+              }}
               className="inline-flex h-8 cursor-pointer items-center rounded-full border border-border/70 bg-transparent px-3.5 text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-accent/50 hover:text-foreground"
             >
               {resolve(rec.label)}
@@ -589,7 +779,13 @@ function Home(props: DevHomeProps): ReactNode {
                     <div className="w-full max-w-xl rounded-2xl border border-border bg-card p-3">
                       <textarea
                         value={editDraft}
-                        onChange={(e) => setEditDraft(e.target.value)}
+                        onChange={(e) =>
+                          setEditing({
+                            key: chat.selectedThreadKey,
+                            index: i,
+                            draft: e.target.value,
+                          })
+                        }
                         rows={3}
                         className="w-full resize-y bg-transparent text-sm text-foreground outline-none"
                       />
@@ -597,8 +793,7 @@ function Home(props: DevHomeProps): ReactNode {
                         <button
                           type="button"
                           onClick={() => {
-                            setEditingIdx(null);
-                            setEditDraft("");
+                            setEditing(null);
                           }}
                           className="rounded-md px-2.5 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
                         >
@@ -621,7 +816,7 @@ function Home(props: DevHomeProps): ReactNode {
                 ) : (
                   <ChatMarkdown text={m.content} cwd={undefined} />
                 )}
-                {editingIdx !== i && (!state.sending || !isLastAssistant) ? (
+                {editingIdx !== i && (!chat.isSelectedSending || !isLastAssistant) ? (
                   <div
                     className={`flex items-center gap-1.5 text-xs text-muted-foreground ${
                       m.role === "user"
@@ -644,20 +839,23 @@ function Home(props: DevHomeProps): ReactNode {
                         <CopyIcon className="size-3.5" />
                       )}
                     </button>
-                    {m.role === "user" && !state.sending ? (
+                    {m.role === "user" && !chat.isSelectedSending ? (
                       <button
                         type="button"
                         aria-label={gt("Edit message")}
                         onClick={() => {
-                          setEditingIdx(i);
-                          setEditDraft(userText);
+                          setEditing({
+                            key: chat.selectedThreadKey,
+                            index: i,
+                            draft: userText,
+                          });
                         }}
                         className="inline-flex size-6 cursor-pointer items-center justify-center rounded-md hover:bg-accent hover:text-foreground"
                       >
                         <PencilIcon className="size-3.5" />
                       </button>
                     ) : null}
-                    {isLastAssistant && !state.sending ? (
+                    {isLastAssistant && !chat.isSelectedSending ? (
                       <button
                         type="button"
                         aria-label={gt("Regenerate reply")}
@@ -682,7 +880,8 @@ function Home(props: DevHomeProps): ReactNode {
 /**
  * The composer-first surface for /dev and /chat. It runs with no environment: a turn in Cloud is a
  * chat completion on the person's account, saved to their cloud conversations; a turn on a linked
- * Mac's local model goes to that Mac; a Dev turn on a Mac is handed to the host.
+ * Mac's local model goes to that Mac; a Dev turn on a ready execution environment is handed to the
+ * host without silently falling back to ordinary cloud chat.
  */
 export function DevHome(props: DevHomeProps): ReactNode {
   const [loaded, setLoaded] = useState(false);
