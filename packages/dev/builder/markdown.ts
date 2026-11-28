@@ -15,7 +15,7 @@ export type Block =
   | { kind: 'rule' }
   | { kind: 'table'; head: string[]; rows: string[][] }
 
-const FENCE = /^\s{0,3}(```+|~~~+)\s*([\w+#.-]*)\s*$/
+const FENCE = /^\s{0,3}(```+|~~~+)\s*([\w+#./-]*)\s*$/
 const HEADING = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/
 const ITEM = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/
 const RULE = /^\s{0,3}([-*_])(\s*\1){2,}\s*$/

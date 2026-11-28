@@ -1,6 +1,6 @@
 {
   "name": "@hanzo/dev",
-  "version": "4.2.5",
+  "version": "4.2.6",
   "description": "The unified Hanzo Dev & Builder library (Dev core threads/composer/runtime + Builder workspace, sessions, routes, plans, and host providers).",
   "license": "MIT",
   "repository": {
@@ -88,7 +88,7 @@
     "@hanzo/composer": "0.2.0",
     "@hanzo/gui": "8.3.5",
     "@hanzo/i18n": "0.5.5",
-    "@hanzo/ui": "8.30.3",
+    "@hanzo/ui": "^8.35.0",
     "@hanzo/voice": "0.1.19",
     "@hanzogui/lucide-icons-2": "8.3.5",
     "@types/node": "catalog:",
@@ -104,7 +104,7 @@
     "@hanzo/composer": ">=0.2.0",
     "@hanzo/gui": ">=8.3.5",
     "@hanzo/i18n": ">=0.5.5",
-    "@hanzo/ui": ">=8.30.3",
+    "@hanzo/ui": ">=8.35.0",
     "@hanzo/voice": ">=0.1.19",
     "@hanzogui/lucide-icons-2": ">=8.3.5",
     "react": "^19",

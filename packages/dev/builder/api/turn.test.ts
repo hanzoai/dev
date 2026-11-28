@@ -448,4 +448,46 @@ describe('cards', () => {
       { kind: 'said', who: 'agent', text: 'All 35 tests pass.', at: '2026-11-28T11:00:10Z' },
     ])
   })
+
+  it('maps hanzoai/gen a2ui log events into a2ui cards and merges progressive updates by surfaceId', () => {
+    const createMsg = {
+      version: 'v1.0',
+      createSurface: {
+        surfaceId: 'deploy-1',
+        root: 'c',
+        components: [{ id: 'c', component: 'Card', title: 'Deploy' }],
+      },
+    }
+    const updateMsg = {
+      version: 'v1.0',
+      updateDataModel: {
+        surfaceId: 'deploy-1',
+        path: '/status',
+        value: 'ready',
+      },
+    }
+    const got = cards([
+      ev(1, 'log', {
+        type: 'a2ui',
+        version: 'v1.0',
+        surfaceId: 'deploy-1',
+        messages: [createMsg],
+        markdown: '```a2ui\n' + JSON.stringify(createMsg) + '\n```',
+      }),
+      ev(2, 'log', {
+        type: 'a2ui',
+        version: 'v1.0',
+        surfaceId: 'deploy-1',
+        messages: [updateMsg],
+        markdown: '```a2ui\n' + JSON.stringify(updateMsg) + '\n```',
+      }),
+    ])
+    expect(got).toHaveLength(1)
+    expect(got[0]).toMatchObject({
+      kind: 'a2ui',
+      surfaceId: 'deploy-1',
+      version: 'v1.0',
+      messages: [createMsg, updateMsg],
+    })
+  })
 })

@@ -895,3 +895,75 @@ describe("ChatMarkdown host media", () => {
     expect(screen.container.textContent).not.toContain("Retry video");
   });
 });
+
+describe("ChatMarkdown A2UI 1.0 surfaces", () => {
+  const samplePayload = JSON.stringify({
+    version: "v1.0",
+    createSurface: {
+      surfaceId: "deploy-confirm",
+      root: "card",
+      components: [
+        { id: "card", component: "Card", title: "Deploy Production", children: ["notes", "btn"] },
+        {
+          id: "notes",
+          component: "TextField",
+          label: "Release note",
+          value: { path: "/note" },
+        },
+        {
+          id: "btn",
+          component: "Button",
+          label: "Ship now",
+          action: {
+            event: {
+              name: "deploy.confirm",
+              context: {
+                env: "prod",
+                note: { path: "/note" },
+              },
+            },
+          },
+        },
+      ],
+      dataModel: { note: "v4.2.6" },
+    },
+  });
+
+  it("renders a2ui, json+a2ui, and application/json+a2ui fences inline and dispatches onA2UIAction", async () => {
+    setup();
+    for (const fence of ["a2ui", "json+a2ui", "application/json+a2ui"]) {
+      const onA2UIAction = vi.fn();
+      const markdown = `Ready to release:\n\n\`\`\`${fence}\n${samplePayload}\n\`\`\``;
+      await using screen = await renderText(markdown, { onA2UIAction });
+
+      const surface = screen.container.querySelector('[data-slot="a2ui-surface"]');
+      expect(surface).not.toBeNull();
+      expect(surface?.getAttribute("data-surface-id")).toBe("deploy-confirm");
+      expect(screen.container.textContent).toContain("Deploy Production");
+
+      const button = screen.getByRole("button", { name: "Ship now" });
+      await expect.element(button).toBeEnabled();
+      await button.click();
+
+      expect(onA2UIAction).toHaveBeenCalledTimes(1);
+      expect(onA2UIAction).toHaveBeenCalledWith(
+        expect.objectContaining({
+          name: "deploy.confirm",
+          surfaceId: "deploy-confirm",
+          context: { env: "prod", note: "v4.2.6" },
+        }),
+      );
+    }
+  });
+
+  it("renders A2UI surfaces read-only when onA2UIAction is omitted and falls back on malformed JSON", async () => {
+    setup();
+    await using readOnlyScreen = await renderText(`\`\`\`a2ui\n${samplePayload}\n\`\`\``);
+    const button = readOnlyScreen.getByRole("button", { name: "Ship now" });
+    await expect.element(button).toBeDisabled();
+
+    await using malformedScreen = await renderText("```a2ui\n{not valid json\n```");
+    expect(malformedScreen.container.querySelector('[data-slot="a2ui-surface"]')).toBeNull();
+    expect(malformedScreen.container.textContent).toContain("{not valid json");
+  });
+});

@@ -1,4 +1,5 @@
 import "./embedded";
+import { formatA2UIActionMessage, type A2UIActionEvent } from "@hanzo/ui/a2ui";
 import { said, type CloudChatAttachment } from "@hanzodev/client-runtime/cloud-chat";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import {
@@ -212,8 +213,7 @@ function Home(props: DevHomeProps): ReactNode {
   const prevConversationRef = useRef<string | null | undefined>(props.conversation);
   const gt = useGT();
   const resolve = useMessages();
-  const selectedEnvironment =
-    props.environments.find((e) => e.id === props.environment) ?? null;
+  const selectedEnvironment = props.environments.find((e) => e.id === props.environment) ?? null;
   const machine = selectedEnvironment?.kind === "machine" ? selectedEnvironment : null;
   const readyExecutionEnvironments = props.environments.filter((e) =>
     isExecutionEnvironmentReady(e),
@@ -475,6 +475,10 @@ function Home(props: DevHomeProps): ReactNode {
     void controller.editAndResend(index, next, {
       webSearch: webSearchOn ? "on" : "auto",
     });
+  };
+
+  const handleA2UIAction = (event: A2UIActionEvent) => {
+    void handleSend(formatA2UIActionMessage(event));
   };
 
   const composerBlock = (
@@ -814,7 +818,12 @@ function Home(props: DevHomeProps): ReactNode {
                     </div>
                   )
                 ) : (
-                  <ChatMarkdown text={m.content} cwd={undefined} />
+                  <ChatMarkdown
+                    text={m.content}
+                    cwd={undefined}
+                    isStreaming={isLastAssistant && chat.isSelectedSending}
+                    onA2UIAction={handleA2UIAction}
+                  />
                 )}
                 {editingIdx !== i && (!chat.isSelectedSending || !isLastAssistant) ? (
                   <div

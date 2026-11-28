@@ -274,3 +274,77 @@ describe('agentic transcript polish: grouped icons, shimmer, hairline notices, t
     expect(inlineHtml).toContain('data-slot="queued-remove"')
   })
 })
+
+describe('native Google A2UI 1.0 surfaces in Transcript', () => {
+  const a2uiCard: Card = {
+    kind: 'a2ui',
+    key: 'a2ui-1',
+    surfaceId: 'deploy-card',
+    version: 'v1.0',
+    messages: [
+      {
+        version: 'v1.0',
+        createSurface: {
+          surfaceId: 'deploy-card',
+          root: 'card',
+          components: [
+            { id: 'card', component: 'Card', title: 'Approve Release', children: ['btn'] },
+            {
+              id: 'btn',
+              component: 'Button',
+              label: 'Deploy v4.2.6',
+              action: { event: { name: 'release.deploy', context: { version: '4.2.6' } } },
+            },
+          ],
+        },
+      },
+    ],
+  }
+
+  it('renders structured a2ui cards top-level (never folded into work rows) and read-only when no handler is provided', () => {
+    const html = renderToStaticMarkup(
+      h(Transcript, {
+        cards: [
+          { kind: 'shell', key: 's1', command: 'pnpm test', output: 'ok', ran: 'done' },
+          a2uiCard,
+        ],
+        live: false,
+        empty: null,
+        onVerdict: async () => {},
+        devMode: false,
+      }),
+    )
+    expect(html).toContain('data-slot="a2ui-card"')
+    expect(html).toContain('data-surface-id="deploy-card"')
+    expect(html).toContain('data-slot="a2ui-surface"')
+    expect(html).toContain('Approve Release')
+    expect(html).toContain('Deploy v4.2.6')
+    expect(html).toContain('disabled=""')
+  })
+
+  it('enables A2UI interaction when onA2UIAction or onSteer is provided', () => {
+    const withAction = renderToStaticMarkup(
+      h(Transcript, {
+        cards: [a2uiCard],
+        live: false,
+        empty: null,
+        onVerdict: async () => {},
+        onA2UIAction: () => {},
+      }),
+    )
+    expect(withAction).toContain('Deploy v4.2.6')
+    expect(withAction).not.toContain('disabled=""')
+
+    const withSteer = renderToStaticMarkup(
+      h(Transcript, {
+        cards: [a2uiCard],
+        live: false,
+        empty: null,
+        onVerdict: async () => {},
+        onSteer: () => {},
+      }),
+    )
+    expect(withSteer).toContain('Deploy v4.2.6')
+    expect(withSteer).not.toContain('disabled=""')
+  })
+})

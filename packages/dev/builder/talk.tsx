@@ -14,6 +14,7 @@
  */
 import { SizableText, XStack, YStack } from '@hanzo/gui'
 import { useI18n } from '@hanzo/i18n/react'
+import { formatA2UIActionMessage, type A2UIActionEvent } from '@hanzo/ui/a2ui'
 import { Steer } from '@hanzo/ui/agents'
 import { Composer, measure } from '@hanzo/ui/chat'
 import { useLimits } from '@hanzo/ui/product/useLimits'
@@ -201,6 +202,15 @@ export function Talk({ id, state }: { id: string; state: RunState }) {
         onVerdict={(v) => verdict(t, id, '', v)}
         onRun={(session) => host.go(session)}
         onAnswer={(question, label) => void act(async () => (await answer(t, id, question, label, true), ''))}
+        onA2UIAction={
+          signed
+            ? (event: A2UIActionEvent) => {
+                const words = formatA2UIActionMessage(event)
+                if (busy && working) enqueue(words)
+                else void act(() => dispatch(words))
+              }
+            : undefined
+        }
         onAddFunds={addFunds}
       />
       <YStack pb="$3" pt="$2" gap="$2">

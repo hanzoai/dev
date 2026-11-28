@@ -11,6 +11,7 @@
  * so an answer reads the same in Chat and in a run.
  */
 import { ScrollView, SizableText, XStack, YStack } from '@hanzo/gui'
+import { A2UISurface, parseA2UI, type A2UIActionEvent } from '@hanzo/ui/a2ui'
 import { Code } from '@hanzo/ui/chat'
 import type { ReactNode } from 'react'
 
@@ -59,8 +60,13 @@ function Inline({ text }: { text: string }) {
 }
 
 const SIZES = ['$6', '$4', '$3', '$2', '$2', '$2'] as const
+const A2UI_LANGS = new Set(['a2ui', 'json+a2ui', 'application/json+a2ui'])
 
-function Draw({ block }: { block: Block }): ReactNode {
+function isA2UILang(lang: string): boolean {
+  return A2UI_LANGS.has(lang.trim().toLowerCase())
+}
+
+function Draw({ block, onA2UIAction }: { block: Block; onA2UIAction?: (event: A2UIActionEvent) => void }): ReactNode {
   switch (block.kind) {
     case 'heading':
       return (
@@ -69,6 +75,13 @@ function Draw({ block }: { block: Block }): ReactNode {
         </SizableText>
       )
     case 'code':
+      if (isA2UILang(block.lang) && parseA2UI(block.text).length > 0) {
+        return (
+          <YStack data-slot="prose-a2ui" width="100%" minW={0}>
+            <A2UISurface payload={block.text} onAction={onA2UIAction} readOnly={!onA2UIAction} />
+          </YStack>
+        )
+      }
       return (
         <Code language={block.lang || 'text'} value={block.text}>
           {block.text}
@@ -125,11 +138,11 @@ function Draw({ block }: { block: Block }): ReactNode {
 }
 
 /** A markdown text, drawn. */
-export function Prose({ text }: { text: string }) {
+export function Prose({ text, onA2UIAction }: { text: string; onA2UIAction?: (event: A2UIActionEvent) => void }) {
   return (
     <YStack data-slot="prose" gap="$2" minW={0}>
       {blocks(text).map((b, i) => (
-        <Draw key={i} block={b} />
+        <Draw key={i} block={b} onA2UIAction={onA2UIAction} />
       ))}
     </YStack>
   )

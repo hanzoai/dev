@@ -64,6 +64,7 @@ import {
   Input,
   type DropdownMenuProps,
 } from '@hanzo/ui'
+import { formatA2UIActionMessage, type A2UIActionEvent } from '@hanzo/ui/a2ui'
 import { Steer, type Command } from '@hanzo/ui/agents'
 import { Composer, Failure, measure } from '@hanzo/ui/chat'
 import { useLimits } from '@hanzo/ui/product/useLimits'
@@ -1337,6 +1338,19 @@ function Job({ id, activeId, chain, state: read }: { id: string; activeId: strin
               onApprove={planned && earlier ? (p) => void ahead(p, 'approve') : undefined}
               // What dev asks its person while it works (its ask tool), answered here.
               onAnswer={signed ? (q, label) => void act(async () => (await reply(t, activeId, q, label, true), '')) : undefined}
+              onA2UIAction={
+                signed
+                  ? (event: A2UIActionEvent) => {
+                      const words = formatA2UIActionMessage(event)
+                      if (steering) {
+                        if (busy) enqueue(words)
+                        else void act(() => tell(words))
+                      } else {
+                        void act(() => carry(words))
+                      }
+                    }
+                  : undefined
+              }
               approving={busy}
               onVerdict={(v) => verdict(t, activeId, record?.project ?? '', v)}
               onAddFunds={() => (host.topUp ? host.topUp() : host.go(path({ kind: 'settings', section: 'billing' })))}

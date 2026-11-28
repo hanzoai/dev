@@ -1,3 +1,4 @@
+import { A2UISurface, parseA2UI, type A2UIActionEvent } from "@hanzo/ui/a2ui";
 import { m } from "../i18n/messages";
 import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
@@ -263,6 +264,7 @@ interface ChatMarkdownProps {
   parseRawHtml?: boolean;
   onUseArtifactTemplate?: ((template: CodexArtifactTemplate) => void) | undefined;
   onRunShellCommand?: ((command: string) => void) | undefined;
+  onA2UIAction?: ((event: A2UIActionEvent) => void) | undefined;
   imageBaseDir?: string | undefined;
   workspaceMutationId?: string | null | undefined;
   onImageExpand?: ((preview: ExpandedImagePreview) => void) | undefined;
@@ -536,6 +538,7 @@ function useChatMarkdownState({
   skills = EMPTY_MARKDOWN_SKILLS,
   onUseArtifactTemplate,
   onRunShellCommand,
+  onA2UIAction,
   imageBaseDir,
   workspaceMutationId,
   onImageExpand,
@@ -1032,6 +1035,7 @@ function useChatMarkdownState({
     onTaskListChange,
     onUseArtifactTemplate,
     onRunShellCommand,
+    onA2UIAction,
     openChangeRequestLink,
     openIssueLink,
     openDeferredMarkdownLink,
@@ -1088,6 +1092,12 @@ function markdownHeadingRenderer(level: 1 | 2 | 3 | 4 | 5 | 6) {
       />
     );
   };
+}
+
+const A2UI_FENCE_LANGUAGES = new Set(["a2ui", "json+a2ui", "application/json+a2ui"]);
+
+function isA2UIFenceLanguage(language: string): boolean {
+  return A2UI_FENCE_LANGUAGES.has(language.trim().toLowerCase());
 }
 
 const CHAT_MARKDOWN_COMPONENTS = {
@@ -1769,6 +1779,7 @@ const CHAT_MARKDOWN_COMPONENTS = {
       expandMedia,
       isStreaming,
       onRunShellCommand,
+      onA2UIAction,
       inline,
       mathEnabled,
     } = use(ChatMarkdownRendererContext);
@@ -1787,6 +1798,26 @@ const CHAT_MARKDOWN_COMPONENTS = {
         isClosedCodeFence(node, text, codeBlock.code))
     ) {
       return <MarkdownMath tex={codeBlock.code} display focusable={!inline} />;
+    }
+    if (isA2UIFenceLanguage(language) && parseA2UI(codeBlock.code).length > 0) {
+      return (
+        <div
+          data-chat-markdown-a2ui=""
+          data-markdown-copy={`\`\`\`${language}\n${codeBlock.code.replace(/\n$/, "")}\n\`\`\`\n\n`}
+          className="my-2.5 w-full min-w-0"
+        >
+          <RenderErrorBoundary
+            resetKeys={[codeBlock.code, language]}
+            fallback={<pre {...props}>{children}</pre>}
+          >
+            <A2UISurface
+              payload={codeBlock.code}
+              {...(onA2UIAction ? { onAction: onA2UIAction } : {})}
+              readOnly={!onA2UIAction}
+            />
+          </RenderErrorBoundary>
+        </div>
+      );
     }
     const fenceTitle = extractFenceTitle(extractPreCodeMeta(node));
     const highlightedCode = (

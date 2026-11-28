@@ -181,6 +181,8 @@ overrides:
   # zod 3 has a high advisory (GHSA-mrhx-c7xc-m3w5) fixed only in 4.6.6. @vercel/config only
   # builds a z.object of z.string().regex() and calls parse, which zod 4 keeps unchanged.
   "@vercel/config>zod": 4.6.7
+  # @hanzo/ui@8.35.0 published with @hanzo/theme: ^0.1.0 from workspace:^, while npm publishes 0.6.x.
+  "@hanzo/ui>@hanzo/theme": 0.6.10
 
 packageExtensions:
   # Only the next/font bindings use next; the CSS entry Dev loads needs none.
@@ -289,3 +291,4 @@ minimumReleaseAgeExclude:
   - "@pierre/diffs@1.7.0-beta.4"
   - "@pierre/highlights@0.5.0"
   - "@hanzo/font@1.11.0"
+  - "@hanzo/ui@8.35.0"

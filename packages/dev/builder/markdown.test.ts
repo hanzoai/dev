@@ -60,6 +60,19 @@ describe('the blocks of what an agent writes', () => {
     expect(blocks('')).toEqual([])
     expect(blocks('\n  \n')).toEqual([])
   })
+
+  it('parses a2ui, json+a2ui, and application/json+a2ui fence info strings', () => {
+    const md = [
+      '```a2ui\n{"version":"v1.0"}\n```',
+      '```json+a2ui\n{"version":"v1.0"}\n```',
+      '```application/json+a2ui\n{"version":"v1.0"}\n```',
+    ].join('\n\n')
+    expect(blocks(md)).toEqual([
+      { kind: 'code', lang: 'a2ui', text: '{"version":"v1.0"}' },
+      { kind: 'code', lang: 'json+a2ui', text: '{"version":"v1.0"}' },
+      { kind: 'code', lang: 'application/json+a2ui', text: '{"version":"v1.0"}' },
+    ])
+  })
 })
 
 describe('the inline pieces of a line', () => {
