@@ -29,6 +29,7 @@
  */
 import { phrase } from '@hanzo/i18n'
 import type { Say } from '@hanzo/i18n/react'
+import type { A2UIMessage } from '@hanzo/ui/a2ui'
 
 import { english } from '../say.ts'
 import { actions, called, counted, edited, explored, explores, shown, type Changed, type Explore } from './cli.ts'
@@ -404,6 +405,16 @@ export type Card =
   | { kind: 'plan'; key: string; text: string; at?: string }
   | { kind: 'run'; key: string; session: string; at?: string }
   | { kind: 'ask'; key: string; question: string; text: string; options: string[]; answer: string; at?: string }
+  | {
+      kind: 'a2ui'
+      key: string
+      surfaceId: string
+      version?: string
+      catalogId?: string
+      messages?: A2UIMessage[]
+      markdown?: string
+      at?: string
+    }
 
 /** What the run's own steps are called on a card: English, marked (`phrase`); the transcript draws them through `t`. */
 const NAMES: Record<string, string> = {
@@ -659,6 +670,7 @@ export function cards(events: (Pick<Event, 'kind' | 'payload' | 'seq'> & { creat
   const failures = new Set<string>()
   const spawned = new Set<string>()
   const asked = new Map<string, number>()
+  const a2uiSurfaces = new Map<string, number>()
   const failed = (message: string, at?: string) => {
     if (failures.has(message)) return
     failures.add(message)
@@ -845,6 +857,47 @@ export function cards(events: (Pick<Event, 'kind' | 'payload' | 'seq'> & { creat
                 }
               } catch {
                 // Ignore malformed todo payload.
+              }
+            }
+            break
+          }
+          if (logType === 'a2ui') {
+            const messages = Array.isArray(b.messages) ? (b.messages as A2UIMessage[]) : undefined
+            const markdown = str(b.markdown) || undefined
+            if ((messages && messages.length > 0) || markdown) {
+              const surfaceId = str(b.surfaceId) || 'default'
+              const version = str(b.version) || undefined
+              const catalogId = str(b.catalogId) || undefined
+              const existingIdx = a2uiSurfaces.get(surfaceId)
+              const existing = existingIdx !== undefined ? out[existingIdx] : undefined
+              if (existing && existing.kind === 'a2ui') {
+                const nextMessages =
+                  existing.messages || messages
+                    ? [...(existing.messages ?? []), ...(messages ?? [])]
+                    : undefined
+                const nextMarkdown =
+                  existing.markdown && markdown
+                    ? `${existing.markdown}\n\n${markdown}`
+                    : (existing.markdown ?? markdown)
+                out[existingIdx!] = {
+                  ...existing,
+                  ...(version ? { version } : {}),
+                  ...(catalogId ? { catalogId } : {}),
+                  ...(nextMessages && nextMessages.length > 0 ? { messages: nextMessages } : {}),
+                  ...(nextMarkdown ? { markdown: nextMarkdown } : {}),
+                }
+              } else {
+                a2uiSurfaces.set(surfaceId, out.length)
+                out.push({
+                  kind: 'a2ui',
+                  key: mint(),
+                  surfaceId,
+                  ...(version ? { version } : {}),
+                  ...(catalogId ? { catalogId } : {}),
+                  ...(messages && messages.length > 0 ? { messages } : {}),
+                  ...(markdown ? { markdown } : {}),
+                  ...stamp(at),
+                })
               }
             }
             break

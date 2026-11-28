@@ -317,7 +317,8 @@ describe("DevHome", () => {
           });
         }
         if (u.includes("/v1/models")) return Response.json(models);
-        if (u.endsWith("/v1/s3/buckets")) return Response.json({ buckets: [{ name: "workspace" }] });
+        if (u.endsWith("/v1/s3/buckets"))
+          return Response.json({ buckets: [{ name: "workspace" }] });
         if (u.includes("/objects")) {
           const body = JSON.parse(String(init?.body)) as { key: string };
           return Response.json({ url: `https://upload.test/${body.key}` });
@@ -341,9 +342,12 @@ describe("DevHome", () => {
         }
         if (u.endsWith("/v1/chat/completions")) {
           completions.push(init?.body);
-          return new Response('data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n', {
-            headers: { "content-type": "text/event-stream" },
-          });
+          return new Response(
+            'data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n',
+            {
+              headers: { "content-type": "text/event-stream" },
+            },
+          );
         }
         return new Response("{}", { status: 404 });
       }),
@@ -395,7 +399,9 @@ describe("DevHome", () => {
     releaseUpload();
     const errorBanner = page.getByTestId("composer-attachment-errors");
     await expect.element(errorBanner).toBeVisible();
-    await expect.element(errorBanner.getByRole("listitem")).toHaveTextContent("bad.pdf: The store answered 500");
+    await expect
+      .element(errorBanner.getByRole("listitem"))
+      .toHaveTextContent("bad.pdf: The store answered 500");
     expect(useComposerDraftStore.getState().getComposerDraft(draftTarget)?.prompt).toBe(
       "Keep this draft text",
     );
@@ -593,9 +599,12 @@ describe("DevHome", () => {
         if (u.includes("/v1/models")) return Response.json(models);
         if (u.endsWith("/v1/chat/completions")) {
           completions.push(JSON.parse(String(init?.body)));
-          return new Response('data: {"choices":[{"delta":{"content":"recovered"}}]}\n\ndata: [DONE]\n\n', {
-            headers: { "content-type": "text/event-stream" },
-          });
+          return new Response(
+            'data: {"choices":[{"delta":{"content":"recovered"}}]}\n\ndata: [DONE]\n\n',
+            {
+              headers: { "content-type": "text/event-stream" },
+            },
+          );
         }
         return new Response("{}", { status: 404 });
       }),
@@ -649,9 +658,12 @@ describe("DevHome", () => {
         if (u.includes("/v1/models")) return Response.json(models);
         if (u.endsWith("/v1/chat/completions")) {
           completions.push(JSON.parse(String(init?.body)));
-          return new Response('data: {"choices":[{"delta":{"content":"explicit-cloud"}}]}\n\ndata: [DONE]\n\n', {
-            headers: { "content-type": "text/event-stream" },
-          });
+          return new Response(
+            'data: {"choices":[{"delta":{"content":"explicit-cloud"}}]}\n\ndata: [DONE]\n\n',
+            {
+              headers: { "content-type": "text/event-stream" },
+            },
+          );
         }
         return new Response("{}", { status: 404 });
       }),
@@ -661,7 +673,15 @@ describe("DevHome", () => {
       <DevHome
         cloud={{ api: "https://api.test/dev-explicit-cloud", token: async () => "t" }}
         mode="dev"
-        environments={[{ id: "cloud", kind: "cloud", label: "Cloud", available: false, note: "Cloud sandbox offline" }]}
+        environments={[
+          {
+            id: "cloud",
+            kind: "cloud",
+            label: "Cloud",
+            available: false,
+            note: "Cloud sandbox offline",
+          },
+        ]}
         environment="cloud"
         onEnvironment={() => {}}
       />,
@@ -680,5 +700,73 @@ describe("DevHome", () => {
     await page.getByRole("button", { name: /send in cloud chat instead/i }).click();
     await vi.waitFor(() => expect(completions).toHaveLength(1));
     await expect.element(page.getByText("explicit-cloud")).toBeVisible();
+  });
+
+  it("renders inline A2UI 1.0 surfaces in assistant replies and dispatches clicked actions as a follow-up turn", async () => {
+    const a2uiPayload = JSON.stringify({
+      version: "v1.0",
+      createSurface: {
+        surfaceId: "release-card",
+        root: "card",
+        components: [
+          { id: "card", component: "Card", title: "Release 4.2.6", children: ["btn"] },
+          {
+            id: "btn",
+            component: "Button",
+            label: "Confirm deploy",
+            action: { event: { name: "deploy.confirm", context: { env: "prod" } } },
+          },
+        ],
+      },
+    });
+    const assistantReply = `Please confirm:\n\n\`\`\`a2ui\n${a2uiPayload}\n\`\`\``;
+    const completions: Array<{ messages?: Array<{ role: string; content: string }> }> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const u = String(url);
+        if (u.includes("/v1/models")) return Response.json(models);
+        if (u.endsWith("/v1/chat/completions")) {
+          const body = JSON.parse(String(init?.body)) as {
+            messages?: Array<{ role: string; content: string }>;
+          };
+          completions.push(body);
+          const reply = completions.length === 1 ? assistantReply : "Deployment started.";
+          return new Response(
+            `data: ${JSON.stringify({ choices: [{ delta: { content: reply } }] })}\n\ndata: [DONE]\n\n`,
+            { headers: { "content-type": "text/event-stream" } },
+          );
+        }
+        return new Response("{}", { status: 404 });
+      }),
+    );
+
+    await using _screen = await render(
+      <DevHome
+        cloud={{ api: "https://api.test/a2ui-roundtrip", token: async () => "t" }}
+        mode="chat"
+        environments={environments}
+        environment="cloud"
+        onEnvironment={() => {}}
+      />,
+      { router: false },
+    );
+
+    const editor = page.getByTestId("composer-editor");
+    await editor.click();
+    await editor.fill("Prepare release");
+    await userEvent.keyboard("{Enter}");
+
+    const actionButton = page.getByRole("button", { name: "Confirm deploy" });
+    await expect.element(actionButton).toBeVisible();
+    await actionButton.click();
+
+    await vi.waitFor(() => expect(completions).toHaveLength(2));
+    const lastUserMessage = completions[1]?.messages?.filter((m) => m.role === "user").at(-1);
+    expect(lastUserMessage?.content).toContain(
+      '[A2UI Action "deploy.confirm" on surface "release-card"]',
+    );
+    expect(lastUserMessage?.content).toContain("env: prod");
+    await expect.element(page.getByText("Deployment started.")).toBeVisible();
   });
 });

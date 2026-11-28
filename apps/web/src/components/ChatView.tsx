@@ -1,3 +1,4 @@
+import { formatA2UIActionMessage, type A2UIActionEvent } from "@hanzo/ui/a2ui";
 import { m } from "../i18n/messages";
 import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
 import { useGT, useMessages } from "gt-react";
@@ -1933,6 +1934,17 @@ export default function ChatView(props: ChatViewProps) {
     }
   };
   const sendAppMessageStable = useStableCallback(sendAppMessage);
+  const handleA2UIAction = (event: A2UIActionEvent) => {
+    const text = formatA2UIActionMessage(event);
+    void sendAppMessage(text).catch((cause) => {
+      toastManager.add({
+        type: "error",
+        title: gt("Unable to add to chat"),
+        description: thrownErrorMessage(cause, m) ?? gt("Could not send the app's message."),
+      });
+    });
+  };
+  const handleA2UIActionStable = useStableCallback(handleA2UIAction);
   const queuedRunsControlRef = useRef<QueuedRunsControlHandle>(null);
 
   const {
@@ -3558,6 +3570,11 @@ export default function ChatView(props: ChatViewProps) {
                   onRevertToTurnCount={onRevertTimelineTurnStable}
                   onUseArtifactTemplate={insertArtifactTemplateStable}
                   onSendAppMessage={sendAppMessageStable}
+                  onA2UIAction={
+                    isServerThread && activeThreadId !== null && canOperateThread
+                      ? handleA2UIActionStable
+                      : undefined
+                  }
                   isRevertingCheckpoint={isRevertingCheckpoint}
                   onImageExpand={onExpandTimelineImageStable}
                   onFileOpen={openFileAttachmentStable}

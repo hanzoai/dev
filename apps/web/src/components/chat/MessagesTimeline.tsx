@@ -1,3 +1,4 @@
+import type { A2UIActionEvent } from "@hanzo/ui/a2ui";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { threadErrorText } from "@hanzodev/client-runtime/state/threads";
 import { threadEnvironment } from "../../state/threads";
@@ -298,6 +299,7 @@ interface MessagesTimelineProps {
   onRevertToTurnCount: (targetTurnCount: number, messageId: MessageId) => void;
   onUseArtifactTemplate?: (template: CodexArtifactTemplate) => void;
   onSendAppMessage?: (text: string) => Promise<void>;
+  onA2UIAction?: ((event: A2UIActionEvent) => void) | undefined;
   onRunShellCommand?: (command: string) => void;
   isRevertingCheckpoint: boolean;
   onImageExpand: (preview: ExpandedImagePreview) => void;
@@ -401,6 +403,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
   onRevertToTurnCount,
   onUseArtifactTemplate = NOOP_USE_ARTIFACT_TEMPLATE,
   onSendAppMessage,
+  onA2UIAction,
   onRunShellCommand,
   isRevertingCheckpoint,
   onImageExpand,
@@ -1129,6 +1132,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
     onFileOpen,
     onUseArtifactTemplate,
     onSendAppMessage,
+    onA2UIAction,
     onAppFullscreenChange,
     onFileDownload,
     openPullRequest,

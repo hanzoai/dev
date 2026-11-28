@@ -23,6 +23,7 @@ import {
   X,
 } from '@hanzogui/lucide-icons-2'
 import { Button } from '@hanzo/ui'
+import { A2UISurface, formatA2UIActionMessage, type A2UIActionEvent } from '@hanzo/ui/a2ui'
 import type { Verdict } from '@hanzo/ui/agents'
 import { Code, GAP, MEASURE, Message, Step, Thread } from '@hanzo/ui/chat'
 import { useState, type ReactNode } from 'react'
@@ -489,6 +490,8 @@ export function Transcript({
   onRun,
   onAnswer,
   onAddFunds,
+  onA2UIAction,
+  onSteer,
   devMode,
   now,
 }: {
@@ -530,6 +533,10 @@ export function Transcript({
   onAnswer?: (question: string, label: string) => void
   /** Recovery action when a run stops because the account is out of credit. */
   onAddFunds?: () => void
+  /** Dispatch a user action from an inline A2UI 1.0 surface. Absent (with no `onSteer`), surfaces render read-only. */
+  onA2UIAction?: (event: A2UIActionEvent) => void
+  /** Fallback text steer handler used for A2UI actions when `onA2UIAction` is not provided. */
+  onSteer?: (message: string) => void
   /**
    * Draw every command, read, edit and step as its own card. Off, each run of
    * them folds into one inline row with a category icon that opens onto them
@@ -551,6 +558,8 @@ export function Transcript({
   const last = live ? [...cards].reverse().find((c) => c.kind === 'said' && c.who === 'agent')?.key : undefined
   const expandThink = view === 'thinking' || view === 'verbose'
   const expandVerbose = view === 'verbose'
+  const a2uiAction =
+    onA2UIAction ?? (onSteer ? (event: A2UIActionEvent) => onSteer(formatA2UIActionMessage(event)) : undefined)
 
   const withDuration = (detail: string, durationMs?: number): string => {
     const dur = formatDuration(durationMs)
@@ -568,7 +577,7 @@ export function Transcript({
         return (
           <Message key={c.key} role="assistant" busy={c.key === last}>
             <YStack gap="$1">
-              <Prose text={c.text} />
+              <Prose text={c.text} onA2UIAction={a2uiAction} />
               {c.key === last ? null : (
                 <Reply text={c.text} listen={listen} onRate={onVerdict} onOpen={first && onOpen ? () => onOpen(first) : undefined} />
               )}
@@ -749,7 +758,7 @@ export function Transcript({
       case 'ask':
         return (
           <YStack key={c.key} gap="$2" p="$3" rounded="$3" borderWidth={1} borderColor="$borderColor" aria-label={t('Question')}>
-            <Prose text={c.text} />
+            <Prose text={c.text} onA2UIAction={a2uiAction} />
             {c.answer ? (
               <SizableText size="$2" color="$soft">
                 {`✓ ${c.answer}`}
@@ -771,7 +780,7 @@ export function Transcript({
             <SizableText size="$2" color="$soft">
               {t('Plan')}
             </SizableText>
-            <Prose text={c.text} />
+            <Prose text={c.text} onA2UIAction={a2uiAction} />
             <XStack items="center" gap="$2" flexWrap="wrap">
               <Reply text={c.text} listen={listen} onRate={onVerdict} />
               {onApprove ? (
@@ -780,6 +789,16 @@ export function Transcript({
                 </Button>
               ) : null}
             </XStack>
+          </YStack>
+        )
+      case 'a2ui':
+        return (
+          <YStack key={c.key} data-slot="a2ui-card" data-surface-id={c.surfaceId} width="100%" minW={0}>
+            <A2UISurface
+              payload={c.messages && c.messages.length > 0 ? c.messages : (c.markdown ?? '')}
+              onAction={a2uiAction}
+              readOnly={!a2uiAction}
+            />
           </YStack>
         )
     }
