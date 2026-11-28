@@ -840,13 +840,16 @@ export function BranchToolbarBranchSelector({
       popupProps={{
         align: displayMode === "panel" ? "start" : "end",
         side: displayMode === "panel" ? "bottom" : "top",
-        className: cn("flex flex-col", displayMode === "panel" ? "w-(--anchor-width)" : "w-80"),
+        className: cn(
+          "flex flex-col",
+          displayMode === "panel" ? "w-(--anchor-width)" : "w-[min(20rem,calc(100vw-1rem))]",
+        ),
         ...(displayMode === "toolbar" ? composerFloatingLayerProps : {}),
       }}
     >
       <div
         className={cn(
-          "flex min-w-0",
+          "flex min-w-0 max-w-full",
           displayMode === "panel" ? "w-full flex-col items-stretch" : "items-center gap-1",
           className,
         )}
@@ -866,7 +869,7 @@ export function BranchToolbarBranchSelector({
           />
         ) : null}
         <span
-          className="flex min-w-0"
+          className="flex min-w-0 max-w-full"
           onMouseDownCapture={(event) => {
             if (event.button !== 0 || event.ctrlKey) {
               event.stopPropagation();

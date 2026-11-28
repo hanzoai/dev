@@ -40,7 +40,7 @@ export function PullRequestDiffUnavailableState({
         <EmptyDescription>{description}</EmptyDescription>
       </EmptyHeader>
       <div className="flex flex-wrap justify-center gap-2">
-        <Button size="sm" variant="default" onClick={onRetry}>
+        <Button size="sm" variant="outline" onClick={onRetry}>
           <RefreshIcon />
           <T>Try again</T>
         </Button>

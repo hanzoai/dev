@@ -165,4 +165,36 @@ describe("PreviewPanelShell focus", () => {
 
     await expect.element(screen.getByRole("button", { name: "Toggle right panel" })).toHaveFocus();
   });
+
+  it("exposes an accessible keyboard-resizable separator without trapping focus", async () => {
+    await page.viewport(1200, 720);
+    window.localStorage.removeItem("hanzodev:test-resize-panel");
+    await using screen = await render(
+      <div style={{ width: 1100, height: 500, display: "flex" }}>
+        <div style={{ flex: 1, minWidth: 360 }} />
+        <PreviewPanelShell
+          mode="inline"
+          open
+          widthStorageKey="hanzodev:test-resize-panel"
+          defaultWidth={480}
+        >
+          <div role="region" aria-label="Open a surface" tabIndex={-1} />
+        </PreviewPanelShell>
+      </div>,
+    );
+
+    const separator = screen.getByRole("separator", { name: "Resize workspace panel" });
+    await expect.element(separator).toBeInTheDocument();
+    await expect.element(separator).toHaveAttribute("aria-valuenow", "480");
+
+    await act(() => separator.element().focus());
+    await expect.element(separator).toHaveFocus();
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect.element(separator).toHaveAttribute("aria-valuenow", "496");
+    expect(window.localStorage.getItem("hanzodev:test-resize-panel")).toBe("496");
+
+    await userEvent.keyboard("{ArrowRight}");
+    await expect.element(separator).toHaveAttribute("aria-valuenow", "480");
+    window.localStorage.removeItem("hanzodev:test-resize-panel");
+  });
 });

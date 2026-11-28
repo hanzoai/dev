@@ -8,10 +8,32 @@ import {
 } from "@hanzodev/client-runtime/state/terminal";
 
 import {
+  clampDrawerHeight,
+  resolveTerminalDrawerMaxHeight,
   shouldHandleTerminalExit,
   synchronizeTerminalOutput,
   synchronizeTerminalSession,
 } from "./ThreadTerminalDrawer";
+
+describe("terminal drawer height clamping", () => {
+  it("reserves minimum conversation height so the drawer never crushes the chat pane", () => {
+    const maxHeight = resolveTerminalDrawerMaxHeight({
+      viewportHeight: 900,
+      chatColumnHeight: 600,
+      headerHeight: 48,
+      composerHeight: 152,
+    });
+    expect(maxHeight).toBe(280);
+    expect(clampDrawerHeight(500, maxHeight)).toBe(280);
+    expect(clampDrawerHeight(Number.NaN, maxHeight)).toBe(280);
+  });
+
+  it("falls back safely when viewportHeight is unmeasured", () => {
+    const maxHeight = resolveTerminalDrawerMaxHeight({ viewportHeight: 0 });
+    expect(maxHeight).toBeGreaterThanOrEqual(180);
+    expect(clampDrawerHeight(240, maxHeight)).toBe(240);
+  });
+});
 
 describe("terminal selection actions", () => {
   it("handles an exit that lands while the terminal surface is still loading", () => {

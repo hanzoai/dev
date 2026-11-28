@@ -92,13 +92,17 @@ export function PreviewChromeRow({
   };
 
   return (
-    <div className="relative">
+    <div className="relative min-w-0 max-w-full">
       <form
         onSubmit={submit}
-        className="flex h-10 min-h-10 shrink-0 items-center gap-1 border-b border-border/60 bg-background px-2 in-data-[preview-panel-mode=inline]:mb-3 in-data-[preview-panel-mode=inline]:h-7 in-data-[preview-panel-mode=inline]:min-h-7 in-data-[preview-panel-mode=inline]:border-b-transparent"
+        className="flex h-10 min-h-10 min-w-0 max-w-full shrink-0 items-center gap-1 border-b border-border/60 bg-background px-2 in-data-[preview-panel-mode=inline]:mb-3 in-data-[preview-panel-mode=inline]:h-7 in-data-[preview-panel-mode=inline]:min-h-7 in-data-[preview-panel-mode=inline]:border-b-transparent"
         data-surface-subheader
       >
-        <div className="flex items-center gap-0.5" role="group" aria-label={gt("Navigation")}>
+        <div
+          className="flex shrink-0 items-center gap-0.5"
+          role="group"
+          aria-label={gt("Navigation")}
+        >
           <Tooltip>
             <TooltipTrigger
               render={
@@ -162,46 +166,40 @@ export function PreviewChromeRow({
 
         {leadingActions}
 
-        <InputGroup variant="ghost" className="group/address h-7 flex-1">
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <InputGroupInput
-                  ref={inputRef}
-                  value={inputFocused ? draft : url}
-                  onChange={(event) => setDraft(event.target.value)}
-                  onFocus={() => {
-                    setDraft(url);
-                    setInputFocused(true);
-                    queueMicrotask(() => inputRef.current?.select());
-                  }}
-                  onBlur={() => {
-                    setInputFocused(false);
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.nativeEvent.isComposing || event.keyCode === 229) {
-                      // A trusted Enter would still submit the form implicitly.
-                      if (event.key === "Enter") event.preventDefault();
-                      return;
-                    }
-                    if (event.key === "Enter") submit(event);
-                    if (event.key === "Escape") {
-                      event.preventDefault();
-                      setDraft(url);
-                      inputRef.current?.blur();
-                    }
-                  }}
-                  placeholder={gt("Search or enter URL")}
-                  aria-label={gt("Search or enter URL")}
-                  data-workspace-focus-default
-                  spellCheck={false}
-                  disabled={inputDisabled}
-                  data-preview-url-input
-                  size="sm"
-                />
+        <InputGroup variant="ghost" className="group/address h-7 min-w-0 flex-1">
+          <InputGroupInput
+            ref={inputRef}
+            value={inputFocused ? draft : url}
+            onChange={(event) => setDraft(event.target.value)}
+            onFocus={() => {
+              setDraft(url);
+              setInputFocused(true);
+              queueMicrotask(() => inputRef.current?.select());
+            }}
+            onBlur={() => {
+              setInputFocused(false);
+            }}
+            onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing || event.keyCode === 229) {
+                // A trusted Enter would still submit the form implicitly.
+                if (event.key === "Enter") event.preventDefault();
+                return;
               }
-            />
-          </Tooltip>
+              if (event.key === "Enter") submit(event);
+              if (event.key === "Escape") {
+                event.preventDefault();
+                setDraft(url);
+                inputRef.current?.blur();
+              }
+            }}
+            placeholder={gt("Search or enter URL")}
+            aria-label={gt("Search or enter URL")}
+            data-workspace-focus-default
+            spellCheck={false}
+            disabled={inputDisabled}
+            data-preview-url-input
+            size="sm"
+          />
           {onOpenInBrowser && !inputFocused ? (
             <InputGroupAddon align="inline-end">
               {}

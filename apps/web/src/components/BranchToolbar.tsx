@@ -786,7 +786,9 @@ export const BranchToolbar = memo(function BranchToolbar({
     <ComposerSurface.ContextStrip
       ref={attachStrip}
       data-compact={labelsOverflow ? "" : undefined}
-      className={cn("gap-1 text-xs font-normal text-foreground/70 dark:text-muted-foreground")}
+      className={cn(
+        "min-w-0 max-w-full gap-1 text-xs font-normal text-foreground/70 dark:text-muted-foreground",
+      )}
     >
       {showGitControls ? (
         <div className="contents @xl/composer-surface:hidden">
@@ -818,7 +820,7 @@ export const BranchToolbar = memo(function BranchToolbar({
       {showGitControls || showEnvironmentIndicator || projectWorkspaceMenu ? (
         <div
           className={cn(
-            "min-h-7 min-w-10 items-center gap-1 sm:min-h-6",
+            "min-h-7 min-w-0 items-center gap-1 sm:min-h-6",
             showGitControls ? "hidden @xl/composer-surface:flex" : "flex",
             "flex-1",
           )}

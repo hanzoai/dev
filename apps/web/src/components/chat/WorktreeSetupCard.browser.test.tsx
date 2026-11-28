@@ -1,6 +1,7 @@
 import { ThreadId, type WorktreeSetupSnapshot } from "@hanzodev/contracts";
 import { expect, it, vi } from "vite-plus/test";
 
+import "~/index.css";
 import { act, fakeTimers, render } from "../../../test/render";
 import { WorktreeSetupCard } from "./WorktreeSetupCard";
 
@@ -75,4 +76,30 @@ it("stops a stage interrupted by the setup ending at the setup's end", async () 
     await vi.advanceTimersByTimeAsync(5_000);
   });
   expect(section.element().textContent).toContain("Check out files2s");
+});
+
+it("contains long branch names, commands, and errors without horizontal overflow at 390px", async () => {
+  const failed = snapshot({
+    phase: "failed",
+    endedAt: "2026-10-26T12:00:05.000Z",
+    branch: "feature/very-long-branch-name-that-would-otherwise-overflow-narrow-mobile-viewports",
+    worktreePath:
+      "/Users/developer/workspace/organization/repository/.hanzo-dev/worktrees/extremely-long-path-segment",
+    setupScript: {
+      name: "Bootstrap",
+      command:
+        "pnpm install --frozen-lockfile && pnpm --filter @hanzodev/web run build --mode production",
+      terminalId: "setup-1",
+    },
+    error:
+      "fatal: could not create worktree at /Users/developer/workspace/organization/repository/.hanzo-dev/worktrees/extremely-long-path-segment: File exists",
+  });
+  await using screen = await render(
+    <div data-testid="mobile-card-host" style={{ width: 390 }}>
+      {card(failed)}
+    </div>,
+  );
+  await screen.getByRole("button", { name: "Details" }).click();
+  const host = screen.getByTestId("mobile-card-host").element();
+  expect(host.scrollWidth).toBeLessThanOrEqual(host.clientWidth);
 });
