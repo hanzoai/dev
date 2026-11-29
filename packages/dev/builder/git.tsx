@@ -16,7 +16,9 @@ import { Button } from '@hanzo/ui'
 import { useEffect, useState } from 'react'
 
 import { merge, read, type Change, type Changes } from './api/changes.ts'
+import { parseGitHubRepo } from './api/github.ts'
 import { useRead } from './data.ts'
+import { GitHubPullsList } from './github-pulls.tsx'
 import { useHost, useTarget } from './host.tsx'
 import { Out } from './out.tsx'
 
@@ -26,7 +28,7 @@ const NONE: Changes = { repo: '', base: '', head: '', commits: [], files: [], pu
 const AGAIN = 15_000
 const mono = { fontFamily: 'var(--f-mono, ui-monospace, monospace)', whiteSpace: 'pre' as const }
 
-export function Git({ session, title, live }: { session: string; title: string; live: boolean }) {
+export function Git({ session, title, live, repo = '' }: { session: string; title: string; live: boolean; repo?: string }) {
   const host = useHost()
   const target = useTarget()
   const { t } = useI18n()
@@ -34,6 +36,7 @@ export function Git({ session, title, live }: { session: string; title: string; 
   const [view, setView] = useState<View>('diff')
   const got = useRead(signed ? () => read(target, session) : null, NONE, [target, session, signed, live])
   const { reload } = got
+  const ghRepo = parseGitHubRepo(repo || got.value.repo)
 
   useEffect(() => {
     if (!live) return
@@ -93,52 +96,67 @@ export function Git({ session, title, live }: { session: string; title: string; 
           <Soft>{t('No pushed changes')}</Soft>
         )
       ) : view === 'review' ? (
-        c.pull ? (
-          <YStack gap="$3">
-            <YStack gap="$1.5" p="$3" borderWidth={1} borderColor="$borderColor" rounded="$3">
-              <SizableText size="$2" color="$ink">
-                {`#${c.pull.number} ${c.pull.title}`}
-              </SizableText>
-              <SizableText size="$1" color="$soft">
-                {c.pull.state === 'open'
-                  ? c.pull.mergeable === false
-                    ? t('Open · conflicts with its base')
-                    : c.pull.mergeable
-                      ? t('Open · ready to merge')
-                      : t('Open')
-                  : c.pull.state === 'merged'
-                    ? t('Merged')
-                    : t('Closed')}
-              </SizableText>
-              {c.pull.url.startsWith('https://') ? (
-                <Out href={c.pull.url} label={t('Open pull request {pr}', { pr: `#${c.pull.number}` })}>
-                  <SizableText size="$1" color="$ink" textDecorationLine="underline">
-                    {t('Open on the forge')}
-                  </SizableText>
-                </Out>
-              ) : null}
-              <Merge session={session} open={c.pull.state === 'open'} onMerged={reload} />
-            </YStack>
-            {c.pull.reviews.length ? (
-              c.pull.reviews.map((r, i) => (
-                <YStack key={i} gap="$1" pb="$2" borderBottomWidth={1} borderColor="$borderColor">
-                  <SizableText size="$1" color="$soft">
-                    {[r.author || t('Someone'), verdict(r.state, t), when(r.at)].filter(Boolean).join(' · ')}
-                  </SizableText>
-                  {r.body ? (
-                    <SizableText size="$2" color="$ink">
-                      {r.body}
+        <YStack gap="$3">
+          {c.pull ? (
+            <YStack gap="$3">
+              <YStack gap="$1.5" p="$3" borderWidth={1} borderColor="$borderColor" rounded="$3">
+                <SizableText size="$2" color="$ink">
+                  {`#${c.pull.number} ${c.pull.title}`}
+                </SizableText>
+                <SizableText size="$1" color="$soft">
+                  {c.pull.state === 'open'
+                    ? c.pull.mergeable === false
+                      ? t('Open · conflicts with its base')
+                      : c.pull.mergeable
+                        ? t('Open · ready to merge')
+                        : t('Open')
+                    : c.pull.state === 'merged'
+                      ? t('Merged')
+                      : t('Closed')}
+                </SizableText>
+                {c.pull.url.startsWith('https://') ? (
+                  <Out href={c.pull.url} label={t('Open pull request {pr}', { pr: `#${c.pull.number}` })}>
+                    <SizableText size="$1" color="$ink" textDecorationLine="underline">
+                      {t('Open on the forge')}
                     </SizableText>
-                  ) : null}
-                </YStack>
-              ))
-            ) : (
-              <Soft>{t('No reviews yet')}</Soft>
-            )}
-          </YStack>
-        ) : (
-          <Soft>{t('No pull request yet. The run opens one when it pushes its changes.')}</Soft>
-        )
+                  </Out>
+                ) : null}
+                <Merge session={session} open={c.pull.state === 'open'} onMerged={reload} />
+              </YStack>
+              {c.pull.reviews.length ? (
+                c.pull.reviews.map((r, i) => (
+                  <YStack key={i} gap="$1" pb="$2" borderBottomWidth={1} borderColor="$borderColor">
+                    <SizableText size="$1" color="$soft">
+                      {[r.author || t('Someone'), verdict(r.state, t), when(r.at)].filter(Boolean).join(' · ')}
+                    </SizableText>
+                    {r.body ? (
+                      <SizableText size="$2" color="$ink">
+                        {r.body}
+                      </SizableText>
+                    ) : null}
+                  </YStack>
+                ))
+              ) : (
+                <Soft>{t('No reviews yet')}</Soft>
+              )}
+            </YStack>
+          ) : !ghRepo ? (
+            <Soft>{t('No pull request yet. The run opens one when it pushes its changes.')}</Soft>
+          ) : null}
+          {ghRepo ? (
+            <YStack gap="$2">
+              <SizableText size="$2" color="$ink" fontWeight="500">
+                {t('GitHub pull requests')}
+              </SizableText>
+              <GitHubPullsList
+                repo={`${ghRepo.owner}/${ghRepo.name}`}
+                defaultBase={c.base || 'main'}
+                allowCreate
+                compact
+              />
+            </YStack>
+          ) : null}
+        </YStack>
       ) : c.commits.length ? (
         <YStack>
           {c.commits.map((k) => (

@@ -31,9 +31,11 @@ import {
   Github,
   GitPullRequest,
   LayoutTemplate,
+  MessageSquare,
   MoreHorizontal,
   Plus,
   RefreshCw,
+  RotateCcw,
   Search,
   SlidersHorizontal,
   Trash2,
@@ -45,12 +47,12 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { copy as toClipboard } from './clipboard.ts'
 import { RING, RING_INSET } from './pane.ts'
 import { ago } from './ago.ts'
-import { Refusal } from './api/call.ts'
+import { Refusal, told } from './api/call.ts'
 import { codebases, remove as removeRepo, type Codebase } from './api/codebases.ts'
 import { unlink as removeLink } from './api/links.ts'
 import { remove as removeProject, name as repoName } from './api/projects.ts'
 import { Scheduled } from './scheduled.tsx'
-import { boards, everything, sources, UNREAD, type Board, type Sources } from './api/work.ts'
+import { boards, createIssue, everything, sources, UNREAD, updateIssue, type Board, type Sources } from './api/work.ts'
 import { boardKey, pinRepo, readPending, writePending } from './choice.ts'
 import { useKept, useRead } from './data.ts'
 import { useDevMode } from './dev-mode.ts'
@@ -64,6 +66,7 @@ import {
   connect,
   connection,
   disconnect as unlink,
+  githubPulls,
   githubRepoFrom,
   grants,
   heard,
@@ -72,12 +75,15 @@ import {
   listGitTargets,
   syncIssues,
   type Connection,
+  type GitHubPull,
+  type GitHubPullList,
   type GitHubRepoBadgeInfo,
   type GitTarget,
   type Installation,
 } from './api/github.ts'
 import { disconnect } from './api/provider.ts'
 import { here, useBack } from './back.ts'
+import { EMPTY_GITHUB_PULLS, GitHubPullsList } from './github-pulls.tsx'
 import { GitHubBadge, GitHubReposModal, SyncToGitHubDialog } from './github-sync.tsx'
 import { Out } from './out.tsx'
 import { ask, assemble, attach, closes, facets, handle, home, keyOf, matches, pickProjects, place, type Issue, type Project } from './merge.ts'
@@ -223,6 +229,22 @@ function Projects() {
   // What each repository is tied to on Hanzo — the links into it, GitHub's names
   // for the copies it made, the projects built from it — read for Remove alone.
   const made = useRead(signed ? () => sources(target) : null, NONE, [target, signed, landed])
+  const orgPulls = useRead<GitHubPullList>(
+    signed ? () => githubPulls(target, { state: 'open', limit: 100 }) : null,
+    EMPTY_GITHUB_PULLS,
+    [target, signed, landed],
+  )
+  const pullsByRepo = useMemo(() => {
+    const map = new Map<string, GitHubPull[]>()
+    for (const pr of orgPulls.value.pulls) {
+      const k = pr.repo.toLowerCase()
+      const arr = map.get(k) ?? []
+      arr.push(pr)
+      map.set(k, arr)
+    }
+    return map
+  }, [orgPulls.value.pulls])
+  const [pullsRepo, setPullsRepo] = useState<{ repo: string; branch: string } | null>(null)
   const githubFor = (c: Codebase): GitHubRepoBadgeInfo | null => {
     if (syncedMap[c.name]) return syncedMap[c.name]
     const directOrTarget = githubRepoFrom(c.clone, rowTargets[c.name])
@@ -454,7 +476,7 @@ function Projects() {
                     </SizableText>
                     {sort === 'updated' ? <ChevronDown size={12} /> : null}
                   </XStack>
-                  <SizableText size="$1" color="$soft" width={180} shrink={0} text="end" $max-md={{ display: 'none' }}>
+                  <SizableText size="$1" color="$soft" width={220} shrink={0} text="end" $max-md={{ display: 'none' }}>
                     GitHub
                   </SizableText>
                   {/* Actions column, so every row's columns stand under their headers. */}
@@ -465,6 +487,7 @@ function Projects() {
                   const named = `${c.org ? `${c.org}/` : ''}${c.name}`
                   const r = plan(c)
                   const gh = githubFor(c)
+                  const openPrCount = gh ? (pullsByRepo.get(gh.fullName.toLowerCase())?.length ?? 0) : 0
                   return (
                     <YStack key={key} borderTopWidth={1} borderColor="$borderColor">
                       <XStack items="center" gap="$3" paddingInlineEnd="$3" hoverStyle={{ bg: '$hover' }}>
@@ -505,7 +528,9 @@ function Projects() {
                             ) : null}
                             {gh ? (
                               <SizableText size="$1" color="$soft" numberOfLines={1} display="none" $max-md={{ display: 'flex' }}>
-                                {`GitHub · ${gh.fullName}`}
+                                {openPrCount > 0
+                                  ? `GitHub · ${gh.fullName} · ${openPrCount === 1 ? t('1 PR') : t('{n} PRs', { n: openPrCount })}`
+                                  : `GitHub · ${gh.fullName}`}
                               </SizableText>
                             ) : null}
                           </YStack>
@@ -519,9 +544,37 @@ function Projects() {
                             {syncing.has(c.name) ? t('Syncing…') : ago(c.updated)}
                           </SizableText>
                         </XStack>
-                        <XStack width={180} justify="flex-end" items="center" gap="$2" shrink={0} $max-md={{ display: 'none' }}>
+                        <XStack width={220} justify="flex-end" items="center" gap="$1.5" shrink={0} $max-md={{ display: 'none' }}>
                           {gh ? (
-                            <GitHubBadge fullName={gh.fullName} htmlUrl={gh.htmlUrl} compact />
+                            <>
+                              {openPrCount > 0 ? (
+                                <XStack
+                                  render="button"
+                                  data-slot="project-pr-count"
+                                  data-repo={gh.fullName}
+                                  aria-label={t('{n} open pull requests on {repo}', { n: openPrCount, repo: gh.fullName })}
+                                  onPress={() => setPullsRepo({ repo: gh.fullName, branch: c.branch || 'main' })}
+                                  items="center"
+                                  gap="$1"
+                                  px="$2"
+                                  py="$0.5"
+                                  minH={26}
+                                  rounded={999}
+                                  borderWidth={1}
+                                  borderColor="$borderColor"
+                                  bg="$panel"
+                                  shrink={0}
+                                  hoverStyle={{ bg: '$hover' }}
+                                  focusVisibleStyle={RING}
+                                >
+                                  <GitPullRequest size={11} color="$ink" aria-hidden />
+                                  <SizableText size="$1" color="$ink" fontWeight="500" fontVariant={['tabular-nums']}>
+                                    {String(openPrCount)}
+                                  </SizableText>
+                                </XStack>
+                              ) : null}
+                              <GitHubBadge fullName={gh.fullName} htmlUrl={gh.htmlUrl} compact />
+                            </>
                           ) : !syncing.has(c.name) ? (
                             <Button
                               size="sm"
@@ -555,6 +608,12 @@ function Projects() {
                               { key: 'open', label: t('Open workspace'), icon: <ArrowRight size={14} />, onSelect: () => open(c) },
                               ...(gh
                                 ? [
+                                    {
+                                      key: 'github-pulls',
+                                      label: openPrCount > 0 ? t('Pull requests ({n})', { n: openPrCount }) : t('Pull requests'),
+                                      icon: <GitPullRequest size={14} />,
+                                      onSelect: () => setPullsRepo({ repo: gh.fullName, branch: c.branch || 'main' }),
+                                    },
                                     {
                                       key: 'open-github',
                                       label: t('Open {repo} on GitHub', { repo: gh.fullName }),
@@ -643,6 +702,22 @@ function Projects() {
             setLanded((n) => n + 1)
           }}
         />
+      ) : null}
+      {pullsRepo ? (
+        <Dialog open onOpenChange={(o) => !o && setPullsRepo(null)}>
+          <DialogContent maxW={760} gap="$3" data-slot="project-pulls-dialog">
+            <DialogTitle>{t('Pull requests · {repo}', { repo: pullsRepo.repo })}</DialogTitle>
+            <YStack maxH={520} overflowY="auto">
+              <GitHubPullsList
+                repo={pullsRepo.repo}
+                allowCreate
+                defaultBase={pullsRepo.branch}
+                compact
+                onChanged={() => orgPulls.reload()}
+              />
+            </YStack>
+          </DialogContent>
+        </Dialog>
       ) : null}
     </YStack>
   )
@@ -1025,6 +1100,7 @@ function Issues() {
   const [devMode] = useDevMode()
   const signed = Boolean(host.person)
   const [board, setBoard] = useKept<string>(boardKey(host.org), '')
+  const [tab, setTab] = useState<'issues' | 'pulls'>('issues')
   const [state, setState] = useState<State>('open')
   const [kind, setKind] = useState<Kind>('all')
   const [origin, setOrigin] = useState<Origin>('all')
@@ -1037,10 +1113,18 @@ function Issues() {
   const [pulled, setPulled] = useState(0)
   const [busy, setBusy] = useState(false)
   const [said, setSaid] = useState<{ text: string; connect?: boolean } | null>(null)
+  const [newIssueOpen, setNewIssueOpen] = useState(false)
+  const [commentIssue, setCommentIssue] = useState<{ issue: Issue; key: string } | null>(null)
+  const [issueBusyKey, setIssueBusyKey] = useState('')
   const list = useRead(signed ? () => everything(target) : null, [] as Issue[], [target, signed, pulled])
   const known = useRead(signed ? () => boards(target) : null, [] as Board[], [target, signed])
   // What the org's projects are made from, so an issue is placed on its own repository.
   const made = useRead(signed ? () => sources(target) : null, NONE, [target, signed])
+  const orgPulls = useRead<GitHubPullList>(
+    signed ? () => githubPulls(target, { state: 'open', limit: 100 }) : null,
+    EMPTY_GITHUB_PULLS,
+    [target, signed, pulled],
+  )
   const projects = useMemo(
     () => assemble({ granted: made.value.hub, linked: made.value.linked, held: made.value.held, sites: made.value.sites, work: list.value }),
     [made.value, list.value],
@@ -1056,20 +1140,94 @@ function Issues() {
   }, [setBoard])
   useEffect(() => setSaid(null), [board])
 
-  // The projects: every board the forge names, and every repository an issue is filed under that no board is named for.
+  const selectedGitHubRepo = useMemo(() => {
+    if (!board) return ''
+    const b = board.toLowerCase()
+    const match = projects.find(
+      (p) =>
+        p.key === b ||
+        p.forge.toLowerCase() === b ||
+        p.name.toLowerCase() === b ||
+        (p.linked && `${p.owner}/${p.name}`.toLowerCase() === b),
+    )
+    if (match && (match.linked || match.url.startsWith('https://github.com/'))) {
+      return `${match.owner}/${match.name}`
+    }
+    const prMatch = orgPulls.value.pulls.find((pr) => {
+      const rl = pr.repo.toLowerCase()
+      return rl === b || (rl.split('/')[1] ?? '') === b
+    })
+    return prMatch?.repo ?? (board.includes('/') ? board : '')
+  }, [board, projects, orgPulls.value.pulls])
+
+  const boardMatchesPull = (pr: GitHubPull, key: string): boolean => {
+    if (!key) return true
+    const k = key.toLowerCase()
+    const rl = pr.repo.toLowerCase()
+    if (rl === k || (rl.split('/')[1] ?? '') === k) return true
+    const match = projects.find((p) => p.key === rl)
+    return Boolean(match && (match.forge.toLowerCase() === k || match.name.toLowerCase() === k))
+  }
+
+  // The projects: every board the forge names, every repository an issue is filed under, and every GitHub repo with open PRs.
   const column = new Map<string, { key: string; name: string; open: number }>()
   for (const b of known.value) column.set(b.key.toLowerCase(), { key: b.key, name: b.name, open: 0 })
   for (const i of work) {
     const key = projectOf(i)
     if (key && ![...column.values()].some((p) => inProject(i, p.key))) column.set(key.toLowerCase(), { key, name: key, open: 0 })
   }
-  for (const p of column.values()) p.open = work.filter((i) => !closed(i) && inProject(i, p.key)).length
+  for (const pr of orgPulls.value.pulls) {
+    if (pr.repo && ![...column.values()].some((p) => boardMatchesPull(pr, p.key))) {
+      column.set(pr.repo.toLowerCase(), { key: pr.repo, name: pr.repo, open: 0 })
+    }
+  }
+  for (const p of column.values()) {
+    const issueOpen = work.filter((i) => !closed(i) && inProject(i, p.key)).length
+    const prOpen = orgPulls.value.pulls.filter((pr) => boardMatchesPull(pr, p.key)).length
+    p.open = tab === 'pulls' ? prOpen : issueOpen
+  }
   const rows = [...column.values()].sort((a, b) => a.name.localeCompare(b.name))
   const current = board ? column.get(board.toLowerCase()) : undefined
   const title = current?.name ?? board
+  const openPrCount = useMemo(
+    () => orgPulls.value.pulls.filter((pr) => boardMatchesPull(pr, board)).length,
+    [orgPulls.value.pulls, board, projects],
+  )
+
+  const issueBoardKey = (i: Issue): string => {
+    if (i.forge) return i.forge
+    if (i.repo) {
+      const p = projects.find((x) => x.key === i.repo.toLowerCase())
+      return p?.forge || `github.com/${i.repo}`
+    }
+    return i.board
+  }
+
+  const toggleIssueState = async (i: Issue) => {
+    const k = issueBoardKey(i)
+    if (!k || !i.number || issueBusyKey) return
+    const nextStatus = closed(i) ? 'todo' : 'done'
+    setIssueBusyKey(i.key)
+    try {
+      await updateIssue(target, k, i.number, { status: nextStatus })
+      toast.success(
+        nextStatus === 'done'
+          ? t('Closed {issue}', { issue: ref(i) || i.title })
+          : t('Reopened {issue}', { issue: ref(i) || i.title }),
+      )
+      setPulled((n) => n + 1)
+    } catch (e) {
+      toast.error(told(e, t))
+    } finally {
+      setIssueBusyKey('')
+    }
+  }
 
   // Progressive disclosure: cap visible project filters to 6 on desktop (4 on compact screens), keeping the selected project visible.
-  const allBoardChips = [{ key: '', name: t('All projects'), open: work.filter((i) => !closed(i)).length }, ...rows]
+  const allBoardChips = [
+    { key: '', name: t('All projects'), open: tab === 'pulls' ? orgPulls.value.pulls.length : work.filter((i) => !closed(i)).length },
+    ...rows,
+  ]
   const boardCap = wideNav ? 6 : 4
   const boardOverflow = allBoardChips.length > boardCap
   const visibleBoards =
@@ -1186,18 +1344,82 @@ function Issues() {
         >
           <YStack gap="$1" flex={1} flexBasis={240} minW={0} maxW="100%" $max-md={{ flex: 0, flexBasis: 'auto', width: '100%' }}>
             <SizableText render="h1" size="$6" fontWeight="500" color="$ink">
-              {board ? t('Issues · {project}', { project: title }) : t('Issues')}
+              {board
+                ? tab === 'pulls'
+                  ? t('Pull requests · {project}', { project: title })
+                  : t('Issues · {project}', { project: title })
+                : tab === 'pulls'
+                  ? t('Pull requests')
+                  : t('Issues')}
             </SizableText>
             <SizableText size="$2" color="$soft">
-              {board
-                ? t('Work on {project}. Choosing an issue starts the next run on its own repository.', { project: title })
-                : t('Work across every project. Choosing an issue starts the next run on its own repository.')}
+              {tab === 'pulls'
+                ? board
+                  ? t('GitHub pull requests on {project}. Review in Dev, comment, or merge via the Hanzo GitHub App.', { project: title })
+                  : t('GitHub pull requests across connected repositories. Review in Dev, comment, or merge via the Hanzo GitHub App.')
+                : board
+                  ? t('Work on {project}. Choosing an issue starts the next run on its own repository.', { project: title })
+                  : t('Work across every project. Choosing an issue starts the next run on its own repository.')}
             </SizableText>
           </YStack>
-          <Button size="sm" variant="outline" disabled={!signed || busy} onPress={() => void pull()}>
-            <Github size={14} />
-            {busy ? t('Syncing…') : board ? t('Sync {project} from GitHub', { project: title }) : t('Sync all from GitHub')}
-          </Button>
+          <XStack gap="$2" items="center" flexWrap="wrap">
+            {signed && tab === 'issues' ? (
+              <Button size="sm" variant="primary" data-slot="new-issue-button" onPress={() => setNewIssueOpen(true)}>
+                <Plus size={14} />
+                {t('New issue')}
+              </Button>
+            ) : null}
+            <Button size="sm" variant="outline" disabled={!signed || busy} onPress={() => void pull()}>
+              <Github size={14} />
+              {busy ? t('Syncing…') : board ? t('Sync {project} from GitHub', { project: title }) : t('Sync all from GitHub')}
+            </Button>
+          </XStack>
+        </XStack>
+        <XStack role="tablist" aria-label={t('Work views')} gap="$1.5" borderBottomWidth={1} borderColor="$borderColor" pb="$2">
+          <XStack
+            render="button"
+            role="tab"
+            data-slot="tab-issues"
+            aria-selected={tab === 'issues'}
+            onPress={() => setTab('issues')}
+            items="center"
+            gap="$1.5"
+            px="$3"
+            py="$1.5"
+            rounded="$2"
+            bg={tab === 'issues' ? '$hover' : 'transparent'}
+            focusVisibleStyle={RING}
+          >
+            <CircleDot size={14} color={tab === 'issues' ? '$ink' : '$soft'} />
+            <SizableText size="$2" color={tab === 'issues' ? '$ink' : '$soft'} fontWeight={tab === 'issues' ? '500' : '400'}>
+              {t('Issues')}
+            </SizableText>
+            <SizableText size="$1" color="$soft" fontVariant={['tabular-nums']}>
+              {String(opened.length)}
+            </SizableText>
+          </XStack>
+          <XStack
+            render="button"
+            role="tab"
+            data-slot="tab-pulls"
+            aria-selected={tab === 'pulls'}
+            onPress={() => setTab('pulls')}
+            items="center"
+            gap="$1.5"
+            px="$3"
+            py="$1.5"
+            rounded="$2"
+            bg={tab === 'pulls' ? '$hover' : 'transparent'}
+            focusVisibleStyle={RING}
+          >
+            <GitPullRequest size={14} color={tab === 'pulls' ? '$ink' : '$soft'} />
+            <SizableText size="$2" color={tab === 'pulls' ? '$ink' : '$soft'} fontWeight={tab === 'pulls' ? '500' : '400'}>
+              {t('Pull requests')}
+            </SizableText>
+            <SizableText size="$1" color="$soft" fontVariant={['tabular-nums']} data-slot="tab-pulls-count">
+              {String(openPrCount)}
+            </SizableText>
+          </XStack>
         </XStack>
         {said ? (
           <XStack items="center" gap="$3" flexWrap="wrap">
@@ -1245,8 +1467,8 @@ function Issues() {
             <Input
               value={q}
               onChangeText={setQ}
-              placeholder={t('Search issues')}
-              aria-label={t('Search issues')}
+              placeholder={tab === 'pulls' ? t('Search pull requests') : t('Search issues')}
+              aria-label={tab === 'pulls' ? t('Search pull requests') : t('Search issues')}
               disabled={!signed}
               startAdornment={<Search size={14} color="$soft" />}
               endAdornment={
@@ -1269,7 +1491,26 @@ function Issues() {
                 if (e.key === 'Escape' && q) setQ('')
               }}
             />
-            {list.error ? (
+            {tab === 'pulls' ? (
+              !signed ? (
+                <YStack borderWidth={1} borderColor="$borderColor" rounded="$4" bg="$panel" px="$5" py="$8" gap="$3" items="center">
+                  <SizableText size="$2" color="$soft" text="center">
+                    {t("Sign in to see this organization's pull requests.")}
+                  </SizableText>
+                  <Button size="sm" variant="primary" onPress={() => host.signIn?.()}>
+                    {t('Sign in')}
+                  </Button>
+                </YStack>
+              ) : (
+                <GitHubPullsList
+                  repo={selectedGitHubRepo}
+                  repoFilter={selectedGitHubRepo ? '' : board}
+                  search={q}
+                  allowCreate={Boolean(selectedGitHubRepo)}
+                  onChanged={() => orgPulls.reload()}
+                />
+              )
+            ) : list.error ? (
               <YStack borderWidth={1} borderColor="$borderColor" rounded="$4" bg="$panel" px="$5" py="$8" gap="$3" items="center">
                 <SizableText size="$2" color="var(--state-error)" text="center">
                   {list.error.message}
@@ -1444,6 +1685,22 @@ function Issues() {
                           }
                           items={[
                             { key: 'work', label: t('Work on this issue'), icon: <ArrowRight size={14} />, onSelect: () => open(i) },
+                            ...(issueBoardKey(i) && i.number > 0
+                              ? [
+                                  {
+                                    key: 'comment',
+                                    label: t('Comment'),
+                                    icon: <MessageSquare size={14} />,
+                                    onSelect: () => setCommentIssue({ issue: i, key: issueBoardKey(i) }),
+                                  },
+                                  {
+                                    key: 'toggle-state',
+                                    label: closed(i) ? t('Reopen issue') : t('Close issue'),
+                                    icon: closed(i) ? <RotateCcw size={14} /> : <CircleCheck size={14} />,
+                                    onSelect: () => void toggleIssueState(i),
+                                  },
+                                ]
+                              : []),
                             ...(named
                               ? [{ key: 'copy', label: t('Copy reference'), icon: <Copy size={14} />, onSelect: () => copyRef(named) }]
                               : []),
@@ -1469,6 +1726,256 @@ function Issues() {
         </XStack>
       </YStack>
       {dialog}
+      <NewIssueDialog
+        open={newIssueOpen}
+        onOpenChange={setNewIssueOpen}
+        projects={projects}
+        boards={known.value}
+        defaultBoard={board}
+        onCreated={() => setPulled((n) => n + 1)}
+      />
+      <CommentIssueDialog
+        target={commentIssue}
+        onClose={() => setCommentIssue(null)}
+        onPosted={() => setPulled((n) => n + 1)}
+      />
     </YStack>
+  )
+}
+
+function NewIssueDialog({
+  open,
+  onOpenChange,
+  projects,
+  boards: knownBoards,
+  defaultBoard,
+  onCreated,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  projects: Project[]
+  boards: Board[]
+  defaultBoard: string
+  onCreated: () => void
+}) {
+  const target = useTarget()
+  const { t } = useI18n()
+  const options = useMemo(() => {
+    const out = new Map<string, { key: string; label: string; github: boolean }>()
+    for (const p of projects) {
+      const k = p.forge || (p.linked ? `github.com/${p.owner}/${p.name}` : '')
+      if (!k) continue
+      out.set(k.toLowerCase(), { key: k, label: `${p.owner}/${p.name}`, github: p.linked })
+    }
+    for (const b of knownBoards) {
+      if (!out.has(b.key.toLowerCase())) {
+        out.set(b.key.toLowerCase(), { key: b.key, label: b.name || b.key, github: false })
+      }
+    }
+    return [...out.values()].sort((a, b) => a.label.localeCompare(b.label))
+  }, [projects, knownBoards])
+
+  const [projectKey, setProjectKey] = useState('')
+  const [title, setTitle] = useState('')
+  const [description, setDescription] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  const fallbackKey = useMemo(() => {
+    const def = defaultBoard.toLowerCase()
+    const hit = options.find((o) => o.key.toLowerCase() === def || o.label.toLowerCase() === def || (o.label.split('/')[1] ?? '').toLowerCase() === def)
+    return hit?.key ?? options[0]?.key ?? defaultBoard
+  }, [defaultBoard, options])
+  const selectedKey = projectKey || fallbackKey
+
+  const handleOpenChange = (next: boolean) => {
+    if (!next) setError('')
+    onOpenChange(next)
+  }
+
+  const submit = async () => {
+    if (busy || !selectedKey.trim() || !title.trim()) return
+    setBusy(true)
+    setError('')
+    try {
+      const created = await createIssue(target, selectedKey, { title: title.trim(), description: description.trim() || undefined })
+      toast.success(
+        created.sources.includes('github')
+          ? t('Created GitHub issue #{n}', { n: created.number })
+          : t('Created issue #{n}', { n: created.number }),
+      )
+      setTitle('')
+      setDescription('')
+      onOpenChange(false)
+      onCreated()
+    } catch (e) {
+      setError(told(e, t))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogContent maxW={480} gap="$3" data-slot="new-issue-dialog">
+        <DialogTitle>{t('New issue')}</DialogTitle>
+        <YStack gap="$2.5">
+          <YStack gap="$1">
+            <SizableText size="$2" color="$soft">
+              {t('Project')}
+            </SizableText>
+            {options.length > 0 ? (
+              <XStack gap="$1.5" flexWrap="wrap">
+                {options.slice(0, 10).map((opt) => {
+                  const active = opt.key === selectedKey
+                  return (
+                    <XStack
+                      key={opt.key}
+                      render="button"
+                      aria-pressed={active}
+                      onPress={() => setProjectKey(opt.key)}
+                      items="center"
+                      gap="$1"
+                      px="$2.5"
+                      py="$1"
+                      rounded="$2"
+                      borderWidth={1}
+                      borderColor={active ? '$ink' : '$borderColor'}
+                      bg={active ? '$ink' : '$panel'}
+                      focusVisibleStyle={RING}
+                    >
+                      {opt.github ? <Github size={11} color={active ? '$background' : '$soft'} /> : null}
+                      <SizableText size="$1" color={active ? '$background' : '$ink'} numberOfLines={1}>
+                        {opt.label}
+                      </SizableText>
+                    </XStack>
+                  )
+                })}
+              </XStack>
+            ) : (
+              <Input
+                value={selectedKey}
+                onChangeText={setProjectKey}
+                placeholder="owner/repo"
+                aria-label={t('Project key')}
+                disabled={busy}
+              />
+            )}
+          </YStack>
+          <YStack gap="$1">
+            <SizableText size="$2" color="$soft">
+              {t('Title')}
+            </SizableText>
+            <Input
+              value={title}
+              onChangeText={setTitle}
+              placeholder={t('Issue summary')}
+              aria-label={t('Issue title')}
+              disabled={busy}
+            />
+          </YStack>
+          <YStack gap="$1">
+            <SizableText size="$2" color="$soft">
+              {t('Description')}
+            </SizableText>
+            <Input
+              value={description}
+              onChangeText={setDescription}
+              placeholder={t('Optional details or acceptance criteria')}
+              aria-label={t('Issue description')}
+              disabled={busy}
+            />
+          </YStack>
+          {error ? (
+            <SizableText size="$2" color="var(--state-error)" role="alert">
+              {error}
+            </SizableText>
+          ) : null}
+          <XStack justify="flex-end" gap="$2">
+            <Button size="sm" variant="outline" disabled={busy} onPress={() => handleOpenChange(false)}>
+              {t('Cancel')}
+            </Button>
+            <Button
+              size="sm"
+              variant="primary"
+              data-slot="new-issue-submit"
+              disabled={busy || !selectedKey.trim() || !title.trim()}
+              onPress={() => void submit()}
+            >
+              {busy ? t('Creating…') : t('Create issue')}
+            </Button>
+          </XStack>
+        </YStack>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function CommentIssueDialog({
+  target: item,
+  onClose,
+  onPosted,
+}: {
+  target: { issue: Issue; key: string } | null
+  onClose: () => void
+  onPosted: () => void
+}) {
+  const api = useTarget()
+  const { t } = useI18n()
+  const [body, setBody] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  const close = () => {
+    setBody('')
+    setError('')
+    onClose()
+  }
+
+  const submit = async () => {
+    if (!item || busy || !body.trim()) return
+    setBusy(true)
+    setError('')
+    try {
+      await updateIssue(api, item.key, item.issue.number, { comment: body.trim() })
+      toast.success(t('Comment posted on {issue}', { issue: ref(item.issue) || item.issue.title }))
+      close()
+      onPosted()
+    } catch (e) {
+      setError(told(e, t))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Dialog open={item !== null} onOpenChange={(o) => !o && !busy && close()}>
+      <DialogContent maxW={460} gap="$3" data-slot="comment-issue-dialog">
+        <DialogTitle>{item ? t('Comment on {issue}', { issue: ref(item.issue) || item.issue.title }) : t('Comment')}</DialogTitle>
+        <Input
+          value={body}
+          onChangeText={setBody}
+          placeholder={t('Write a comment…')}
+          aria-label={t('Issue comment')}
+          disabled={busy}
+          onKeyDown={(e: { key?: string }) => {
+            if (e.key === 'Enter' && body.trim()) void submit()
+          }}
+        />
+        {error ? (
+          <SizableText size="$2" color="var(--state-error)" role="alert">
+            {error}
+          </SizableText>
+        ) : null}
+        <XStack justify="flex-end" gap="$2">
+          <Button size="sm" variant="outline" disabled={busy} onPress={close}>
+            {t('Cancel')}
+          </Button>
+          <Button size="sm" variant="primary" data-slot="comment-issue-submit" disabled={busy || !body.trim()} onPress={() => void submit()}>
+            {busy ? t('Posting…') : t('Post comment')}
+          </Button>
+        </XStack>
+      </DialogContent>
+    </Dialog>
   )
 }

@@ -9,6 +9,13 @@
  *   POST /v1/provider/github/user/disconnect
  *   GET  /v1/provider/github/installations     the accounts this org has bound the App on (`added` narrows to them)
  *   POST /v1/provider/github/issues/backfill   {state, repo?} → mirror GitHub issues onto the board
+ *   GET  /v1/provider/github/pulls?repo=&state=&limit=                       org-wide PRs across connected repos
+ *   GET  /v1/provider/github/repos/{owner}/{repo}/pulls?state=&limit=        PRs for one repository
+ *   GET  /v1/provider/github/repos/{owner}/{repo}/pulls/{number}             PR detail (files, checks, mergeability)
+ *   POST /v1/provider/github/repos/{owner}/{repo}/pulls                      create a PR through the GitHub App
+ *   PATCH /v1/provider/github/repos/{owner}/{repo}/pulls/{number}            edit, close, or reopen a PR
+ *   POST /v1/provider/github/repos/{owner}/{repo}/pulls/{number}/comments    post a comment on a PR
+ *   POST /v1/provider/github/repos/{owner}/{repo}/pulls/{number}/merge       merge a PR (squash, merge, or rebase)
  *
  * Paged by an opaque `after` cursor; `next` is the cursor for the page after
  * this one, or empty on the last. Rows are read defensively: a field the
@@ -558,4 +565,362 @@ export function githubRepoFrom(repoUrl: string, targets?: readonly GitTarget[]):
     }
   }
   return null
+}
+
+/** A GitHub pull request read through the org's native Hanzo Platform GitHub App. */
+export interface GitHubPull {
+  number: number
+  /** `owner/name` of the base repository. */
+  repo: string
+  title: string
+  state: 'open' | 'merged' | 'closed'
+  draft: boolean
+  url: string
+  /** Head branch ref. */
+  head: string
+  /** Head repository `owner/name` (differs from `repo` for cross-fork PRs). */
+  headRepo: string
+  /** Base branch ref. */
+  base: string
+  headSha: string
+  author: string
+  authorAvatar: string
+  body: string
+  createdAt: string
+  updatedAt: string
+  mergedAt: string
+}
+
+export interface GitHubPullCheck {
+  name: string
+  state: 'success' | 'pending' | 'failure'
+}
+
+export interface GitHubPullDetail extends GitHubPull {
+  mergeable: boolean | null
+  mergeableState: string
+  additions: number
+  deletions: number
+  changedFiles: number
+  commits: number
+  files: string[]
+  checks: GitHubPullCheck[]
+}
+
+export interface GitHubPullList {
+  pulls: GitHubPull[]
+  connected: boolean
+  total: number
+}
+
+export interface GitHubPullQuery {
+  repo?: string
+  state?: 'open' | 'closed' | 'all'
+  limit?: number
+}
+
+export interface GitHubRepoPullQuery {
+  state?: 'open' | 'closed' | 'all'
+  limit?: number
+}
+
+export interface CreateGitHubPullInput {
+  title: string
+  head: string
+  base: string
+  body?: string
+  draft?: boolean
+}
+
+export interface UpdateGitHubPullInput {
+  title?: string
+  body?: string
+  state?: 'open' | 'closed'
+  base?: string
+}
+
+export interface GitHubPullComment {
+  id: number
+  url: string
+  body: string
+  author: string
+  createdAt: string
+}
+
+export type GitHubPullMergeMethod = 'squash' | 'merge' | 'rebase'
+
+export interface MergeGitHubPullInput {
+  method?: GitHubPullMergeMethod
+  sha?: string
+  title?: string
+  message?: string
+}
+
+export interface GitHubPullMergeResult {
+  merged: boolean
+  sha: string
+  message: string
+  number: number
+  repo: string
+  url: string
+  method: string
+}
+
+const EMPTY_PULL_LIST: GitHubPullList = { pulls: [], connected: false, total: 0 }
+
+function pullState(raw: unknown, mergedAt: string): GitHubPull['state'] {
+  const s = str(raw).toLowerCase()
+  if (s === 'merged' || (s === 'closed' && mergedAt !== '')) return 'merged'
+  if (s === 'closed') return 'closed'
+  return 'open'
+}
+
+function pullCheckState(raw: unknown): GitHubPullCheck['state'] {
+  const s = str(raw).toLowerCase()
+  if (s === 'success') return 'success'
+  if (s === 'failure') return 'failure'
+  return 'pending'
+}
+
+function isPullEndpointUnavailable(err: unknown): boolean {
+  if (err instanceof Refusal) return err.status === 404 || err.status === 501
+  if (err && typeof err === 'object' && 'status' in err) {
+    const status = (err as { status?: unknown }).status
+    return status === 404 || status === 501
+  }
+  return false
+}
+
+export function githubPull(raw: unknown): GitHubPull {
+  const p = obj(raw)
+  const mergedAt = str(p.mergedAt)
+  return {
+    number: num(p.number),
+    repo: str(p.repo),
+    title: str(p.title),
+    state: pullState(p.state, mergedAt),
+    draft: p.draft === true,
+    url: str(p.url),
+    head: str(p.head),
+    headRepo: str(p.headRepo),
+    base: str(p.base),
+    headSha: str(p.headSha),
+    author: str(p.author),
+    authorAvatar: str(p.authorAvatar),
+    body: str(p.body),
+    createdAt: str(p.createdAt),
+    updatedAt: str(p.updatedAt),
+    mergedAt,
+  }
+}
+
+export function githubPullDetail(raw: unknown): GitHubPullDetail {
+  const p = obj(raw)
+  const base = githubPull(raw)
+  const rawFiles = Array.isArray(p.files) ? p.files : []
+  const rawChecks = Array.isArray(p.checks) ? p.checks : []
+  return {
+    ...base,
+    mergeable: typeof p.mergeable === 'boolean' ? p.mergeable : null,
+    mergeableState: str(p.mergeableState),
+    additions: num(p.additions),
+    deletions: num(p.deletions),
+    changedFiles: num(p.changedFiles),
+    commits: num(p.commits),
+    files: rawFiles.filter((f): f is string => typeof f === 'string' && f !== ''),
+    checks: rawChecks
+      .map(obj)
+      .map((c): GitHubPullCheck => ({ name: str(c.name), state: pullCheckState(c.state) }))
+      .filter((c) => c.name !== ''),
+  }
+}
+
+function parsePullList(raw: unknown): GitHubPullList {
+  const o = obj(raw)
+  const pulls = (Array.isArray(o.pulls) ? o.pulls : []).map(githubPull).filter((p) => p.number > 0)
+  return {
+    pulls,
+    connected: o.connected === true,
+    total: num(o.total) || pulls.length,
+  }
+}
+
+/**
+ * List pull requests across the organization's connected GitHub repositories.
+ * Gracefully falls back to an empty list if the backend deployment does not yet
+ * expose the PR endpoints (HTTP 404 or 501).
+ */
+export async function githubPulls(t: Target, p: GitHubPullQuery = {}, signal?: AbortSignal): Promise<GitHubPullList> {
+  try {
+    const raw = await call<unknown>(
+      t,
+      'GET',
+      `/v1/provider/github/pulls${query({ repo: p.repo?.trim(), state: p.state, limit: p.limit })}`,
+      undefined,
+      { signal },
+    )
+    return parsePullList(raw)
+  } catch (err) {
+    if (isPullEndpointUnavailable(err)) return { ...EMPTY_PULL_LIST }
+    throw err
+  }
+}
+
+/**
+ * List pull requests for one GitHub repository (`owner/repo`).
+ * Gracefully falls back to an empty list on HTTP 404 or 501.
+ */
+export async function githubRepoPulls(
+  t: Target,
+  owner: string,
+  repo: string,
+  p: GitHubRepoPullQuery = {},
+  signal?: AbortSignal,
+): Promise<GitHubPullList> {
+  const o = owner.trim()
+  const r = repo.trim()
+  if (!o || !r) return { ...EMPTY_PULL_LIST }
+  try {
+    const raw = await call<unknown>(
+      t,
+      'GET',
+      `/v1/provider/github/repos/${seg(o)}/${seg(r)}/pulls${query({ state: p.state, limit: p.limit })}`,
+      undefined,
+      { signal },
+    )
+    return parsePullList(raw)
+  } catch (err) {
+    if (isPullEndpointUnavailable(err)) return { ...EMPTY_PULL_LIST }
+    throw err
+  }
+}
+
+/** Read full details for one GitHub pull request, including files, checks, and mergeability. */
+export async function githubRepoPull(
+  t: Target,
+  owner: string,
+  repo: string,
+  number: number,
+  signal?: AbortSignal,
+): Promise<GitHubPullDetail> {
+  const raw = await call<unknown>(
+    t,
+    'GET',
+    `/v1/provider/github/repos/${seg(owner.trim())}/${seg(repo.trim())}/pulls/${seg(String(number))}`,
+    undefined,
+    { signal },
+  )
+  return githubPullDetail(raw)
+}
+
+/** Open a new pull request on a GitHub repository through the org's GitHub App. */
+export async function createGitHubPull(
+  t: Target,
+  owner: string,
+  repo: string,
+  input: CreateGitHubPullInput,
+): Promise<GitHubPull> {
+  const title = input.title.trim()
+  const head = input.head.trim()
+  const base = input.base.trim()
+  if (!title) throw new Error(phrase('Enter a pull request title'))
+  if (!head) throw new Error(phrase('Choose a head branch'))
+  if (!base) throw new Error(phrase('Choose a base branch'))
+  const payload: Record<string, unknown> = { title, head, base }
+  const body = input.body?.trim()
+  if (body) payload.body = body
+  if (input.draft !== undefined) payload.draft = input.draft
+  const raw = await call<unknown>(
+    t,
+    'POST',
+    `/v1/provider/github/repos/${seg(owner.trim())}/${seg(repo.trim())}/pulls`,
+    payload,
+  )
+  return githubPull(raw)
+}
+
+/** Edit, close, or reopen a GitHub pull request through the org's GitHub App. */
+export async function updateGitHubPull(
+  t: Target,
+  owner: string,
+  repo: string,
+  number: number,
+  input: UpdateGitHubPullInput,
+): Promise<GitHubPull> {
+  const payload: Record<string, unknown> = {}
+  if (input.title !== undefined) payload.title = input.title.trim()
+  if (input.body !== undefined) payload.body = input.body
+  if (input.state !== undefined) payload.state = input.state
+  if (input.base !== undefined && input.base.trim()) payload.base = input.base.trim()
+  const raw = await call<unknown>(
+    t,
+    'PATCH',
+    `/v1/provider/github/repos/${seg(owner.trim())}/${seg(repo.trim())}/pulls/${seg(String(number))}`,
+    payload,
+  )
+  return githubPull(raw)
+}
+
+/** Post an inline comment on a GitHub pull request through the org's GitHub App. */
+export async function commentGitHubPull(
+  t: Target,
+  owner: string,
+  repo: string,
+  number: number,
+  body: string,
+): Promise<GitHubPullComment> {
+  const text = body.trim()
+  if (!text) throw new Error(phrase('Enter a comment first'))
+  const raw = obj(
+    await call<unknown>(
+      t,
+      'POST',
+      `/v1/provider/github/repos/${seg(owner.trim())}/${seg(repo.trim())}/pulls/${seg(String(number))}/comments`,
+      { body: text },
+    ),
+  )
+  return {
+    id: num(raw.id),
+    url: str(raw.url),
+    body: str(raw.body) || text,
+    author: str(raw.author),
+    createdAt: str(raw.createdAt),
+  }
+}
+
+/**
+ * Merge a GitHub pull request through the org's GitHub App.
+ * Sends `sha` when supplied so GitHub rejects the merge with 409 if new commits landed.
+ */
+export async function mergeGitHubPull(
+  t: Target,
+  owner: string,
+  repo: string,
+  number: number,
+  input: MergeGitHubPullInput = {},
+): Promise<GitHubPullMergeResult> {
+  const payload: Record<string, unknown> = {}
+  if (input.method) payload.method = input.method
+  if (input.sha?.trim()) payload.sha = input.sha.trim()
+  if (input.title?.trim()) payload.title = input.title.trim()
+  if (input.message?.trim()) payload.message = input.message.trim()
+  const o = owner.trim()
+  const r = repo.trim()
+  const raw = obj(
+    await call<unknown>(
+      t,
+      'POST',
+      `/v1/provider/github/repos/${seg(o)}/${seg(r)}/pulls/${seg(String(number))}/merge`,
+      payload,
+    ),
+  )
+  return {
+    merged: raw.merged === true,
+    sha: str(raw.sha),
+    message: str(raw.message),
+    number: num(raw.number) || number,
+    repo: str(raw.repo) || `${o}/${r}`,
+    url: str(raw.url),
+    method: str(raw.method) || input.method || 'squash',
+  }
 }

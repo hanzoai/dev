@@ -7,6 +7,8 @@
  *   GET /v1/task/board                                       every issue and pull request: the forge's, and the task index's
  *   GET /v1/task/projects                                    the boards
  *   GET /v1/task/projects/{key}/issues                       one board's
+ *   POST /v1/task/projects/{key}/issues                      create an issue (writes to GitHub when mirrored)
+ *   PATCH /v1/task/projects/{key}/issues/{num}               update, close/reopen, or comment on an issue
  *   POST /v1/git/workspace                                   set the org's code workspace up for the caller
  *
  * In a workspace the platform made for the org, the board is read as the
@@ -26,6 +28,8 @@
  * Creating, renaming and deleting a board are forge operations. This surface
  * reads the work and opens a run against it.
  */
+import { phrase } from '@hanzo/i18n'
+
 import { call, Refusal, seg, type Target } from './call.ts'
 import { codebases } from './codebases.ts'
 import { installations, repos as granted, type Repo } from './github.ts'
@@ -164,6 +168,63 @@ const issuesOf = (raw: unknown): Issue[] =>
 /** Every issue and pull request the org has, from the forge and the task index, each once. */
 export async function everything(t: Target, signal?: AbortSignal): Promise<Issue[]> {
   return issuesOf(await seated(t, () => call<unknown>(t, 'GET', '/v1/task/board', undefined, { signal })))
+}
+
+export interface CreateIssueInput {
+  title: string
+  description?: string
+  status?: string
+  priority?: string
+  assignee?: string
+}
+
+export interface UpdateIssueInput {
+  title?: string
+  description?: string
+  status?: string
+  priority?: string
+  assignee?: string
+  comment?: string
+}
+
+/**
+ * Create an issue on a board (`POST /v1/task/projects/{key}/issues`).
+ * When `{key}` names a GitHub repository or a forge mirror of one, the platform
+ * writes the issue directly to GitHub via the Hanzo Platform GitHub App.
+ */
+export async function createIssue(t: Target, key: string, input: CreateIssueInput): Promise<Issue> {
+  const k = key.trim()
+  const title = input.title.trim()
+  if (!k) throw new Error(phrase('Choose a project first'))
+  if (!title) throw new Error(phrase('Enter an issue title'))
+  const body: Record<string, unknown> = { title }
+  if (input.description?.trim()) body.description = input.description.trim()
+  if (input.status?.trim()) body.status = input.status.trim()
+  if (input.priority?.trim()) body.priority = input.priority.trim()
+  if (input.assignee !== undefined) body.assignee = input.assignee
+  const raw = await seated(t, () => call<unknown>(t, 'POST', `/v1/task/projects/${seg(k)}/issues`, body))
+  const parsed = work(raw)
+  if (!parsed) throw new Error(phrase('The platform created the issue but returned no details'))
+  return parsed
+}
+
+/**
+ * Update, close/reopen, or comment on an issue (`PATCH /v1/task/projects/{key}/issues/{num}`).
+ * Writes back to GitHub through the Hanzo Platform GitHub App for GitHub-backed issues.
+ */
+export async function updateIssue(t: Target, key: string, num: number, input: UpdateIssueInput): Promise<Issue | null> {
+  const k = key.trim()
+  if (!k) throw new Error(phrase('Choose a project first'))
+  if (!Number.isInteger(num) || num <= 0) throw new Error(phrase('Invalid issue number'))
+  const body: Record<string, unknown> = {}
+  if (input.title !== undefined && input.title.trim()) body.title = input.title.trim()
+  if (input.description !== undefined) body.description = input.description
+  if (input.status !== undefined && input.status.trim()) body.status = input.status.trim()
+  if (input.priority !== undefined && input.priority.trim()) body.priority = input.priority.trim()
+  if (input.assignee !== undefined) body.assignee = input.assignee
+  if (input.comment !== undefined && input.comment.trim()) body.comment = input.comment.trim()
+  const raw = await seated(t, () => call<unknown>(t, 'PATCH', `/v1/task/projects/${seg(k)}/issues/${seg(String(num))}`, body))
+  return work(raw)
 }
 
 /** The rows a list of projects is assembled from (merge.ts `assemble`), and which sources did not answer. */

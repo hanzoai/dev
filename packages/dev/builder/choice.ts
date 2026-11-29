@@ -104,9 +104,9 @@ export function pinRepo(org: string | null, p: Project, ask = '', issue = 0, whe
  * copy is still on its way there. A draft or an issue handed over with the
  * last choice was that repository's, and goes with it.
  */
-export function pinHub(org: string | null, r: { owner: string; name: string; private: boolean; branch: string }): void {
+export function pinHub(org: string | null, r: { owner: string; name: string; private: boolean; branch: string }, ask = ''): void {
   const repo = asHub({ owner: r.owner, name: r.name, full_name: `${r.owner}/${r.name}`, private: r.private, default_branch: r.branch, pushed_at: '', installation_id: 0 })
-  write(org, { ...read(org), repo, branch: repo.default_branch, ask: '', issue: 0 })
+  write(org, { ...read(org), repo, branch: repo.default_branch, ask, issue: 0 })
 }
 
 /**

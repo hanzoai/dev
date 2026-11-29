@@ -165,7 +165,7 @@ export function Desk({
       render: () => <Artifacts session={id} sandbox={sandbox} repo={repo} branch={branch} mode={mode} project={project} site={site} pr={pr} onEnvironment={environ} />,
     },
     { id: 'files', label: say('Files'), render: () => <Files session={id} repo={repo} branch={branch} sandbox={sandbox} live={held === 'running'} /> },
-    { id: 'diff', label: devMode ? say('Diff') : say('Changes'), render: () => <Git session={id} title={title} live={live} /> },
+    { id: 'diff', label: devMode ? say('Diff') : say('Changes'), render: () => <Git session={id} title={title} live={live} repo={repo} /> },
     {
       id: 'terminal',
       label: devMode ? say('Terminal') : say('Activity'),

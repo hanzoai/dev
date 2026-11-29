@@ -94,6 +94,7 @@ import { codebases, one, type Codebase } from './api/codebases.ts'
 import { start, steer as steerCoding, type Mode } from './api/coding.ts'
 import { blob, listGitTargets, tree, type GitTarget } from './api/git.ts'
 import { githubRepoFrom, type GitHubRepoBadgeInfo } from './api/github.ts'
+import { links as readLinks, type Link } from './api/links.ts'
 import { limits as readLimits } from './api/models.ts'
 import { declare } from './api/platform.ts'
 import { address, deployments, name as repoName, ours, templates, type Project as Row } from './api/projects.ts'
@@ -103,6 +104,7 @@ import { decode, followed, outcome, pull, said, scrub, who } from './api/turn.ts
 import { verdict as record } from './api/verdict.ts'
 import { useKept, useProjects, useRead, useRun } from './data.ts'
 import { Merge } from './git.tsx'
+import { GitHubPullsPill, reviewPullPrompt } from './github-pulls.tsx'
 import { GitHubBadge, SyncToGitHubDialog } from './github-sync.tsx'
 import { Gutter } from './gutter.tsx'
 import { useHost, useTarget } from './host.tsx'
@@ -436,15 +438,33 @@ export function Project({ at }: { at: Where }) {
     [] as GitTarget[],
     [target, signed, repo],
   )
+  const inboundLinks = useRead(
+    signed && repo ? () => readLinks(target).then((items) => ({ items })).catch(() => ({ items: [] as Link[] })) : null,
+    { items: [] as Link[] },
+    [target, signed, repo],
+  )
   const [syncDialogOpen, setSyncDialogOpen] = useState(false)
   const [syncedGitHub, setSyncedGitHub] = useState<GitHubRepoBadgeInfo | null>(null)
   useEffect(() => {
     setSyncedGitHub(null)
   }, [repo])
-  const githubInfo = useMemo(
-    () => syncedGitHub ?? githubRepoFrom(project?.repo || clone || '', gitTargets.value),
-    [syncedGitHub, project?.repo, clone, gitTargets.value],
-  )
+  const githubInfo = useMemo((): GitHubRepoBadgeInfo | null => {
+    if (syncedGitHub) return syncedGitHub
+    const directOrTarget = githubRepoFrom(project?.repo || clone || '', gitTargets.value)
+    if (directOrTarget) return directOrTarget
+    if (!repo) return null
+    const link = inboundLinks.value.items.find((l) => l.forge.toLowerCase() === repo.toLowerCase())
+    if (link && link.owner && link.name) {
+      return {
+        owner: link.owner,
+        name: link.name,
+        fullName: `${link.owner}/${link.name}`,
+        htmlUrl: `https://github.com/${link.owner}/${link.name}`,
+        source: 'link',
+      }
+    }
+    return null
+  }, [syncedGitHub, project?.repo, clone, gitTargets.value, inboundLinks.value.items, repo])
   const [files, setFiles] = useState<OpenFile[]>([])
   const [file, setFile] = useState<string | null>(null)
   useEffect(() => {
@@ -1088,7 +1108,16 @@ export function Project({ at }: { at: Where }) {
             style={{ paddingInlineEnd: 'var(--hanzo-shell-top-right-inset, 0px)' }}
           >
             {githubInfo ? (
-              <GitHubBadge fullName={githubInfo.fullName} htmlUrl={githubInfo.htmlUrl} syncedLabel={t('Synced')} compact />
+              <>
+                <GitHubPullsPill
+                  repo={githubInfo.fullName}
+                  defaultBase={home}
+                  allowCreate
+                  alwaysShow
+                  onReview={(pr) => void send(reviewPullPrompt(pr))}
+                />
+                <GitHubBadge fullName={githubInfo.fullName} htmlUrl={githubInfo.htmlUrl} syncedLabel={t('Synced')} compact />
+              </>
             ) : repo ? (
               <Button
                 variant="outline"
