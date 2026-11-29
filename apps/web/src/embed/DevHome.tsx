@@ -784,7 +784,7 @@ function Home(props: DevHomeProps): ReactNode {
               >
                 {m.role === "user" ? (
                   editingIdx === i ? (
-                    <div className="w-full max-w-xl rounded-2xl border border-border bg-card p-3">
+                    <div className="w-full max-w-xl rounded-xl border border-border bg-card p-3">
                       <textarea
                         value={editDraft}
                         onChange={(e) =>
@@ -817,7 +817,10 @@ function Home(props: DevHomeProps): ReactNode {
                       </div>
                     </div>
                   ) : (
-                    <div className="rounded-full bg-accent px-4 py-2 text-foreground">
+                    <div
+                      data-user-message-bubble=""
+                      className="max-w-[85%] break-words rounded-xl bg-accent px-4 py-2 text-foreground"
+                    >
                       {userText}
                     </div>
                   )
