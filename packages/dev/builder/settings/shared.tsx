@@ -11,7 +11,7 @@
  */
 import { SizableText, XStack, YStack } from '@hanzo/gui'
 import { useI18n } from '@hanzo/i18n/react'
-import { FolderOpen, FolderPlus } from '@hanzogui/lucide-icons-2'
+import { AlertTriangle, FolderOpen, FolderPlus } from '@hanzogui/lucide-icons-2'
 import { Button } from '@hanzo/ui'
 import { useState } from 'react'
 
@@ -28,7 +28,6 @@ export function Shared({ m, here, onChanged }: { m: Machine; here: boolean; onCh
   const [busy, setBusy] = useState('')
   const [note, setNote] = useState('')
   const sharing = here && local !== null
-  if (!sharing && m.folders.length === 0) return null
 
   const act = async (what: string, run: () => Promise<boolean>) => {
     setBusy(what)
@@ -56,13 +55,35 @@ export function Shared({ m, here, onChanged }: { m: Machine; here: boolean; onCh
 
   return (
     <YStack px="$4" pb="$3" gap="$2" data-slot="shared" aria-label={t('Folders the web may use')}>
-      <SizableText size="$1" color="$soft" fontWeight="500">
-        {t('Folders the web may use')}
-      </SizableText>
-      {m.folders.length === 0 ? (
-        <SizableText size="$1" color="$soft">
-          {t('None yet. A run sent here from the web works in a new folder.')}
+      {sharing || m.folders.length > 0 ? (
+        <SizableText size="$1" color="$soft" fontWeight="500">
+          {t('Folders the web may use')}
         </SizableText>
+      ) : null}
+      {m.folders.length === 0 ? (
+        <XStack
+          items="flex-start"
+          gap="$2"
+          px="$2.5"
+          py="$2"
+          rounded="$2"
+          bg="$raised"
+          borderWidth={1}
+          borderColor="$yellow10"
+          data-slot="no-folders-notice"
+        >
+          <AlertTriangle size={14} color="$yellow10" shrink={0} />
+          <SizableText flex={1} minW={0} size="$1" color="$ink">
+            {sharing ? <>{t('None yet.')} </> : null}
+            {t('No folder granted yet — run {command} on this machine so cloud runs can work in your files.', {
+              command: (
+                <SizableText size="$1" color="$ink" fontFamily="$mono" {...{ 'data-i18n-ltr': '' }}>
+                  hanzo link grant &lt;folder&gt;
+                </SizableText>
+              ),
+            })}
+          </SizableText>
+        </XStack>
       ) : (
         m.folders.map((f) => (
           <XStack key={f} items="center" justify="space-between" gap="$2" minW={0}>

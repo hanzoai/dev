@@ -15,10 +15,12 @@ import { phrase } from '@hanzo/i18n'
 import { useI18n, type Say } from '@hanzo/i18n/react'
 import {
   Activity,
+  AlertTriangle,
   ChevronDown,
   ChevronUp,
   Cloud,
   Cpu,
+  FileText,
   HardDrive,
   Info,
   Laptop,
@@ -40,11 +42,14 @@ import {
   formatBytes,
   formatPercent,
   formatRelative,
+  instructionsDrift,
   key,
   KINDS,
+  linkCommand,
   machineKey,
   machines,
   remove,
+  shortInstructionsHash,
   state,
   type Kind,
   type Machine,
@@ -149,6 +154,88 @@ function StatusBadge({ m }: { m: Machine }) {
   )
 }
 
+function InstructionsBadge({ hash, drifted }: { hash?: string; drifted: boolean }) {
+  const { t } = useI18n()
+  const short = shortInstructionsHash(hash)
+  if (!short) return null
+  return (
+    <XStack
+      px="$2"
+      py="$0.5"
+      rounded="$10"
+      borderWidth={1}
+      borderColor={drifted ? '$yellow10' : '$borderColor'}
+      bg="$raised"
+      items="center"
+      gap="$1"
+      data-slot="instructions-hash"
+      aria-label={
+        drifted
+          ? t('AGENTS.md hash {hash} (differs across machines)', { hash: short })
+          : t('AGENTS.md hash {hash}', { hash: short })
+      }
+    >
+      {drifted ? <AlertTriangle size={11} color="$yellow10" /> : <FileText size={11} color="$soft" />}
+      <SizableText size="$1" color={drifted ? '$yellow10' : '$soft'} fontFamily="$mono" {...{ 'data-i18n-ltr': '' }}>
+        {`AGENTS.md ${short}`}
+      </SizableText>
+    </XStack>
+  )
+}
+
+/** Supported CLI commands to register & start a machine runner and grant a working folder for cloud runs. */
+export function RunnerCommands({ title, showInstall = false }: { title?: string; showInstall?: boolean }) {
+  const { t } = useI18n()
+  const startCmd = title ? linkCommand(title) : 'hanzo link --title <name>'
+  return (
+    <YStack gap="$2.5" p="$3" rounded="$3" borderWidth={1} borderColor="$borderColor" bg="$raised" data-slot="runner-commands">
+      <YStack gap="$1">
+        <SizableText size="$2" color="$ink" fontWeight="600">
+          {showInstall ? t('1. Register & start the machine runner') : t('Register & start the machine runner')}
+        </SizableText>
+        <SizableText size="$1" color="$soft">
+          {t('Register this computer under a custom name and keep it connected for cloud runs:')}
+        </SizableText>
+        <XStack items="center" justify="space-between" gap="$2" px="$2.5" py="$1.5" rounded="$2" bg="$raised" borderWidth={1} borderColor="$borderColor">
+          <SizableText flex={1} minW={0} size="$1" color="$ink" {...{ 'data-i18n-ltr': '' }} fontFamily="$mono">
+            {startCmd}
+          </SizableText>
+          <CopyButton value={startCmd} label={t('Copy link command')} />
+        </XStack>
+      </YStack>
+
+      <YStack gap="$1" pt="$1">
+        <SizableText size="$2" color="$ink" fontWeight="600">
+          {showInstall ? t('2. Grant a working folder for cloud runs') : t('Grant a working folder for cloud runs')}
+        </SizableText>
+        <SizableText size="$1" color="$soft">
+          {t('Allow cloud runs to work in a folder on this machine (undo: {command}):', { command: 'hanzo link revoke <folder>' })}
+        </SizableText>
+        <XStack items="center" justify="space-between" gap="$2" px="$2.5" py="$1.5" rounded="$2" bg="$raised" borderWidth={1} borderColor="$borderColor">
+          <SizableText flex={1} minW={0} size="$1" color="$ink" {...{ 'data-i18n-ltr': '' }} fontFamily="$mono">
+            hanzo link grant &lt;folder&gt;
+          </SizableText>
+          <CopyButton value="hanzo link grant <folder>" label={t('Copy grant command')} />
+        </XStack>
+      </YStack>
+
+      {showInstall ? (
+        <YStack gap="$1" pt="$1">
+          <SizableText size="$2" color="$ink" fontWeight="600">
+            {t('3. Install CLI from shell')}
+          </SizableText>
+          <XStack items="center" justify="space-between" gap="$2" px="$2.5" py="$1.5" rounded="$2" bg="$raised" borderWidth={1} borderColor="$borderColor">
+            <SizableText flex={1} minW={0} size="$1" color="$ink" {...{ 'data-i18n-ltr': '' }} fontFamily="$mono">
+              curl -fsSL https://hanzo.sh | sh
+            </SizableText>
+            <CopyButton value="curl -fsSL https://hanzo.sh | sh" label={t('Copy install command')} />
+          </XStack>
+        </YStack>
+      ) : null}
+    </YStack>
+  )
+}
+
 export function Machines() {
   const { t } = useI18n()
   const host = useHost()
@@ -210,6 +297,8 @@ export function Machines() {
     }
   }
 
+  const drift = instructionsDrift(list.value)
+
   return (
     <YStack gap="$6">
       <Heading
@@ -244,36 +333,7 @@ export function Machines() {
           </SizableText>
         </XStack>
 
-        {showAdvancedLink ? (
-          <YStack gap="$2.5" p="$3" rounded="$3" borderWidth={1} borderColor="$borderColor" bg="$raised">
-            <YStack gap="$1">
-              <SizableText size="$2" color="$ink" fontWeight="600">
-                {t('1. Background daemon (system service)')}
-              </SizableText>
-              <SizableText size="$1" color="$soft">
-                {t('Run worker continuously in the background without keeping a terminal open:')}
-              </SizableText>
-              <XStack items="center" justify="space-between" px="$2.5" py="$1.5" rounded="$2" bg="$raised" borderWidth={1} borderColor="$borderColor">
-                <SizableText size="$1" color="$ink" {...{ 'data-i18n-ltr': '' }} fontFamily="$mono">
-                  hanzo code --serve
-                </SizableText>
-                <CopyButton value="hanzo code --serve" label={t('Copy daemon command')} />
-              </XStack>
-            </YStack>
-
-            <YStack gap="$1" pt="$1">
-              <SizableText size="$2" color="$ink" fontWeight="600">
-                {t('2. Install CLI from shell')}
-              </SizableText>
-              <XStack items="center" justify="space-between" px="$2.5" py="$1.5" rounded="$2" bg="$raised" borderWidth={1} borderColor="$borderColor">
-                <SizableText size="$1" color="$ink" {...{ 'data-i18n-ltr': '' }} fontFamily="$mono">
-                  curl -fsSL https://hanzo.sh | sh
-                </SizableText>
-                <CopyButton value="curl -fsSL https://hanzo.sh | sh" label={t('Copy install command')} />
-              </XStack>
-            </YStack>
-          </YStack>
-        ) : null}
+        {showAdvancedLink ? <RunnerCommands showInstall /> : null}
       </Group>
 
       <Group title={t('Linked')}>
@@ -317,7 +377,18 @@ export function Machines() {
                       3.
                     </SizableText>
                     <SizableText size="$2" color="$ink">
-                      {t('Link the machine: {command}', { command: <SizableText size="$2" color="$ink" fontFamily="$mono" {...{ 'data-i18n-ltr': '' }}>hanzo link</SizableText> })}
+                      {t('Register & start the machine runner: {command}', { command: <SizableText size="$2" color="$ink" fontFamily="$mono" {...{ 'data-i18n-ltr': '' }}>hanzo link --title &lt;name&gt;</SizableText> })}
+                    </SizableText>
+                  </XStack>
+                  <XStack items="center" gap="$2">
+                    <SizableText size="$1" color="$soft" fontFamily="$mono" width={20}>
+                      4.
+                    </SizableText>
+                    <SizableText size="$2" color="$ink">
+                      {t('Grant a working folder for cloud runs: {command} (undo: {undo})', {
+                        command: <SizableText size="$2" color="$ink" fontFamily="$mono" {...{ 'data-i18n-ltr': '' }}>hanzo link grant &lt;folder&gt;</SizableText>,
+                        undo: <SizableText size="$2" color="$ink" fontFamily="$mono" {...{ 'data-i18n-ltr': '' }}>hanzo link revoke &lt;folder&gt;</SizableText>,
+                      })}
                     </SizableText>
                   </XStack>
                 </YStack>
@@ -330,7 +401,33 @@ export function Machines() {
             </Card>
           </YStack>
         ) : (
-          <Card>
+          <YStack gap="$2.5">
+            {drift.drifted ? (
+              <XStack
+                items="flex-start"
+                gap="$2"
+                px="$3"
+                py="$2.5"
+                rounded="$3"
+                borderWidth={1}
+                borderColor="$yellow10"
+                bg="$raised"
+                data-slot="instructions-drift"
+              >
+                <AlertTriangle size={15} color="$yellow10" shrink={0} />
+                <YStack flex={1} minW={0} gap="$0.5">
+                  <SizableText size="$2" color="$ink" fontWeight="600">
+                    {t('Instructions mismatch across machines')}
+                  </SizableText>
+                  <SizableText size="$1" color="$soft">
+                    {t('Linked machines in this organization carry different AGENTS.md hashes ({hashes}). Sync instructions across machines so cloud runs behave consistently.', {
+                      hashes: drift.hashes.map((h) => h.slice(0, 8)).join(', '),
+                    })}
+                  </SizableText>
+                </YStack>
+              </XStack>
+            ) : null}
+            <Card>
             {list.value.map((m, i) => {
               const display = displayMachine(m, { devMode, say: t, names })
               const showDetails = devMode ? !collapsedDevIds[m.id] : expandedId === m.id
@@ -360,7 +457,7 @@ export function Machines() {
                     title={display.title}
                     detail={devMode ? about(m, t) : calmDetail}
                     trailing={
-                      <XStack items="center" gap="$2">
+                      <XStack items="center" justify="flex-end" flexWrap="wrap" gap="$2">
                         {!devMode && display.detail ? (
                           <TooltipProvider delay={150}>
                             <Tooltip placement="top" offset={6}>
@@ -387,6 +484,7 @@ export function Machines() {
                             </Tooltip>
                           </TooltipProvider>
                         ) : null}
+                        <InstructionsBadge hash={m.instructionsHash} drifted={drift.drifted} />
                         <StatusBadge m={m} />
                         {m.serving ? (
                           <XStack px="$1.5" py="$0.5" rounded="$10" borderWidth={1} borderColor="$green10">
@@ -409,7 +507,7 @@ export function Machines() {
                             {showDetails ? t('Hide details') : t('Advanced details')}
                           </Button>
                         ) : (
-                          <CopyButton value={`hanzo link --target ${m.id}`} label={t('Copy link command for {name}', { name: display.title })} />
+                          <CopyButton value={linkCommand(display.title)} label={t('Copy link command for {name}', { name: display.title })} />
                         )}
                         <DropdownMenu
                           trigger={
@@ -567,9 +665,9 @@ export function Machines() {
                           </Button>
                           <XStack items="center" gap="$1" px="$2" py="$0.5" rounded="$2" bg="$raised" borderWidth={1} borderColor="$borderColor">
                             <SizableText size="$1" color="$ink" {...{ 'data-i18n-ltr': '' }} fontFamily="$mono">
-                              hanzo run --target {m.id}
+                              hanzo link grant &lt;folder&gt;
                             </SizableText>
-                            <CopyButton value={`hanzo run --target ${m.id}`} label={t('Copy run command for {name}', { name: display.title })} />
+                            <CopyButton value="hanzo link grant <folder>" label={t('Copy grant command for {name}', { name: display.title })} />
                           </XStack>
                         </XStack>
                       </XStack>
@@ -578,7 +676,8 @@ export function Machines() {
                 </YStack>
               )
             })}
-          </Card>
+            </Card>
+          </YStack>
         )}
         {list.error && list.value !== UNREAD ? <Soft>{told(list.error, t)}</Soft> : null}
       </Group>
@@ -643,17 +742,7 @@ export function Machines() {
                 </SizableText>
               </Once>
 
-              <YStack gap="$1" p="$2.5" rounded="$2" bg="$raised" borderWidth={1} borderColor="$borderColor">
-                <SizableText size="$1" color="$ink" fontWeight="600">
-                  {t('Start background worker with this key:')}
-                </SizableText>
-                <XStack items="center" justify="space-between" px="$2" py="$1" rounded="$2" bg="$raised">
-                  <SizableText size="$1" color="$ink" {...{ 'data-i18n-ltr': '' }} fontFamily="$mono">
-                    export HANZO_TARGET_KEY="{minted.key}"
-                  </SizableText>
-                  <CopyButton value={`export HANZO_TARGET_KEY="${minted.key}"\nhanzo code --serve --target ${minted.machine.id}`} label={t('Copy key command')} />
-                </XStack>
-              </YStack>
+              <RunnerCommands title={displayMachine(minted.machine, { devMode, say: t, names }).title} />
             </YStack>
           ) : null}
           <XStack justify="flex-end" pt="$2">

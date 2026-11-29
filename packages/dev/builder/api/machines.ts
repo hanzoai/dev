@@ -95,6 +95,8 @@ export interface Machine {
   updatedAt?: string
   spec?: MachineSpec
   metrics?: MachineMetrics
+  /** Digest of the machine's AGENTS.md / instructions file, when reported by the runner. */
+  instructionsHash?: string
   /** The folders its owner lets runs started from the web work in, absolute paths; a run may work in one or under one. */
   folders: string[]
 }
@@ -102,6 +104,61 @@ export interface Machine {
 const str = (v: unknown): string => (typeof v === 'string' ? v : '')
 const num = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) ? v : 0)
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {})
+
+function readInstructionsHash(o: Record<string, unknown>): string {
+  const meta = obj(o.meta)
+  const labels = obj(o.labels)
+  return (
+    str(o.instructionsHash) ||
+    str(o.instructions_hash) ||
+    str(meta.instructionsHash) ||
+    str(meta.instructions_hash) ||
+    str(labels.instructionsHash) ||
+    str(labels.instructions_hash)
+  ).trim()
+}
+
+/** Normalize a reported instructions hash: trim, strip an optional `sha256:` prefix, and lowercase. */
+export function normalizeInstructionsHash(hash?: string): string {
+  const trimmed = (hash ?? '').trim()
+  if (!trimmed) return ''
+  return trimmed.replace(/^sha256:/i, '').toLowerCase()
+}
+
+/** Compact 8-character short hash for badge display (e.g. `27b3fb97`), or `''` when absent. */
+export function shortInstructionsHash(hash?: string): string {
+  const norm = normalizeInstructionsHash(hash)
+  return norm ? norm.slice(0, 8) : ''
+}
+
+/**
+ * Inspect linked machines in an org for AGENTS.md / instructions hash drift.
+ * Machines that do not report an `instructionsHash` do not trigger drift.
+ */
+export function instructionsDrift(list: readonly Pick<Machine, 'instructionsHash'>[]): {
+  drifted: boolean
+  hashes: string[]
+  reportedCount: number
+} {
+  const seen = new Set<string>()
+  let reportedCount = 0
+  for (const m of list) {
+    const h = normalizeInstructionsHash(m.instructionsHash)
+    if (!h) continue
+    reportedCount += 1
+    seen.add(h)
+  }
+  const hashes = [...seen]
+  return { drifted: hashes.length > 1, hashes, reportedCount }
+}
+
+/** Shell command to register & start a machine runner with an optional display title. */
+export function linkCommand(name?: string): string {
+  const trimmed = (name ?? '').trim()
+  if (!trimmed) return 'hanzo link'
+  const arg = /^[A-Za-z0-9._:@/+-]+$/.test(trimmed) ? trimmed : `"${trimmed.replace(/(["\\$`])/g, '\\$1')}"`
+  return `hanzo link --title ${arg}`
+}
 
 export function formatBytes(bytes?: number): string {
   if (!bytes || bytes <= 0) return ''
@@ -221,6 +278,9 @@ export function machine(raw: unknown): Machine {
     seen: str(o.metricsAt),
     folders: Array.isArray(o.folders) ? o.folders.filter((f): f is string => typeof f === 'string' && f !== '') : [],
   }
+
+  const instructionsHash = readInstructionsHash(o)
+  if (instructionsHash) m.instructionsHash = instructionsHash
 
   Object.defineProperties(m, {
     serving: { value: o.serving === true, enumerable: false, writable: true },

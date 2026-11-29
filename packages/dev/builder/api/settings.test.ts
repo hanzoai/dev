@@ -13,7 +13,7 @@ import { consentOf } from './consent.ts'
 import { environment, environments } from './environment.ts'
 import * as github from './github.ts'
 import { keys, mint } from './keys.ts'
-import { add, KINDS, machine, machines, state } from './machines.ts'
+import { add, instructionsDrift, KINDS, linkCommand, machine, machines, normalizeInstructionsHash, shortInstructionsHash, state } from './machines.ts'
 import * as members from './members.ts'
 import { memories, memoryOf } from './memory.ts'
 import { merge } from './pref.ts'
@@ -145,6 +145,80 @@ describe('machines', () => {
     expect(state(machine({ id: 't', status: 'online' }))).toBe('not seen yet')
     expect(state(machine({ id: 't', status: 'offline', metricsAt: '2026-10-04T06:00:00Z' }))).toBe('offline')
     expect(state(machine({ id: 't', status: 'draining' }))).toBe('draining')
+  })
+
+  it('reads instructionsHash from top-level, meta, or labels with precedence and omits it when absent', () => {
+    expect(machine({ id: 't' }).instructionsHash).toBeUndefined()
+    expect(machine({ id: 't', instructionsHash: '  ' }).instructionsHash).toBeUndefined()
+    expect(machine({ id: 't', instructionsHash: ' 27b3fb97abcdef01 ' }).instructionsHash).toBe('27b3fb97abcdef01')
+    expect(machine({ id: 't', instructions_hash: 'aa11bb22' }).instructionsHash).toBe('aa11bb22')
+    expect(machine({ id: 't', meta: { instructionsHash: 'meta12345678' } }).instructionsHash).toBe('meta12345678')
+    expect(machine({ id: 't', meta: { instructions_hash: 'meta_snake' } }).instructionsHash).toBe('meta_snake')
+    expect(machine({ id: 't', labels: { instructionsHash: 'label98765432' } }).instructionsHash).toBe('label98765432')
+    expect(machine({ id: 't', labels: { instructions_hash: 'label_snake' } }).instructionsHash).toBe('label_snake')
+    expect(
+      machine({
+        id: 't',
+        instructionsHash: 'top1',
+        meta: { instructionsHash: 'meta1' },
+        labels: { instructionsHash: 'label1' },
+      }).instructionsHash,
+    ).toBe('top1')
+    expect(
+      machine({
+        id: 't',
+        meta: { instructionsHash: 'meta1' },
+        labels: { instructionsHash: 'label1' },
+      }).instructionsHash,
+    ).toBe('meta1')
+  })
+
+  it('normalizes and shortens instruction hashes, and detects drift only when distinct hashes disagree', () => {
+    expect(normalizeInstructionsHash(undefined)).toBe('')
+    expect(normalizeInstructionsHash('  ')).toBe('')
+    expect(normalizeInstructionsHash('SHA256:27B3FB97ABCDEF01')).toBe('27b3fb97abcdef01')
+    expect(shortInstructionsHash('sha256:27B3FB97ABCDEF01')).toBe('27b3fb97')
+    expect(shortInstructionsHash('27b3')).toBe('27b3')
+    expect(shortInstructionsHash('')).toBe('')
+
+    expect(instructionsDrift([])).toEqual({ drifted: false, hashes: [], reportedCount: 0 })
+    expect(instructionsDrift([machine({ id: 'a' }), machine({ id: 'b' })])).toEqual({ drifted: false, hashes: [], reportedCount: 0 })
+    expect(instructionsDrift([machine({ id: 'a', instructionsHash: '27b3fb971111' }), machine({ id: 'b' })])).toEqual({
+      drifted: false,
+      hashes: ['27b3fb971111'],
+      reportedCount: 1,
+    })
+    expect(
+      instructionsDrift([
+        machine({ id: 'a', meta: { instructionsHash: 'sha256:27B3FB971111' } }),
+        machine({ id: 'b', labels: { instructionsHash: '27b3fb971111' } }),
+      ]),
+    ).toEqual({
+      drifted: false,
+      hashes: ['27b3fb971111'],
+      reportedCount: 2,
+    })
+    expect(
+      instructionsDrift([
+        machine({ id: 'a', instructionsHash: '27b3fb971111' }),
+        machine({ id: 'b', meta: { instructionsHash: '9f4a01c29999' } }),
+        machine({ id: 'c' }),
+      ]),
+    ).toEqual({
+      drifted: true,
+      hashes: ['27b3fb971111', '9f4a01c29999'],
+      reportedCount: 2,
+    })
+  })
+
+  it('formats hanzo link --title commands safely for plain, spaced, quoted, and blank machine names', () => {
+    expect(linkCommand('workshop')).toBe('hanzo link --title workshop')
+    expect(linkCommand('gpu-01.local')).toBe('hanzo link --title gpu-01.local')
+    expect(linkCommand('My Mac Studio')).toBe('hanzo link --title "My Mac Studio"')
+    expect(linkCommand('dev "box" $1')).toBe('hanzo link --title "dev \\"box\\" \\$1"')
+    expect(linkCommand('')).toBe('hanzo link')
+    expect(linkCommand('   ')).toBe('hanzo link')
+    expect(linkCommand(undefined)).toBe('hanzo link')
   })
 })
 
