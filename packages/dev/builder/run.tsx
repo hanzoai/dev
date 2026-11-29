@@ -74,6 +74,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Confirm } from './ask.tsx'
 import { copy as toClipboard } from './clipboard.ts'
 import { approve, followUp, headline, retry, start, steer, type Ask, type Earlier } from './api/coding.ts'
+import { parseGitHubRepo } from './api/github.ts'
 import { limits as readLimits } from './api/models.ts'
 import { get, list, message, pause, publish, remove, rename, resume, stop, story, took, type Event } from './api/sessions.ts'
 import { answer, cards, followed, outcome, pull, settled, steps, type Card } from './api/turn.ts'
@@ -83,6 +84,7 @@ import { useKept, useProjects, useRead, useRun, type RunState } from './data.ts'
 import { mark } from './runmeta.ts'
 import { Desk, SEED } from './desk.tsx'
 import { useDevMode } from './dev-mode.ts'
+import { GitHubPullsPill } from './github-pulls.tsx'
 import { KeepAwake, useKeepAwake } from './awake.tsx'
 import { useHost, useTarget, type Ask as Question } from './host.tsx'
 import { Publish, type Source } from './publish.tsx'
@@ -298,6 +300,12 @@ function Job({ id, activeId, chain, state: read }: { id: string; activeId: strin
   const proj = built.value.find((p) => p.slug === record?.project)
   const site = proj?.live ?? ''
   const pr = pull(record?.pr ?? '', record?.repo ?? '')
+  const sessionGitHubRepo = useMemo(() => {
+    const fromRecord = record?.repo ? parseGitHubRepo(record.repo) : null
+    if (fromRecord) return `${fromRecord.owner}/${fromRecord.name}`
+    const fromProj = proj?.repo ? parseGitHubRepo(proj.repo) : null
+    return fromProj ? `${fromProj.owner}/${fromProj.name}` : ''
+  }, [record?.repo, proj?.repo])
   const live = isSessionLive(state)
   const running = signed && live && !detail.error
   const active = running && isSessionActive(state)
@@ -1090,6 +1098,9 @@ function Job({ id, activeId, chain, state: read }: { id: string; activeId: strin
                 <ExternalLink size={12} opacity={0.6} />
               </XStack>
             </Out>
+          ) : null}
+          {sessionGitHubRepo ? (
+            <GitHubPullsPill repo={sessionGitHubRepo} defaultBase={record?.base || 'main'} allowCreate />
           ) : null}
           {sharing.length ? (
             <DropdownMenu
