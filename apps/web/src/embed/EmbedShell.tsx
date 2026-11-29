@@ -29,12 +29,8 @@ export function EmbedShell({ children }: { children: ReactNode }) {
     <SidebarProvider style={{ display: "contents" }} storageKey="dev_embed_sidebar_open">
       {threads ? createPortal(<ThreadSidebar routeReveal={sidebarRouteReveal} />, threads) : null}
       {workspace ? createPortal(children, workspace) : null}
-      {settingsHost ? (
-        <>
-          <ConfirmDialogHost />
-          <ThemeEditorHost />
-        </>
-      ) : null}
+      <ConfirmDialogHost />
+      {settingsHost ? <ThemeEditorHost /> : null}
     </SidebarProvider>
   );
 }

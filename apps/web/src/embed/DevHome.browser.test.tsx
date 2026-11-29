@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import { render } from "../../test/render";
-import { DevHome } from "./DevHome";
+import { DevHome, isExecutionEnvironmentReady } from "./DevHome";
 import type { DevEnvironment } from "./runtime";
 
 const environments: DevEnvironment[] = [
@@ -551,7 +551,13 @@ describe("DevHome", () => {
       available: true,
     };
     const devEnvs: DevEnvironment[] = [
-      { id: "cloud", kind: "cloud", label: "Cloud", available: true },
+      {
+        id: "cloud",
+        kind: "cloud",
+        label: "Cloud",
+        available: false,
+        note: "Cloud sandbox not available yet",
+      },
       machineEnv,
     ];
     const selectedEnvs: string[] = [];
@@ -570,7 +576,7 @@ describe("DevHome", () => {
       { router: false },
     );
 
-    // Submit in Dev mode while Cloud (no runtime) is selected: MUST NOT fall back to /v1/chat/completions!
+    // Submit in Dev mode while Cloud is unavailable: MUST NOT fall back to /v1/chat/completions!
     const editor = page.getByTestId("composer-editor");
     await editor.click();
     await editor.fill("Fix failing unit tests");
@@ -586,6 +592,97 @@ describe("DevHome", () => {
     await page.getByRole("button", { name: /run on studio mac/i }).click();
     expect(selectedEnvs).toEqual(["mac-1"]);
     expect(handoffs).toEqual([{ envId: "mac-1", prompt: "Fix failing unit tests" }]);
+    expect(completions).toHaveLength(0);
+  });
+
+  it("treats available Cloud environment as ready in isExecutionEnvironmentReady and triggers on-demand Cloud handoff before runtime is pre-leased", async () => {
+    expect(isExecutionEnvironmentReady(null)).toBe(false);
+    expect(
+      isExecutionEnvironmentReady({
+        id: "cloud",
+        kind: "cloud",
+        label: "Cloud",
+        available: false,
+      }),
+    ).toBe(false);
+    expect(
+      isExecutionEnvironmentReady({
+        id: "cloud",
+        kind: "cloud",
+        label: "Cloud",
+        available: true,
+      }),
+    ).toBe(true);
+    expect(
+      isExecutionEnvironmentReady({
+        id: "mac-1",
+        kind: "machine",
+        label: "Studio Mac",
+        available: true,
+      }),
+    ).toBe(true);
+
+    const completions: unknown[] = [];
+    const handoffs: Array<{ envId: string; kind: string; prompt: string }> = [];
+    let failLease = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const u = String(url);
+        if (u.includes("/v1/models")) return Response.json(models);
+        if (u.endsWith("/v1/chat/completions")) {
+          completions.push(JSON.parse(String(init?.body)));
+          return new Response("data: [DONE]\n\n", {
+            headers: { "content-type": "text/event-stream" },
+          });
+        }
+        return new Response("{}", { status: 404 });
+      }),
+    );
+
+    const cloudEnv: DevEnvironment = {
+      id: "cloud",
+      kind: "cloud",
+      label: "Cloud",
+      available: true,
+    };
+
+    await using _screen = await render(
+      <DevHome
+        cloud={{ api: "https://api.test/cloud-cell-handoff", token: async () => "t" }}
+        mode="dev"
+        environments={[cloudEnv]}
+        environment="cloud"
+        onEnvironment={() => {}}
+        onHandoff={async (env, prompt) => {
+          if (failLease) throw new Error("Cloud cell quota reached");
+          handoffs.push({ envId: env.id, kind: env.kind, prompt });
+        }}
+      />,
+      { router: false },
+    );
+
+    const editor = page.getByTestId("composer-editor");
+    await editor.click();
+    await editor.fill("Bootstrap cloud sandbox repo");
+    await userEvent.keyboard("{Enter}");
+
+    await vi.waitFor(() =>
+      expect(handoffs).toEqual([
+        { envId: "cloud", kind: "cloud", prompt: "Bootstrap cloud sandbox repo" },
+      ]),
+    );
+    expect(completions).toHaveLength(0);
+
+    // When on-demand Cloud cell lease rejects, DevHome surfaces the handoff notice and preserves draft
+    failLease = true;
+    await editor.click();
+    await editor.fill("Retry when quota full");
+    await userEvent.keyboard("{Enter}");
+
+    await expect.element(page.getByTestId("dev-handoff-notice")).toBeVisible();
+    await expect.element(page.getByText("Cloud cell quota reached")).toBeVisible();
+    await expect.element(editor).toHaveTextContent("Retry when quota full");
     expect(completions).toHaveLength(0);
   });
 

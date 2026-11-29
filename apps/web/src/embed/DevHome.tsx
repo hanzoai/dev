@@ -73,9 +73,9 @@ interface DevHandoffBlocked {
   readonly destinationLabel: string | null;
 }
 
-function isExecutionEnvironmentReady(env: DevEnvironment | null): env is DevEnvironment {
+export function isExecutionEnvironmentReady(env: DevEnvironment | null): env is DevEnvironment {
   if (env === null || !env.available) return false;
-  return env.kind === "machine" || env.runtime !== undefined;
+  return env.kind === "machine" || env.kind === "cloud" || env.runtime !== undefined;
 }
 
 function readSignedInFirstName(): string | null {
@@ -625,7 +625,11 @@ function Home(props: DevHomeProps): ReactNode {
                 }}
                 className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground hover:bg-accent"
               >
-                <LaptopIcon className="size-3" />
+                {env.kind === "cloud" ? (
+                  <CloudIcon className="size-3" />
+                ) : (
+                  <LaptopIcon className="size-3" />
+                )}
                 {gt("Run on {label}", { label: env.label })}
               </button>
             ))}
