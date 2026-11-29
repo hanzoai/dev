@@ -3,12 +3,14 @@ import { useSyncExternalStore } from "react";
 export type HistoryDirection = "back" | "forward";
 
 function subscribeToNavigationHistory(onChange: () => void): () => void {
-  window.navigation.addEventListener("currententrychange", onChange);
-  return () => window.navigation.removeEventListener("currententrychange", onChange);
+  const navigation = window.navigation;
+  navigation?.addEventListener("currententrychange", onChange);
+  return () => navigation?.removeEventListener("currententrychange", onChange);
 }
 
 export function canNavigateHistory(direction: HistoryDirection): boolean {
-  return direction === "back" ? window.navigation.canGoBack : window.navigation.canGoForward;
+  const navigation = window.navigation;
+  return (direction === "back" ? navigation?.canGoBack : navigation?.canGoForward) ?? false;
 }
 
 export function navigateHistory(direction: HistoryDirection) {
@@ -16,7 +18,7 @@ export function navigateHistory(direction: HistoryDirection) {
   else window.history.forward();
 }
 
-/** Only for Electron: the Navigation API is Chromium-only. */
+/** History controls are disabled in webviews without the Navigation API. */
 export function useCanNavigateHistory(direction: HistoryDirection): boolean {
   return useSyncExternalStore(subscribeToNavigationHistory, () => canNavigateHistory(direction));
 }
