@@ -997,7 +997,7 @@ function HanzoAccountModal({ controller }: { readonly controller: HanzoWebAuthCo
                 <T>Hanzo Account &amp; Organization</T>
               </div>
               <div className="text-xs text-muted-foreground">
-                <T>Unified IAM (hanzo.id) · Organization context · Billing &amp; surfaces</T>
+                <T>Unified IAM (hanzo.ai) · Organization context · Billing &amp; surfaces</T>
               </div>
             </div>
           </div>
