@@ -15,9 +15,9 @@
 import { SizableText, XStack, YStack } from '@hanzo/gui'
 import { useI18n } from '@hanzo/i18n/react'
 import { formatA2UIActionMessage, type A2UIActionEvent } from '@hanzo/ui/a2ui'
-import { Steer } from '@hanzo/ui/agents'
 import { Composer, measure } from '@hanzo/ui/chat'
 import { useLimits } from '@hanzo/ui/product/useLimits'
+import { Square } from '@hanzogui/lucide-icons-2'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { DEV_MODES, MODES, type Mode } from './gear.ts'
@@ -25,10 +25,11 @@ import { DEV_MODES, MODES, type Mode } from './gear.ts'
 import { Refusal } from './api/call.ts'
 import { limits as readLimits } from './api/models.ts'
 import { log, message, stop, type Event } from './api/sessions.ts'
-import { answer, now, say as talk } from './api/talk.ts'
+import { answer, now, plainActivity, say as talk } from './api/talk.ts'
 import { cards, merge, outcome } from './api/turn.ts'
 import { verdict } from './api/verdict.ts'
 import { useRead, type RunState } from './data.ts'
+import { useDevMode } from './dev-mode.ts'
 import { useHost, useTarget } from './host.tsx'
 import { level, useMind } from './mind.ts'
 import { pane, RING } from './pane.ts'
@@ -60,7 +61,11 @@ export function Talk({ id, state }: { id: string; state: RunState }) {
   const terminalError = useMemo(() => outcome(events).status === 'error', [events])
   const working = status === 'running' && !terminalError
   const addFunds = () => (host.topUp ? host.topUp() : host.go(path({ kind: 'settings', section: 'billing' })))
-  const doing = useMemo(() => now(events), [events])
+  const [devMode] = useDevMode()
+  // What the turn is doing now, said once — on the transcript's live line — in words unless Developer mode is on.
+  const raw = useMemo(() => now(events), [events])
+  const doing = devMode ? raw : plainActivity(raw, say)
+  const stopNow = () => void act(async () => (await stop(t, id), say('Stopped')))
   // The conversation's mode, as it keeps it until the person picks another: what
   // they pick is sent with what they say next, and kept for every turn after.
   const [picked, setPicked] = useState<Mode | null>(null)
@@ -230,26 +235,13 @@ export function Talk({ id, state }: { id: string; state: RunState }) {
               busy={busy}
             />
           ) : null}
-          {working ? (
-            <XStack items="center" gap="$2" px="$3" py="$2" rounded="$10" borderWidth={1} borderColor="$borderColor">
-              <SizableText size="$2" color="$soft" flex={1} minW={0} numberOfLines={1} role="status">
-                {doing || say('Thinking…')}
-              </SizableText>
-              <Steer
-                onCommand={(c) => {
-                  if (c === 'stop') void act(async () => (await stop(t, id), say('Stopped')))
-                }}
-                withhold={['pause', 'resume', ...(busy ? (['stop'] as const) : [])]}
-              />
-            </XStack>
-          ) : null}
         </YStack>
         <Composer
           column
           value={draft}
           onChange={setDraft}
           onSend={send}
-          onStop={working ? () => void act(async () => (await stop(t, id), say('Stopped'))) : undefined}
+          onStop={working ? stopNow : undefined}
           busy={working && !draft.trim()}
           ready={Boolean(draft.trim())}
           disabled={!signed || (busy && !working) || !record}
@@ -269,25 +261,50 @@ export function Talk({ id, state }: { id: string; state: RunState }) {
           mode={signed && !working ? { value: mode, set: (m) => setPicked(m as Mode), items: MODES.filter((m) => DEV_MODES.includes(m.id)) } : null}
         >
           {working && draft.trim() ? (
-            <XStack
-              render="button"
-              data-slot="composer-queue"
-              aria-label={say('Queue follow-up')}
-              onPress={() => enqueue()}
-              items="center"
-              px="$2.5"
-              height={30}
-              rounded={999}
-              borderWidth={1}
-              borderColor="$borderColor"
-              bg="$panel"
-              cursor="pointer"
-              hoverStyle={{ bg: '$hover' }}
-              focusVisibleStyle={RING}
-            >
-              <SizableText size="$1" color="$soft" fontWeight="500">
-                {say('Queue')}
-              </SizableText>
+            // While a turn works, Send steers it; Queue holds the words for after; Stop is still one press away (issue 706).
+            <XStack items="center" gap="$1.5">
+              <XStack
+                render="button"
+                data-slot="composer-queue"
+                aria-label={say('Queue follow-up')}
+                onPress={() => enqueue()}
+                items="center"
+                px="$2.5"
+                height={30}
+                rounded={999}
+                borderWidth={1}
+                borderColor="$borderColor"
+                bg="$panel"
+                cursor="pointer"
+                hoverStyle={{ bg: '$hover' }}
+                focusVisibleStyle={RING}
+              >
+                <SizableText size="$1" color="$soft" fontWeight="500">
+                  {say('Queue')}
+                </SizableText>
+              </XStack>
+              <XStack
+                render="button"
+                data-slot="composer-stop"
+                aria-label={say('Stop')}
+                onPress={stopNow}
+                items="center"
+                gap="$1.5"
+                px="$2.5"
+                height={30}
+                rounded={999}
+                borderWidth={1}
+                borderColor="var(--border-strong)"
+                bg="$panel"
+                cursor="pointer"
+                hoverStyle={{ bg: '$hover' }}
+                focusVisibleStyle={RING}
+              >
+                <Square size={10} fill="currentColor" aria-hidden />
+                <SizableText size="$1" color="$ink" fontWeight="500">
+                  {say('Stop')}
+                </SizableText>
+              </XStack>
             </XStack>
           ) : null}
         </Composer>

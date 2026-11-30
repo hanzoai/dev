@@ -108,6 +108,46 @@ export function now(events: Pick<Event, 'kind' | 'payload' | 'seq'>[]): string {
   return doing
 }
 
+/**
+ * What a turn's tools are called in words, for the line under the transcript. The
+ * service says "Using exec" — a tool's own name — which reads as noise to anyone
+ * who is not reading the code (issue 706); Developer mode keeps the name.
+ */
+const TOOL_WORDS: Record<string, string> = {
+  exec: phrase('Running code'),
+  code: phrase('Running code'),
+  code_interpreter: phrase('Running code'),
+  execute: phrase('Running code'),
+  run: phrase('Running code'),
+  shell: phrase('Running a command'),
+  bash: phrase('Running a command'),
+  terminal: phrase('Running a command'),
+  web_search: phrase('Searching the web'),
+  search: phrase('Searching'),
+  browse: phrase('Reading a page'),
+  fetch: phrase('Reading a page'),
+  web_fetch: phrase('Reading a page'),
+  read: phrase('Reading files'),
+  read_file: phrase('Reading files'),
+  write: phrase('Writing files'),
+  write_file: phrase('Writing files'),
+  edit: phrase('Editing files'),
+  edit_file: phrase('Editing files'),
+  sandbox: phrase('Starting a workspace'),
+  coding: phrase('Starting a build'),
+  image: phrase('Making an image'),
+  generate_image: phrase('Making an image'),
+}
+
+/** A turn's activity said plainly: "Using exec" is "Running code"; any other tool's name loses its underscores. */
+export function plainActivity(doing: string, say: (key: string) => string = (k) => k): string {
+  const m = /^Using\s+([\w.-]+)\s*(?:…|\.\.\.)?$/.exec(doing.trim())
+  if (!m) return doing
+  const tool = m[1]!.toLowerCase()
+  const words = TOOL_WORDS[tool] ?? TOOL_WORDS[tool.split(/[.:]/).pop()!]
+  return words ? say(words) : `Using ${m[1]!.replace(/[_.]+/g, ' ')}`
+}
+
 /** Answer a question a session's run asked: an option pressed, or the person's own words. */
 export async function answer(t: Target, session: string, question: string, text: string, chosen: boolean): Promise<void> {
   if (!text.trim()) throw new Refusal(400, phrase('Say an answer'))

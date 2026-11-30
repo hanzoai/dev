@@ -298,6 +298,7 @@ vi.mock('./tabs.ts', async (importOriginal) => {
 })
 
 const { Run } = await import('./run.tsx')
+const { Talk } = await import('./talk.tsx')
 const { Panel } = await import('./panel.tsx')
 const { Desk, FallbackPreviewBody, SEED } = await import('./desk.tsx')
 const { pane } = await import('./pane.ts')
@@ -730,3 +731,40 @@ describe('narrow-viewport tab strip, shell top-right inset, and mobile responsiv
     expect(imgHtml).toContain('hero.png')
   })
 })
+
+describe('a Dev conversation while a turn works (issue 706)', () => {
+  const working = () => {
+    state.runState.status = 'running'
+    state.runState.record = { id: SESSION_A, title: 'Make a page', status: 'running', mode: 'auto' }
+    state.runState.events = [
+      { id: 'e1', sessionId: SESSION_A, seq: 1, kind: 'progress', actor: 'agent', payload: { activity: 'Using exec' }, createdAt: '2026-11-30T00:00:00Z' },
+    ]
+  }
+
+  it('says what the turn is doing once, in words, with no dead Pause or Resume', () => {
+    working()
+    const html = renderToStaticMarkup(h(Talk, { id: SESSION_A, state: state.runState as never }))
+    // The live line is the transcript's; no second bar repeats it.
+    expect(html).toContain('data-activity="Running code"')
+    expect(html).not.toContain('Using exec')
+    expect(html).not.toContain('data-slot="steer-bar"')
+    expect(html.match(/Running code/g)?.length).toBe(1)
+  })
+
+  it('keeps Stop one press away and steers with what is typed', () => {
+    working()
+    const html = renderToStaticMarkup(h(Talk, { id: SESSION_A, state: state.runState as never }))
+    expect(html).toContain('data-has-stop="true"')
+    expect(html).toContain('data-placeholder="Steer or queue a follow-up…"')
+    expect(state.composerProps?.mode).toBeNull()
+  })
+
+  it('offers no Stop once the turn has answered', () => {
+    working()
+    state.runState.status = 'paused'
+    const html = renderToStaticMarkup(h(Talk, { id: SESSION_A, state: state.runState as never }))
+    expect(html).toContain('data-has-stop="false"')
+    expect(html).toContain('data-placeholder="Reply"')
+  })
+})
+
