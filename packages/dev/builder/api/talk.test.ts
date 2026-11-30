@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import type { Target } from './call.ts'
 import { log, session } from './sessions.ts'
-import { body, now, say, talks } from './talk.ts'
+import { body, now, plainActivity, say, talks } from './talk.ts'
 import { cards } from './turn.ts'
 
 const T: Target = { api: 'https://api.hanzo.ai', token: () => 'tok', org: 'hanzo' }
@@ -132,3 +132,23 @@ describe('a conversation’s record', () => {
     ])
   })
 })
+
+describe('what a turn is doing, said plainly (issue 706)', () => {
+  it('names the code interpreter and other tools in words', () => {
+    expect(plainActivity('Using exec')).toBe('Running code')
+    expect(plainActivity('Using web_search')).toBe('Searching the web')
+    expect(plainActivity('Using fetch…')).toBe('Reading a page')
+    expect(plainActivity('Using mcp.read_file')).toBe('Reading files')
+  })
+
+  it('keeps an unknown tool readable and leaves every other line as it is', () => {
+    expect(plainActivity('Using github_create_pr')).toBe('Using github create pr')
+    expect(plainActivity('Install')).toBe('Install')
+    expect(plainActivity('')).toBe('')
+  })
+
+  it('says it in the language of the screen', () => {
+    expect(plainActivity('Using exec', (k) => `[${k}]`)).toBe('[Running code]')
+  })
+})
+
