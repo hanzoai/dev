@@ -219,7 +219,7 @@ export function shownWhileStreaming(reply: string): string {
 }
 
 /** The names of the tools a reply asked for, each once, for a sentence. */
-export const toolNames = (calls: ReadonlyArray<TextToolCall>): string =>
+const toolNames = (calls: ReadonlyArray<TextToolCall>): string =>
   [...new Set(calls.map((call) => call.name))].join(", ");
 
 /**
