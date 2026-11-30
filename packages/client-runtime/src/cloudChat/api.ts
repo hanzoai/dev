@@ -11,6 +11,7 @@ import { mFallback, msg } from "gt-i18n";
 import { createCloudSession, type DiscoveryFetch } from "../discovery/environments.ts";
 import { writesReplies } from "../replyModels.ts";
 import { createSseParser } from "./sse.ts";
+import { NO_TOOLS_NOTE } from "./toolText.ts";
 
 export const CLOUD_CHAT_BASE_URL = "https://api.hanzo.ai";
 /* oxlint-disable hanzo/no-untranslated-copy -- model names, spelled as their makers ship them */
@@ -369,7 +370,8 @@ export async function streamChatReply(input: {
 }): Promise<string> {
   const token = requireToken(input.auth);
   const { fetch, baseUrl } = resolveCloudChatOptions(input.options ?? {});
-  let system = input.system?.trim() ?? "";
+  // The chat offers no tools, and says so: a model told it is an agent otherwise writes calls as text.
+  let system = [input.system?.trim(), NO_TOOLS_NOTE].filter(Boolean).join("\n\n");
   const webMode = input.webSearch ?? "off";
   if (webMode !== "off") {
     const today = input.today ?? new Date().toISOString().slice(0, 10);

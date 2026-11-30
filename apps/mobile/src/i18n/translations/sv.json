@@ -390,6 +390,7 @@
   "d277f9cf266c9819": "Auto",
   "0549eeedb2c63c32": "Använd anslutningen {name} för att ",
   "f55196e4afe2840c": "Använd designsystemet {name}: ",
+  "97d4a0236e0cc0e9": "Modellen bad om att använda ett verktyg ({tools}) som den här chatten inte kan köra, så inget gjordes. Fråga igen eller bifoga filerna du vill att den ska läsa.",
   "5f68899450a25421": "Den här klienten stöds inte av servern. Uppdatera appen eller använd en kompatibel version för att ansluta till {host}.",
   "0dc649e828db5ee1": "Den här klienten kräver en nyare server. Uppdatera Hanzo Dev på {host} för att ansluta.",
   "b7554d48eece78bf": "Den här enheten är offline",

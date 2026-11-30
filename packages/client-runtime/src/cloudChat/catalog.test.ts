@@ -146,12 +146,14 @@ describe("cloud chat catalog", () => {
     await controller.send("look", [{ kind: "image", dataUrl: "data:image/png;base64,AAA" }]);
     await controller.send("again");
     const chats = bodies.filter((entry) => entry.url.endsWith("/v1/chat/completions"));
-    expect(chats[0]?.body.messages[0].content).toEqual([
+    // messages[0] is the system turn that says the chat has no tools.
+    expect(chats[0]?.body.messages[0].role).toBe("system");
+    expect(chats[0]?.body.messages[1].content).toEqual([
       { type: "text", text: "look" },
       { type: "image_url", image_url: { url: "data:image/png;base64,AAA" } },
     ]);
     // The image stays in the conversation's later requests.
-    expect(chats[1]?.body.messages[0].content).toHaveLength(2);
+    expect(chats[1]?.body.messages[1].content).toHaveLength(2);
     expect(chats[1]?.body.messages.at(-1)).toEqual({ role: "user", content: "again" });
     const recorded = bodies.find((entry) => entry.url.includes("/conversations"));
     expect(recorded?.body.messages[0]).toEqual({ role: "user", content: "look" });

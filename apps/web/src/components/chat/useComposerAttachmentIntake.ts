@@ -66,6 +66,11 @@ import {
  */
 export function useComposerAttachmentIntake(input: {
   readonly activeThreadId: ChatComposerProps["activeThreadId"];
+  /**
+   * A host composer with no environment (the cloud chat) has no thread until it sends, and keeps
+   * what is attached itself: it takes files without one.
+   */
+  readonly environmentless?: boolean | undefined;
   readonly activePendingProgress: PendingUserInputProgress | null;
   readonly activePendingIsResponding: boolean;
   readonly pendingUserInputs: ReadonlyArray<PendingUserInput>;
@@ -94,6 +99,7 @@ export function useComposerAttachmentIntake(input: {
 }) {
   const {
     activeThreadId,
+    environmentless = false,
     activePendingProgress,
     activePendingIsResponding,
     pendingUserInputs,
@@ -129,7 +135,12 @@ export function useComposerAttachmentIntake(input: {
       readonly skipImageInlineChip?: boolean;
     },
   ): Promise<boolean> => {
-    if (!activeThreadId || files.length === 0 || isRevertingCheckpointRef.current) return false;
+    if (
+      (!activeThreadId && !environmentless) ||
+      files.length === 0 ||
+      isRevertingCheckpointRef.current
+    )
+      return false;
     if (
       pendingUserInputs.length > 0 &&
       (!supportsQuestionAttachments ||
@@ -446,7 +457,7 @@ export function useComposerAttachmentIntake(input: {
     }
 
     const canStageAttachment =
-      Boolean(activeThreadId) &&
+      (Boolean(activeThreadId) || environmentless) &&
       !isRevertingCheckpointRef.current &&
       questionCanAttach &&
       hasAttachmentSlot;

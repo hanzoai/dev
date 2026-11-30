@@ -217,3 +217,62 @@ it.each(["thread", "session"] as const)(
     expect(restored?.images).toEqual([]);
   },
 );
+
+// hanzo-inc/cloud issue 1140: hanzo.app's chat composer has no thread until it sends, and a
+// picked document was dropped without a word.
+it.each([
+  [true, 1],
+  [false, 0],
+] as const)(
+  "an environmentless composer with no thread takes a document (environmentless %s)",
+  async (environmentless, kept) => {
+    const target = DraftId.make(`intake-environmentless-${environmentless}`);
+    const store = useComposerDraftStore.getState();
+    using _draft = { [Symbol.dispose]: () => store.clearComposerContent(target) };
+    const added: string[] = [];
+    const errors: Array<string | null> = [];
+    const input = {
+      activeThreadId: null,
+      environmentless,
+      activePendingProgress: null,
+      activePendingIsResponding: false,
+      pendingUserInputs: [],
+      supportsQuestionAttachments: false,
+      isLiteralPendingAnswer: false,
+      projectSelectionRequired: false,
+      questionAttachmentTarget: null,
+      attachmentTargetKey: target,
+      fileStagingLimit: 8 * 1024 * 1024,
+      promptRef: { current: "here's the plan" },
+      composerImagesRef: { current: [] },
+      composerFilesRef: { current: [] },
+      composerEditorRef: { current: null },
+      isRevertingCheckpointRef: { current: false },
+      setThreadError: (_thread: unknown, error: string | null) => void errors.push(error),
+      countReservedAttachments: () => added.length,
+      addComposerImage: () => [],
+      addComposerImagesToDraft: () => [],
+      addComposerFilesToDraft: (files) => {
+        added.push(...files.map((file) => file.name));
+        return files.map((file) => file.id);
+      },
+      removeComposerImageFromDraft: () => {},
+      insertAttachmentReferences: () => true,
+    } satisfies IntakeInput;
+    let intake!: Intake;
+    await using _screen = await render(
+      <Harness
+        input={input}
+        ready={(value) => {
+          intake = value;
+        }}
+      />,
+    );
+    const doc = new File(["# Plan\n\nCity, neighborhood and building pages.\n"], "plan.pdf", {
+      type: "application/pdf",
+    });
+    await act(() => intake.addComposerAttachments([doc]));
+    expect(added).toEqual(kept ? ["plan.pdf"] : []);
+    if (kept) expect(errors).toEqual([null]);
+  },
+);

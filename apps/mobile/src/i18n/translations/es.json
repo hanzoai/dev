@@ -390,6 +390,7 @@
   "d277f9cf266c9819": "Automático",
   "0549eeedb2c63c32": "Usa el conector {name} para ",
   "f55196e4afe2840c": "Usa el sistema de diseño {name}: ",
+  "97d4a0236e0cc0e9": "El modelo pidió usar una herramienta ({tools}) que este chat no puede ejecutar, así que no se hizo nada. Vuelve a preguntar o adjunta los archivos que quieres que lea.",
   "5f68899450a25421": "Este servidor no admite este cliente. Actualiza la app o usa una versión compatible para conectarte a {host}.",
   "0dc649e828db5ee1": "Este cliente necesita un servidor más reciente. Actualiza Hanzo Dev en {host} para conectarte.",
   "b7554d48eece78bf": "Este dispositivo no tiene conexión",

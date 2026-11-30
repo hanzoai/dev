@@ -2771,6 +2771,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
   const { addComposerAttachments, removeComposerImage, foldPastedText } =
     useComposerAttachmentIntake({
       activeThreadId,
+      environmentless,
       activePendingProgress,
       activePendingIsResponding,
       pendingUserInputs,
