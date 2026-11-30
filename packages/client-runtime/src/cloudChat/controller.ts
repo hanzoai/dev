@@ -33,6 +33,7 @@ import {
   type ThreadStore,
   type ThreadSummary,
 } from "./threads.ts";
+import { settleMessages, settleReply, shownWhileStreaming } from "./toolText.ts";
 
 export type ThreadSync = "local" | "synced";
 
@@ -212,7 +213,7 @@ export function createCloudChatController(input: {
   ): ThreadSession => ({
     key,
     remoteId: overrides.remoteId ?? null,
-    messages: overrides.messages ? [...overrides.messages] : [],
+    messages: overrides.messages ? settleMessages(overrides.messages) : [],
     messageModels: {},
     attached: new Map(),
     synced: overrides.synced ?? 0,
@@ -447,7 +448,8 @@ export function createCloudChatController(input: {
     const onDelta = (chunk: string) => {
       if (abortController.signal.aborted || session.deleted) return;
       reply += chunk;
-      session.messages = [...history, { role: "assistant", content: reply }];
+      // A tool call the model writes as text is held back while it streams (toolText.ts).
+      session.messages = [...history, { role: "assistant", content: shownWhileStreaming(reply) }];
       emit();
     };
     try {
@@ -490,7 +492,10 @@ export function createCloudChatController(input: {
       if (session.activeAbort === abortController) session.activeAbort = null;
       const wasSteered = aborted && session.steeredAbort;
       session.steeredAbort = false;
-      session.messages = reply === "" ? history : [...history, { role: "assistant", content: reply }];
+      // A reply cut short keeps what was shown of it: never half a tool call written as text.
+      reply = shownWhileStreaming(reply);
+      session.messages =
+        reply === "" ? history : [...history, { role: "assistant", content: reply }];
       if (reply === "") {
         session.messageModels = pruneMessageModels(session.messageModels, assistantIndex);
       }
@@ -514,7 +519,7 @@ export function createCloudChatController(input: {
 
     if (session.activeAbort === abortController) session.activeAbort = null;
     session.steeredAbort = false;
-    const answer: CloudChatMessage = { role: "assistant", content: reply };
+    const answer: CloudChatMessage = { role: "assistant", content: settleReply(reply) };
     const all = [...history, answer];
     session.messages = all;
     session.messageModels = nextMessageModels;

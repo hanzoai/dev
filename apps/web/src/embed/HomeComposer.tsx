@@ -10,6 +10,7 @@ import {
 import { type ComposerDispatchMode } from "@hanzodev/client-runtime/state/composer-dispatch";
 import { EnvironmentId, ProjectId, ThreadId, type ModelSelection } from "@hanzodev/contracts";
 import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { replaceComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
 import { useAtomValue } from "@effect/atom-react";
 import { useGT } from "gt-react";
@@ -178,6 +179,15 @@ export function HomeComposer(props: {
     });
   };
 
+  // A file the composer could not take (too large, an image type it cannot read) says why here.
+  const showIntakeError = useStableCallback((_thread: unknown, error: string | null) => {
+    if (error === null) return;
+    setAttachmentErrorsByDraft((prev) => ({
+      ...prev,
+      [draftTargetKey]: [{ name: gt("Attachment"), reason: error }],
+    }));
+  });
+
   const clearDraftUncertain = (key: string) => {
     setUncertainByDraft((prev) => {
       if (!(key in prev)) return prev;
@@ -198,7 +208,8 @@ export function HomeComposer(props: {
       if (inFlightDraftsRef.current.has(originKey)) return;
 
       const rawPrompt = promptRef.current;
-      const prompt = rawPrompt.trim();
+      // An attached file sits in the words as a reference chip; the model reads it by its name.
+      const prompt = replaceComposerContextReferences(rawPrompt, (ref) => ref.label).trim();
       const images = [...imagesRef.current];
       const files = [...filesRef.current];
       if (prompt === "" && images.length === 0 && files.length === 0) return;
@@ -499,7 +510,7 @@ export function HomeComposer(props: {
             handleRuntimeModeChange={noop}
             focusComposer={() => composerRef.current?.focusAtEnd()}
             scheduleComposerFocus={() => composerRef.current?.focusAtEnd()}
-            setThreadError={noop}
+            setThreadError={showIntakeError}
             onExpandImage={noop}
             onFileOpen={noop}
             extraPrimaryActions={props.voiceControl}

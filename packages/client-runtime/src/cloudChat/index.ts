@@ -9,3 +9,4 @@ export * from "./shelves.ts";
 export * from "./personas.ts";
 export * from "./retrieval.ts";
 export * from "./enhance.ts";
+export * from "./toolText.ts";

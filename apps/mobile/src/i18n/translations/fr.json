@@ -390,6 +390,7 @@
   "d277f9cf266c9819": "Auto",
   "0549eeedb2c63c32": "Utilisez le connecteur {name} pour ",
   "f55196e4afe2840c": "Utilisez le système de design {name} : ",
+  "97d4a0236e0cc0e9": "Le modèle a demandé à utiliser un outil ({tools}) que ce chat ne peut pas exécuter, donc rien n’a été fait. Reposez la question ou joignez les fichiers que vous voulez qu’il lise.",
   "5f68899450a25421": "Ce client n’est pas pris en charge par ce serveur. Mettez à jour votre app ou utilisez une version compatible pour vous connecter à {host}.",
   "0dc649e828db5ee1": "Ce client nécessite un serveur plus récent. Mettez à jour Hanzo Dev sur {host} pour vous connecter.",
   "b7554d48eece78bf": "Cet appareil est hors ligne",

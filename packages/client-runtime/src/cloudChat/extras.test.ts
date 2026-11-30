@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
 import {
+  NO_TOOLS_NOTE,
   carriedIn,
   compose,
   createCloudChatController,
@@ -54,7 +55,10 @@ describe("personas", () => {
     });
     await chat.send("hello", [], { system: "Be terse.", model: "pinned" });
     expect(sent[0]?.model).toBe("pinned");
-    expect(sent[0]?.messages[0]).toEqual({ role: "system", content: "Be terse." });
+    expect(sent[0]?.messages[0]).toEqual({
+      role: "system",
+      content: `Be terse.\n\n${NO_TOOLS_NOTE}`,
+    });
     expect(chat.getState().messages.map((m) => m.role)).toEqual(["user", "assistant"]);
   });
 });
