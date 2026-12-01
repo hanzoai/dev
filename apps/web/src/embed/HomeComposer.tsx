@@ -8,14 +8,14 @@ import {
   type LocalChatModel,
 } from "@hanzodev/client-runtime/cloud-chat";
 import { type ComposerDispatchMode } from "@hanzodev/client-runtime/state/composer-dispatch";
-import { EnvironmentId, ProjectId, ThreadId, type ModelSelection } from "@hanzodev/contracts";
+import { EnvironmentId, ProjectId, ThreadId, type ModelSelection, type ServerProvider } from "@hanzodev/contracts";
 import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
 import { replaceComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
 import { useAtomValue } from "@effect/atom-react";
-import { useGT } from "gt-react";
+import { msg, useGT, useMessages } from "gt-react";
 import { XIcon } from "lucide-react";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { ChatComposer, type ChatComposerHandle } from "../components/chat/ChatComposer";
 import { ComposerSurface } from "../components/chat/ComposerSurface";
@@ -39,6 +39,44 @@ const HOME_DRAFT = DraftId.make("dev-home");
 const MAX_CLOUD_FILE_ATTACHMENT_BYTES = 8 * 1024 * 1024;
 const NONE: readonly never[] = [];
 const noop = () => {};
+
+type ProviderSkill = ServerProvider["skills"][number];
+
+const BUILTIN_HANZO_SKILLS: ReadonlyArray<{ readonly name: string; readonly description: string }> = [
+  { name: "scientific-research", description: msg("Hypothesis design, literature synthesis, and reproducible experiment plans") },
+  { name: "security-review", description: msg("Threat modeling, CVE triage, and zero-trust security audit") },
+  { name: "code-review", description: msg("Deep diff review for correctness, edge cases, and regressions") },
+  { name: "bug-finder", description: msg("Root-cause diagnosis and minimal verified fixes") },
+  { name: "frontend-design", description: msg("Craft polished, accessible web and desktop interfaces") },
+  { name: "api-design", description: msg("Schema, contract, and protocol design across services") },
+  { name: "test-writer", description: msg("Targeted unit, integration, and regression test suites") },
+  { name: "simplify", description: msg("Reduce complexity without changing external behavior") },
+  { name: "hanzo-cloud", description: msg("Operate Hanzo Cloud deployments, sandboxes, and models") },
+  { name: "hanzo-dev", description: msg("Orchestrate Hanzo Dev threads, worktrees, and local nodes") },
+];
+
+function readLocalEnabledSkills(): ReadonlyArray<ProviderSkill> {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem("hanzo_enterprise_settings_v1:plugins");
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as {
+      skillsAndPlugins?: Array<{ status?: string; name?: string; description?: string }>;
+    };
+    if (!Array.isArray(parsed?.skillsAndPlugins)) return [];
+    return parsed.skillsAndPlugins
+      .filter((item) => item?.status === "enabled" && typeof item?.name === "string" && item.name.trim())
+      .map((item) => ({
+        name: item.name!.trim(),
+        ...(typeof item.description === "string" && item.description.trim()
+          ? { description: item.description.trim() }
+          : {}),
+        scope: "user" as const,
+      }));
+  } catch {
+    return [];
+  }
+}
 
 export interface HomeComposerAttachmentError {
   readonly name: string;
@@ -114,6 +152,7 @@ export function HomeComposer(props: {
   preparing?: string | null | undefined;
 }) {
   const gt = useGT();
+  const resolve = useMessages();
   const settings = useEnvironmentSettings(CLOUD_ENVIRONMENT);
   const serverKeybindings = useAtomValue(primaryServerKeybindingsAtom);
   const keybindings =
@@ -157,11 +196,91 @@ export function HomeComposer(props: {
   const attachmentErrors = attachmentErrorsByDraft[draftTargetKey] ?? NONE;
   const uncertainEntry = uncertainByDraft[draftTargetKey] ?? null;
 
-  const providers = cloudChatProviders(
-    props.models,
-    props.localModels.length > 0 ? props.localModels : undefined,
-  );
-  const selection: ModelSelection = cloudChatSelection(props.models, props.model, props.effort);
+  const [remoteSkills, setRemoteSkills] = useState<ReadonlyArray<ProviderSkill>>([]);
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- loads account skills once for the composer `/` and `$` skill menus
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let live = true;
+    const token = (() => {
+      try {
+        return window.localStorage.getItem("hanzo_iam_access_token") ?? "";
+      } catch {
+        return "";
+      }
+    })();
+    if (!token) return;
+    const apiBase = (() => {
+      try {
+        return (
+          window.localStorage.getItem("hanzo.desktop.cloudApi") ||
+          "https://api.hanzo.ai"
+        ).replace(/\/+$/, "");
+      } catch {
+        return "https://api.hanzo.ai";
+      }
+    })();
+    void fetch(`${apiBase}/v1/tool/skills`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: unknown) => {
+        if (!live || !body || typeof body !== "object") return;
+        const rows = Array.isArray(body)
+          ? body
+          : Array.isArray((body as { skills?: unknown }).skills)
+            ? (body as { skills: unknown[] }).skills
+            : Array.isArray((body as { data?: unknown }).data)
+              ? (body as { data: unknown[] }).data
+              : [];
+        const parsed: ProviderSkill[] = [];
+        for (const row of rows) {
+          if (!row || typeof row !== "object") continue;
+          const r = row as { name?: unknown; description?: unknown; shortDescription?: unknown };
+          if (typeof r.name !== "string" || !r.name.trim()) continue;
+          parsed.push({
+            name: r.name.trim(),
+            ...(typeof r.shortDescription === "string" && r.shortDescription.trim()
+              ? { shortDescription: r.shortDescription.trim() }
+              : {}),
+            ...(typeof r.description === "string" && r.description.trim()
+              ? { description: r.description.trim() }
+              : {}),
+            scope: "user",
+          });
+        }
+        if (parsed.length > 0) setRemoteSkills(parsed);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  const availableSkills: ReadonlyArray<ProviderSkill> = (() => {
+    const seen = new Set<string>();
+    const out: ProviderSkill[] = [];
+    const builtins: ReadonlyArray<ProviderSkill> = BUILTIN_HANZO_SKILLS.map((skill) => ({
+      name: skill.name,
+      description: resolve(skill.description),
+      scope: "user",
+    }));
+    for (const skill of [...remoteSkills, ...readLocalEnabledSkills(), ...builtins]) {
+      const key = skill.name.trim().toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      out.push(skill);
+    }
+    return out;
+  })();
+
+  const providers = cloudChatProviders(props.models, props.localModels, {
+    unifiedCloud: true,
+    includeLocal: true,
+    skills: availableSkills,
+  });
+  const selection: ModelSelection = cloudChatSelection(props.models, props.model, props.effort, {
+    unifiedCloud: true,
+  });
   const threadRef = scopeThreadRef(CLOUD_ENVIRONMENT, ThreadId.make(String(draftTarget)));
 
   const setDraftPreparing = (key: string, active: boolean) => {

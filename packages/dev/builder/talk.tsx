@@ -258,7 +258,7 @@ export function Talk({ id, state }: { id: string; state: RunState }) {
           plus={{ upload: () => pick(files, setFiles, setNote, say) }}
           carried={carrying(files, setFiles)}
           mind={signed && !working ? mind : null}
-          mode={signed && !working ? { value: mode, set: (m) => setPicked(m as Mode), items: MODES.filter((m) => DEV_MODES.includes(m.id)) } : null}
+          mode={null}
         >
           {working && draft.trim() ? (
             // While a turn works, Send steers it; Queue holds the words for after; Stop is still one press away (issue 706).

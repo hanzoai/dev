@@ -156,6 +156,7 @@ function adjacentModelPickerProvider(input: {
 }) {
   const providers: Array<PickerTab> = [
     "favorites",
+    ...(ensoTabAnchor(input.entries) !== null ? ["enso" as const] : []),
     ...input.entries
       .filter(
         (entry) =>
@@ -163,11 +164,7 @@ function adjacentModelPickerProvider(input: {
           (isProviderInstancePickerReady(entry) ||
             input.selectableUnavailableInstanceIds?.has(entry.instanceId)),
       )
-      .flatMap((entry) =>
-        entry.instanceId === ensoTabAnchor(input.entries)
-          ? ["enso" as const, entry.instanceId]
-          : [entry.instanceId],
-      ),
+      .map((entry) => entry.instanceId),
   ];
   const index = providers.indexOf(input.selectedInstanceId);
   return providers[

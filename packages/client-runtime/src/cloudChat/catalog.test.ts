@@ -132,6 +132,39 @@ describe("cloud chat catalog", () => {
     });
   });
 
+  it("groups hero catalog models into Local device and unified Hanzo Cloud without mapping local to ollama", () => {
+    const providers = cloudChatProviders(
+      [
+        { id: "enso", label: "Enso" },
+        { id: "zen5", label: "Zen 5", provider: "hanzo" },
+        { id: "claude-sonnet", label: "Claude Sonnet", provider: "anthropic" },
+        { id: "gpt-5", label: "GPT 5", provider: "openai" },
+        { id: "zen-local-7b", label: "Zen Local 7B", provider: "hanzo-local" },
+      ],
+      [{ id: "zen4-mini", engine: "Hanzo Engine" }],
+      { unifiedCloud: true, includeLocal: true },
+    );
+    expect(providers.map((p) => [p.driver, p.displayName])).toEqual([
+      ["local", "Local device"],
+      ["hanzo", "Hanzo Cloud"],
+    ]);
+    expect(providers[0]?.models.map((m) => m.name)).toEqual(["zen4-mini", "zen-local-7b"]);
+    expect(providers[1]?.models.map((m) => m.slug)).toEqual([
+      "enso",
+      "zen5",
+      "claude-sonnet",
+      "gpt-5",
+    ]);
+    expect(
+      cloudChatSelection(
+        [{ id: "claude-sonnet", label: "Claude Sonnet", provider: "anthropic" }],
+        "claude-sonnet",
+        null,
+        { unifiedCloud: true },
+      ).instanceId,
+    ).toBe("hanzo");
+  });
+
   it("sends attachments in the request body, and only text to the thread store", async () => {
     const bodies: Array<{ url: string; body: any }> = [];
     const controller = createCloudChatController({

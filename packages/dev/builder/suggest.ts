@@ -525,9 +525,9 @@ export const shown = (k: Kept | null | undefined): Suggestion[] => (k ? k.rows.f
  * the page, and the build follows the answers.
  */
 export const STARTERS: readonly Suggestion[] = [
-  { id: 'start:chat', icon: 'chat', title: phrase('Ask what Hanzo can do for you'), summary: '', act: { kind: 'send', prompt: phrase('What can you do for me? Give me three concrete things to try today.') } },
-  { id: 'start:dev', icon: 'agent', title: phrase('Build a landing page with Dev'), summary: '', act: { kind: 'task', prompt: phrase('I want a one-page landing page. Before you build anything, ask me what it is for, who it is for and what it should say.') } },
-  { id: 'start:research', icon: 'file', title: phrase('Get a cited brief on AI agents'), summary: '', act: { kind: 'send', prompt: phrase('Research the state of AI coding agents this month and give me a short brief with sources.') } },
+  { id: 'start:chat', icon: 'chat', title: phrase('Explore exoplanet spectroscopy with JWST'), summary: '', act: { kind: 'send', prompt: phrase('Walk me through how astrophysicists detect atmospheric biosignatures like methane and DMS in JWST exoplanet transit spectra, and what false positives to rule out.') } },
+  { id: 'start:dev', icon: 'agent', title: phrase('Design a CRISPR prime-editing study'), summary: '', act: { kind: 'send', prompt: phrase('Walk me through designing a CRISPR prime-editing pegRNA experiment for a single-base mutation, including PBS/RTT sizing, off-target scoring, and wet-lab validation.') } },
+  { id: 'start:research', icon: 'file', title: phrase('Brief on decentralized model training'), summary: '', act: { kind: 'send', prompt: phrase('Give me a technical research brief comparing DiLoCo, sparse communication, and verifiable evaluation for decentralized AI training labs.') } },
 ]
 
 /** Whether a row is a starter: authored, so drawn through `t`; every other row is the person's own words. */

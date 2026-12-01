@@ -38,30 +38,43 @@ const ensure = () => (ready ??= Promise.resolve(startI18n()).then(whenLocaleRead
 
 const CHAT_RECOMMENDATIONS: ReadonlyArray<{ readonly label: string; readonly prompt: string }> = [
   {
-    label: msg("Brainstorm ideas"),
-    prompt: "Help me brainstorm practical architecture options for ",
+    label: msg("Exoplanet spectroscopy"),
+    prompt:
+      "Walk me through analyzing JWST transmission spectra to detect biosignatures like methane and DMS on temperate exoplanets, including noise modeling and false-positive checks.",
   },
   {
-    label: msg("Analyze code"),
-    prompt: "Review this code for bugs, edge cases, and performance improvements: ",
+    label: msg("CRISPR prime editing"),
+    prompt:
+      "Design a CRISPR prime-editing pegRNA strategy to correct a point mutation in a human gene, comparing PBS/RTT lengths, off-target risks, and validation assays.",
   },
-  { label: msg("Draft & refine"), prompt: "Write a clear, concise draft for " },
-  { label: msg("Research a topic"), prompt: "Give me a crisp technical breakdown of " },
+  {
+    label: msg("Quantum error correction"),
+    prompt:
+      "Compare surface-code logical qubits and qLDPC codes from first principles, with error thresholds and a worked syndrome-decoding example.",
+  },
+  {
+    label: msg("Decentralized training"),
+    prompt:
+      "Compare DiLoCo, asynchronous gradient compression, and pipeline parallelism for training frontier AI models across geo-distributed consumer GPUs.",
+  },
 ];
 
 const DEV_RECOMMENDATIONS: ReadonlyArray<{ readonly label: string; readonly prompt: string }> = [
   {
     label: msg("Review git diff"),
-    prompt: "Review my latest changes and flag any risks or regressions.",
+    prompt: "Review my latest changes and flag any risks, edge cases, or regressions.",
   },
   {
     label: msg("Fix failing tests"),
-    prompt: "Run the test suite, diagnose any failures, and fix them.",
+    prompt: "Run the test suite, diagnose any failures, and implement minimal verified fixes.",
   },
-  { label: msg("Build a feature"), prompt: "Design and implement a clean solution for " },
   {
-    label: msg("Refactor module"),
-    prompt: "Simplify and refactor this module without changing behavior.",
+    label: msg("Benchmark & profile"),
+    prompt: "Profile the hottest path in this repo, design a reproducible microbenchmark, and optimize it.",
+  },
+  {
+    label: msg("Research & prototype"),
+    prompt: "Compare architectural trade-offs with citations and prototype the cleanest solution for ",
   },
 ];
 
@@ -716,10 +729,55 @@ function Home(props: DevHomeProps): ReactNode {
     </div>
   );
 
+  const localHostInfo =
+    typeof window !== "undefined"
+      ? ((
+          window as unknown as {
+            __hanzoLocalHost?: { hostname?: string; origin?: string; online?: boolean };
+          }
+        ).__hanzoLocalHost ?? null)
+      : null;
+
+  const heroDevices: ReadonlyArray<{
+    readonly id: string;
+    readonly label: string;
+    readonly kind: "machine" | "cloud";
+    readonly online: boolean;
+    readonly active: boolean;
+  }> = (() => {
+    if (props.environments.length > 0) {
+      return props.environments.map((env) => ({
+        id: env.id,
+        label: env.label,
+        kind: env.kind === "cloud" ? "cloud" : "machine",
+        online: env.available,
+        active: env.id === props.environment,
+      }));
+    }
+    return [
+      {
+        id: "local",
+        label: localHostInfo?.hostname
+          ? gt("{hostname} (This device)", { hostname: localHostInfo.hostname })
+          : gt("This device"),
+        kind: "machine" as const,
+        online: Boolean(localHostInfo?.online),
+        active: props.environment === "local",
+      },
+      {
+        id: "cloud",
+        label: gt("Hanzo Cloud"),
+        kind: "cloud" as const,
+        online: true,
+        active: !props.environment || props.environment === "cloud",
+      },
+    ];
+  })();
+
   if (empty) {
     return (
       <div
-        className={`flex min-h-0 min-w-0 flex-1 flex-col items-center justify-center pb-12 ${props.className ?? ""}`}
+        className={`flex min-h-full min-w-0 flex-1 flex-col items-center justify-center py-8 ${props.className ?? ""}`}
         data-dev-home=""
       >
         <h1 className="mb-5 text-center text-2xl font-medium tracking-tight text-foreground">
@@ -740,6 +798,34 @@ function Home(props: DevHomeProps): ReactNode {
               className="inline-flex h-8 cursor-pointer items-center rounded-full border border-border/70 bg-transparent px-3.5 text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-accent/50 hover:text-foreground"
             >
               {resolve(rec.label)}
+            </button>
+          ))}
+        </div>
+        <div
+          data-testid="hero-devices"
+          className="mx-auto mt-6 flex w-full max-w-3xl flex-wrap items-center justify-center gap-2 px-4"
+        >
+          {heroDevices.map((dev) => (
+            <button
+              key={dev.id}
+              type="button"
+              onClick={() => props.onEnvironment(dev.id)}
+              className={`inline-flex h-8 cursor-pointer items-center gap-2 rounded-full border px-3 text-xs transition-colors ${
+                dev.active
+                  ? "border-foreground/25 bg-accent/70 text-foreground"
+                  : "border-border/60 bg-transparent text-muted-foreground hover:border-foreground/20 hover:bg-accent/40 hover:text-foreground"
+              }`}
+            >
+              {dev.kind === "cloud" ? (
+                <CloudIcon className="size-3.5 shrink-0" />
+              ) : (
+                <LaptopIcon className="size-3.5 shrink-0" />
+              )}
+              <span>{dev.label}</span>
+              <span
+                aria-hidden="true"
+                className={`size-1.5 rounded-full ${dev.online ? "bg-success" : "bg-muted-foreground/40"}`}
+              />
             </button>
           ))}
         </div>

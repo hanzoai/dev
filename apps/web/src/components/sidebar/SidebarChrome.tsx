@@ -1,9 +1,11 @@
 import {
   ArrowLeftIcon,
   ChartNoAxesColumnIcon,
+  CheckCircle2Icon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  SettingsIcon,
+  LaptopIcon,
+  TerminalSquareIcon,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useSyncExternalStore } from "react";
@@ -238,16 +240,28 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
     closeMobileSidebar();
     void navigate({ to });
   };
-  const handleSettingsClick = () => {
-    closeMobileSidebar();
-    void navigate({ to: "/settings" });
-  };
-
   const handleUsageClick = () => {
     if (isMobile) {
       setOpenMobile(false);
     }
     void navigate({ to: "/usage" });
+  };
+
+  const handleDoneClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/settings/archived" });
+  };
+
+  const handleDevicesClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/settings/devices" });
+  };
+
+  const handleTerminalClick = () => {
+    closeMobileSidebar();
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("hanzo:navigate", { detail: "/tabs" }));
+    }
   };
 
   const handleBackClick = () => {
@@ -272,13 +286,6 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
           {!isMobile && embed === null && signedIn ? (
             <SidebarAccount onNavigate={handleAccountNavigate} />
           ) : null}
-          {embed === null && !signedIn ? (
-            <SidebarUtilityItem
-              icon={<SettingsIcon />}
-              label={gt("Settings")}
-              onClick={handleSettingsClick}
-            />
-          ) : null}
           {pullRequestsSupported ? (
             <SidebarUtilityItem
               icon={<PullRequestGlyph.pullRequest />}
@@ -293,6 +300,21 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               onClick={handleIssuesClick}
             />
           ) : null}
+          <SidebarUtilityItem
+            icon={<CheckCircle2Icon className="size-4" />}
+            label={gt("Done")}
+            onClick={handleDoneClick}
+          />
+          <SidebarUtilityItem
+            icon={<TerminalSquareIcon className="size-4" />}
+            label={gt("Terminal")}
+            onClick={handleTerminalClick}
+          />
+          <SidebarUtilityItem
+            icon={<LaptopIcon className="size-4" />}
+            label={gt("Devices")}
+            onClick={handleDevicesClick}
+          />
           {embed === null && !(signedIn && !isMobile) ? (
             <SidebarUtilityItem
               icon={<ChartNoAxesColumnIcon />}

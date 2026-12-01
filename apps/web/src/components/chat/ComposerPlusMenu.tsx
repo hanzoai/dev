@@ -116,7 +116,7 @@ export function ComposerPlusMenu({
         return;
       }
       if (entry.id === "skills") {
-        insert("/");
+        insert("$");
         return;
       }
       if (entry.id === "devices") {

@@ -6,6 +6,7 @@ import {
   providerInstanceInitials,
 } from "@hanzodev/client-runtime/state/provider-instance-display";
 
+import { CloudIcon, LaptopIcon } from "lucide-react";
 import { ProviderDriverKind } from "@hanzodev/contracts";
 import {
   AnthropicIcon,
@@ -37,6 +38,8 @@ const PROVIDER_ICON_BY_PROVIDER: Partial<Record<ProviderDriverKind, Icon>> = {
   [ProviderDriverKind.make("openai")]: OpenAI,
   [ProviderDriverKind.make("anthropic")]: AnthropicIcon,
   [ProviderDriverKind.make("openrouter")]: OpenRouterIcon,
+  [ProviderDriverKind.make("local")]: LaptopIcon as unknown as Icon,
+  [ProviderDriverKind.make("hanzo-local")]: LaptopIcon as unknown as Icon,
   [ProviderDriverKind.make("ollama")]: OllamaIcon,
 };
 
@@ -49,6 +52,8 @@ const PROVIDER_TEXT_COLOR_BY_PROVIDER: Partial<Record<ProviderDriverKind, string
   [ProviderDriverKind.make("openai")]: "text-black dark:text-white",
   [ProviderDriverKind.make("anthropic")]: "text-black dark:text-white",
   [ProviderDriverKind.make("openrouter")]: "text-black dark:text-white",
+  [ProviderDriverKind.make("local")]: "text-black dark:text-white",
+  [ProviderDriverKind.make("hanzo-local")]: "text-black dark:text-white",
   [ProviderDriverKind.make("ollama")]: "text-black dark:text-white",
 };
 
@@ -105,8 +110,17 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
   badgeClassName?: string;
   indicatorBackground?: string;
 }) {
-  const Icon = PROVIDER_ICON_BY_PROVIDER[props.driverKind] ?? null;
-  const packageIcon = providerClients.get(props.driverKind)?.icon;
+  const isHanzoCloud = props.driverKind === "hanzo" && props.displayName === "Hanzo Cloud";
+  const isLocalHanzoNode =
+    props.driverKind === "local" ||
+    props.driverKind === "hanzo-local" ||
+    /local\s+(zen|device|node)|hanzo\s+engine/i.test(props.displayName);
+  const Icon = isLocalHanzoNode
+    ? (LaptopIcon as unknown as Icon)
+    : isHanzoCloud
+      ? (CloudIcon as unknown as Icon)
+      : (PROVIDER_ICON_BY_PROVIDER[props.driverKind] ?? null);
+  const packageIcon = isLocalHanzoNode || isHanzoCloud ? undefined : providerClients.get(props.driverKind)?.icon;
   const indicatorBackground = props.indicatorBackground ?? "var(--card)";
   const accentColor = normalizeProviderAccentColor(props.accentColor);
   const accentStyle = accentColor

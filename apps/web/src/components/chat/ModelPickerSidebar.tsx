@@ -165,6 +165,33 @@ export const ModelPickerSidebar = memo(function ModelPickerSidebar(props: {
             </>
           ) : null}
 
+          {ensoAnchor !== null ? (
+            <div className="relative w-full" data-model-picker-provider="enso">
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <Toolbar.Button
+                      className="relative isolate flex w-full cursor-pointer aspect-square items-center justify-center rounded-md transition-colors hover:bg-foreground/10 focus-visible:bg-foreground/10 focus-visible:outline-none"
+                      onClick={() => handleSelect("enso")}
+                      type="button"
+                      aria-label={ENSO}
+                      aria-pressed={props.selectedInstanceId === "enso"}
+                    >
+                      <EnsoRing gap={0} className="size-4.5 shrink-0" />
+                    </Toolbar.Button>
+                  }
+                />
+                <TooltipPopup
+                  side={PICKER_TOOLTIP_SIDE}
+                  sideOffset={PICKER_TOOLTIP_SIDE_OFFSET}
+                  align="center"
+                >
+                  {ENSO}
+                </TooltipPopup>
+              </Tooltip>
+            </div>
+          ) : null}
+
           {props.instanceEntries.map((entry) => {
             const isUnavailable = !isProviderInstancePickerReady(entry);
             const isContextDisabled = props.disabledInstanceIds?.has(entry.instanceId) ?? false;
@@ -250,32 +277,6 @@ export const ModelPickerSidebar = memo(function ModelPickerSidebar(props: {
 
             return (
               <Fragment key={entry.instanceId}>
-                {entry.instanceId === ensoAnchor ? (
-                  <div className="relative w-full" data-model-picker-provider="enso">
-                    <Tooltip>
-                      <TooltipTrigger
-                        render={
-                          <Toolbar.Button
-                            className="relative isolate flex w-full cursor-pointer aspect-square items-center justify-center rounded-md transition-colors hover:bg-foreground/10 focus-visible:bg-foreground/10 focus-visible:outline-none"
-                            onClick={() => handleSelect("enso")}
-                            type="button"
-                            aria-label={ENSO}
-                            aria-pressed={props.selectedInstanceId === "enso"}
-                          >
-                            <EnsoRing gap={0} className="size-4.5 shrink-0" />
-                          </Toolbar.Button>
-                        }
-                      />
-                      <TooltipPopup
-                        side={PICKER_TOOLTIP_SIDE}
-                        sideOffset={PICKER_TOOLTIP_SIDE_OFFSET}
-                        align="center"
-                      >
-                        {ENSO}
-                      </TooltipPopup>
-                    </Tooltip>
-                  </div>
-                ) : null}
                 <div className="relative w-full" data-model-picker-provider={entry.instanceId}>
                   <Tooltip>
                     <TooltipTrigger render={trigger} />

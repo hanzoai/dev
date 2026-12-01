@@ -40,18 +40,11 @@ import {
   MenuTrigger,
 } from "../ui/menu";
 import { PhoneAppDialog } from "../account/PhoneAppDialog";
+import { Wordmark } from "../Wordmark";
 import { SidebarMenuButton, SidebarMenuItem } from "../ui/sidebar";
 
-const initials = (name: string): string =>
-  name
-    .split(/[\s@._-]+/u)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word.charAt(0).toUpperCase())
-    .join("") || "?";
-
 const accountName = (account: HanzoIamAccount): string =>
-  account.subject || account.displayName || account.email || account.id;
+  account.email || account.displayName || account.subject || account.id;
 
 /** SuperAdmin shows "Admin"; everyone else shows their plan, when billing has answered. */
 const accountBadge = (
@@ -60,20 +53,14 @@ const accountBadge = (
   adminLabel: string,
 ): string | null => (isSharedSuperAdmin(account) ? adminLabel : planName);
 
-function Face({ account, size }: { readonly account: HanzoIamAccount; readonly size: number }) {
-  const [failed, setFailed] = useState(false);
-  const src = failed ? null : account.avatarUrl;
+function Face({ size }: { readonly account: HanzoIamAccount; readonly size: number }) {
   return (
     <span
       aria-hidden="true"
-      className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted text-3xs font-semibold text-foreground"
+      className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/70 bg-muted text-foreground"
       style={{ width: size, height: size }}
     >
-      {src ? (
-        <img alt="" height={size} onError={() => setFailed(true)} src={src} width={size} />
-      ) : (
-        initials(accountName(account))
-      )}
+      <Wordmark style={{ width: Math.round(size * 0.6), height: Math.round(size * 0.6) }} />
     </span>
   );
 }
@@ -128,7 +115,7 @@ export const SidebarAccount = memo(function SidebarAccount({
                   </span>
                   {active.email ? (
                     <span className="truncate font-normal text-muted-foreground">
-                      {active.email}
+                      {gt("Signed in as {email}", { email: active.email })}
                     </span>
                   ) : null}
                 </span>
