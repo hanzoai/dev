@@ -34,17 +34,20 @@ export function Git({ session, title, live, repo = '' }: { session: string; titl
   const { t } = useI18n()
   const signed = Boolean(host.person)
   const [view, setView] = useState<View>('diff')
-  const got = useRead(signed ? () => read(target, session) : null, NONE, [target, session, signed, live])
+  const got = useRead(
+    signed ? () => read(target, session).then((changes) => ({ session, changes })) : null,
+    { session, changes: NONE },
+    [target, session, signed, live],
+  )
   const { reload } = got
-  const ghRepo = parseGitHubRepo(repo || got.value.repo)
+  const c = got.value.session === session ? got.value.changes : NONE
+  const ghRepo = parseGitHubRepo(repo || c.repo)
 
   useEffect(() => {
     if (!live) return
     const every = setInterval(reload, AGAIN)
     return () => clearInterval(every)
   }, [live, reload])
-
-  const c = got.value
   const added = c.files.reduce((n, f) => n + f.additions, 0)
   const removed = c.files.reduce((n, f) => n + f.deletions, 0)
 

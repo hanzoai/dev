@@ -142,6 +142,7 @@ export function Desk({
       bleed: true,
       render: () => (
         <Browser
+          key={id}
           session={id}
           sandbox={sandbox}
           held={held}
@@ -162,16 +163,17 @@ export function Desk({
     {
       id: 'artifacts',
       label: say('Artifacts'),
-      render: () => <Artifacts session={id} sandbox={sandbox} repo={repo} branch={branch} mode={mode} project={project} site={site} pr={pr} onEnvironment={environ} />,
+      render: () => <Artifacts key={id} session={id} sandbox={sandbox} repo={repo} branch={branch} mode={mode} project={project} site={site} pr={pr} onEnvironment={environ} />,
     },
-    { id: 'files', label: say('Files'), render: () => <Files session={id} repo={repo} branch={branch} sandbox={sandbox} live={held === 'running'} /> },
-    { id: 'diff', label: devMode ? say('Diff') : say('Changes'), render: () => <Git session={id} title={title} live={live} repo={repo} /> },
+    { id: 'files', label: say('Files'), render: () => <Files key={id} session={id} repo={repo} branch={branch} sandbox={sandbox} live={held === 'running'} /> },
+    { id: 'diff', label: devMode ? say('Diff') : say('Changes'), render: () => <Git key={id} session={id} title={title} live={live} repo={repo} /> },
     {
       id: 'terminal',
       label: devMode ? say('Terminal') : say('Activity'),
       bleed: true,
       render: () => (
         <Terminal
+          key={id}
           id={id}
           sandbox={sandbox}
           held={held}
@@ -185,7 +187,7 @@ export function Desk({
         />
       ),
     },
-    { id: 'desktop', label: say('Desktop'), bleed: true, render: () => <Door which="screen" sandbox={sandbox} held={held} session={id} /> },
+    { id: 'desktop', label: say('Desktop'), bleed: true, render: () => <Door key={id} which="screen" sandbox={sandbox} held={held} session={id} /> },
     {
       id: 'environment',
       label: say('Environment'),

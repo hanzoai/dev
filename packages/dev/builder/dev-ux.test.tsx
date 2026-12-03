@@ -768,3 +768,14 @@ describe('a Dev conversation while a turn works (issue 706)', () => {
   })
 })
 
+
+describe("Desk Changes tab cross-session isolation", () => {
+  it("keys per-session Desk panes by session id and guards Git changes by session", () => {
+    const deskSrc = here("desk.tsx")
+    expect(deskSrc).toContain("<Git key={id} session={id}")
+    expect(deskSrc).toContain("<Files key={id} session={id}")
+    expect(deskSrc).toContain("<Artifacts key={id} session={id}")
+    const gitSrc = here("git.tsx")
+    expect(gitSrc).toContain("got.value.session === session ? got.value.changes : NONE")
+  })
+})
