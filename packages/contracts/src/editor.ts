@@ -17,7 +17,7 @@ type EditorDefinition = {
 export const EDITORS = [
   {
     id: "hanzo",
-    label: "Hanzo IDE",
+    label: "IDE",
     commands: ["hanzo-ide", "hanzo-code"],
     launchStyle: "goto",
     remoteScheme: "hanzo",

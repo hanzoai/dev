@@ -158,11 +158,13 @@ export const resolveEditorCommand = Effect.fn("editor.resolveEditorCommand")(fun
       }
     } else {
       const name =
-        editor.id === "vscode"
-          ? "Microsoft VS Code"
-          : editor.id === "vscode-insiders"
-            ? "Microsoft VS Code Insiders"
-            : editor.label;
+        editor.id === "hanzo"
+          ? "Hanzo IDE"
+          : editor.id === "vscode"
+            ? "Microsoft VS Code"
+            : editor.id === "vscode-insiders"
+              ? "Microsoft VS Code Insiders"
+              : editor.label;
       for (const root of roots) {
         candidates.push(
           path.join(root, name, "resources/app/bin", `${command}.cmd`),

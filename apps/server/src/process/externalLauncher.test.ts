@@ -1457,3 +1457,56 @@ it.effect("starts a Windows command shim for unicode paths with cmd metacharacte
     );
   }),
 );
+
+it.effect.skipIf(windowsHost)(
+  "discovers Hanzo IDE install bundles on macOS and Windows even when the UI label is 'IDE'",
+  () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const hanzo = EDITORS.find((candidate) => candidate.id === "hanzo")!;
+      assert.equal(hanzo.label, "IDE");
+
+      const macHome = yield* fs.makeTempDirectoryScoped({ prefix: "hanzo-ide-darwin-" });
+      const macBin = path.join(
+        macHome,
+        "Applications/Hanzo IDE.app/Contents/Resources/app/bin/hanzo",
+      );
+      yield* fs.makeDirectory(path.dirname(macBin), { recursive: true });
+      yield* fs.writeFileString(macBin, "#!/bin/sh\n");
+      yield* fs.chmod(macBin, 0o755);
+
+      const resolvedMac = yield* resolveEditorCommand(hanzo, { HOME: macHome, PATH: "" }).pipe(
+        Effect.provideService(HostProcess.Platform, "darwin"),
+        Effect.provideService(FileSystem.FileSystem, {
+          ...fs,
+          stat: (file) =>
+            fs.stat(
+              file.startsWith(`${macHome}${path.sep}`) ? file : path.join(macHome, "missing"),
+            ),
+        }),
+      );
+      assert.deepEqual(resolvedMac, Option.some({ command: macBin, baseArgs: [] }));
+
+      const winHome = yield* fs.makeTempDirectoryScoped({ prefix: "hanzo-ide-win32-" });
+      const winBin = path.join(winHome, "Programs/Hanzo IDE/resources/app/bin/hanzo-ide.cmd");
+      yield* fs.makeDirectory(path.dirname(winBin), { recursive: true });
+      yield* fs.writeFileString(winBin, "@echo off\r\n");
+
+      const resolvedWin = yield* resolveEditorCommand(hanzo, {
+        LOCALAPPDATA: winHome,
+        PATH: "",
+        PATHEXT: ".COM;.EXE;.BAT;.CMD",
+      }).pipe(
+        Effect.provideService(HostProcess.Platform, "win32"),
+        Effect.provideService(FileSystem.FileSystem, {
+          ...fs,
+          stat: (file) =>
+            fs.stat(
+              file.startsWith(`${winHome}${path.sep}`) ? file : path.join(winHome, "missing"),
+            ),
+        }),
+      );
+      assert.deepEqual(resolvedWin, Option.some({ command: winBin, baseArgs: [] }));
+    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+);

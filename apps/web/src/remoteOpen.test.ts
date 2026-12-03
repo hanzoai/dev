@@ -207,7 +207,7 @@ describe("remoteFallbackEditors", () => {
     expect(remoteFallbackEditors(identity)).toEqual([]);
   });
 
-  it("keeps the VS Code fallback for remote links on a Mac", () => {
+  it("defaults remote links on a Mac to Hanzo IDE and standard editors", () => {
     expect(
       remoteFallbackEditors({
         userAgent:
@@ -215,7 +215,7 @@ describe("remoteFallbackEditors", () => {
         platform: "MacIntel",
         maxTouchPoints: 0,
       }),
-    ).toEqual(["vscode"]);
+    ).toEqual(["hanzo", "cursor", "vscode", "zed"]);
   });
 });
 
@@ -261,6 +261,8 @@ describe("buildRemoteOpenUrl", () => {
 
   it("adds a file position only for confirmed VS Code-family file targets", () => {
     const targets = [
+      ["hanzo", true, "hanzo://vscode-remote/ssh-remote+sol/tmp/my%20file.md:1:1"],
+      ["hanzo", false, "hanzo://vscode-remote/ssh-remote+sol/tmp/my%20file.md"],
       ["vscode", true, "vscode://vscode-remote/ssh-remote+sol/tmp/my%20file.md:1:1"],
       ["cursor", true, "cursor://vscode-remote/ssh-remote+sol/tmp/my%20file.md:1:1"],
       ["vscode", false, "vscode://vscode-remote/ssh-remote+sol/tmp/my%20file.md"],
