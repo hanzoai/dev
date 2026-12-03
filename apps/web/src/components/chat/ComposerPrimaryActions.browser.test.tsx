@@ -195,6 +195,18 @@ it("swaps the collapsed composer's send button for Stop while a turn can be stop
   await expect.element(screen.getByRole("button", { name: "Send message" })).toBeVisible();
 });
 
+it("renders the stop generation button with monochrome message-action styling", async () => {
+  const props = setup();
+  await using screen = await render(<ComposerPrimaryActions {...props} />);
+  const stop = screen
+    .getByRole("button", { name: "Stop generation" })
+    .element() as HTMLButtonElement;
+  expect(stop.className).toContain("bg-message-action");
+  expect(stop.className).toContain("text-message-action-foreground");
+  expect(stop.className).not.toContain("bg-destructive");
+  expect(stop.className).not.toContain("bg-red-");
+});
+
 it("exposes clear disabled, busy, and steer states on the primary submit button", async () => {
   const props = setup();
   await using screen = await render(

@@ -255,3 +255,30 @@ describe("open in editor announcement", () => {
     expect(await spoken()).toBe("Opened in VS Code");
   });
 });
+
+describe("default editor label and options", () => {
+  it("renders 'Open in IDE' as the default primary option and lists standard editors in order", async () => {
+    await using fixture = await setup();
+    const { renderPicker, byLabel, menuItems, click } = fixture;
+    state.allowed.add(selected);
+    const defaultEditors: readonly EditorId[] = [
+      "file-manager",
+      "zed",
+      "vscode",
+      "cursor",
+      "antigravity",
+      "hanzo",
+    ];
+    await renderPicker(defaultEditors, true);
+
+    const primary = byLabel("Open in IDE");
+    expect(primary.textContent?.trim()).toBe("Open in IDE");
+
+    await click(byLabel("Choose editor"));
+    await vi.waitFor(() =>
+      expect(
+        menuItems().map((item) => item.textContent?.replace(/Ctrl\+O|⌘O/g, "").trim()),
+      ).toEqual(["IDE", "Cursor", "VS Code", "Zed", "Antigravity", "Files"]),
+    );
+  });
+});
