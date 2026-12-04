@@ -66,6 +66,37 @@ describe("HarnessProfile contracts", () => {
     expect(multiToolClaim.verificationStatus).toBe("external-unverified");
     expect(isVerifiedMinimalHarnessStatus(multiToolClaim)).toBe(false);
 
+    // Claiming verifiedMinimal with a single non-shell tool fails closed.
+    const nonShellToolClaim = makeNativeHarnessProfileStatus({
+      requestedProfile: "minimal",
+      effectiveProfile: "minimal",
+      modelFacingToolCount: 1,
+      toolNames: ["read_file"],
+      toolSchemaBytes: 248,
+      verifiedMinimal: true,
+      verificationStatus: "verified-minimal",
+      provider: "hanzoGen",
+    });
+    expect(nonShellToolClaim.verifiedMinimal).toBe(false);
+    expect(nonShellToolClaim.verificationStatus).toBe("external-unverified");
+    expect(isVerifiedMinimalHarnessStatus(nonShellToolClaim)).toBe(false);
+
+    // Other platform shell tool names verify cleanly.
+    for (const shellTool of ["exec", "zsh", "bash", "powershell", "pwsh", "cmd"]) {
+      const status = makeNativeHarnessProfileStatus({
+        requestedProfile: "minimal",
+        effectiveProfile: "minimal",
+        modelFacingToolCount: 1,
+        toolNames: [shellTool],
+        toolSchemaBytes: 248,
+        verifiedMinimal: true,
+        verificationStatus: "verified-minimal",
+        provider: "hanzoGen",
+      });
+      expect(status.verifiedMinimal).toBe(true);
+      expect(status.verificationStatus).toBe("verified-minimal");
+    }
+
     // Claiming verifiedMinimal with unknown tool count fails closed.
     const unknownCountClaim = makeNativeHarnessProfileStatus({
       requestedProfile: "minimal",

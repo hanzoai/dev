@@ -34,6 +34,23 @@ export const HarnessProfileStatus = Schema.Struct({
 });
 export type HarnessProfileStatus = typeof HarnessProfileStatus.Type;
 
+const PLATFORM_SHELL_TOOLS: ReadonlySet<string> = new Set([
+  "shell",
+  "exec",
+  "local_shell",
+  "shell_command",
+  "bash",
+  "zsh",
+  "sh",
+  "powershell",
+  "pwsh",
+  "cmd",
+]);
+
+function isPlatformShellToolName(toolName: string): boolean {
+  return PLATFORM_SHELL_TOOLS.has(toolName.trim().toLowerCase());
+}
+
 export function isVerifiedMinimalHarnessStatus(
   status: Pick<
     HarnessProfileStatus,
@@ -48,6 +65,7 @@ export function isVerifiedMinimalHarnessStatus(
     status.effectiveProfile === "minimal" &&
     status.modelFacingToolCount === 1 &&
     status.toolNames.length === 1 &&
+    isPlatformShellToolName(status.toolNames[0]!) &&
     status.verifiedMinimal === true &&
     status.verificationStatus === "verified-minimal"
   );
@@ -100,7 +118,8 @@ export function makeNativeHarnessProfileStatus(input: {
         ? toolNames.length
         : null;
   const toolSchemaBytes = input.toolSchemaBytes ?? null;
-  const hasSingleProvenTool = modelFacingToolCount === 1 && toolNames.length === 1;
+  const hasSingleProvenTool =
+    modelFacingToolCount === 1 && toolNames.length === 1 && isPlatformShellToolName(toolNames[0]!);
   const verifiedMinimal =
     effectiveProfile === "minimal" &&
     hasSingleProvenTool &&

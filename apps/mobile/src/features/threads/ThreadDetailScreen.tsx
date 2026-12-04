@@ -256,6 +256,7 @@ export interface ThreadDetailScreenProps {
   readonly providerSubagentStatus?: ProviderSubagentStatus | null;
   readonly extensionStatuses?: NonNullable<OrchestrationV2ProviderSession["extensionStatuses"]>;
   readonly harnessStatus?: HarnessProfileStatus | null;
+  readonly harnessCost?: { readonly amount: number; readonly currency: string } | null;
   readonly isCompacting: boolean;
   /** Set while the next send compacts the thread first. */
   readonly compactBeforeSend?: ThreadComposerProps["compactBeforeSend"];
@@ -725,6 +726,7 @@ function ThreadDetailBody(
   );
   const harnessPresentation = presentHarnessProfileStatus(props.harnessStatus ?? null, {
     model: props.selectedThread.modelSelection.model,
+    cost: props.harnessCost ?? null,
   });
   const extensionStatus = props.extensionStatuses?.length
     ? {
