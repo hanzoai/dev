@@ -163,6 +163,19 @@ function RootRouteView() {
   );
 }
 
+function DesktopWorkspaceLinkReadiness({
+  setReady,
+}: {
+  readonly setReady: (ready: boolean) => void;
+}) {
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- tracks when the workspace hosts can handle desktop links
+  useEffect(() => {
+    setReady(true);
+    return () => setReady(false);
+  }, [setReady]);
+  return null;
+}
+
 function RootRouteBranch() {
   const embed = useEmbed();
   const pathname = useLocation({ select: (location) => location.pathname });
@@ -170,6 +183,8 @@ function RootRouteBranch() {
   const primaryEnvironmentAuthenticated = authGateState.status === "authenticated";
   // A sync IPC read; the setting only changes across a relaunch.
   const [localEnvironmentDisabled] = useState(isLocalEnvironmentDisabled);
+  const [desktopWorkspaceReady, setDesktopWorkspaceReady] = useState(false);
+  const enableDesktopWebLinks = primaryEnvironmentAuthenticated || localEnvironmentDisabled;
   // Once true, stays true: a visit to /welcome means the bootstrap already chose a route.
   const [returningFromWelcome, setReturningFromWelcome] = useState(pathname === "/welcome");
   if (pathname === "/welcome" && !returningFromWelcome) setReturningFromWelcome(true);
@@ -218,10 +233,10 @@ function RootRouteBranch() {
   // first-run gate and the event router, whose first navigation would leave the page.
   const appHosts = (
     <>
-      {primaryEnvironmentAuthenticated || localEnvironmentDisabled ? (
+      {enableDesktopWebLinks ? (
         <>
           <DesktopAppActivationCoordinator />
-          <DesktopWebLinkCoordinator />
+          <DesktopWorkspaceLinkReadiness setReady={setDesktopWorkspaceReady} />
         </>
       ) : null}
       {isElectron ? <RunningThreadKeepAlive /> : null}
@@ -251,28 +266,33 @@ function RootRouteBranch() {
   );
 
   return (
-    <DesktopSignInGate>
-      <ChatGptWelcomeCoordinator />
-      {isWelcome ? (
-        <>
-          {appHosts}
-          {appShell}
-        </>
-      ) : (
-        <FirstRunGate
-          enabled={primaryEnvironmentAuthenticated}
-          hostedStatic={authGateState.status === "hosted-static"}
-        >
-          {appHosts}
-          {primaryEnvironmentAuthenticated ? (
-            <EventRouter skipInitialBootstrapNavigation={returningFromWelcome} />
-          ) : null}
-          {appShell}
-        </FirstRunGate>
-      )}
-      {/* Above both shells and the router, so drafts survive navigation, including to /welcome. */}
-      <ThemeEditorHost />
-    </DesktopSignInGate>
+    <>
+      {enableDesktopWebLinks ? (
+        <DesktopWebLinkCoordinator workspaceReady={desktopWorkspaceReady} />
+      ) : null}
+      <DesktopSignInGate>
+        <ChatGptWelcomeCoordinator />
+        {isWelcome ? (
+          <>
+            {appHosts}
+            {appShell}
+          </>
+        ) : (
+          <FirstRunGate
+            enabled={primaryEnvironmentAuthenticated}
+            hostedStatic={authGateState.status === "hosted-static"}
+          >
+            {appHosts}
+            {primaryEnvironmentAuthenticated ? (
+              <EventRouter skipInitialBootstrapNavigation={returningFromWelcome} />
+            ) : null}
+            {appShell}
+          </FirstRunGate>
+        )}
+        {/* Above both shells and the router, so drafts survive navigation, including to /welcome. */}
+        <ThemeEditorHost />
+      </DesktopSignInGate>
+    </>
   );
 }
 

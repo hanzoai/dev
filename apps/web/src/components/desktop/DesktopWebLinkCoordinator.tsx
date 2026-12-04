@@ -83,7 +83,7 @@ function threadShowingBrowser(
   return surface?.kind === "preview" ? threadRef : null;
 }
 
-export function DesktopWebLinkCoordinator() {
+export function DesktopWebLinkCoordinator({ workspaceReady = true }: { workspaceReady?: boolean }) {
   const router = useRouter();
   const gt = useGT();
   const primaryEnvironment = usePrimaryEnvironment();
@@ -99,6 +99,7 @@ export function DesktopWebLinkCoordinator() {
   const connectPairingEnvironment = useAtomCommand(connectPairing, { reportFailure: false });
   const httpBaseUrl = useEnvironmentHttpBaseUrl(primaryEnvironment?.environmentId ?? null);
   const queueRef = useRef(Promise.resolve());
+  const pendingWorkspaceLinks = useRef<string[]>([]);
   const pairedUrlsRef = useRef(new Set<string>());
   const webLinks = window.desktopBridge?.webLinks;
   // A sync IPC read; the setting only changes across a relaunch.
@@ -106,7 +107,7 @@ export function DesktopWebLinkCoordinator() {
   // With Local environment disabled there is no primary to wait for, so links run against the
   // saved remote environments instead of waiting forever.
   const ready =
-    webLinks !== undefined &&
+    workspaceReady &&
     (localEnvironmentDisabled ||
       (primaryEnvironment?.connection.phase === "connected" &&
         primaryEnvironment.serverConfig !== null));
@@ -208,10 +209,6 @@ export function DesktopWebLinkCoordinator() {
   });
 
   const openLink = useEffectEvent(async (url: string) => {
-    if (parseHanzoIamCallbackUrl(url) !== null) {
-      await getHanzoWebAuthController().handleDeepLinkCallback(url);
-      return;
-    }
     const pairingUrl = readPairingAppLink(url);
     if (pairingUrl !== null) {
       await pairFromLink(pairingUrl);
@@ -244,7 +241,7 @@ export function DesktopWebLinkCoordinator() {
     await openInBrowser(url);
   });
 
-  const receiveLink = useEffectEvent((url: string) => {
+  const enqueueWorkspaceLink = useEffectEvent((url: string) => {
     // A connected server publishes its config before its project snapshot, so a source control
     // link delivered at launch would miss its project and fall through to the browser. Hold
     // those links until discovery settles; an ordinary link never waits for it.
@@ -259,9 +256,29 @@ export function DesktopWebLinkCoordinator() {
     });
   });
 
+  const receiveLink = useEffectEvent((url: string) => {
+    if (parseHanzoIamCallbackUrl(url) !== null) {
+      void getHanzoWebAuthController()
+        .handleDeepLinkCallback(url)
+        .catch(() => undefined);
+      return;
+    }
+    if (!ready) {
+      pendingWorkspaceLinks.current.push(url);
+      return;
+    }
+    enqueueWorkspaceLink(url);
+  });
+
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- releases queued desktop links when the workspace can open them
+  useEffect(() => {
+    if (!ready) return;
+    for (const url of pendingWorkspaceLinks.current.splice(0)) enqueueWorkspaceLink(url);
+  }, [ready]);
+
   // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- subscribes to desktop web link opens over the bridge and marks the renderer ready
   useEffect(() => {
-    if (!ready || webLinks === undefined) return;
+    if (webLinks === undefined) return;
     let subscribed = true;
     const unsubscribe = webLinks.onOpen(receiveLink);
     queueMicrotask(() => {
@@ -272,7 +289,7 @@ export function DesktopWebLinkCoordinator() {
       void webLinks.setReady(false).catch(() => undefined);
       unsubscribe();
     };
-  }, [ready, webLinks]);
+  }, [webLinks]);
 
   return null;
 }
