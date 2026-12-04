@@ -1,5 +1,5 @@
 import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
-import { CodexSettings, ProviderDriverKind } from "@hanzodev/contracts";
+import { CodexSettings, ProviderDriverKind, type HarnessProfile } from "@hanzodev/contracts";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import type * as Signature from "effect/crypto/Signature";
@@ -164,7 +164,10 @@ export const createCodexProviderInstance = Effect.fn("CodexDriver.create")(funct
     enabled,
     config,
   }: ProviderDriverCreateInput<CodexSettings>,
-  options: { readonly adapterDriver?: ProviderDriverKind } = {},
+  options: {
+    readonly adapterDriver?: ProviderDriverKind;
+    readonly defaultHarnessProfile?: HarnessProfile;
+  } = {},
 ) {
   if (config.setupMode === "managed")
     return yield* makeManagedCodexProvider({
@@ -249,6 +252,9 @@ export const createCodexProviderInstance = Effect.fn("CodexDriver.create")(funct
     },
     {
       ...(options.adapterDriver === undefined ? {} : { driver: options.adapterDriver }),
+      ...(options.defaultHarnessProfile === undefined
+        ? {}
+        : { defaultHarnessProfile: options.defaultHarnessProfile }),
       onUsageLimits: (update) => snapshot.applyUsageLimits(update),
       models: Effect.suspend(() => snapshot.getSnapshot).pipe(Effect.map((value) => value.models)),
       compatibility: isHanzoDevBinary(effectiveConfig.binaryPath)

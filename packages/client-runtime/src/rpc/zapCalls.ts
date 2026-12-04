@@ -12,7 +12,7 @@ import * as Schema from "effect/Schema";
 import { executeEnvironmentHttpRequest } from "./http.ts";
 import { callZap } from "./zapSocket.ts";
 
-export { ZAP_DESCRIPTOR_METHOD, ZAP_HARNESS_STATUS_METHOD, ZAP_SESSION_METHOD, ZAP_SHELL_METHOD };
+export { ZAP_DESCRIPTOR_METHOD, ZAP_SESSION_METHOD, ZAP_SHELL_METHOD };
 
 /** A runtime reached over ZAP has no HTTP: its address is the `zaps:` URL its calls go to. */
 export const isZapUrl = (url: string): boolean => url.startsWith("zaps:");

@@ -29,6 +29,11 @@ import { containsSecretReference, SettingsSecretValue } from "./settingsSecretVa
 import { EnvironmentMachineKind, ThreadEnvMode, WorktreeSubmodules } from "./environment.ts";
 import { KeybindingShortcut } from "./keybindings.ts";
 import {
+  DEFAULT_HARNESS_PROFILE,
+  HARNESS_PROFILE_OPTIONS,
+  HarnessProfile,
+} from "./harnessProfile.ts";
+import {
   CustomModelSetting,
   DEFAULT_TEXT_GENERATION_MODEL,
   DEFAULT_TEXT_GENERATION_REASONING_EFFORT,
@@ -754,6 +759,19 @@ export const HanzoSettings = makeProviderSettingsSchema(
         },
       }),
     ),
+    harnessProfile: HarnessProfile.pipe(
+      Schema.withDecodingDefault(Effect.succeed(DEFAULT_HARNESS_PROFILE)),
+      Schema.annotateKey({
+        title: "Harness profile",
+        description:
+          "Native harness profile passed to Hanzo/Gen sessions (structured keeps default tools; minimal requests 1 shell tool).",
+        providerSettingsForm: {
+          control: "select",
+          options: HARNESS_PROFILE_OPTIONS,
+          clearWhenEmpty: "omit",
+        },
+      }),
+    ),
     launchArgs: TrimmedString.pipe(
       Schema.withDecodingDefault(Effect.succeed("")),
       Schema.annotateKey({
@@ -767,7 +785,7 @@ export const HanzoSettings = makeProviderSettingsSchema(
     ),
   },
   {
-    order: ["binaryPath", "homePath", "shadowHomePath", "launchArgs"],
+    order: ["binaryPath", "homePath", "shadowHomePath", "harnessProfile", "launchArgs"],
   },
 );
 export type HanzoSettings = typeof HanzoSettings.Type;
@@ -811,6 +829,19 @@ export const HanzoGenSettings = makeProviderSettingsSchema(
         },
       }),
     ),
+    harnessProfile: HarnessProfile.pipe(
+      Schema.withDecodingDefault(Effect.succeed(DEFAULT_HARNESS_PROFILE)),
+      Schema.annotateKey({
+        title: "Harness profile",
+        description:
+          "Native harness profile passed to Hanzo/Gen sessions (structured keeps default tools; minimal requests 1 shell tool).",
+        providerSettingsForm: {
+          control: "select",
+          options: HARNESS_PROFILE_OPTIONS,
+          clearWhenEmpty: "omit",
+        },
+      }),
+    ),
     launchArgs: TrimmedString.pipe(
       Schema.withDecodingDefault(Effect.succeed("")),
       Schema.annotateKey({
@@ -824,7 +855,7 @@ export const HanzoGenSettings = makeProviderSettingsSchema(
     ),
   },
   {
-    order: ["binaryPath", "homePath", "shadowHomePath", "launchArgs"],
+    order: ["binaryPath", "homePath", "shadowHomePath", "harnessProfile", "launchArgs"],
   },
 );
 export type HanzoGenSettings = typeof HanzoGenSettings.Type;

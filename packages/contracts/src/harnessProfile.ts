@@ -5,6 +5,14 @@ export const HarnessProfile = Schema.Literals(["minimal", "adaptive", "structure
 export type HarnessProfile = typeof HarnessProfile.Type;
 export const DEFAULT_HARNESS_PROFILE: HarnessProfile = "structured";
 
+export const HANZO_HARNESS_PROFILE_ENV = "HANZO_HARNESS_PROFILE";
+
+export const HARNESS_PROFILE_OPTIONS = [
+  { value: "structured", label: "Structured" },
+  { value: "adaptive", label: "Adaptive" },
+  { value: "minimal", label: "Minimal (1 shell tool)" },
+] as const;
+
 export const isHarnessProfile = Schema.is(HarnessProfile);
 
 export const HarnessVerificationStatus = Schema.Literals([
