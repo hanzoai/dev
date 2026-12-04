@@ -180,7 +180,8 @@ function SettingsContentLayout() {
 
   // Scroll to and pulse-highlight host-owned settings targets (inside extra sections or host slots
   // on built-in pages such as Usage / Providers) when navigated to via search or deep-link hash.
-  const hostTargetId = host?.activeTargetId ?? (location.hash ? location.hash.replace(/^#/, "") : null);
+  const hostTargetId =
+    host?.activeTargetId ?? (location.hash ? location.hash.replace(/^#/, "") : null);
   // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- scrolls to host-rendered setting DOM targets after mount/lazy load
   useEffect(() => {
     if (!hostTargetId) return;

@@ -615,7 +615,8 @@ describe("busy-state queueing, steering, non-blocking navigation, and serialized
       createKey: () => "k-fifo",
       options: {
         fetch: async (url, init) => {
-          if (String(url).endsWith("/conversations")) return json(200, { conversationId: "c-fifo" });
+          if (String(url).endsWith("/conversations"))
+            return json(200, { conversationId: "c-fifo" });
           const body = JSON.parse(String(init?.body)) as {
             messages: Array<{ role: string; content: string }>;
           };
@@ -666,7 +667,8 @@ describe("busy-state queueing, steering, non-blocking navigation, and serialized
       createKey: () => "k-steer",
       options: {
         fetch: async (url, init) => {
-          if (String(url).endsWith("/conversations")) return json(200, { conversationId: "c-steer" });
+          if (String(url).endsWith("/conversations"))
+            return json(200, { conversationId: "c-steer" });
           const body = JSON.parse(String(init?.body)) as {
             messages: Array<{ role: string; content: string }>;
           };

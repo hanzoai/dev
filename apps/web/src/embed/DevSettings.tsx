@@ -216,9 +216,7 @@ export function buildDevSettingsHostUrl(
   } = {},
 ): string {
   const parsed = parseDevSettingsLocation(nextPathname);
-  const params = new URLSearchParams(
-    (options.currentSearch ?? "").replace(/^\?/, ""),
-  );
+  const params = new URLSearchParams((options.currentSearch ?? "").replace(/^\?/, ""));
 
   // Merge inline search params from `nextPathname` if present.
   if (parsed.search) {
@@ -375,9 +373,10 @@ export function DevSettings({
     const currentPath = cleanSettingsPath(loc.pathname);
     const currentSearch = normalizeSearchString(loc.search);
     const currentHash = (loc.hash || "").replace(/^#/, "");
-    const targetSearch = buildDevSettingsHostUrl(routerTarget, {
-      scopeSearch: routerSearchObj,
-    }).split("?")[1] ?? "";
+    const targetSearch =
+      buildDevSettingsHostUrl(routerTarget, {
+        scopeSearch: routerSearchObj,
+      }).split("?")[1] ?? "";
     const normalizedTargetSearch = normalizeSearchString(targetSearch);
 
     if (
@@ -424,7 +423,12 @@ export function DevSettings({
       currentPath === parsed.pathname &&
       currentHash === "" &&
       parsed.hash !== "" &&
-      nextUrl === buildDevSettingsHostUrl(parsed.pathname, { currentSearch: parsed.search, scopeSearch: currentScopeSearch, hash: "" });
+      nextUrl ===
+        buildDevSettingsHostUrl(parsed.pathname, {
+          currentSearch: parsed.search,
+          scopeSearch: currentScopeSearch,
+          hash: "",
+        });
     emitHostNavigate(nextUrl, samePageHashClear ? { replace: true } : undefined);
   });
 

@@ -81,7 +81,9 @@ function PluginsShelf({ environmentId }: { readonly environmentId: EnvironmentId
               setError(
                 environmentId === "cloud"
                   ? null
-                  : gt("Plugins could not be read. No supported agent CLI was found on this machine."),
+                  : gt(
+                      "Plugins could not be read. No supported agent CLI was found on this machine.",
+                    ),
               );
             }
           },

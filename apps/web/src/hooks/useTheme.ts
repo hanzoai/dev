@@ -252,7 +252,9 @@ function syncEmbeddedHostAppearance(
     // so full page reloads paint the exact same light/dark/system scheme with zero split-brain.
     try {
       const paintedRaw = window.localStorage.getItem("hanzo.appearance.painted.v2");
-      const paintedExisting = paintedRaw ? (JSON.parse(paintedRaw) as { vars?: Record<string, string> }) : {};
+      const paintedExisting = paintedRaw
+        ? (JSON.parse(paintedRaw) as { vars?: Record<string, string> })
+        : {};
       window.localStorage.setItem(
         "hanzo.appearance.painted.v2",
         JSON.stringify({

@@ -122,7 +122,9 @@ describe("DevSettings path helpers", () => {
 
   it("parses and builds host URLs preserving scope and host query parameters plus hashes (SET-02 & SET-07)", () => {
     expect(
-      parseDevSettingsLocation("/settings/threads?project=repo-a&machine=env-1&org=acme#default-model"),
+      parseDevSettingsLocation(
+        "/settings/threads?project=repo-a&machine=env-1&org=acme#default-model",
+      ),
     ).toEqual({
       pathname: "/settings/threads",
       search: "?project=repo-a&machine=env-1&org=acme",
@@ -251,7 +253,12 @@ describe("DevSettings host search indexing (SET-05 & SET-10)", () => {
   it("indexes individual host settings with section + scope context and targetId", () => {
     const scopeLabels = { organization: "acme", account: "z@hanzo.ai" };
 
-    const invoiceHits = searchHostSettings("invoices", extraSections, extraSearchItems, scopeLabels);
+    const invoiceHits = searchHostSettings(
+      "invoices",
+      extraSections,
+      extraSearchItems,
+      scopeLabels,
+    );
     expect(invoiceHits[0]).toMatchObject({
       kind: "item",
       id: "host-billing-invoices",
@@ -264,7 +271,12 @@ describe("DevSettings host search indexing (SET-05 & SET-10)", () => {
       isExtraSection: true,
     });
 
-    const usageHits = searchHostSettings("weekly reset", extraSections, extraSearchItems, scopeLabels);
+    const usageHits = searchHostSettings(
+      "weekly reset",
+      extraSections,
+      extraSearchItems,
+      scopeLabels,
+    );
     expect(usageHits[0]).toMatchObject({
       kind: "item",
       id: "host-usage-reset",
@@ -276,7 +288,12 @@ describe("DevSettings host search indexing (SET-05 & SET-10)", () => {
       isExtraSection: false,
     });
 
-    const modelHits = searchHostSettings("default cloud model", extraSections, extraSearchItems, scopeLabels);
+    const modelHits = searchHostSettings(
+      "default cloud model",
+      extraSections,
+      extraSearchItems,
+      scopeLabels,
+    );
     expect(modelHits[0]).toMatchObject({
       kind: "item",
       id: "host-providers-default-model",
@@ -287,7 +304,12 @@ describe("DevSettings host search indexing (SET-05 & SET-10)", () => {
       isExtraSection: false,
     });
 
-    const machineHits = searchHostSettings("linked machines", extraSections, extraSearchItems, scopeLabels);
+    const machineHits = searchHostSettings(
+      "linked machines",
+      extraSections,
+      extraSearchItems,
+      scopeLabels,
+    );
     expect(machineHits[0]).toMatchObject({
       kind: "section",
       path: "/settings/machines",
@@ -299,11 +321,21 @@ describe("DevSettings host search indexing (SET-05 & SET-10)", () => {
 
 describe("Live web Settings QA regressions (D1, D2, D4a, D4c, D7)", () => {
   it("D4a: disables local loopback daemon probes on public HTTPS web origins while allowing localhost and desktop", () => {
-    expect(canProbeLocalLoopbackServices({ protocol: "https:", hostname: "hanzo.app" }, false)).toBe(false);
-    expect(canProbeLocalLoopbackServices({ protocol: "https:", hostname: "studio.hanzo.ai" }, false)).toBe(false);
-    expect(canProbeLocalLoopbackServices({ protocol: "http:", hostname: "localhost" }, false)).toBe(true);
-    expect(canProbeLocalLoopbackServices({ protocol: "http:", hostname: "127.0.0.1" }, false)).toBe(true);
-    expect(canProbeLocalLoopbackServices({ protocol: "https:", hostname: "hanzo.app" }, true)).toBe(true);
+    expect(
+      canProbeLocalLoopbackServices({ protocol: "https:", hostname: "hanzo.app" }, false),
+    ).toBe(false);
+    expect(
+      canProbeLocalLoopbackServices({ protocol: "https:", hostname: "studio.hanzo.ai" }, false),
+    ).toBe(false);
+    expect(canProbeLocalLoopbackServices({ protocol: "http:", hostname: "localhost" }, false)).toBe(
+      true,
+    );
+    expect(canProbeLocalLoopbackServices({ protocol: "http:", hostname: "127.0.0.1" }, false)).toBe(
+      true,
+    );
+    expect(canProbeLocalLoopbackServices({ protocol: "https:", hostname: "hanzo.app" }, true)).toBe(
+      true,
+    );
   });
 
   it("D4c: readPrimaryEnvironmentTarget returns null when embedded so public web Settings never opens wss://<origin>/ws", () => {

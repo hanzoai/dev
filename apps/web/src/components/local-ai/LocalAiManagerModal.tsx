@@ -198,7 +198,9 @@ export function LocalAiSettingsSection() {
         title={gt("Hanzo validator node (hanzod)")}
         description={
           canProbe
-            ? gt("Monitor local hanzod RPC (:9630), EVM block height, and P2P staking mesh (:9631).")
+            ? gt(
+                "Monitor local hanzod RPC (:9630), EVM block height, and P2P staking mesh (:9631).",
+              )
             : gt(
                 "Monitor local hanzod RPC (:9630), EVM block height, and P2P staking mesh (:9631) from Hanzo Desktop or a local host.",
               )

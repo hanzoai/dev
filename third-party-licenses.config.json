@@ -856,6 +856,76 @@
       "name": "iobuffer",
       "license": "MIT",
       "sourceUrl": "https://github.com/image-js/iobuffer"
+    },
+    {
+      "name": "@hanzo/theme",
+      "version": "0.6.10",
+      "license": "EPL-2.0",
+      "sourceUrl": "https://github.com/hanzoai/team-manager",
+      "generatedNotice": {
+        "licenseId": "EPL-2.0",
+        "copyrights": ["Copyright (c) Hanzo AI, Inc."]
+      }
+    },
+    {
+      "name": "@hanzo/analytics",
+      "version": "0.6.4",
+      "license": "EPL-2.0",
+      "sourceUrl": "https://github.com/hanzoai/team-manager",
+      "generatedNotice": {
+        "licenseId": "EPL-2.0",
+        "copyrights": ["Copyright (c) Hanzo AI, Inc."]
+      }
+    },
+    {
+      "name": "@hanzo/platform",
+      "version": "0.6.16",
+      "license": "EPL-2.0",
+      "sourceUrl": "https://github.com/hanzoai/team-manager",
+      "generatedNotice": {
+        "licenseId": "EPL-2.0",
+        "copyrights": ["Copyright (c) Hanzo AI, Inc."]
+      }
+    },
+    {
+      "name": "is-reference",
+      "version": "3.0.3",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/Rich-Harris/is-reference",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Rich Harris"]
+      }
+    },
+    {
+      "name": "locate-character",
+      "version": "3.0.0",
+      "license": "MIT",
+      "sourceUrl": "https://gitlab.com/Rich-Harris/locate-character",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Rich Harris"]
+      }
+    },
+    {
+      "name": "@react-native/normalize-colors",
+      "version": "0.74.89",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/facebook/react-native",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Meta Platforms, Inc. and affiliates."]
+      }
+    },
+    {
+      "name": "tr46",
+      "version": "0.0.3",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/Sebmaster/tr46.js",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Sebastian Mayr"]
+      }
     }
   ]
 }

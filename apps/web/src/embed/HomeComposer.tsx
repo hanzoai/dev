@@ -8,7 +8,13 @@ import {
   type LocalChatModel,
 } from "@hanzodev/client-runtime/cloud-chat";
 import { type ComposerDispatchMode } from "@hanzodev/client-runtime/state/composer-dispatch";
-import { EnvironmentId, ProjectId, ThreadId, type ModelSelection, type ServerProvider } from "@hanzodev/contracts";
+import {
+  EnvironmentId,
+  ProjectId,
+  ThreadId,
+  type ModelSelection,
+  type ServerProvider,
+} from "@hanzodev/contracts";
 import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
 import { replaceComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
@@ -42,18 +48,45 @@ const noop = () => {};
 
 type ProviderSkill = ServerProvider["skills"][number];
 
-const BUILTIN_HANZO_SKILLS: ReadonlyArray<{ readonly name: string; readonly description: string }> = [
-  { name: "scientific-research", description: msg("Hypothesis design, literature synthesis, and reproducible experiment plans") },
-  { name: "security-review", description: msg("Threat modeling, CVE triage, and zero-trust security audit") },
-  { name: "code-review", description: msg("Deep diff review for correctness, edge cases, and regressions") },
-  { name: "bug-finder", description: msg("Root-cause diagnosis and minimal verified fixes") },
-  { name: "frontend-design", description: msg("Craft polished, accessible web and desktop interfaces") },
-  { name: "api-design", description: msg("Schema, contract, and protocol design across services") },
-  { name: "test-writer", description: msg("Targeted unit, integration, and regression test suites") },
-  { name: "simplify", description: msg("Reduce complexity without changing external behavior") },
-  { name: "hanzo-cloud", description: msg("Operate Hanzo Cloud deployments, sandboxes, and models") },
-  { name: "hanzo-dev", description: msg("Orchestrate Hanzo Dev threads, worktrees, and local nodes") },
-];
+const BUILTIN_HANZO_SKILLS: ReadonlyArray<{ readonly name: string; readonly description: string }> =
+  [
+    {
+      name: "scientific-research",
+      description: msg(
+        "Hypothesis design, literature synthesis, and reproducible experiment plans",
+      ),
+    },
+    {
+      name: "security-review",
+      description: msg("Threat modeling, CVE triage, and zero-trust security audit"),
+    },
+    {
+      name: "code-review",
+      description: msg("Deep diff review for correctness, edge cases, and regressions"),
+    },
+    { name: "bug-finder", description: msg("Root-cause diagnosis and minimal verified fixes") },
+    {
+      name: "frontend-design",
+      description: msg("Craft polished, accessible web and desktop interfaces"),
+    },
+    {
+      name: "api-design",
+      description: msg("Schema, contract, and protocol design across services"),
+    },
+    {
+      name: "test-writer",
+      description: msg("Targeted unit, integration, and regression test suites"),
+    },
+    { name: "simplify", description: msg("Reduce complexity without changing external behavior") },
+    {
+      name: "hanzo-cloud",
+      description: msg("Operate Hanzo Cloud deployments, sandboxes, and models"),
+    },
+    {
+      name: "hanzo-dev",
+      description: msg("Orchestrate Hanzo Dev threads, worktrees, and local nodes"),
+    },
+  ];
 
 function readLocalEnabledSkills(): ReadonlyArray<ProviderSkill> {
   if (typeof window === "undefined") return [];
@@ -61,18 +94,31 @@ function readLocalEnabledSkills(): ReadonlyArray<ProviderSkill> {
     const raw = window.localStorage.getItem("hanzo_enterprise_settings_v1:plugins");
     if (!raw) return [];
     const parsed = JSON.parse(raw) as {
-      skillsAndPlugins?: Array<{ status?: string; name?: string; description?: string }>;
+      skillsAndPlugins?: Array<{
+        status?: string;
+        name?: string;
+        description?: string;
+        path?: string;
+      }>;
     };
     if (!Array.isArray(parsed?.skillsAndPlugins)) return [];
     return parsed.skillsAndPlugins
-      .filter((item) => item?.status === "enabled" && typeof item?.name === "string" && item.name.trim())
-      .map((item) => ({
-        name: item.name!.trim(),
-        ...(typeof item.description === "string" && item.description.trim()
-          ? { description: item.description.trim() }
-          : {}),
-        scope: "user" as const,
-      }));
+      .filter(
+        (item) => item?.status === "enabled" && typeof item?.name === "string" && item.name.trim(),
+      )
+      .map((item) => {
+        const name = item.name!.trim();
+        return {
+          name,
+          ...(typeof item.description === "string" && item.description.trim()
+            ? { description: item.description.trim() }
+            : {}),
+          path:
+            typeof item.path === "string" && item.path.trim() ? item.path.trim() : `local:${name}`,
+          scope: "user" as const,
+          enabled: true,
+        };
+      });
   } catch {
     return [];
   }
@@ -212,8 +258,7 @@ export function HomeComposer(props: {
     const apiBase = (() => {
       try {
         return (
-          window.localStorage.getItem("hanzo.desktop.cloudApi") ||
-          "https://api.hanzo.ai"
+          window.localStorage.getItem("hanzo.desktop.cloudApi") || "https://api.hanzo.ai"
         ).replace(/\/+$/, "");
       } catch {
         return "https://api.hanzo.ai";
@@ -235,17 +280,25 @@ export function HomeComposer(props: {
         const parsed: ProviderSkill[] = [];
         for (const row of rows) {
           if (!row || typeof row !== "object") continue;
-          const r = row as { name?: unknown; description?: unknown; shortDescription?: unknown };
+          const r = row as {
+            name?: unknown;
+            description?: unknown;
+            shortDescription?: unknown;
+            path?: unknown;
+          };
           if (typeof r.name !== "string" || !r.name.trim()) continue;
+          const name = r.name.trim();
           parsed.push({
-            name: r.name.trim(),
+            name,
             ...(typeof r.shortDescription === "string" && r.shortDescription.trim()
               ? { shortDescription: r.shortDescription.trim() }
               : {}),
             ...(typeof r.description === "string" && r.description.trim()
               ? { description: r.description.trim() }
               : {}),
+            path: typeof r.path === "string" && r.path.trim() ? r.path.trim() : `cloud:${name}`,
             scope: "user",
+            enabled: true,
           });
         }
         if (parsed.length > 0) setRemoteSkills(parsed);
@@ -262,7 +315,9 @@ export function HomeComposer(props: {
     const builtins: ReadonlyArray<ProviderSkill> = BUILTIN_HANZO_SKILLS.map((skill) => ({
       name: skill.name,
       description: resolve(skill.description),
+      path: `builtin:${skill.name}`,
       scope: "user",
+      enabled: true,
     }));
     for (const skill of [...remoteSkills, ...readLocalEnabledSkills(), ...builtins]) {
       const key = skill.name.trim().toLowerCase();
@@ -348,7 +403,7 @@ export function HomeComposer(props: {
       if (existingUncertain !== undefined) clearDraftUncertain(originKey);
 
       setDraftPreparing(originKey, true);
-      try {
+      const execute = async () => {
         const readResult = await readAttachmentsWithFailures(images, files);
         if (readResult.failures.length > 0) {
           // Preserve draft text and surviving attachments; report per-file read failures clearly.
@@ -418,9 +473,14 @@ export function HomeComposer(props: {
             composerRef.current?.resetCursorState();
           }
         }
-      } finally {
+      };
+      try {
+        await execute();
+      } catch (error) {
         setDraftPreparing(originKey, false);
+        throw error;
       }
+      setDraftPreparing(originKey, false);
     },
   );
 

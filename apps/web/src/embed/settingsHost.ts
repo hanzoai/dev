@@ -175,10 +175,7 @@ export function searchHostSettings(
   const seen = new Set<string>();
   let order = 0;
 
-  const pushCandidate = (
-    result: HostSettingsSearchResult,
-    fields: readonly string[],
-  ) => {
+  const pushCandidate = (result: HostSettingsSearchResult, fields: readonly string[]) => {
     const dedupeKey = `${result.path}#${result.targetId ?? ""}:${result.kind}`;
     if (seen.has(dedupeKey)) return;
     const title = normalizeSearchText(result.title);

@@ -70,11 +70,13 @@ const DEV_RECOMMENDATIONS: ReadonlyArray<{ readonly label: string; readonly prom
   },
   {
     label: msg("Benchmark & profile"),
-    prompt: "Profile the hottest path in this repo, design a reproducible microbenchmark, and optimize it.",
+    prompt:
+      "Profile the hottest path in this repo, design a reproducible microbenchmark, and optimize it.",
   },
   {
     label: msg("Research & prototype"),
-    prompt: "Compare architectural trade-offs with citations and prototype the cleanest solution for ",
+    prompt:
+      "Compare architectural trade-offs with citations and prototype the cleanest solution for ",
   },
 ];
 

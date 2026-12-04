@@ -205,6 +205,8 @@ export default defineConfig({
       "go/**",
       // Recorded provider fixtures: replays compare them byte for byte.
       "crates/provider/fixtures/**",
+      // Consolidated @hanzo/dev builder package keeps its own formatting/lint conventions.
+      "packages/dev/builder/**",
     ],
     sortPackageJson: {},
     overrides: [
@@ -234,6 +236,7 @@ export default defineConfig({
       "apps/mobile/ios/**",
       "apps/mobile/uniwind-types.d.ts",
       "go/**",
+      "packages/dev/builder/**",
     ],
     plugins: ["eslint", "oxc", "react", "unicorn", "typescript"],
     jsPlugins: ["./oxlint-plugin-hanzo/index.ts", "@shadcn/lint"],
