@@ -33,8 +33,6 @@ import {
 import {
   CodexSettings,
   DEFAULT_HARNESS_PROFILE,
-  HANZO_HARNESS_PROFILE_ENV,
-  isHarnessProfile,
   defaultInstanceIdForDriver,
   isOrchestrationV2WorkActive,
   isVerifiedMinimalHarnessStatus,
@@ -1642,12 +1640,7 @@ function codexThreadRuntimeParams(input: {
     ...(input.modelSelection === undefined ? {} : { model: input.modelSelection.model }),
     config: {
       ...CODEX_THREAD_CONFIG,
-      ...(nativeHarnessProfile === undefined
-        ? {}
-        : {
-            harness_profile: nativeHarnessProfile,
-            [`shell_environment_policy.set.${HANZO_HARNESS_PROFILE_ENV}`]: nativeHarnessProfile,
-          }),
+      ...(nativeHarnessProfile === undefined ? {} : { harness_profile: nativeHarnessProfile }),
       // One app-server serves many threads, so the id goes in per-thread shell config, not its env.
       ...(input.threadId === null
         ? {}
@@ -1897,15 +1890,8 @@ export const layerAppServerClientFactory: Layer.Layer<
         const scope = yield* Scope.Scope;
         const isHanzo =
           isNativeHanzoRuntimeDriver(input.driver) || isHanzoDevBinary(input.settings.binaryPath);
-        const envHarnessProfileCandidate =
-          input.environment[HANZO_HARNESS_PROFILE_ENV]?.trim().toLowerCase() ??
-          input.environment[HANZO_GEN_PROFILE_ENV]?.trim().toLowerCase();
-        const envHarnessProfile = isHarnessProfile(envHarnessProfileCandidate)
-          ? envHarnessProfileCandidate
-          : undefined;
         const nativeHarnessProfile = isHanzo
           ? (input.runtimePolicy.harnessProfile ??
-            envHarnessProfile ??
             (isNativeHanzoRuntimeDriver(input.driver) ? DEFAULT_HARNESS_PROFILE : undefined))
           : undefined;
         const environment = {
@@ -1917,10 +1903,7 @@ export const layerAppServerClientFactory: Layer.Layer<
             : {}),
           ...(nativeHarnessProfile === undefined
             ? {}
-            : {
-                [HANZO_GEN_PROFILE_ENV]: nativeHarnessProfile,
-                [HANZO_HARNESS_PROFILE_ENV]: nativeHarnessProfile,
-              }),
+            : { [HANZO_GEN_PROFILE_ENV]: nativeHarnessProfile }),
         };
         const command = yield* makeCodexAppServerSpawnCommand({
           command: input.settings.binaryPath || "codex",
@@ -2168,12 +2151,18 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                     }),
                 ),
               );
+        const effectiveOpenRuntimePolicy =
+          isNativeHanzoRuntimeDriver(adapterDriver) &&
+          input.runtimePolicy.harnessProfile === undefined &&
+          adapterOptions.defaultHarnessProfile !== undefined
+            ? { ...input.runtimePolicy, harnessProfile: adapterOptions.defaultHarnessProfile }
+            : input.runtimePolicy;
         const client = yield* clientFactory.open({
           instanceId: adapterOptions.instanceId,
           driver: adapterDriver,
           threadId: input.threadId,
           providerSessionId: input.providerSessionId,
-          runtimePolicy: input.runtimePolicy,
+          runtimePolicy: effectiveOpenRuntimePolicy,
           settings: resolvedRuntime?.config ?? adapterOptions.settings,
           environment: resolvedRuntime?.environment ?? adapterOptions.environment,
         });
