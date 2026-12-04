@@ -175,6 +175,7 @@ export interface HarnessStatusPresentation {
   readonly toolCountLabel: string;
   readonly sandboxLabel: string | null;
   readonly modelLabel: string | null;
+  readonly costLabel: string | null;
   readonly schemaBytesLabel: string | null;
   readonly fallbackReason: string | null;
   readonly detailLines: ReadonlyArray<string>;
@@ -183,9 +184,22 @@ export interface HarnessStatusPresentation {
   readonly verificationStatus: HarnessProfileStatus["verificationStatus"];
 }
 
+function formatHarnessCostLabel(
+  cost: { readonly amount: number; readonly currency: string } | null | undefined,
+): string | null {
+  if (!cost || !Number.isFinite(cost.amount) || cost.amount < 0) return null;
+  const currency = cost.currency.trim();
+  if (!currency) return null;
+  const formatted = cost.amount >= 0.01 ? cost.amount.toFixed(2) : cost.amount.toFixed(4);
+  return currency.toUpperCase() === "USD" ? `$${formatted}` : `${formatted} ${currency}`;
+}
+
 export function presentHarnessProfileStatus(
   status: HarnessProfileStatus | null,
-  options?: { readonly model?: string | null },
+  options?: {
+    readonly model?: string | null;
+    readonly cost?: { readonly amount: number; readonly currency: string } | null;
+  },
 ): HarnessStatusPresentation | null {
   if (status === null) return null;
   const verifiedMinimal = isVerifiedMinimalHarnessStatus(status);
@@ -208,6 +222,7 @@ export function presentHarnessProfileStatus(
         : `${status.modelFacingToolCount}`;
   const sandboxLabel = status.sandboxMode?.trim() ? status.sandboxMode.trim() : null;
   const modelLabel = options?.model?.trim() ? options.model.trim() : null;
+  const costLabel = formatHarnessCostLabel(options?.cost);
   const schemaBytesLabel = status.toolSchemaBytes === null ? null : `${status.toolSchemaBytes} B`;
   const fallbackReason = status.fallbackReason?.trim() ? status.fallbackReason.trim() : null;
   const detailLines = [
@@ -216,6 +231,7 @@ export function presentHarnessProfileStatus(
     ...(schemaBytesLabel ? [`Schema: ${schemaBytesLabel}`] : []),
     ...(sandboxLabel ? [`Sandbox: ${sandboxLabel}`] : []),
     ...(modelLabel ? [`Model: ${modelLabel}`] : []),
+    ...(costLabel ? [`Cost: ${costLabel}`] : []),
     ...(fallbackReason ? [`Fallback: ${fallbackReason}`] : []),
   ];
   const summaryParts = [
@@ -223,6 +239,7 @@ export function presentHarnessProfileStatus(
     verificationLabel,
     ...(sandboxLabel ? [sandboxLabel] : []),
     ...(modelLabel ? [modelLabel] : []),
+    ...(costLabel ? [costLabel] : []),
   ];
   return {
     // oxlint-disable-next-line hanzo/no-untranslated-copy -- technical harness control-plane label
@@ -234,6 +251,7 @@ export function presentHarnessProfileStatus(
     toolCountLabel,
     sandboxLabel,
     modelLabel,
+    costLabel,
     schemaBytesLabel,
     fallbackReason,
     detailLines,

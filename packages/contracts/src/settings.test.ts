@@ -13,6 +13,8 @@ import {
   ClientServerSettingsPatch,
   ClaudeSettings,
   DEFAULT_SERVER_SETTINGS,
+  HanzoGenSettings,
+  HanzoSettings,
   globalIdleCompaction,
   idleCompactionPatch,
   PROJECT_SCOPED_SERVER_SETTING_KEYS,
@@ -42,6 +44,8 @@ const decodeClientServerSettingsPatch = Schema.decodeUnknownSync(ClientServerSet
 const encodeServerSettings = Schema.encodeSync(ServerSettings);
 const encodeServerSettingsPatch = Schema.encodeSync(ServerSettingsPatch);
 const decodeClaudeSettings = Schema.decodeUnknownSync(ClaudeSettings);
+const decodeHanzoSettings = Schema.decodeUnknownSync(HanzoSettings);
+const decodeHanzoGenSettings = Schema.decodeUnknownSync(HanzoGenSettings);
 
 it("drops theme defaults from a client's settings patch", () => {
   expect(
@@ -572,5 +576,15 @@ describe("ClientSettings sidebar density and view mode", () => {
         sidebarViewMode: mode,
       });
     }
+  });
+});
+
+describe("HanzoSettings and HanzoGenSettings harnessProfile", () => {
+  it("defaults harnessProfile to structured and decodes explicit minimal/adaptive overrides", () => {
+    expect(decodeHanzoSettings({}).harnessProfile).toBe("structured");
+    expect(decodeHanzoGenSettings({}).harnessProfile).toBe("structured");
+    expect(decodeHanzoSettings({ harnessProfile: "minimal" }).harnessProfile).toBe("minimal");
+    expect(decodeHanzoGenSettings({ harnessProfile: "adaptive" }).harnessProfile).toBe("adaptive");
+    expect(() => decodeHanzoSettings({ harnessProfile: "shell-only" })).toThrow();
   });
 });

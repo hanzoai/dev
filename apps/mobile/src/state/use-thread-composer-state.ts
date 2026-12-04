@@ -1020,6 +1020,10 @@ export function useThreadComposerState(input: {
       selectedThreadProjection?.projection ?? null,
     ),
     harnessStatus: deriveThreadHarnessStatus(selectedThreadProjection?.projection ?? null),
+    harnessCost:
+      selectedThreadProjection?.projection.providerThreads.find(
+        (thread) => thread.id === selectedThreadProjection.projection.thread.activeProviderThreadId,
+      )?.contextUsage?.cost ?? null,
     providerSubagentStatus,
     isCompacting,
     compactBeforeSend:

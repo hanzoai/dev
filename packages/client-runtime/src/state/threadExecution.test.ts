@@ -809,6 +809,7 @@ describe("deriveThreadHarnessStatus & presentHarnessProfileStatus", () => {
       toolCountLabel: "1 (shell)",
       sandboxLabel: "workspace-write",
       modelLabel: "zen5",
+      costLabel: null,
       schemaBytesLabel: "256 B",
       fallbackReason: null,
       detailLines: [
@@ -883,8 +884,27 @@ describe("deriveThreadHarnessStatus & presentHarnessProfileStatus", () => {
       profileLabel: "minimal → structured",
       sandboxLabel: "read-only",
       modelLabel: "zen5-mini",
+      costLabel: null,
       fallbackReason: "legacy binary lacks minimal manifest",
       verifiedMinimal: false,
     });
+
+    const withCost = presentHarnessProfileStatus(
+      {
+        requestedProfile: "minimal",
+        effectiveProfile: "minimal",
+        modelFacingToolCount: 1,
+        toolNames: ["shell"],
+        toolSchemaBytes: 256,
+        verifiedMinimal: true,
+        verificationStatus: "verified-minimal",
+        provider: "hanzoGen",
+        sandboxMode: "workspace-write",
+      },
+      { model: "zen5", cost: { amount: 0.042, currency: "USD" } },
+    );
+    expect(withCost?.costLabel).toBe("$0.04");
+    expect(withCost?.detailLines).toContain("Cost: $0.04");
+    expect(withCost?.summaryLine).toContain("$0.04");
   });
 });

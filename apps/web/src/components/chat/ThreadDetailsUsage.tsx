@@ -162,14 +162,16 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
 export function ThreadDetailsHarness({
   status,
   model,
+  cost,
 }: {
   readonly status: HarnessProfileStatus;
   readonly model?: string | null;
+  readonly cost?: { readonly amount: number; readonly currency: string } | null;
 }) {
-  const presentation = presentHarnessProfileStatus(
-    status,
-    model === undefined ? undefined : { model },
-  );
+  const presentation = presentHarnessProfileStatus(status, {
+    ...(model === undefined ? {} : { model }),
+    ...(cost === undefined ? {} : { cost }),
+  });
   if (presentation === null) return null;
   return (
     <ThreadDetailsSection

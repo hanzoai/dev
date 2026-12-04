@@ -5,6 +5,14 @@
  * Cloud sessions are only created by an explicit `createCloudSession` call.
  */
 
+import {
+  DEFAULT_HARNESS_PROFILE,
+  isHarnessProfile,
+  parseHarnessProfileStatusFromRuntime,
+  type HarnessProfile,
+  type HarnessProfileStatus,
+} from "@hanzodev/contracts";
+
 const DEFAULT_DISCOVERY_API_BASE_URL = "https://api.hanzo.ai";
 
 export type DiscoveryFetch = (input: string, init?: RequestInit) => Promise<Response>;
@@ -40,6 +48,8 @@ export interface CloudSession {
   readonly label: string;
   readonly zap: string;
   readonly sandbox?: string;
+  readonly harnessProfile?: HarnessProfile;
+  readonly harnessStatus?: HarnessProfileStatus;
 }
 
 /** An environment the app already knows: saved by the user or registered through the relay. */
@@ -167,18 +177,28 @@ export function parseSources(body: unknown): ReadonlyArray<LinkedMachine> | null
     .filter((machine): machine is LinkedMachine => machine !== null && machine.state !== "revoked");
 }
 
-function parseSession(value: unknown): CloudSession | null {
+function parseSession(value: unknown, requestedProfile?: HarnessProfile): CloudSession | null {
   if (!isRecord(value)) return null;
   const id = str(value.id);
   const zap = str(value.zap);
   if (id === null || id === "" || zap === null) return null;
   const sandbox = str(value.sandbox);
+  const rawProfile = value.harness_profile ?? value.harnessProfile;
+  const harnessProfile = isHarnessProfile(rawProfile) ? rawProfile : undefined;
+  const harnessStatus = parseHarnessProfileStatusFromRuntime(value, {
+    requestedProfile: requestedProfile ?? harnessProfile ?? DEFAULT_HARNESS_PROFILE,
+    provider: "hanzo",
+    ...(sandbox === null ? {} : { sandboxMode: sandbox }),
+    allowVerifiedMinimal: true,
+  });
   return {
     id,
     // oxlint-disable-next-line hanzo/no-untranslated-copy -- fallback for the server-authored session label
     label: str(value.label) ?? "Cloud",
     zap,
     ...(sandbox === null ? {} : { sandbox }),
+    ...(harnessProfile === undefined ? {} : { harnessProfile }),
+    ...(harnessStatus === null ? {} : { harnessStatus }),
   };
 }
 
@@ -240,18 +260,27 @@ async function listLinkedMachines(
 /** Explicit user action: creates (or reuses) a cloud session. Never called at sign-in. */
 export async function createCloudSession(
   auth: DiscoveryAuth,
-  options: DiscoveryOptions = {},
+  options: DiscoveryOptions & {
+    readonly runtime?: "auto" | "sandbox" | "wasm" | "source";
+    readonly harnessProfile?: HarnessProfile;
+  } = {},
 ): Promise<{ readonly session: CloudSession | null; readonly report: DiscoveryReport }> {
   if (!auth.accessToken)
     // oxlint-disable-next-line hanzo/no-untranslated-copy -- diagnostic detail; clients render only the report status
     return { session: null, report: { status: "error", message: "Not signed in" } };
   const { fetch, baseUrl } = resolve(options);
+  const requestBody = {
+    runtime: options.runtime ?? "auto",
+    ...(options.harnessProfile !== undefined && options.harnessProfile !== DEFAULT_HARNESS_PROFILE
+      ? { harness_profile: options.harnessProfile }
+      : {}),
+  };
   let response: Response;
   try {
     response = await fetch(`${baseUrl}/v1/dev/sessions`, {
       method: "POST",
       headers: headers({ ...auth, accessToken: auth.accessToken }),
-      body: JSON.stringify({ runtime: "auto" }),
+      body: JSON.stringify(requestBody),
     });
   } catch {
     return { session: null, report: { status: "unavailable" } };
@@ -269,7 +298,7 @@ export async function createCloudSession(
     // oxlint-disable-next-line hanzo/no-untranslated-copy -- diagnostic detail; clients render only the report status
     return { session: null, report: { status: "error", message: "Invalid response" } };
   }
-  const session = parseSession(body);
+  const session = parseSession(body, options.harnessProfile);
   return session === null
     ? // oxlint-disable-next-line hanzo/no-untranslated-copy -- diagnostic detail; clients render only the report status
       { session: null, report: { status: "error", message: "Invalid response" } }

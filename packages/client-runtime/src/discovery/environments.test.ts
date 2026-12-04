@@ -116,6 +116,70 @@ describe("createCloudSession", () => {
     expect(result.session).toEqual({ id: "c1", label: "Cloud", zap: "wss://z", sandbox: "sb" });
   });
 
+  it("propagates explicit minimal harness_profile and parses verified cloud harness manifest", async () => {
+    let body = "";
+    const result = await createCloudSession(auth, {
+      harnessProfile: "minimal",
+      fetch: async (_url, init) => {
+        body = String(init?.body);
+        return json(200, {
+          id: "c2",
+          label: "Cloud",
+          zap: "wss://z",
+          sandbox: "workspace-write",
+          harness_profile: "minimal",
+          harness_status: {
+            requested_profile: "minimal",
+            effective_profile: "minimal",
+            model_facing_tool_count: 1,
+            tool_names: ["shell"],
+            tool_schema_bytes: 240,
+            verified_minimal: true,
+            verification_status: "verified-minimal",
+            provider: "hanzo-gen",
+            sandbox_mode: "workspace-write",
+          },
+        });
+      },
+    });
+    expect(JSON.parse(body)).toEqual({ runtime: "auto", harness_profile: "minimal" });
+    expect(result.session?.harnessProfile).toBe("minimal");
+    expect(result.session?.harnessStatus).toMatchObject({
+      requestedProfile: "minimal",
+      effectiveProfile: "minimal",
+      modelFacingToolCount: 1,
+      toolNames: ["shell"],
+      verifiedMinimal: true,
+      verificationStatus: "verified-minimal",
+      sandboxMode: "workspace-write",
+    });
+  });
+
+  it("refuses verified-minimal on cloud sessions reporting a non-shell tool", async () => {
+    const result = await createCloudSession(auth, {
+      harnessProfile: "minimal",
+      fetch: async () =>
+        json(200, {
+          id: "c3",
+          label: "Cloud",
+          zap: "wss://z",
+          harness_profile: "minimal",
+          harness_status: {
+            requested_profile: "minimal",
+            effective_profile: "minimal",
+            model_facing_tool_count: 1,
+            tool_names: ["read_file"],
+            verified_minimal: true,
+            verification_status: "verified-minimal",
+          },
+        }),
+    });
+    expect(result.session?.harnessStatus).toMatchObject({
+      verifiedMinimal: false,
+      verificationStatus: "external-unverified",
+    });
+  });
+
   it("degrades 501 and rejects a missing token", async () => {
     expect(
       (await createCloudSession(auth, { fetch: async () => json(501, {}) })).report.status,

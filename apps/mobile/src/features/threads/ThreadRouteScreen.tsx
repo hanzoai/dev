@@ -1072,6 +1072,7 @@ function ThreadRouteContent(
           runlessWorkActive={composer.runlessWorkActive}
           extensionStatuses={composer.extensionStatuses}
           harnessStatus={composer.harnessStatus}
+          harnessCost={composer.harnessCost}
           providerSubagentStatus={composer.providerSubagentStatus}
           creationState={creationState}
           worktreeSetup={

@@ -297,6 +297,7 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
                 <ThreadDetailsHarness
                   status={props.usage.harnessStatus}
                   model={props.usage.harnessModel ?? null}
+                  cost={props.usage.contextWindow?.cost ?? null}
                 />
               ) : null}
 
