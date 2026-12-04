@@ -2,6 +2,8 @@ import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 import {
   DEFAULT_HARNESS_PROFILE,
+  HANZO_HARNESS_PROFILE_ENV,
+  HARNESS_PROFILE_OPTIONS,
   HarnessProfile,
   HarnessProfileStatus,
   HarnessVerificationStatus,
@@ -11,6 +13,7 @@ import {
   makeNativeHarnessProfileStatus,
   parseHarnessProfileStatusFromRuntime,
 } from "./harnessProfile.ts";
+import { HanzoGenSettings, HanzoSettings } from "./settings.ts";
 
 const decodeHarnessProfile = Schema.decodeSync(HarnessProfile);
 const decodeUnknownHarnessProfile = Schema.decodeUnknownSync(HarnessProfile);
@@ -156,5 +159,23 @@ describe("HarnessProfile contracts", () => {
       modelFacingToolCount: null,
       toolNames: [],
     });
+  });
+});
+
+const decodeHanzoSettings = Schema.decodeSync(HanzoSettings);
+const decodeHanzoGenSettings = Schema.decodeSync(HanzoGenSettings);
+
+describe("HanzoSettings and HanzoGenSettings harnessProfile", () => {
+  it("defaults to structured and accepts minimal or adaptive profiles", () => {
+    expect(HANZO_HARNESS_PROFILE_ENV).toBe("HANZO_HARNESS_PROFILE");
+    expect(HARNESS_PROFILE_OPTIONS.map((option) => option.value)).toEqual([
+      "structured",
+      "adaptive",
+      "minimal",
+    ]);
+    expect(decodeHanzoSettings({}).harnessProfile).toBe("structured");
+    expect(decodeHanzoGenSettings({}).harnessProfile).toBe("structured");
+    expect(decodeHanzoSettings({ harnessProfile: "minimal" }).harnessProfile).toBe("minimal");
+    expect(decodeHanzoGenSettings({ harnessProfile: "adaptive" }).harnessProfile).toBe("adaptive");
   });
 });

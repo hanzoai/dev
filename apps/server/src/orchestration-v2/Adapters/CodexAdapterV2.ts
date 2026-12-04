@@ -33,6 +33,8 @@ import {
 import {
   CodexSettings,
   DEFAULT_HARNESS_PROFILE,
+  HANZO_HARNESS_PROFILE_ENV,
+  isHarnessProfile,
   defaultInstanceIdForDriver,
   isOrchestrationV2WorkActive,
   isVerifiedMinimalHarnessStatus,
@@ -1622,25 +1624,30 @@ function codexThreadRuntimeParams(input: {
   readonly model?: string;
   readonly config: Readonly<Record<string, Schema.Json>>;
 } {
+  const nativeHarnessProfile =
+    isNativeHanzoRuntimeDriver(input.driver) && input.runtimePolicy?.harnessProfile !== undefined
+      ? input.runtimePolicy.harnessProfile
+      : undefined;
   const { mcpSession } = input;
   const hanzoServer =
-    mcpSession === undefined
+    mcpSession === undefined || nativeHarnessProfile === "minimal"
       ? undefined
       : {
           url: mcpSession.endpoint,
           tool_timeout_sec: CODEX_HANZO_MCP_TOOL_TIMEOUT_SEC,
           http_headers: { Authorization: mcpSession.authorizationHeader },
         };
-  const nativeHarnessProfile =
-    isNativeHanzoRuntimeDriver(input.driver) && input.runtimePolicy?.harnessProfile !== undefined
-      ? input.runtimePolicy.harnessProfile
-      : undefined;
   return {
     ...(input.runtimePolicy?.cwd == null ? {} : { cwd: input.runtimePolicy.cwd }),
     ...(input.modelSelection === undefined ? {} : { model: input.modelSelection.model }),
     config: {
       ...CODEX_THREAD_CONFIG,
-      ...(nativeHarnessProfile === undefined ? {} : { harness_profile: nativeHarnessProfile }),
+      ...(nativeHarnessProfile === undefined
+        ? {}
+        : {
+            harness_profile: nativeHarnessProfile,
+            [`shell_environment_policy.set.${HANZO_HARNESS_PROFILE_ENV}`]: nativeHarnessProfile,
+          }),
       // One app-server serves many threads, so the id goes in per-thread shell config, not its env.
       ...(input.threadId === null
         ? {}
@@ -1890,8 +1897,15 @@ export const layerAppServerClientFactory: Layer.Layer<
         const scope = yield* Scope.Scope;
         const isHanzo =
           isNativeHanzoRuntimeDriver(input.driver) || isHanzoDevBinary(input.settings.binaryPath);
+        const envHarnessProfileCandidate =
+          input.environment[HANZO_HARNESS_PROFILE_ENV]?.trim().toLowerCase() ??
+          input.environment[HANZO_GEN_PROFILE_ENV]?.trim().toLowerCase();
+        const envHarnessProfile = isHarnessProfile(envHarnessProfileCandidate)
+          ? envHarnessProfileCandidate
+          : undefined;
         const nativeHarnessProfile = isHanzo
           ? (input.runtimePolicy.harnessProfile ??
+            envHarnessProfile ??
             (isNativeHanzoRuntimeDriver(input.driver) ? DEFAULT_HARNESS_PROFILE : undefined))
           : undefined;
         const environment = {
@@ -1903,7 +1917,10 @@ export const layerAppServerClientFactory: Layer.Layer<
             : {}),
           ...(nativeHarnessProfile === undefined
             ? {}
-            : { [HANZO_GEN_PROFILE_ENV]: nativeHarnessProfile }),
+            : {
+                [HANZO_GEN_PROFILE_ENV]: nativeHarnessProfile,
+                [HANZO_HARNESS_PROFILE_ENV]: nativeHarnessProfile,
+              }),
         };
         const command = yield* makeCodexAppServerSpawnCommand({
           command: input.settings.binaryPath || "codex",
@@ -1968,7 +1985,12 @@ export const createCodexAdapterV2 = Effect.fn("CodexAdapterV2.createCodexAdapter
   { instanceId, environment, enabled, config }: ProviderAdapterDriverCreateInput<CodexSettings>,
   hooks: Pick<
     CodexAdapterV2Options,
-    "driver" | "onUsageLimits" | "resolveRuntime" | "compatibility" | "models"
+    | "driver"
+    | "defaultHarnessProfile"
+    | "onUsageLimits"
+    | "resolveRuntime"
+    | "compatibility"
+    | "models"
   > = {},
 ) {
   const clientFactory = yield* CodexAppServerClientFactory;
@@ -2020,6 +2042,7 @@ export interface CodexAdapterV2Options {
   readonly instanceId: ProviderInstanceId;
   /** The driver every session, thread, item and error reports. Hanzo and Hanzo Gen pass their own. */
   readonly driver?: ProviderDriverKind;
+  readonly defaultHarnessProfile?: HarnessProfile;
   readonly settings: CodexSettings;
   readonly environment: NodeJS.ProcessEnv;
   readonly clientFactory: CodexAppServerClientFactoryShape;

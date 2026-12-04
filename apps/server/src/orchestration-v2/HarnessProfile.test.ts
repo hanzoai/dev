@@ -7,6 +7,7 @@ import {
   DEFAULT_HARNESS_PROFILE,
   HANZO_DRIVER_KIND,
   HANZO_GEN_DRIVER_KIND,
+  HANZO_HARNESS_PROFILE_ENV,
   ProjectId,
   ProviderDriverKind,
   ProviderInstanceId,
@@ -225,6 +226,7 @@ describe("Dev control plane effective minimal harness profile (hanzoai/dev#137)"
         assert.include(spawned[0]!.args, "--profile");
         assert.equal(spawned[0]!.args[spawned[0]!.args.indexOf("--profile") + 1], "minimal");
         assert.equal(spawned[0]!.env[HANZO_GEN_PROFILE_ENV], "minimal");
+        assert.equal(spawned[0]!.env[HANZO_HARNESS_PROFILE_ENV], "minimal");
 
         // Native hanzo default stays structured
         assert.include(spawned[1]!.args, "serve");
@@ -233,11 +235,13 @@ describe("Dev control plane effective minimal harness profile (hanzoai/dev#137)"
           DEFAULT_HARNESS_PROFILE,
         );
         assert.equal(spawned[1]!.env[HANZO_GEN_PROFILE_ENV], DEFAULT_HARNESS_PROFILE);
+        assert.equal(spawned[1]!.env[HANZO_HARNESS_PROFILE_ENV], DEFAULT_HARNESS_PROFILE);
 
         // External codex does not receive HANZO_GEN_PROFILE or --profile
         assert.include(spawned[2]!.args, "app-server");
         assert.notInclude(spawned[2]!.args, "--profile");
         assert.isUndefined(spawned[2]!.env[HANZO_GEN_PROFILE_ENV]);
+        assert.isUndefined(spawned[2]!.env[HANZO_HARNESS_PROFILE_ENV]);
       }),
   );
 
