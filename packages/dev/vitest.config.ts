@@ -1,10 +1,10 @@
-import { fileURLToPath } from "node:url";
+import * as NodeURL from "node:url";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   resolve: {
     alias: {
-      "~": fileURLToPath(new URL("./builder", import.meta.url)),
+      "~": NodeURL.fileURLToPath(new URL("./builder", import.meta.url)),
     },
   },
   test: {

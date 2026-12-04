@@ -234,8 +234,7 @@ export const claude: Fetcher = async (env, instances) =>
       const who = identityOf(dir, instance, profile.email);
       const oauth = await claudeCredential(env, dir);
       const plan = claudePlan(oauth) ?? profile.plan;
-      const isFree =
-        profile.isFree || str(oauth.subscriptionType)?.toLowerCase() === "free";
+      const isFree = profile.isFree || str(oauth.subscriptionType)?.toLowerCase() === "free";
       const localFallback = async (error?: string): Promise<ProviderSnapshot> => {
         const hasLocal = await claudeHasLocalUsage(env, dir);
         if (hasLocal && isFree) {
@@ -640,9 +639,15 @@ export const cursor: Fetcher = async (env, instances) => {
           Accept: "application/json",
         },
       });
-      if (res.status === 401 || res.status === 403) out.push(failed(env, "cursor", who, SIGN_IN_AGAIN));
+      if (res.status === 401 || res.status === 403)
+        out.push(failed(env, "cursor", who, SIGN_IN_AGAIN));
       else if (!res.ok) out.push(failed(env, "cursor", who, `HTTP ${res.status}`));
-      else out.push({ ...base(env, "cursor", "oauth"), ...who, ...parseCursor(obj(await res.json())) });
+      else
+        out.push({
+          ...base(env, "cursor", "oauth"),
+          ...who,
+          ...parseCursor(obj(await res.json())),
+        });
     }
   }
   if (cliEmail && cliEmail !== desktopEmail) {
@@ -926,7 +931,11 @@ export const grok: Fetcher = async (env, instances) => {
       };
     });
   }
-  const apiKey = await firstEnvOrSettings(env, ["XAI_API_KEY", "XAI_MANAGEMENT_API_KEY", "GROK_API_KEY"]);
+  const apiKey = await firstEnvOrSettings(env, [
+    "XAI_API_KEY",
+    "XAI_MANAGEMENT_API_KEY",
+    "GROK_API_KEY",
+  ]);
   if (apiKey) {
     return [
       {
@@ -1002,7 +1011,9 @@ export const opencode: Fetcher = async (env, instances) => {
       headers: { Authorization: `Bearer ${apiKey}`, Accept: "application/json" },
     });
     if (res.ok) {
-      return [{ ...base(env, "opencode", "api"), ...who, ...parseOpenCodeGo(obj(await res.json())) }];
+      return [
+        { ...base(env, "opencode", "api"), ...who, ...parseOpenCodeGo(obj(await res.json())) },
+      ];
     }
     if (res.status === 401) return [failed(env, "opencode", who, SIGN_IN_AGAIN)];
     // HTTP 403 means a valid Zen key without a Go subscription; surface local presence cleanly.
@@ -1192,8 +1203,7 @@ export const ollama: Fetcher = async (env, instances) => {
     throw new NotConfigured("Install an Ollama model or set OLLAMA_API_KEY.");
   }
   const count = manifests.length;
-  const plan =
-    count > 0 ? `${count} local ${count === 1 ? "model" : "models"}` : "Ollama Cloud";
+  const plan = count > 0 ? `${count} local ${count === 1 ? "model" : "models"}` : "Ollama Cloud";
   return [
     {
       ...base(env, "ollama", "local"),

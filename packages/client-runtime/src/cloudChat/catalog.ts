@@ -236,8 +236,7 @@ export function cloudChatSelection(
     : cloudChatDriver(
         models.find((model) => model.id === modelId) ?? { id: modelId, label: modelId },
       );
-  const driver =
-    options?.unifiedCloud && rawDriver !== LOCAL_CHAT_DRIVER ? "hanzo" : rawDriver;
+  const driver = options?.unifiedCloud && rawDriver !== LOCAL_CHAT_DRIVER ? "hanzo" : rawDriver;
   const instanceId = ProviderInstanceId.make(driver);
   return effort === null || rawDriver !== "hanzo"
     ? { instanceId, model: modelId }

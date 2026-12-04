@@ -1,28 +1,34 @@
-import { copyFileSync, existsSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import * as NodeFS from "node:fs";
+import * as NodePath from "node:path";
 
-const root = resolve(import.meta.dirname, "..");
-const dist = resolve(root, "dist");
+const root = NodePath.resolve(import.meta.dirname, "..");
+const dist = NodePath.resolve(root, "dist");
 
-for (const required of ["core.js", "keymap.js", "index.css", "builder/index.js", "builder/index.d.ts"]) {
-  const full = resolve(dist, required);
-  if (!existsSync(full)) {
+for (const required of [
+  "core.js",
+  "keymap.js",
+  "index.css",
+  "builder/index.js",
+  "builder/index.d.ts",
+]) {
+  const full = NodePath.resolve(dist, required);
+  if (!NodeFS.existsSync(full)) {
     console.error(`@hanzo/dev assemble: missing required build output ${required}`);
     process.exit(1);
   }
 }
 
-copyFileSync(resolve(root, "core.d.ts"), resolve(dist, "core.d.ts"));
-copyFileSync(resolve(root, "keymap.d.ts"), resolve(dist, "keymap.d.ts"));
+NodeFS.copyFileSync(NodePath.resolve(root, "core.d.ts"), NodePath.resolve(dist, "core.d.ts"));
+NodeFS.copyFileSync(NodePath.resolve(root, "keymap.d.ts"), NodePath.resolve(dist, "keymap.d.ts"));
 
-writeFileSync(
-  resolve(dist, "index.js"),
+NodeFS.writeFileSync(
+  NodePath.resolve(dist, "index.js"),
   'export * from "./core.js";\nexport * from "./builder/index.js";\n',
   "utf8",
 );
 
-writeFileSync(
-  resolve(dist, "index.d.ts"),
+NodeFS.writeFileSync(
+  NodePath.resolve(dist, "index.d.ts"),
   'export * from "./core.js";\nexport * from "./builder/index.js";\n',
   "utf8",
 );

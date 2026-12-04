@@ -846,7 +846,10 @@ describe("accounts", () => {
       {
         "https://api.z.ai/api/monitor/usage/quota/limit": {
           success: true,
-          data: { planName: "GLM Pro", limits: [{ type: "TOKENS_LIMIT", unit: 3, number: 5, percentage: 18 }] },
+          data: {
+            planName: "GLM Pro",
+            limits: [{ type: "TOKENS_LIMIT", unit: 3, number: 5, percentage: 18 }],
+          },
         },
       },
     );
@@ -855,7 +858,10 @@ describe("accounts", () => {
     assert.strictEqual(live!.plan, "GLM Pro");
     assert.strictEqual(live!.windows[0]!.usedPercent, 18);
 
-    const localOnly = fakeEnv({ "/h/.zai/zai-mcp-2026-08-04.log": "INFO: Running in mode ZAI\n" }, {});
+    const localOnly = fakeEnv(
+      { "/h/.zai/zai-mcp-2026-08-04.log": "INFO: Running in mode ZAI\n" },
+      {},
+    );
     const [local] = await FETCHERS.zai!(localOnly, []);
     assert.strictEqual(local!.source, "local");
     assert.strictEqual(local!.plan, "Local MCP");
@@ -909,7 +915,9 @@ describe("accounts", () => {
         "/h/.gemini/google_accounts.json": JSON.stringify({ active: "gem@example.com", old: [] }),
         "/h/.vibe/.env": "MISTRAL_API_KEY=ms-key\n",
         "/h/.vibe/config.toml": 'active_model = "devstral-2"\n',
-        "/h/.vibe/logs/session/s1.json": JSON.stringify({ metadata: { stats: { session_cost: 0.42 } } }),
+        "/h/.vibe/logs/session/s1.json": JSON.stringify({
+          metadata: { stats: { session_cost: 0.42 } },
+        }),
         "/h/Library/Application Support/groq-desktop-app/settings.json": JSON.stringify({
           GROQ_API_KEY: "gsk_123",
           model: "llama-3.3-70b",
@@ -942,10 +950,16 @@ describe("accounts", () => {
     );
 
     const [grk] = await FETCHERS.grok!(env, []);
-    assert.deepStrictEqual([grk!.account, grk!.plan, grk!.source], ["g@example.com", "Personal", "local"]);
+    assert.deepStrictEqual(
+      [grk!.account, grk!.plan, grk!.source],
+      ["g@example.com", "Personal", "local"],
+    );
 
     const [oc] = await FETCHERS.opencode!(env, []);
-    assert.deepStrictEqual([oc!.account, oc!.plan, oc!.source], ["oc@example.com", "Console", "local"]);
+    assert.deepStrictEqual(
+      [oc!.account, oc!.plan, oc!.source],
+      ["oc@example.com", "Console", "local"],
+    );
 
     const [qw] = await FETCHERS.qwencloud!(env, []);
     assert.strictEqual(qw!.plan, "DashScope · qwen3.8-max");
@@ -974,7 +988,10 @@ describe("accounts", () => {
     assert.strictEqual(ol!.plan, "1 local model");
 
     const [cur] = await FETCHERS.cursor!(env, []);
-    assert.deepStrictEqual([cur!.instance, cur!.account, cur!.source], ["cursor-cli", "cli@example.com", "local"]);
+    assert.deepStrictEqual(
+      [cur!.instance, cur!.account, cur!.source],
+      ["cursor-cli", "cli@example.com", "local"],
+    );
 
     // Auto-detect surfaces local providers automatically and skips unconfigured ones silently.
     const svc = createUsageService(env, () => ({

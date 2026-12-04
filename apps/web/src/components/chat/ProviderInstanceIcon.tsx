@@ -120,7 +120,8 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
     : isHanzoCloud
       ? (CloudIcon as unknown as Icon)
       : (PROVIDER_ICON_BY_PROVIDER[props.driverKind] ?? null);
-  const packageIcon = isLocalHanzoNode || isHanzoCloud ? undefined : providerClients.get(props.driverKind)?.icon;
+  const packageIcon =
+    isLocalHanzoNode || isHanzoCloud ? undefined : providerClients.get(props.driverKind)?.icon;
   const indicatorBackground = props.indicatorBackground ?? "var(--card)";
   const accentColor = normalizeProviderAccentColor(props.accentColor);
   const accentStyle = accentColor

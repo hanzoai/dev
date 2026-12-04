@@ -1,15 +1,14 @@
-import * as NodeFSP from "node:fs/promises";
-import * as NodeOS from "node:os";
-import * as NodePath from "node:path";
-
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
+import { ProviderInstanceId } from "@hanzodev/contracts";
 import * as Effect from "effect/Effect";
-import * as Layer from "effect/Layer";
+import * as FileSystem from "effect/FileSystem";
+import * as Path from "effect/Path";
 
 import * as HostProcess from "@hanzodev/shared/HostProcess";
 
 import { parseRateTable, priceUsage } from "../../usage/usagePricing.ts";
+import { ClaudeDriver } from "./ClaudeDriver.ts";
 import { claudeUsageFormat, claudeUsageReader, parseClaudeLine } from "./claudeUsage.ts";
 
 function claudeLine(overrides: {
@@ -271,46 +270,35 @@ describe("Claude cache write pricing", () => {
 });
 
 describe("claudeUsageReader.directories", () => {
-  it.effect("discovers primary ~/.claude/projects and sibling ~/.claude-* account transcript dirs", () =>
-    Effect.gen(function* () {
-      const home = yield* Effect.promise(() =>
-        NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "claude-usage-dirs-")),
-      );
-      yield* Effect.addFinalizer(() =>
-        Effect.promise(() => NodeFSP.rm(home, { recursive: true, force: true })),
-      );
-      yield* Effect.promise(async () => {
-        await NodeFSP.mkdir(NodePath.join(home, ".claude", "projects"), { recursive: true });
-        await NodeFSP.mkdir(NodePath.join(home, ".claude-hanzo", "projects"), { recursive: true });
-        await NodeFSP.mkdir(NodePath.join(home, ".claude-flow"), { recursive: true });
-      });
-      const dirs = yield* claudeUsageReader
-        .directories(
-          {
-            instanceId: "claudeAgent" as never,
-            config: {
-              binaryPath: "claude",
-              homePath: "",
-              customModels: [],
-              enabled: true,
-              launchArgs: "",
-            } as never,
-            environment: {},
-          },
-          { awaitRefresh: false },
-        )
-        .pipe(
-          Effect.provide(
-            Layer.merge(
-              NodeServices.layer,
-              Layer.succeed(HostProcess.HomeDirectory, home),
-            ),
-          ),
-        );
-      expect(dirs.map((d) => d.dir)).toEqual([
-        NodePath.resolve(home, ".claude", "projects"),
-        NodePath.resolve(home, ".claude-hanzo", "projects"),
-      ]);
-    }),
+  it.effect(
+    "discovers primary ~/.claude/projects and sibling ~/.claude-* account transcript dirs",
+    () =>
+      Effect.gen(function* () {
+        if (claudeUsageReader.kind !== "transcripts") {
+          throw new Error("expected transcript usage reader");
+        }
+        const fs = yield* FileSystem.FileSystem;
+        const path = yield* Path.Path;
+        const home = yield* fs.makeTempDirectoryScoped({ prefix: "claude-usage-dirs-" });
+        yield* fs.makeDirectory(path.join(home, ".claude", "projects"), { recursive: true });
+        yield* fs.makeDirectory(path.join(home, ".claude-hanzo", "projects"), { recursive: true });
+        yield* fs.makeDirectory(path.join(home, ".claude-flow"), { recursive: true });
+
+        const dirs = yield* claudeUsageReader
+          .directories(
+            {
+              instanceId: ProviderInstanceId.make("claudeAgent"),
+              config: ClaudeDriver.defaultConfig(),
+              environment: {},
+              configured: true,
+            },
+            { awaitRefresh: false },
+          )
+          .pipe(Effect.provideService(HostProcess.HomeDirectory, home));
+        expect(dirs.map((d) => d.dir)).toEqual([
+          path.resolve(home, ".claude", "projects"),
+          path.resolve(home, ".claude-hanzo", "projects"),
+        ]);
+      }).pipe(Effect.provide(NodeServices.layer)),
   );
 });

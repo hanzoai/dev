@@ -160,9 +160,7 @@ export const claudeUsageReader: ProviderUsageReader<
       if (!name.startsWith(".claude") || name === ".claude") continue;
       const projectsDir = path.resolve(homeDirectory, name, "projects");
       if (seen.has(projectsDir)) continue;
-      const stat = yield* fs
-        .stat(projectsDir)
-        .pipe(Effect.catchCause(() => Effect.succeed(undefined)));
+      const stat = yield* fs.stat(projectsDir).pipe(Effect.catchCause(() => Effect.undefined));
       if (stat?.type !== "Directory") continue;
       seen.add(projectsDir);
       out.push({ dir: projectsDir });

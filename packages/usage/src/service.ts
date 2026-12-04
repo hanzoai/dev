@@ -66,7 +66,11 @@ const refreshOne = async (
     ? await fetcher(env, instances).catch((e: unknown) => {
         if (quietIfUnconfigured && e instanceof NotConfigured) return [];
         return [
-          failure(env, id, e instanceof NotConfigured || e instanceof Error ? e.message : String(e)),
+          failure(
+            env,
+            id,
+            e instanceof NotConfigured || e instanceof Error ? e.message : String(e),
+          ),
         ];
       })
     : [];
