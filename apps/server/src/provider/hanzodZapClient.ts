@@ -10,6 +10,13 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodeNet from "node:net";
 import * as NodePath from "node:path";
 
+import {
+  DEFAULT_HARNESS_PROFILE,
+  isVerifiedMinimalHarnessStatus,
+  parseHarnessProfileStatusFromRuntime,
+  type HarnessProfile,
+  type HarnessProfileStatus,
+} from "@hanzodev/contracts";
 import { sharedIdentityDirectory } from "@hanzodev/shared/hanzoSharedIdentity";
 
 import type { SharedIdentityHost } from "./hanzoSharedIdentityNode.ts";
@@ -345,4 +352,138 @@ export async function readHanzodIdentityToken(
   } catch {
     return { kind: "unavailable" };
   }
+}
+
+export type HanzodHarnessStatusResult =
+  | { readonly kind: "ok"; readonly status: HarnessProfileStatus }
+  | {
+      readonly kind: "unsupported";
+      readonly detail: string;
+      readonly status?: HarnessProfileStatus;
+    }
+  | { readonly kind: "unavailable" };
+
+function decodeHanzodHarnessResponse(
+  response: ZapHttpResponse | null,
+  defaults: {
+    readonly requestedProfile: HarnessProfile;
+    readonly provider: string;
+    readonly sandboxMode?: string;
+  },
+): HanzodHarnessStatusResult {
+  if (!response) return { kind: "unavailable" };
+  let parsedBody: unknown = null;
+  if (response.body.length > 0) {
+    try {
+      parsedBody = JSON.parse(response.body.toString("utf8")) as unknown;
+    } catch {
+      parsedBody = null;
+    }
+  }
+  const parsedStatus = parseHarnessProfileStatusFromRuntime(parsedBody, {
+    requestedProfile: defaults.requestedProfile,
+    provider: defaults.provider,
+    ...(defaults.sandboxMode === undefined ? {} : { sandboxMode: defaults.sandboxMode }),
+    allowVerifiedMinimal: true,
+  });
+  const errorText =
+    typeof parsedBody === "object" &&
+    parsedBody !== null &&
+    "error" in parsedBody &&
+    typeof (parsedBody as { readonly error?: unknown }).error === "string"
+      ? (parsedBody as { readonly error: string }).error.trim()
+      : "";
+  if (response.status === 400 || response.status === 422 || response.status === 501) {
+    return {
+      kind: "unsupported",
+      detail:
+        errorText ||
+        parsedStatus?.fallbackReason?.trim() ||
+        `hanzod rejected harness profile '${defaults.requestedProfile}' over ZAP (status ${response.status}).`,
+      ...(parsedStatus === null ? {} : { status: parsedStatus }),
+    };
+  }
+  if (response.status !== 200 || parsedStatus === null) {
+    return { kind: "unavailable" };
+  }
+  if (defaults.requestedProfile === "minimal" && !isVerifiedMinimalHarnessStatus(parsedStatus)) {
+    return {
+      kind: "unsupported",
+      detail:
+        parsedStatus.fallbackReason?.trim() ||
+        `hanzod could not verify minimal harness profile over ZAP (reported ${parsedStatus.modelFacingToolCount ?? "unknown"} model-facing tools, effective profile '${parsedStatus.effectiveProfile}').`,
+      status: parsedStatus,
+    };
+  }
+  return { kind: "ok", status: parsedStatus };
+}
+
+/** Reads effective `HarnessProfileStatus` from `hanzod.zap.sock` over native ZAP-HTTP frames. */
+export async function readHanzodHarnessStatus(
+  host: SharedIdentityHost,
+  options: {
+    readonly sessionId?: string;
+    readonly threadId?: string;
+    readonly requestedProfile?: HarnessProfile;
+    readonly provider?: string;
+    readonly sandboxMode?: string;
+  } = {},
+  timeoutMs = DEFAULT_ZAP_TIMEOUT_MS,
+): Promise<HanzodHarnessStatusResult> {
+  if (host.platform === "win32") return { kind: "unavailable" };
+  const params = new URLSearchParams();
+  if (options.sessionId) params.set("session_id", options.sessionId);
+  if (options.threadId) params.set("thread_id", options.threadId);
+  if (options.requestedProfile) params.set("profile", options.requestedProfile);
+  const query = params.toString();
+  const target = query ? `/v1/harness/status?${query}` : "/v1/harness/status";
+  const response = await callHanzodZap(
+    hanzodSocketPath(host),
+    { method: "GET", target, headers: [["Content-Type", "application/json"]] },
+    timeoutMs,
+  );
+  return decodeHanzodHarnessResponse(response, {
+    requestedProfile: options.requestedProfile ?? DEFAULT_HARNESS_PROFILE,
+    provider: options.provider ?? "hanzoGen",
+    ...(options.sandboxMode === undefined ? {} : { sandboxMode: options.sandboxMode }),
+  });
+}
+
+/**
+ * Negotiates a requested `HarnessProfile` with `hanzod.zap.sock` over native ZAP-HTTP frames
+ * and fails closed when `'minimal'` cannot prove `modelFacingToolCount === 1`.
+ */
+export async function requestHanzodHarnessProfile(
+  host: SharedIdentityHost,
+  input: {
+    readonly profile: HarnessProfile;
+    readonly sessionId?: string;
+    readonly threadId?: string;
+    readonly provider?: string;
+    readonly sandboxMode?: string;
+  },
+  timeoutMs = DEFAULT_ZAP_TIMEOUT_MS,
+): Promise<HanzodHarnessStatusResult> {
+  if (host.platform === "win32") return { kind: "unavailable" };
+  const payload = {
+    profile: input.profile,
+    ...(input.sessionId === undefined ? {} : { session_id: input.sessionId }),
+    ...(input.threadId === undefined ? {} : { thread_id: input.threadId }),
+    ...(input.sandboxMode === undefined ? {} : { sandbox_mode: input.sandboxMode }),
+  };
+  const response = await callHanzodZap(
+    hanzodSocketPath(host),
+    {
+      method: "POST",
+      target: "/v1/harness/profile",
+      headers: [["Content-Type", "application/json"]],
+      body: Buffer.from(JSON.stringify(payload), "utf8"),
+    },
+    timeoutMs,
+  );
+  return decodeHanzodHarnessResponse(response, {
+    requestedProfile: input.profile,
+    provider: input.provider ?? "hanzoGen",
+    ...(input.sandboxMode === undefined ? {} : { sandboxMode: input.sandboxMode }),
+  });
 }

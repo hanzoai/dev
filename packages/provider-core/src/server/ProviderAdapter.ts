@@ -2,6 +2,8 @@ import type { OrchestrationV2HistoricalMessage } from "@hanzodev/contracts";
 import {
   ChatAttachment,
   CheckpointId,
+  HarnessProfile,
+  HarnessVerificationStatus,
   MessageId,
   ModelSelection,
   NodeId,
@@ -48,6 +50,7 @@ import type {
 export const ProviderAdapterV2RuntimePolicy = Schema.Struct({
   runtimeMode: RuntimeMode,
   interactionMode: ProviderInteractionMode,
+  harnessProfile: Schema.optional(HarnessProfile),
   cwd: Schema.NullOr(Schema.String),
   approvalPolicy: Schema.optional(Schema.Unknown),
   sandboxPolicy: Schema.optional(Schema.Unknown),
@@ -496,6 +499,25 @@ export class ProviderAdapterSessionStoppedError extends Schema.TaggedError<Provi
   }
 }
 
+export class ProviderAdapterHarnessProfileUnsupportedError extends Schema.TaggedError<ProviderAdapterHarnessProfileUnsupportedError>()(
+  "ProviderAdapterHarnessProfileUnsupportedError",
+  {
+    driver: ProviderDriverKind,
+    requestedProfile: HarnessProfile,
+    verificationStatus: HarnessVerificationStatus,
+    providerSessionId: Schema.optional(ProviderSessionId),
+    detail: Schema.String,
+  },
+) {
+  override get message(): string {
+    return this.detail;
+  }
+}
+
+export const isProviderAdapterHarnessProfileUnsupportedError = Schema.is(
+  ProviderAdapterHarnessProfileUnsupportedError,
+);
+
 export const ProviderAdapterV2Error = Schema.Union([
   ProviderAdapterCapabilitiesError,
   ProviderAdapterOpenSessionError,
@@ -517,6 +539,7 @@ export const ProviderAdapterV2Error = Schema.Union([
   ProviderAdapterEventStreamError,
   ProviderAdapterProtocolError,
   ProviderAdapterSessionStoppedError,
+  ProviderAdapterHarnessProfileUnsupportedError,
 ]);
 export type ProviderAdapterV2Error = typeof ProviderAdapterV2Error.Type;
 

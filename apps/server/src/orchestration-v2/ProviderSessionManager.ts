@@ -41,6 +41,7 @@ import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import { normalizeModelMetricLabel } from "../observability/Attributes.ts";
+import { isNativeHanzoRuntimeDriver } from "../provider/codexLaunchArgs.ts";
 import {
   providerSessionsTotal,
   providerTurnDuration,
@@ -3056,6 +3057,22 @@ export const layerWithOptions = (
                     }),
                 ),
               );
+              if (
+                input.runtimePolicy.harnessProfile === "minimal" &&
+                !isNativeHanzoRuntimeDriver(adapter.driver)
+              ) {
+                return yield* new ProviderSessionOpenError({
+                  instanceId: input.modelSelection.instanceId,
+                  providerSessionId: input.providerSessionId,
+                  cause: new ProviderAdapter.ProviderAdapterHarnessProfileUnsupportedError({
+                    driver: adapter.driver,
+                    requestedProfile: "minimal",
+                    verificationStatus: "external-unverified",
+                    providerSessionId: input.providerSessionId,
+                    detail: `Provider '${adapter.driver}' does not support verified minimal harness profile (cannot prove modelFacingToolCount === 1).`,
+                  }),
+                });
+              }
               const openedWithLinkedEnvironments = yield* readLinkedEnvironments;
               const prepared = yield* prepareMcpSession(
                 input.threadId,

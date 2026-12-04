@@ -13,9 +13,11 @@ import {
   encodeZapHttpResponse,
   hanzodConfigPath,
   hanzodSocketPath,
+  readHanzodHarnessStatus,
   readHanzodIdentity,
   readHanzodIdentityToken,
   readHanzodSigninOrigin,
+  requestHanzodHarnessProfile,
   type ZapHttpRequest,
   type ZapHttpResponse,
 } from "./hanzodZapClient.ts";
@@ -206,5 +208,102 @@ describe("hanzod ZAP identity socket", () => {
       }),
     );
     expect(await hanzoAccessToken(host)).toBe("vault-tok");
+  });
+
+  it("negotiates HarnessProfile and reads verified HarnessProfileStatus over hanzod.zap.sock", async () => {
+    const { host } = await makeTempHost();
+    expect(await readHanzodHarnessStatus(host, { requestedProfile: "minimal" })).toEqual({
+      kind: "unavailable",
+    });
+
+    await startZapServer(hanzodSocketPath(host), (req) => {
+      if (req.method === "POST" && req.target === "/v1/harness/profile") {
+        const body = JSON.parse(Buffer.from(req.body ?? []).toString("utf8")) as {
+          readonly profile?: string;
+        };
+        if (body.profile === "minimal") {
+          return jsonResponse(200, {
+            requested_profile: "minimal",
+            effective_profile: "minimal",
+            model_facing_tool_count: 1,
+            tool_names: ["shell"],
+            tool_schema_bytes: 244,
+            verified_minimal: true,
+            verification_status: "verified-minimal",
+            provider: "hanzod",
+            sandbox_mode: "workspace-write",
+            fallback_reason: null,
+          });
+        }
+        return jsonResponse(422, { error: "unsupported profile" });
+      }
+      if (req.method === "GET" && req.target.startsWith("/v1/harness/status")) {
+        return jsonResponse(200, {
+          requested_profile: "minimal",
+          effective_profile: "minimal",
+          model_facing_tool_count: 1,
+          tool_names: ["shell"],
+          tool_schema_bytes: 244,
+          verified_minimal: true,
+          verification_status: "verified-minimal",
+          provider: "hanzod",
+          sandbox_mode: "workspace-write",
+          fallback_reason: null,
+        });
+      }
+      return jsonResponse(404, { error: "not found" });
+    });
+
+    const negotiated = await requestHanzodHarnessProfile(host, {
+      profile: "minimal",
+      sessionId: "sess-1",
+      threadId: "thread-1",
+      sandboxMode: "workspace-write",
+    });
+    expect(negotiated).toEqual({
+      kind: "ok",
+      status: {
+        requestedProfile: "minimal",
+        effectiveProfile: "minimal",
+        modelFacingToolCount: 1,
+        toolNames: ["shell"],
+        toolSchemaBytes: 244,
+        verifiedMinimal: true,
+        verificationStatus: "verified-minimal",
+        provider: "hanzod",
+        sandboxMode: "workspace-write",
+        fallbackReason: null,
+      },
+    });
+
+    const queried = await readHanzodHarnessStatus(host, {
+      sessionId: "sess-1",
+      threadId: "thread-1",
+      requestedProfile: "minimal",
+    });
+    expect(queried).toEqual(negotiated);
+  });
+
+  it("fails closed over hanzod.zap.sock when minimal cannot prove modelFacingToolCount === 1", async () => {
+    const { host } = await makeTempHost();
+    await startZapServer(hanzodSocketPath(host), () =>
+      jsonResponse(200, {
+        requested_profile: "minimal",
+        effective_profile: "minimal",
+        model_facing_tool_count: 4,
+        tool_names: ["shell", "read", "edit", "grep"],
+        tool_schema_bytes: 2048,
+        verified_minimal: true,
+        verification_status: "verified-minimal",
+        provider: "hanzod",
+      }),
+    );
+
+    const negotiated = await requestHanzodHarnessProfile(host, { profile: "minimal" });
+    expect(negotiated.kind).toBe("unsupported");
+    if (negotiated.kind === "unsupported") {
+      expect(negotiated.status?.verifiedMinimal).toBe(false);
+      expect(negotiated.status?.verificationStatus).toBe("external-unverified");
+    }
   });
 });

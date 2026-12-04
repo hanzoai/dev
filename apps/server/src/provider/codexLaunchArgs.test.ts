@@ -6,6 +6,8 @@ import {
   codexAppServerArgs,
   codexExecLaunchArgs,
   codexMcpListLaunchArgs,
+  isHanzoDevBinary,
+  isNativeHanzoRuntimeDriver,
 } from "./codexLaunchArgs.ts";
 
 describe("codexAppServerArgs", () => {
@@ -81,5 +83,32 @@ describe.each(["", "="])("codex exec and mcp list launch args with -p%swork", (s
       "--enable",
       "foo",
     ]);
+  });
+});
+
+describe("harness profile launch arguments", () => {
+  it("recognizes native Hanzo drivers and hanzo-gen / hanzod binaries", () => {
+    NodeAssert.strictEqual(isNativeHanzoRuntimeDriver("hanzo"), true);
+    NodeAssert.strictEqual(isNativeHanzoRuntimeDriver("hanzoGen"), true);
+    NodeAssert.strictEqual(isNativeHanzoRuntimeDriver("codex"), false);
+    NodeAssert.strictEqual(isNativeHanzoRuntimeDriver("acpRegistry"), false);
+
+    NodeAssert.strictEqual(isHanzoDevBinary("/usr/local/bin/hanzo-gen"), true);
+    NodeAssert.strictEqual(isHanzoDevBinary("/usr/local/bin/hanzod"), true);
+    NodeAssert.strictEqual(isHanzoDevBinary("/usr/local/bin/gen"), true);
+    NodeAssert.strictEqual(isHanzoDevBinary("/usr/local/bin/codex"), false);
+  });
+
+  it("propagates requested --profile to native hanzo-gen/hanzod and overrides conflicting user profile flags", () => {
+    NodeAssert.deepStrictEqual(
+      codexAppServerArgs("--profile old -p legacy -c foo=bar", "/usr/local/bin/hanzo-gen", {
+        harnessProfile: "minimal",
+      }),
+      ["serve", "-c", "thread_unload_delay_secs=0", "--profile", "minimal", "-c", "foo=bar"],
+    );
+    NodeAssert.deepStrictEqual(
+      codexAppServerArgs("", "/usr/local/bin/hanzod", { harnessProfile: "structured" }),
+      ["serve", "-c", "thread_unload_delay_secs=0", "--profile", "structured"],
+    );
   });
 });

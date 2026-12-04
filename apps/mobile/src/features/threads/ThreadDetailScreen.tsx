@@ -44,6 +44,7 @@ import {
 } from "../../lib/reserved-regions";
 import type {
   EnvironmentId,
+  HarnessProfileStatus,
   MessageId,
   RuntimeRequestId,
   ScopedThreadRef,
@@ -67,6 +68,7 @@ import {
   type BackgroundWorkStopRequest,
   isBackgroundWorkStopPending,
   limitRecoveryOwnsSnooze,
+  presentHarnessProfileStatus,
   presentPendingBackgroundWork,
   presentProviderGoal,
 } from "@hanzodev/client-runtime/state/thread-execution";
@@ -253,6 +255,7 @@ export interface ThreadDetailScreenProps {
   readonly runlessWorkActive?: boolean;
   readonly providerSubagentStatus?: ProviderSubagentStatus | null;
   readonly extensionStatuses?: NonNullable<OrchestrationV2ProviderSession["extensionStatuses"]>;
+  readonly harnessStatus?: HarnessProfileStatus | null;
   readonly isCompacting: boolean;
   /** Set while the next send compacts the thread first. */
   readonly compactBeforeSend?: ThreadComposerProps["compactBeforeSend"];
@@ -720,13 +723,29 @@ function ThreadDetailBody(
     props.selectedThread.pendingBackgroundTasks,
     messages,
   );
+  const harnessPresentation = presentHarnessProfileStatus(props.harnessStatus ?? null, {
+    model: props.selectedThread.modelSelection.model,
+  });
   const extensionStatus = props.extensionStatuses?.length
     ? {
         label: `Pi · ${props.extensionStatuses.map((status) => status.text).join(" · ")}`,
         onPress: () =>
           Dialog.alert("Pi", props.extensionStatuses?.map((status) => status.text).join("\n\n")),
       }
-    : null;
+    : harnessPresentation &&
+        (harnessPresentation.verifiedMinimal ||
+          props.harnessStatus?.requestedProfile !== "structured")
+      ? {
+          label: harnessPresentation.badgeLabel,
+          onPress: () =>
+            Dialog.alert(
+              harnessPresentation.sectionTitle,
+              [harnessPresentation.verificationLabel, ...harnessPresentation.detailLines].join(
+                "\n",
+              ),
+            ),
+        }
+      : null;
   const backgroundLine = ((): ThreadStatusLineModel | null => {
     if (pendingBackgroundWork === null || contentPresentationKind !== "ready") return null;
     return {

@@ -1,6 +1,8 @@
+import type { HarnessProfile } from "@hanzodev/contracts";
 import { tokenizeCliArgs } from "@hanzodev/shared/cliArgs";
 
 const HANZO_DEV_CODEX_LAUNCH_ARGS_ENV = "HANZO_DEV_CODEX_LAUNCH_ARGS";
+export const HANZO_GEN_PROFILE_ENV = "HANZO_GEN_PROFILE";
 
 export const resolveCodexLaunchArgs = (
   launchArgs?: string,
@@ -9,19 +11,62 @@ export const resolveCodexLaunchArgs = (
 
 const codexLaunchArgv = (launchArgs?: string): ReadonlyArray<string> => tokenizeCliArgs(launchArgs);
 
+export const isNativeHanzoRuntimeDriver = (driver?: string): boolean =>
+  driver === "hanzo" || driver === "hanzoGen";
+
 export const isHanzoDevBinary = (binaryPath?: string): boolean => {
   if (!binaryPath) return false;
   const base = binaryPath.trim().replace(/\\/g, "/").split("/").pop()?.toLowerCase() ?? "";
-  return base === "dev" || base === "dev.exe" || base === "hanzo-dev" || base === "hanzo";
+  return (
+    base === "dev" ||
+    base === "dev.exe" ||
+    base === "hanzo-dev" ||
+    base === "hanzo" ||
+    base === "gen" ||
+    base === "gen.exe" ||
+    base === "hanzo-gen" ||
+    base === "hanzo-gen.exe" ||
+    base === "hanzod" ||
+    base === "hanzod.exe"
+  );
+};
+
+const stripProfileArgs = (args: ReadonlyArray<string>): Array<string> => {
+  const kept: Array<string> = [];
+  for (let index = 0; index < args.length; index++) {
+    const arg = args[index];
+    if (arg === undefined) continue;
+    if (arg === "--profile" || arg === "-p") {
+      const next = args[index + 1];
+      if (next !== undefined && !next.startsWith("-")) {
+        index++;
+      }
+      continue;
+    }
+    if (arg.startsWith("--profile=") || arg.startsWith("-p=") || /^-p[^-]/u.test(arg)) {
+      continue;
+    }
+    kept.push(arg);
+  }
+  return kept;
 };
 
 // Hanzo unsubscribes only when it unloads a thread; Codex's own unload delay would stack on that.
-export const codexAppServerArgs = (launchArgs?: string, binaryPath?: string) => [
-  isHanzoDevBinary(binaryPath) ? "serve" : "app-server",
-  "-c",
-  "thread_unload_delay_secs=0",
-  ...codexLaunchArgv(launchArgs),
-];
+export const codexAppServerArgs = (
+  launchArgs?: string,
+  binaryPath?: string,
+  options?: { readonly harnessProfile?: HarnessProfile },
+) => {
+  const extra = codexLaunchArgv(launchArgs);
+  const filteredExtra = options?.harnessProfile === undefined ? extra : stripProfileArgs(extra);
+  return [
+    isHanzoDevBinary(binaryPath) ? "serve" : "app-server",
+    "-c",
+    "thread_unload_delay_secs=0",
+    ...(options?.harnessProfile === undefined ? [] : ["--profile", options.harnessProfile]),
+    ...filteredExtra,
+  ];
+};
 
 interface LaunchArgFilter {
   readonly switches: ReadonlySet<string>;

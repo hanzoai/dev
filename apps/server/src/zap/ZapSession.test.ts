@@ -6,6 +6,7 @@ import {
   ZAP_CALL_ID_BASE,
   ZAP_DESCRIPTOR_METHOD,
   ZAP_FRAME_METHOD,
+  ZAP_HARNESS_STATUS_METHOD,
   ZAP_SESSION_METHOD,
   ZAP_SHELL_METHOD,
 } from "@hanzodev/shared/zapFrames";
@@ -43,6 +44,18 @@ const calls: ZapCalls = {
   descriptor: Effect.succeed({ environmentId: "e" }),
   session: () => Effect.succeed({ authenticated: true }),
   shell: (_session, query) => Effect.succeed({ snapshotSequence: 7, query }),
+  harnessStatus: (_session, query) =>
+    Effect.succeed({
+      requestedProfile: "minimal",
+      effectiveProfile: "minimal",
+      modelFacingToolCount: 1,
+      toolNames: ["shell"],
+      toolSchemaBytes: 256,
+      verifiedMinimal: true,
+      verificationStatus: "verified-minimal",
+      provider: "hanzoGen",
+      threadId: query.threadId,
+    }),
 };
 
 const envelope = (method: number, promiseID: number, cap: string, payload: unknown) =>
@@ -149,6 +162,31 @@ it.live("refuses a frame on a stream that has no bearer", () =>
       feed(envelope(ZAP_FRAME_METHOD, 1, "", "{}"));
       yield* until(1);
       assert.equal(written[0]?.status, Status.Unauthorized);
+    }),
+  ),
+);
+
+it.live("serves HarnessProfileStatus over ZAP_HARNESS_STATUS_METHOD after bearer auth", () =>
+  run(
+    Effect.gen(function* () {
+      const { stream, feed, written, until } = fakeStream();
+      const done = yield* Deferred.make<void>();
+      const served = yield* Effect.forkScoped(
+        serveZapStream(stream, calls, () => Deferred.await(done)),
+      );
+      const id = (n: number) => ZAP_CALL_ID_BASE + 100 + n;
+      feed(envelope(ZAP_HARNESS_STATUS_METHOD, id(1), "", { threadId: "t-1" }));
+      feed(envelope(ZAP_HARNESS_STATUS_METHOD, id(2), "good", { threadId: "t-1" }));
+      yield* until(2);
+      assert.equal(written[0]?.status, Status.Unauthorized);
+      assert.equal(written[1]?.status, Status.OK);
+      const body = JSON.parse(decoder.decode(written[1]!.body)) as Record<string, unknown>;
+      assert.equal(body.verificationStatus, "verified-minimal");
+      assert.equal(body.modelFacingToolCount, 1);
+      assert.equal(body.verifiedMinimal, true);
+      assert.equal(body.threadId, "t-1");
+      yield* Deferred.succeed(done, undefined);
+      yield* Fiber.join(served);
     }),
   ),
 );

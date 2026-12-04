@@ -1071,6 +1071,7 @@ function ThreadRouteContent(
           compactBeforeSend={composer.compactBeforeSend}
           runlessWorkActive={composer.runlessWorkActive}
           extensionStatuses={composer.extensionStatuses}
+          harnessStatus={composer.harnessStatus}
           providerSubagentStatus={composer.providerSubagentStatus}
           creationState={creationState}
           worktreeSetup={

@@ -2,6 +2,8 @@
 
 import {
   type ChatAttachment,
+  DEFAULT_HARNESS_PROFILE,
+  makeExternalHarnessProfileStatus,
   type ModelSelection,
   type OrchestrationV2ConversationMessage,
   type OrchestrationV2ExecutionNode,
@@ -1965,6 +1967,21 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
     }),
     openSession: Effect.fn("AcpAdapterV2.openSession")(
       function* (input: ProviderAdapter.ProviderAdapterV2OpenSessionInput) {
+        const assertSupportedAcpHarnessProfile = (
+          runtimePolicy: ProviderAdapter.ProviderAdapterV2RuntimePolicy | undefined,
+        ) =>
+          runtimePolicy?.harnessProfile === "minimal"
+            ? Effect.fail(
+                new ProviderAdapter.ProviderAdapterHarnessProfileUnsupportedError({
+                  driver,
+                  requestedProfile: "minimal",
+                  verificationStatus: "external-unverified",
+                  providerSessionId: input.providerSessionId,
+                  detail: `External ACP provider '${driver}' does not support verified minimal harness profile (cannot prove modelFacingToolCount === 1).`,
+                }),
+              )
+            : Effect.void;
+        yield* assertSupportedAcpHarnessProfile(input.runtimePolicy);
         const sessionScope = yield* Effect.scope;
         let itemIdentityVersion: 2 | undefined =
           input.initialProviderItemIdentityVersion ??
@@ -8179,6 +8196,8 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
         yield* Ref.set(activeSelection, input.modelSelection);
         yield* Ref.set(activeInteractionMode, input.runtimePolicy.interactionMode);
         const createdAt = yield* DateTime.now;
+        const requestedHarnessProfile =
+          input.runtimePolicy.harnessProfile ?? DEFAULT_HARNESS_PROFILE;
         const providerSession: OrchestrationV2ProviderSession = {
           id: input.providerSessionId,
           driver,
@@ -8187,6 +8206,16 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
           cwd: input.runtimePolicy.cwd ?? process.cwd(),
           model: input.modelSelection.model,
           capabilities,
+          ...(input.runtimePolicy.harnessProfile === undefined
+            ? {}
+            : {
+                harnessProfile: requestedHarnessProfile,
+                harnessStatus: makeExternalHarnessProfileStatus({
+                  requestedProfile: requestedHarnessProfile,
+                  provider: driver,
+                  sandboxMode: input.runtimePolicy.runtimeMode,
+                }),
+              }),
           createdAt,
           updatedAt: createdAt,
           lastError: null,
@@ -9346,6 +9375,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
         const startTurn = Effect.fn("AcpAdapterV2.startTurn.transition")(function* (
           turnInput: ProviderAdapter.ProviderAdapterV2TurnInput,
         ) {
+          yield* assertSupportedAcpHarnessProfile(turnInput.runtimePolicy);
           return yield* runtimeTransitionPermit.withPermit(startTurnUnlocked(turnInput));
         });
 
@@ -9469,6 +9499,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
             : {}),
           ensureThread: Effect.fn("AcpAdapterV2.ensureThread")(
             function* (threadInput: ProviderAdapter.ProviderAdapterV2EnsureThreadInput) {
+              yield* assertSupportedAcpHarnessProfile(threadInput.runtimePolicy);
               return yield* runtimeTransitionPermit.withPermit(
                 Effect.gen(function* () {
                   if (threadInput.forceNewNativeThread) {
@@ -9527,13 +9558,14 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
             },
             (effect, threadInput) =>
               effect.pipe(
-                Effect.mapError(
-                  (cause) =>
-                    new ProviderAdapter.ProviderAdapterEnsureThreadError({
-                      driver,
-                      threadId: threadInput.threadId,
-                      cause,
-                    }),
+                Effect.mapError((cause) =>
+                  ProviderAdapter.isProviderAdapterHarnessProfileUnsupportedError(cause)
+                    ? cause
+                    : new ProviderAdapter.ProviderAdapterEnsureThreadError({
+                        driver,
+                        threadId: threadInput.threadId,
+                        cause,
+                      }),
                 ),
               ),
           ),
@@ -9543,6 +9575,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
               readonly modelSelection?: ModelSelection;
               readonly runtimePolicy?: ProviderAdapter.ProviderAdapterV2RuntimePolicy;
             }) {
+              yield* assertSupportedAcpHarnessProfile(threadInput.runtimePolicy);
               if (threadInput.providerThread.status === "error") {
                 // A broken turn left this native history unusable; the caller recovers in a fresh session.
                 return yield* new ProviderAdapter.ProviderAdapterProtocolError({
@@ -9589,14 +9622,15 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
             },
             (effect, threadInput) =>
               effect.pipe(
-                Effect.mapError(
-                  (cause) =>
-                    new ProviderAdapter.ProviderAdapterResumeThreadError({
-                      driver,
-                      providerSessionId: input.providerSessionId,
-                      providerThreadId: threadInput.providerThread.id,
-                      cause,
-                    }),
+                Effect.mapError((cause) =>
+                  ProviderAdapter.isProviderAdapterHarnessProfileUnsupportedError(cause)
+                    ? cause
+                    : new ProviderAdapter.ProviderAdapterResumeThreadError({
+                        driver,
+                        providerSessionId: input.providerSessionId,
+                        providerThreadId: threadInput.providerThread.id,
+                        cause,
+                      }),
                 ),
               ),
           ),
@@ -10280,14 +10314,15 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
       },
       (effect, input) =>
         effect.pipe(
-          Effect.mapError(
-            (cause) =>
-              new ProviderAdapter.ProviderAdapterOpenSessionError({
-                driver,
-                providerSessionId: input.providerSessionId,
-                ...(flavor.requiresSignIn?.(cause) === true ? { requiresSignIn: true } : {}),
-                cause,
-              }),
+          Effect.mapError((cause) =>
+            ProviderAdapter.isProviderAdapterHarnessProfileUnsupportedError(cause)
+              ? cause
+              : new ProviderAdapter.ProviderAdapterOpenSessionError({
+                  driver,
+                  providerSessionId: input.providerSessionId,
+                  ...(flavor.requiresSignIn?.(cause) === true ? { requiresSignIn: true } : {}),
+                  cause,
+                }),
           ),
         ),
     ),
