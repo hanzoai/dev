@@ -4,7 +4,9 @@ import {
   CommandId,
   ContextHandoffId,
   ContextTransferId,
+  DEFAULT_HARNESS_PROFILE,
   EventId,
+  type HarnessProfile,
   MessageId,
   NodeId,
   PlanId,
@@ -132,6 +134,7 @@ export interface IdAllocatorV2Allocate {
 export interface IdAllocatorV2Derive {
   readonly providerSession: (input: {
     readonly providerInstanceId: ProviderInstanceId;
+    readonly harnessProfile?: HarnessProfile;
   }) => ProviderSessionId;
   readonly delegatedTaskNode: (input: { readonly commandId: CommandId }) => NodeId;
   readonly delegatedTaskThread: (input: { readonly commandId: CommandId }) => ThreadId;
@@ -279,7 +282,15 @@ export const isDelegatedTaskThread = (threadId: ThreadId): boolean =>
 export const derive: IdAllocatorV2Derive = {
   providerSession: (input) =>
     ProviderSessionId.make(
-      joinId("provider-session", "provider-instance", input.providerInstanceId, "shared"),
+      input.harnessProfile === undefined || input.harnessProfile === DEFAULT_HARNESS_PROFILE
+        ? joinId("provider-session", "provider-instance", input.providerInstanceId, "shared")
+        : joinId(
+            "provider-session",
+            "provider-instance",
+            input.providerInstanceId,
+            "shared",
+            input.harnessProfile,
+          ),
     ),
   delegatedTaskNode: (input) => NodeId.make(joinId("node", "delegated-task", input.commandId)),
   delegatedTaskThread: (input) =>

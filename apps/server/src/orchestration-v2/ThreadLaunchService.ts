@@ -5,6 +5,7 @@ import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
 import {
   CommandId,
   type ChatAttachment,
+  type HarnessProfile,
   type MessageId,
   type ModelSelection,
   type OrchestrationV2Actor,
@@ -99,6 +100,7 @@ export interface ThreadLaunchInput {
   readonly modelSelection: ModelSelection;
   readonly runtimeMode: RuntimeMode;
   readonly interactionMode: ProviderInteractionMode;
+  readonly harnessProfile?: HarnessProfile;
   readonly workspaceStrategy: ThreadLaunchWorkspaceStrategy;
   readonly initialMessage?: ThreadLaunchInitialMessage;
   readonly importedNativeThread?: {
@@ -1377,6 +1379,9 @@ const make = Effect.gen(function* () {
                 modelSelection: input.modelSelection,
                 runtimeMode: input.runtimeMode,
                 interactionMode: input.interactionMode,
+                ...(input.harnessProfile === undefined
+                  ? {}
+                  : { harnessProfile: input.harnessProfile }),
                 branch: initialBranch,
                 worktreePath: initialWorktreePath,
                 ...(input.importedNativeThread === undefined

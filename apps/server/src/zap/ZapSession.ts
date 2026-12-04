@@ -3,6 +3,7 @@ import {
   splitMessages,
   ZAP_DESCRIPTOR_METHOD,
   ZAP_FRAME_METHOD,
+  ZAP_HARNESS_STATUS_METHOD,
   ZAP_SESSION_METHOD,
   ZAP_SHELL_METHOD,
 } from "@hanzodev/shared/zapFrames";
@@ -82,6 +83,11 @@ export interface ZapCalls {
     session: AuthenticatedSession,
     query: Record<string, unknown>,
   ) => Effect.Effect<unknown, ZapShellError>;
+  /** Effective harness profile status for a thread/session, over native ZAP. */
+  readonly harnessStatus?: (
+    session: AuthenticatedSession,
+    query: Record<string, unknown>,
+  ) => Effect.Effect<unknown, ZapShellError>;
 }
 
 /**
@@ -122,6 +128,14 @@ export const serveZapStream = Effect.fn("ZapSession.serve")(function* <E, R>(
       // @effect-diagnostics-next-line globalJsonInEffect:off - a malformed query is a client bug; it stays a defect.
       const query = JSON.parse(decoder.decode(call.payload) || "{}") as Record<string, unknown>;
       return yield* calls.shell(caller, query).pipe(
+        Effect.flatMap(json),
+        Effect.catch(() => refuse(Status.Internal, call.promiseID)),
+      );
+    }
+    if (call.method === ZAP_HARNESS_STATUS_METHOD && calls.harnessStatus !== undefined) {
+      // @effect-diagnostics-next-line globalJsonInEffect:off - a malformed query is a client bug; it stays a defect.
+      const query = JSON.parse(decoder.decode(call.payload) || "{}") as Record<string, unknown>;
+      return yield* calls.harnessStatus(caller, query).pipe(
         Effect.flatMap(json),
         Effect.catch(() => refuse(Status.Internal, call.promiseID)),
       );

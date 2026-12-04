@@ -1,8 +1,10 @@
-import type {
-  ModelSelection,
-  ProviderDriverKind,
-  ProviderInteractionMode,
-  RuntimeMode,
+import {
+  DEFAULT_HARNESS_PROFILE,
+  type HarnessProfile,
+  type ModelSelection,
+  type ProviderDriverKind,
+  type ProviderInteractionMode,
+  type RuntimeMode,
 } from "@hanzodev/contracts";
 import { modelSelectionsEqual } from "@hanzodev/shared/model";
 
@@ -22,6 +24,7 @@ export interface ProviderSessionTransitionState {
   readonly modelSelection: ModelSelection;
   readonly runtimeMode: RuntimeMode;
   readonly interactionMode: ProviderInteractionMode;
+  readonly harnessProfile?: HarnessProfile;
   readonly workspace: string;
 }
 
@@ -52,6 +55,9 @@ export function decideProviderSessionTransition(input: {
 
   const instanceChanged = current.modelSelection.instanceId !== target.modelSelection.instanceId;
   const runtimeChanged = current.runtimeMode !== target.runtimeMode;
+  const harnessProfileChanged =
+    (current.harnessProfile ?? DEFAULT_HARNESS_PROFILE) !==
+    (target.harnessProfile ?? DEFAULT_HARNESS_PROFILE);
   const workspaceChanged = current.workspace !== target.workspace;
   const selectionChanged = !modelSelectionsEqual(current.modelSelection, target.modelSelection);
   if (selectionChanged && !instanceChanged) {
@@ -70,7 +76,7 @@ export function decideProviderSessionTransition(input: {
         break;
     }
   }
-  if (instanceChanged || runtimeChanged || workspaceChanged) {
+  if (instanceChanged || runtimeChanged || harnessProfileChanged || workspaceChanged) {
     return { type: "restart_and_resume" };
   }
 

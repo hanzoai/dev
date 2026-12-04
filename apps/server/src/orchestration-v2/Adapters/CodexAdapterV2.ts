@@ -32,11 +32,16 @@ import {
 } from "../../provider/codexUsageLimits.ts";
 import {
   CodexSettings,
+  DEFAULT_HARNESS_PROFILE,
   defaultInstanceIdForDriver,
   isOrchestrationV2WorkActive,
+  isVerifiedMinimalHarnessStatus,
+  makeExternalHarnessProfileStatus,
+  makeNativeHarnessProfileStatus,
   type OrchestrationV2GoalCommand,
   OrchestrationV2ProviderGoal,
   parseGoalCommand,
+  parseHarnessProfileStatusFromRuntime,
   ProviderDriverKind,
   ProviderSetupError,
   type ServerProviderCompatibilityAdvisory,
@@ -58,6 +63,8 @@ import { resolveSpawnCommand } from "@hanzodev/shared/shell";
 import { mcpToolResultOutput } from "@hanzodev/shared/toolOutput";
 import type {
   ChatAttachment,
+  HarnessProfile,
+  HarnessProfileStatus,
   OrchestrationV2AppThread,
   OrchestrationV2ConversationMessage,
   OrchestrationV2ExecutionNode,
@@ -128,9 +135,15 @@ import {
 import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
 import {
   codexAppServerArgs,
+  HANZO_GEN_PROFILE_ENV,
   isHanzoDevBinary,
+  isNativeHanzoRuntimeDriver,
   resolveCodexLaunchArgs,
 } from "../../provider/codexLaunchArgs.ts";
+import {
+  requestHanzodHarnessProfile,
+  type HanzodHarnessStatusResult,
+} from "../../provider/hanzodZapClient.ts";
 import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
 import * as McpProviderSession from "@hanzodev/provider-core/server/mcpSession";
 import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
@@ -917,12 +930,65 @@ export const buildCodexTurnStartParams = Effect.fn("CodexAdapterV2.buildCodexTur
   },
 );
 
+function codexSandboxModeLabel(
+  runtimePolicy: ProviderAdapter.ProviderAdapterV2RuntimePolicy,
+): string {
+  const rawSandbox =
+    typeof runtimePolicy.sandboxPolicy === "object" &&
+    runtimePolicy.sandboxPolicy !== null &&
+    "type" in runtimePolicy.sandboxPolicy &&
+    typeof (runtimePolicy.sandboxPolicy as { readonly type?: unknown }).type === "string"
+      ? (runtimePolicy.sandboxPolicy as { readonly type: string }).type
+      : codexRuntimeModeTurnDefaults(runtimePolicy.runtimeMode).sandboxPolicy.type;
+  switch (rawSandbox) {
+    case "readOnly":
+    case "read-only":
+      return "read-only";
+    case "workspaceWrite":
+    case "workspace-write":
+      return "workspace-write";
+    case "dangerFullAccess":
+    case "danger-full-access":
+      return "danger-full-access";
+    default:
+      return rawSandbox;
+  }
+}
+
+function initialCodexHarnessStatus(input: {
+  readonly driver: ProviderDriverKind;
+  readonly runtimePolicy: ProviderAdapter.ProviderAdapterV2RuntimePolicy;
+}): HarnessProfileStatus {
+  const requestedProfile = input.runtimePolicy.harnessProfile ?? DEFAULT_HARNESS_PROFILE;
+  const sandboxMode = codexSandboxModeLabel(input.runtimePolicy);
+  if (!isNativeHanzoRuntimeDriver(input.driver)) {
+    return makeExternalHarnessProfileStatus({
+      requestedProfile,
+      provider: input.driver,
+      sandboxMode,
+    });
+  }
+  return makeNativeHarnessProfileStatus({
+    requestedProfile,
+    effectiveProfile: requestedProfile,
+    modelFacingToolCount: null,
+    toolNames: [],
+    toolSchemaBytes: null,
+    verifiedMinimal: false,
+    verificationStatus: requestedProfile === "structured" ? "structured" : "external-unverified",
+    provider: input.driver,
+    sandboxMode,
+  });
+}
+
 function providerSession(input: {
   readonly driver: ProviderDriverKind;
   readonly providerSessionId: OrchestrationV2ProviderSession["id"];
   readonly providerInstanceId: ProviderInstanceId;
   readonly cwd: string | null;
   readonly model: string;
+  readonly harnessProfile?: HarnessProfile;
+  readonly harnessStatus?: HarnessProfileStatus;
   readonly now: DateTime.Utc;
 }): OrchestrationV2ProviderSession {
   return {
@@ -933,6 +999,8 @@ function providerSession(input: {
     cwd: input.cwd ?? process.cwd(),
     model: input.model,
     capabilities: CodexProviderCapabilitiesV2,
+    ...(input.harnessProfile === undefined ? {} : { harnessProfile: input.harnessProfile }),
+    ...(input.harnessStatus === undefined ? {} : { harnessStatus: input.harnessStatus }),
     createdAt: input.now,
     updatedAt: input.now,
     lastError: null,
@@ -1544,6 +1612,7 @@ const CODEX_HANZO_DIRECT_MCP_SERVER = "hanzo-dev-direct";
 const CODEX_DIRECT_ONLY_HANZO_TOOLS = ["hanzo_thread_wait", "delegate_task"];
 
 function codexThreadRuntimeParams(input: {
+  readonly driver?: ProviderDriverKind;
   readonly threadId: ThreadId | null;
   readonly mcpSession: McpProviderSession.McpProviderSessionConfig | undefined;
   readonly modelSelection?: { readonly model: string };
@@ -1562,11 +1631,16 @@ function codexThreadRuntimeParams(input: {
           tool_timeout_sec: CODEX_HANZO_MCP_TOOL_TIMEOUT_SEC,
           http_headers: { Authorization: mcpSession.authorizationHeader },
         };
+  const nativeHarnessProfile =
+    isNativeHanzoRuntimeDriver(input.driver) && input.runtimePolicy?.harnessProfile !== undefined
+      ? input.runtimePolicy.harnessProfile
+      : undefined;
   return {
     ...(input.runtimePolicy?.cwd == null ? {} : { cwd: input.runtimePolicy.cwd }),
     ...(input.modelSelection === undefined ? {} : { model: input.modelSelection.model }),
     config: {
       ...CODEX_THREAD_CONFIG,
+      ...(nativeHarnessProfile === undefined ? {} : { harness_profile: nativeHarnessProfile }),
       // One app-server serves many threads, so the id goes in per-thread shell config, not its env.
       ...(input.threadId === null
         ? {}
@@ -1814,7 +1888,12 @@ export const layerAppServerClientFactory: Layer.Layer<
     return CodexAppServerClientFactory.of({
       open: Effect.fn("CodexAdapterV2.open")(function* (input) {
         const scope = yield* Scope.Scope;
-        const isHanzo = isHanzoDevBinary(input.settings.binaryPath);
+        const isHanzo =
+          isNativeHanzoRuntimeDriver(input.driver) || isHanzoDevBinary(input.settings.binaryPath);
+        const nativeHarnessProfile = isHanzo
+          ? (input.runtimePolicy.harnessProfile ??
+            (isNativeHanzoRuntimeDriver(input.driver) ? DEFAULT_HARNESS_PROFILE : undefined))
+          : undefined;
         const environment = {
           ...codexAppServerEnvironment(input.environment),
           ...(input.settings.homePath
@@ -1822,12 +1901,18 @@ export const layerAppServerClientFactory: Layer.Layer<
               ? { DEV_HOME: input.settings.homePath, CODEX_HOME: input.settings.homePath }
               : { CODEX_HOME: input.settings.homePath }
             : {}),
+          ...(nativeHarnessProfile === undefined
+            ? {}
+            : { [HANZO_GEN_PROFILE_ENV]: nativeHarnessProfile }),
         };
         const command = yield* makeCodexAppServerSpawnCommand({
           command: input.settings.binaryPath || "codex",
           args: codexAppServerArgs(
             resolveCodexLaunchArgs(input.settings.launchArgs, input.environment),
             input.settings.binaryPath,
+            nativeHarnessProfile === undefined
+              ? undefined
+              : { harnessProfile: nativeHarnessProfile },
           ),
           env: environment,
           threadId: input.threadId,
@@ -1957,6 +2042,16 @@ export interface CodexAdapterV2Options {
   };
   /** Omitting this reports a command the user stopped as one that finished by itself. */
   readonly watchCommandStops?: PortScanner.PortDiscovery["Service"]["watchAgentCommandStops"];
+  /** Native ZAP harness negotiation with `hanzod.zap.sock`; defaults to local `hanzod` socket. */
+  readonly hanzodHarnessZap?: {
+    readonly requestProfile: (input: {
+      readonly profile: HarnessProfile;
+      readonly sessionId: string;
+      readonly threadId: string;
+      readonly provider: string;
+      readonly sandboxMode: string;
+    }) => Effect.Effect<HanzodHarnessStatusResult>;
+  };
 }
 
 export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
@@ -1980,6 +2075,62 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
     }),
     openSession: Effect.fn("CodexAdapterV2.openSession")(
       function* (input) {
+        const isNativeHanzo = isNativeHanzoRuntimeDriver(adapterDriver);
+        const assertSupportedCodexHarnessProfile = (
+          runtimePolicy: ProviderAdapter.ProviderAdapterV2RuntimePolicy | undefined,
+        ) =>
+          runtimePolicy?.harnessProfile === "minimal" && !isNativeHanzo
+            ? Effect.fail(
+                new ProviderAdapter.ProviderAdapterHarnessProfileUnsupportedError({
+                  driver: adapterDriver,
+                  requestedProfile: "minimal",
+                  verificationStatus: "external-unverified",
+                  providerSessionId: input.providerSessionId,
+                  detail: `Provider '${adapterDriver}' does not support verified minimal harness profile (cannot prove modelFacingToolCount === 1).`,
+                }),
+              )
+            : Effect.void;
+        yield* assertSupportedCodexHarnessProfile(input.runtimePolicy);
+        const requestedHarnessProfile =
+          input.runtimePolicy.harnessProfile ?? DEFAULT_HARNESS_PROFILE;
+        const sessionSandboxMode = codexSandboxModeLabel(input.runtimePolicy);
+        const zapHost = {
+          platform: yield* HostProcess.Platform,
+          home: yield* HostProcess.HomeDirectory,
+          env: adapterOptions.environment,
+        };
+        const zapHarnessResult: HanzodHarnessStatusResult =
+          isNativeHanzo &&
+          (adapterOptions.hanzodHarnessZap !== undefined ||
+            input.runtimePolicy.harnessProfile !== undefined)
+            ? yield* adapterOptions.hanzodHarnessZap
+                ? adapterOptions.hanzodHarnessZap.requestProfile({
+                    profile: requestedHarnessProfile,
+                    sessionId: input.providerSessionId,
+                    threadId: input.threadId,
+                    provider: adapterDriver,
+                    sandboxMode: sessionSandboxMode,
+                  })
+                : Effect.promise(() =>
+                    requestHanzodHarnessProfile(zapHost, {
+                      profile: requestedHarnessProfile,
+                      sessionId: input.providerSessionId,
+                      threadId: input.threadId,
+                      provider: adapterDriver,
+                      sandboxMode: sessionSandboxMode,
+                    }),
+                  )
+            : { kind: "unavailable" };
+        if (zapHarnessResult.kind === "unsupported" && requestedHarnessProfile === "minimal") {
+          return yield* new ProviderAdapter.ProviderAdapterHarnessProfileUnsupportedError({
+            driver: adapterDriver,
+            requestedProfile: "minimal",
+            verificationStatus:
+              zapHarnessResult.status?.verificationStatus ?? "external-unverified",
+            providerSessionId: input.providerSessionId,
+            detail: zapHarnessResult.detail,
+          });
+        }
         const scope = yield* Scope.Scope;
         const resolvedRuntime =
           adapterOptions.resolveRuntime === undefined
@@ -2047,6 +2198,78 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
           ProviderAdapter.ProviderAdapterV2Event,
           ProviderAdapter.ProviderAdapterEventStreamError
         >();
+        const openedAt = yield* DateTime.now;
+        const includeInitialHarnessStatus =
+          isNativeHanzo || input.runtimePolicy.harnessProfile !== undefined;
+        const initialHarnessStatus =
+          zapHarnessResult.kind === "ok"
+            ? zapHarnessResult.status
+            : zapHarnessResult.kind === "unsupported" && zapHarnessResult.status !== undefined
+              ? zapHarnessResult.status
+              : initialCodexHarnessStatus({
+                  driver: adapterDriver,
+                  runtimePolicy: input.runtimePolicy,
+                });
+        let currentSession = providerSession({
+          driver: adapterDriver,
+          providerSessionId: input.providerSessionId,
+          providerInstanceId: adapterOptions.instanceId,
+          cwd: input.runtimePolicy.cwd,
+          model: input.modelSelection.model,
+          ...(includeInitialHarnessStatus
+            ? {
+                harnessProfile: requestedHarnessProfile,
+                harnessStatus: initialHarnessStatus,
+              }
+            : {}),
+          now: openedAt,
+        });
+        const applyReportedHarnessStatus = Effect.fn("CodexAdapterV2.applyReportedHarnessStatus")(
+          function* (
+            raw: unknown,
+            options?: {
+              readonly requestedProfile?: HarnessProfile;
+              readonly sandboxMode?: string;
+              readonly strictMinimal?: boolean;
+            },
+          ) {
+            const requested = options?.requestedProfile ?? requestedHarnessProfile;
+            const parsed = parseHarnessProfileStatusFromRuntime(raw, {
+              requestedProfile: requested,
+              provider: adapterDriver,
+              sandboxMode: options?.sandboxMode ?? sessionSandboxMode,
+              allowVerifiedMinimal: isNativeHanzo,
+            });
+            if (parsed === null) return;
+            const updatedAt = yield* DateTime.now;
+            currentSession = {
+              ...currentSession,
+              harnessProfile: parsed.requestedProfile,
+              harnessStatus: parsed,
+              updatedAt,
+            };
+            yield* Queue.offer(events, {
+              type: "provider_session.updated",
+              driver: adapterDriver,
+              providerSession: currentSession,
+            });
+            if (
+              options?.strictMinimal === true &&
+              requested === "minimal" &&
+              !isVerifiedMinimalHarnessStatus(parsed)
+            ) {
+              return yield* new ProviderAdapter.ProviderAdapterHarnessProfileUnsupportedError({
+                driver: adapterDriver,
+                requestedProfile: "minimal",
+                verificationStatus: parsed.verificationStatus,
+                providerSessionId: input.providerSessionId,
+                detail:
+                  parsed.fallbackReason?.trim() ||
+                  `Provider '${adapterDriver}' could not verify minimal harness profile (reported ${parsed.modelFacingToolCount ?? "unknown"} model-facing tools, effective profile '${parsed.effectiveProfile}').`,
+              });
+            }
+          },
+        );
         const initialized = yield* Ref.make(false);
         // After a timeout the session is retiring; waiters must not re-send to the hung app-server.
         const initializeTimeout = yield* Ref.make<
@@ -2063,13 +2286,12 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
             const timedOut = yield* Ref.get(initializeTimeout);
             if (timedOut !== undefined) return yield* timedOut;
 
-            const userAgent = yield* client
+            const initializeResponse = yield* client
               .request("initialize", {
                 clientInfo: buildCodexInitializeParams().clientInfo,
                 capabilities: CODEX_CLIENT_CAPABILITIES,
               })
               .pipe(
-                Effect.map((response) => response.userAgent),
                 Effect.catchTags({
                   // Interruption can leave Codex initialized before the local flag is set.
                   CodexAppServerRequestError: (error) =>
@@ -2095,6 +2317,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                   },
                 }),
               );
+            const userAgent = initializeResponse?.userAgent ?? null;
             const version = userAgent && /\/(\S+)/u.exec(userAgent)?.[1];
             const advisory =
               version && adapterOptions.compatibility
@@ -2109,21 +2332,15 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                 detail: `Codex ${version} does not work with this Hanzo Dev release. Update Codex to ${target}, then retry.`,
               });
             }
+            if (initializeResponse !== null) {
+              yield* applyReportedHarnessStatus(initializeResponse, { strictMinimal: true });
+            }
             yield* client.notify("initialized", undefined);
             yield* Ref.set(initialized, true);
           }),
         );
         // A failed open is discarded, so the next turn spawns the updated binary.
         if (adapterOptions.compatibility !== undefined) yield* ensureInitialized;
-        const now = yield* DateTime.now;
-        const session = providerSession({
-          driver: adapterDriver,
-          providerSessionId: input.providerSessionId,
-          providerInstanceId: adapterOptions.instanceId,
-          cwd: input.runtimePolicy.cwd,
-          model: input.modelSelection.model,
-          now,
-        });
         // Drain final notifications before the session manager retires the dead process.
         // Queue.fail lets readers take items already buffered before they see the failure.
         yield* client.awaitTermination.pipe(
@@ -7410,6 +7627,12 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
           );
         });
 
+        yield* client.handleUnknownServerNotification((method, params) =>
+          /harness/i.test(method)
+            ? applyReportedHarnessStatus(params).pipe(Effect.ignore)
+            : Effect.void,
+        );
+
         yield* client.handleServerNotification("turn/completed", (payload) =>
           Effect.gen(function* () {
             const compacted = yield* Ref.modify(threadsAwaitingContextRestore, (current) => {
@@ -7674,6 +7897,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
           }) {
             return yield* client.request("thread/start", {
               ...codexThreadRuntimeParams({
+                driver: adapterDriver,
                 threadId: params.threadId,
                 mcpSession: params.mcpSession,
                 modelSelection: params.modelSelection,
@@ -7767,6 +7991,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                 resumeNativeThread(activeThreadId, {
                   excludeTurns: true,
                   ...codexThreadRuntimeParams({
+                    driver: adapterDriver,
                     threadId: turnInput.threadId,
                     mcpSession,
                     modelSelection: turnInput.modelSelection,
@@ -8013,6 +8238,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                   resumeNativeThread(threadId, {
                     excludeTurns: true,
                     ...codexThreadRuntimeParams({
+                      driver: adapterDriver,
                       threadId: providerThread.appThreadId,
                       mcpSession,
                       modelSelection: input.modelSelection,
@@ -8128,7 +8354,9 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
           instanceId: adapterOptions.instanceId,
           driver: adapterDriver,
           providerSessionId: input.providerSessionId,
-          providerSession: session,
+          get providerSession() {
+            return currentSession;
+          },
           events: Stream.fromEffectRepeat(Queue.take(events)),
           canReuseContextUsage: canReuseCodexContextUsage,
           normalizeThreadLoadModelSelection: normalizeCodexThreadLoadModelSelection,
@@ -8179,7 +8407,8 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
             return false;
           }),
           ensureThread: (threadInput) =>
-            ensureInitialized.pipe(
+            assertSupportedCodexHarnessProfile(threadInput.runtimePolicy).pipe(
+              Effect.andThen(ensureInitialized),
               Effect.andThen(mcpSessions.read(threadInput.threadId)),
               Effect.flatMap((mcpSession) =>
                 startFreshNativeThread({
@@ -8187,6 +8416,14 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                   mcpSession,
                   modelSelection: threadInput.modelSelection,
                   runtimePolicy: threadInput.runtimePolicy,
+                }),
+              ),
+              Effect.tap((response) =>
+                applyReportedHarnessStatus(response, {
+                  requestedProfile:
+                    threadInput.runtimePolicy.harnessProfile ?? requestedHarnessProfile,
+                  sandboxMode: codexSandboxModeLabel(threadInput.runtimePolicy),
+                  strictMinimal: true,
                 }),
               ),
               Effect.map((response): OrchestrationV2ProviderThread =>
@@ -8200,17 +8437,19 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                   thread: response.thread,
                 }),
               ),
-              Effect.mapError(
-                (cause) =>
-                  new ProviderAdapter.ProviderAdapterEnsureThreadError({
-                    driver: adapterDriver,
-                    threadId: threadInput.threadId,
-                    cause,
-                  }),
+              Effect.mapError((cause) =>
+                ProviderAdapter.isProviderAdapterHarnessProfileUnsupportedError(cause)
+                  ? cause
+                  : new ProviderAdapter.ProviderAdapterEnsureThreadError({
+                      driver: adapterDriver,
+                      threadId: threadInput.threadId,
+                      cause,
+                    }),
               ),
             ),
           resumeThread: Effect.fn("CodexAdapterV2.resumeThread")(
             function* (threadInput) {
+              yield* assertSupportedCodexHarnessProfile(threadInput.runtimePolicy);
               const nativeThreadId = yield* getNativeThreadId(
                 adapterDriver,
                 threadInput.providerThread,
@@ -8219,6 +8458,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
               const resume = resumeNativeThread(nativeThreadId, {
                 excludeTurns: true,
                 ...codexThreadRuntimeParams({
+                  driver: adapterDriver,
                   threadId: appThreadId,
                   mcpSession: yield* readMcpSession(appThreadId),
                   ...(threadInput.modelSelection === undefined
@@ -8229,10 +8469,17 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                     : { runtimePolicy: threadInput.runtimePolicy }),
                 }),
               });
-              const response = yield* ensureInitialized.pipe(
-                Effect.andThen(resume),
-                Effect.flatMap(decodeCodexResumeMetadata),
-              );
+              const rawResponse = yield* ensureInitialized.pipe(Effect.andThen(resume));
+              yield* applyReportedHarnessStatus(rawResponse, {
+                requestedProfile:
+                  threadInput.runtimePolicy?.harnessProfile ?? requestedHarnessProfile,
+                sandboxMode:
+                  threadInput.runtimePolicy === undefined
+                    ? sessionSandboxMode
+                    : codexSandboxModeLabel(threadInput.runtimePolicy),
+                strictMinimal: true,
+              });
+              const response = yield* decodeCodexResumeMetadata(rawResponse);
               return {
                 ...threadInput.providerThread,
                 providerSessionId: input.providerSessionId,
@@ -8250,19 +8497,21 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
             (effect, threadInput) =>
               effect.pipe(
                 Effect.mapError((cause) =>
-                  isCodexActiveWriterError(cause)
-                    ? new ProviderAdapter.ProviderAdapterThreadInUseError({
-                        driver: adapterDriver,
-                        providerThreadId: threadInput.providerThread.id,
-                        detail: CODEX_THREAD_IN_USE_MESSAGE,
-                        cause,
-                      })
-                    : new ProviderAdapter.ProviderAdapterResumeThreadError({
-                        driver: adapterDriver,
-                        providerSessionId: input.providerSessionId,
-                        providerThreadId: threadInput.providerThread.id,
-                        cause,
-                      }),
+                  ProviderAdapter.isProviderAdapterHarnessProfileUnsupportedError(cause)
+                    ? cause
+                    : isCodexActiveWriterError(cause)
+                      ? new ProviderAdapter.ProviderAdapterThreadInUseError({
+                          driver: adapterDriver,
+                          providerThreadId: threadInput.providerThread.id,
+                          detail: CODEX_THREAD_IN_USE_MESSAGE,
+                          cause,
+                        })
+                      : new ProviderAdapter.ProviderAdapterResumeThreadError({
+                          driver: adapterDriver,
+                          providerSessionId: input.providerSessionId,
+                          providerThreadId: threadInput.providerThread.id,
+                          cause,
+                        }),
                 ),
               ),
           ),
@@ -8331,6 +8580,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
             if (goalCommand !== null) return runGoalCommand(turnInput, goalCommand);
             const nativeThreadId = turnInput.providerThread.nativeThreadRef?.nativeId;
             return Effect.gen(function* () {
+              yield* assertSupportedCodexHarnessProfile(turnInput.runtimePolicy);
               if (
                 !continuation &&
                 nativeThreadId != null &&
@@ -8344,15 +8594,16 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                 !continuation ? yield* toCodexInput(turnInput) : [],
               );
             }).pipe(
-              Effect.mapError(
-                (cause) =>
-                  new ProviderAdapter.ProviderAdapterTurnStartError({
-                    driver: adapterDriver,
-                    threadId: turnInput.threadId,
-                    providerThreadId: turnInput.providerThread.id,
-                    runId: turnInput.runId,
-                    cause,
-                  }),
+              Effect.mapError((cause) =>
+                ProviderAdapter.isProviderAdapterHarnessProfileUnsupportedError(cause)
+                  ? cause
+                  : new ProviderAdapter.ProviderAdapterTurnStartError({
+                      driver: adapterDriver,
+                      threadId: turnInput.threadId,
+                      providerThreadId: turnInput.providerThread.id,
+                      runId: turnInput.runId,
+                      cause,
+                    }),
               ),
             );
           },
@@ -9130,6 +9381,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                 yield* resumeNativeThread(threadId, {
                   excludeTurns: true,
                   ...codexThreadRuntimeParams({
+                    driver: adapterDriver,
                     threadId: threadInput.providerThread.appThreadId,
                     mcpSession: yield* readMcpSession(threadInput.providerThread.appThreadId),
                     modelSelection: input.modelSelection,
@@ -9183,6 +9435,7 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
                 excludeTurns: true,
                 ...(boundary.lastTurnId === undefined ? {} : { lastTurnId: boundary.lastTurnId }),
                 ...codexThreadRuntimeParams({
+                  driver: adapterDriver,
                   threadId: threadInput.targetThreadId,
                   mcpSession: yield* mcpSessions.read(threadInput.targetThreadId),
                   ...(threadInput.modelSelection === undefined
@@ -9274,13 +9527,14 @@ export const makeCodexAdapterV2 = Effect.fn("makeCodexAdapterV2")(function* (
       },
       (effect, input) =>
         effect.pipe(
-          Effect.mapError(
-            (cause) =>
-              new ProviderAdapter.ProviderAdapterOpenSessionError({
-                driver: adapterDriver,
-                providerSessionId: input.providerSessionId,
-                cause,
-              }),
+          Effect.mapError((cause) =>
+            ProviderAdapter.isProviderAdapterHarnessProfileUnsupportedError(cause)
+              ? cause
+              : new ProviderAdapter.ProviderAdapterOpenSessionError({
+                  driver: adapterDriver,
+                  providerSessionId: input.providerSessionId,
+                  cause,
+                }),
           ),
         ),
     ),

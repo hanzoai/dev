@@ -4,11 +4,14 @@ import {
   ZAP_CALL_ID_BASE,
   ZAP_DESCRIPTOR_METHOD,
   ZAP_FRAME_METHOD,
+  ZAP_HARNESS_STATUS_METHOD,
   ZAP_SESSION_METHOD,
 } from "@hanzodev/shared/zapFrames";
 import { buildResponse, parseRequest, Status } from "@zap-proto/zap";
 import { afterEach, describe, expect, it, vi } from "@effect/vitest";
+import * as Effect from "effect/Effect";
 
+import { zapHarnessStatus } from "./zapCalls.ts";
 import { callZap } from "./zapSocket.ts";
 
 const encoder = new TextEncoder();
@@ -44,7 +47,9 @@ const runtime = () => {
             ? '{"environmentId":"e"}'
             : call.method === ZAP_SESSION_METHOD
               ? '{"authenticated":true}'
-              : '{"_tag":"Pong"}';
+              : call.method === ZAP_HARNESS_STATUS_METHOD
+                ? '{"requestedProfile":"minimal","effectiveProfile":"minimal","modelFacingToolCount":1,"toolNames":["shell"],"toolSchemaBytes":248,"verifiedMinimal":true,"verificationStatus":"verified-minimal","provider":"hanzoGen"}'
+                : '{"_tag":"Pong"}';
         await out.write(
           lengthPrefixed(buildResponse(Status.OK, call.promiseID, encoder.encode(body))),
         );
@@ -85,4 +90,28 @@ describe("calls on a ZAP session", () => {
     expect(seen.every((s) => s.promiseID >= ZAP_CALL_ID_BASE)).toBe(true);
     expect(ZAP_FRAME_METHOD).toBe(0);
   });
+
+  it.effect("queries HarnessProfileStatus natively over ZAP_HARNESS_STATUS_METHOD", () =>
+    Effect.gen(function* () {
+      const seen = runtime();
+      const status = yield* zapHarnessStatus("zaps://zap.example/v1/dev/zap/b", {
+        bearer: "token",
+        threadId: "thread-1",
+        timeoutMs: 1_000,
+      });
+      expect(status).toEqual({
+        requestedProfile: "minimal",
+        effectiveProfile: "minimal",
+        modelFacingToolCount: 1,
+        toolNames: ["shell"],
+        toolSchemaBytes: 248,
+        verifiedMinimal: true,
+        verificationStatus: "verified-minimal",
+        provider: "hanzoGen",
+      });
+      expect(seen).toHaveLength(1);
+      expect(seen[0]?.method).toBe(ZAP_HARNESS_STATUS_METHOD);
+      expect(seen[0]?.payload).toBe('{"threadId":"thread-1"}');
+    }),
+  );
 });

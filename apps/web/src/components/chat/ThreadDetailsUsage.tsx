@@ -1,9 +1,11 @@
 import type {
+  HarnessProfileStatus,
   ProviderInstanceId,
   ServerProvider,
   ServerProviderUsageWindow,
   UsageLimitSourceSnapshots,
 } from "@hanzodev/contracts";
+import { presentHarnessProfileStatus } from "@hanzodev/client-runtime/state/thread-execution";
 import {
   collectProviderUsageLimits,
   type LimitPace,
@@ -37,6 +39,8 @@ export interface ThreadDetailsUsageInput {
   readonly providers: readonly ServerProvider[];
   readonly sources: UsageLimitSourceSnapshots;
   readonly contextWindow: ContextWindowSnapshot | null;
+  readonly harnessStatus?: HarnessProfileStatus | null;
+  readonly harnessModel?: string | null;
 }
 
 type UsageTone = "error" | "warning" | null;
@@ -46,7 +50,7 @@ export function ThreadDetailsUsage({
   providerInstanceId,
   providers,
   sources,
-}: Omit<ThreadDetailsUsageInput, "contextWindow">) {
+}: Pick<ThreadDetailsUsageInput, "providerInstanceId" | "providers" | "sources">) {
   const gt = useGT();
   const m = useMessages();
   const nowMinute = useNowMinute();
@@ -146,6 +150,53 @@ export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowS
                   {formatContextWindowCompactionMessage(threshold, m)}
                 </span>
               ) : null}
+            </>
+          }
+        />
+      </div>
+    </ThreadDetailsSection>
+  );
+}
+
+/** Concise effective harness profile & tool-manifest verification row in Thread Details. */
+export function ThreadDetailsHarness({
+  status,
+  model,
+}: {
+  readonly status: HarnessProfileStatus;
+  readonly model?: string | null;
+}) {
+  const presentation = presentHarnessProfileStatus(
+    status,
+    model === undefined ? undefined : { model },
+  );
+  if (presentation === null) return null;
+  return (
+    <ThreadDetailsSection
+      headingId="thread-details-harness-heading"
+      title={presentation.sectionTitle}
+      showHeading={false}
+    >
+      <div className="grid grid-cols-[auto_minmax(3rem,1fr)_auto] gap-x-3 text-xs">
+        <UsageRow
+          label={presentation.sectionTitle}
+          fill={null}
+          tone={
+            presentation.verificationStatus === "external-unverified" &&
+            status.requestedProfile === "minimal"
+              ? "warning"
+              : null
+          }
+          value={presentation.verificationLabel}
+          ariaValue={presentation.summaryLine}
+          tooltip={
+            <>
+              <span className="text-foreground">{presentation.verificationLabel}</span>
+              {presentation.detailLines.map((line) => (
+                <span key={line} className="text-muted-foreground">
+                  {line}
+                </span>
+              ))}
             </>
           }
         />

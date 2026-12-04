@@ -1,5 +1,13 @@
 import * as NodeNet from "node:net";
-import { authScopeResponse, type AuthSessionState } from "@hanzodev/contracts";
+import {
+  authScopeResponse,
+  DEFAULT_HARNESS_PROFILE,
+  makeExternalHarnessProfileStatus,
+  makeNativeHarnessProfileStatus,
+  ThreadId,
+  type AuthSessionState,
+  type HarnessProfileStatus,
+} from "@hanzodev/contracts";
 import * as Config from "effect/Config";
 import * as DateTime from "effect/DateTime";
 import * as NetAddress from "effect/net/NetAddress";
@@ -19,6 +27,8 @@ import { layerIam, ZapAuth } from "./ZapAuth.ts";
 import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import { makeShellSnapshotAnswer } from "../orchestration-v2/http.ts";
+import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
+import { isNativeHanzoRuntimeDriver } from "../provider/codexLaunchArgs.ts";
 import { serveZapStream, ZapShellError, type ZapCalls, type ZapStream } from "./ZapSession.ts";
 import { serveMux } from "./ZapMux.ts";
 
@@ -77,8 +87,9 @@ export const layer = (listen: ZapListen) =>
       const context = yield* Effect.context<AnalyticsService.AnalyticsService>();
       const serverEnvironment = yield* ServerEnvironment.ServerEnvironment;
       const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
+      const threadManagement = yield* ThreadManagementService.ThreadManagementService;
       const answerShellSnapshot = yield* makeShellSnapshotAnswer;
-      // The environment's three HTTP answers, as calls on the session: the same code.
+      // The environment's HTTP answers, as native calls on the ZAP session: the same code.
       const calls: ZapCalls = {
         descriptor: serverEnvironment.getDescriptor,
         // What `/v1/auth/session` answers for a caller the stream has already authenticated.
@@ -105,6 +116,51 @@ export const layer = (listen: ZapListen) =>
               : {}),
             ...(query.resumeFrom === undefined ? {} : { resumeFrom: String(query.resumeFrom) }),
           }).pipe(Effect.mapError((cause) => new ZapShellError({ cause }))),
+        harnessStatus: (_session, query) => {
+          const rawThreadId = typeof query.threadId === "string" ? query.threadId.trim() : "";
+          if (!rawThreadId) return Effect.succeed<HarnessProfileStatus | null>(null);
+          return threadManagement.getThreadProjection(ThreadId.make(rawThreadId)).pipe(
+            Effect.map((projection): HarnessProfileStatus | null => {
+              const instanceId = projection.thread.modelSelection.instanceId;
+              const activeProviderThread = projection.providerThreads.find(
+                (candidate) => candidate.id === projection.thread.activeProviderThreadId,
+              );
+              const matchedSession =
+                (activeProviderThread !== undefined &&
+                activeProviderThread.providerInstanceId === instanceId
+                  ? projection.providerSessions.findLast(
+                      (candidate) =>
+                        candidate.providerInstanceId === instanceId &&
+                        candidate.id === activeProviderThread.providerSessionId,
+                    )
+                  : undefined) ??
+                projection.providerSessions.findLast(
+                  (candidate) => candidate.providerInstanceId === instanceId,
+                );
+              if (matchedSession?.harnessStatus != null) return matchedSession.harnessStatus;
+              if (projection.thread.harnessStatus != null) return projection.thread.harnessStatus;
+              if (matchedSession === undefined) return null;
+              const requestedProfile = projection.thread.harnessProfile ?? DEFAULT_HARNESS_PROFILE;
+              return isNativeHanzoRuntimeDriver(matchedSession.driver)
+                ? makeNativeHarnessProfileStatus({
+                    requestedProfile,
+                    effectiveProfile: DEFAULT_HARNESS_PROFILE,
+                    modelFacingToolCount: null,
+                    toolNames: [],
+                    toolSchemaBytes: null,
+                    verifiedMinimal: false,
+                    verificationStatus:
+                      requestedProfile === "structured" ? "structured" : "external-unverified",
+                    provider: matchedSession.driver,
+                  })
+                : makeExternalHarnessProfileStatus({
+                    requestedProfile,
+                    provider: matchedSession.driver,
+                  });
+            }),
+            Effect.mapError((cause) => new ZapShellError({ cause })),
+          );
+        },
       };
       const runSession = (stream: ZapStream) =>
         serveZapStream(stream, calls, (session, socket) =>

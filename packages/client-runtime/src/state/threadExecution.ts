@@ -6,10 +6,15 @@ import {
   usageLimitRunPresentedAsLatest,
 } from "@hanzodev/shared/orchestrationV2ThreadError";
 import {
+  DEFAULT_HARNESS_PROFILE,
   isOrchestrationV2WorkActive,
   isProviderNativeSubagentThread,
+  isVerifiedMinimalHarnessStatus,
   latestProviderTurnForAttempt,
+  makeExternalHarnessProfileStatus,
+  makeNativeHarnessProfileStatus,
   PROVIDER_DISPLAY_NAMES,
+  type HarnessProfileStatus,
   type ModelSelection,
   type OrchestrationV2NotificationSource,
   type OrchestrationV2PendingBackgroundTask,
@@ -94,6 +99,148 @@ export function deriveProviderExtensionStatuses(
   return session === undefined || session.status === "stopped"
     ? EMPTY_EXTENSION_STATUSES
     : (session.extensionStatuses ?? EMPTY_EXTENSION_STATUSES);
+}
+
+/**
+ * Derives the effective harness profile status for the selected provider, preserving the latest
+ * reported status across session stops, restores, and handoffs.
+ */
+export function deriveThreadHarnessStatus(
+  projection:
+    | (Pick<ThreadStructure, "thread"> & {
+        readonly providerThreads: ReadonlyArray<
+          Pick<
+            ThreadStructure["providerThreads"][number],
+            "id" | "providerSessionId" | "providerInstanceId"
+          >
+        >;
+        readonly providerSessions: ReadonlyArray<
+          Pick<
+            OrchestrationV2ProviderSession,
+            "id" | "driver" | "providerInstanceId" | "status" | "harnessStatus"
+          >
+        >;
+      })
+    | null,
+): HarnessProfileStatus | null {
+  if (projection === null) return null;
+  const instanceId = projection.thread.modelSelection.instanceId;
+  const activeThread = projection.providerThreads.find(
+    (thread) => thread.id === projection.thread.activeProviderThreadId,
+  );
+  const matchingActiveSession =
+    activeThread !== undefined && activeThread.providerInstanceId === instanceId
+      ? projection.providerSessions.findLast(
+          (session) =>
+            session.providerInstanceId === instanceId &&
+            session.id === activeThread.providerSessionId,
+        )
+      : undefined;
+  const latestMatchingSession =
+    matchingActiveSession ??
+    projection.providerSessions.findLast((session) => session.providerInstanceId === instanceId);
+  if (latestMatchingSession?.harnessStatus != null) {
+    return latestMatchingSession.harnessStatus;
+  }
+  if (projection.thread.harnessStatus != null) {
+    return projection.thread.harnessStatus;
+  }
+  if (latestMatchingSession === undefined) {
+    return null;
+  }
+  const requestedProfile = projection.thread.harnessProfile ?? DEFAULT_HARNESS_PROFILE;
+  if (latestMatchingSession.driver === "hanzo" || latestMatchingSession.driver === "hanzoGen") {
+    return makeNativeHarnessProfileStatus({
+      requestedProfile,
+      effectiveProfile: DEFAULT_HARNESS_PROFILE,
+      modelFacingToolCount: null,
+      toolNames: [],
+      toolSchemaBytes: null,
+      verifiedMinimal: false,
+      verificationStatus: requestedProfile === "structured" ? "structured" : "external-unverified",
+      provider: latestMatchingSession.driver,
+    });
+  }
+  return makeExternalHarnessProfileStatus({
+    requestedProfile,
+    provider: latestMatchingSession.driver,
+  });
+}
+
+export interface HarnessStatusPresentation {
+  readonly sectionTitle: string;
+  readonly badgeLabel: string;
+  readonly verificationLabel: string;
+  readonly profileLabel: string;
+  readonly toolCountLabel: string;
+  readonly sandboxLabel: string | null;
+  readonly modelLabel: string | null;
+  readonly schemaBytesLabel: string | null;
+  readonly fallbackReason: string | null;
+  readonly detailLines: ReadonlyArray<string>;
+  readonly summaryLine: string;
+  readonly verifiedMinimal: boolean;
+  readonly verificationStatus: HarnessProfileStatus["verificationStatus"];
+}
+
+export function presentHarnessProfileStatus(
+  status: HarnessProfileStatus | null,
+  options?: { readonly model?: string | null },
+): HarnessStatusPresentation | null {
+  if (status === null) return null;
+  const verifiedMinimal = isVerifiedMinimalHarnessStatus(status);
+  const verificationLabel = verifiedMinimal
+    ? "1 tool · verified minimal"
+    : status.verificationStatus === "structured"
+      ? status.modelFacingToolCount !== null
+        ? `${status.modelFacingToolCount} ${status.modelFacingToolCount === 1 ? "tool" : "tools"} · structured`
+        : "structured"
+      : "external · unverified";
+  const profileLabel =
+    status.requestedProfile === status.effectiveProfile
+      ? status.effectiveProfile
+      : `${status.requestedProfile} → ${status.effectiveProfile}`;
+  const toolCountLabel =
+    status.modelFacingToolCount === null
+      ? "unknown"
+      : status.toolNames.length > 0
+        ? `${status.modelFacingToolCount} (${status.toolNames.join(", ")})`
+        : `${status.modelFacingToolCount}`;
+  const sandboxLabel = status.sandboxMode?.trim() ? status.sandboxMode.trim() : null;
+  const modelLabel = options?.model?.trim() ? options.model.trim() : null;
+  const schemaBytesLabel = status.toolSchemaBytes === null ? null : `${status.toolSchemaBytes} B`;
+  const fallbackReason = status.fallbackReason?.trim() ? status.fallbackReason.trim() : null;
+  const detailLines = [
+    `Profile: ${profileLabel}`,
+    `Tools: ${toolCountLabel}`,
+    ...(schemaBytesLabel ? [`Schema: ${schemaBytesLabel}`] : []),
+    ...(sandboxLabel ? [`Sandbox: ${sandboxLabel}`] : []),
+    ...(modelLabel ? [`Model: ${modelLabel}`] : []),
+    ...(fallbackReason ? [`Fallback: ${fallbackReason}`] : []),
+  ];
+  const summaryParts = [
+    profileLabel,
+    verificationLabel,
+    ...(sandboxLabel ? [sandboxLabel] : []),
+    ...(modelLabel ? [modelLabel] : []),
+  ];
+  return {
+    // oxlint-disable-next-line hanzo/no-untranslated-copy -- technical harness control-plane label
+    sectionTitle: "Harness",
+    // oxlint-disable-next-line hanzo/no-untranslated-copy -- technical harness control-plane badge
+    badgeLabel: `Harness · ${verificationLabel}`,
+    verificationLabel,
+    profileLabel,
+    toolCountLabel,
+    sandboxLabel,
+    modelLabel,
+    schemaBytesLabel,
+    fallbackReason,
+    detailLines,
+    summaryLine: summaryParts.join(" · "),
+    verifiedMinimal,
+    verificationStatus: status.verificationStatus,
+  };
 }
 
 function latestMatchingRun(

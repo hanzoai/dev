@@ -27,12 +27,14 @@ import {
   deriveLatestThreadRun,
   deriveProviderSubagentStatus,
   deriveProviderExtensionStatuses,
+  deriveThreadHarnessStatus,
   deriveResumableRunId,
   deriveRunlessWorkStartedAt,
   deriveThreadActivityRun,
   deriveThreadRuntime,
   formatModelSelectionEffort,
   isBackgroundWorkStopPending,
+  presentHarnessProfileStatus,
   presentPendingBackgroundWork,
   presentProviderGoal,
   presentRunStop,
@@ -755,5 +757,134 @@ describe("presentPendingBackgroundWork", () => {
       },
     ]);
     expect(presentation?.items[0]?.label).toBe("mv a.ts b.ts\ncat > b.ts <<'EOF'\nexport {};\nEOF");
+  });
+});
+
+describe("deriveThreadHarnessStatus & presentHarnessProfileStatus", () => {
+  it("preserves verified-minimal status across stopped sessions and formats concise status labels", () => {
+    const verifiedStatus = {
+      requestedProfile: "minimal" as const,
+      effectiveProfile: "minimal" as const,
+      modelFacingToolCount: 1,
+      toolNames: ["shell"],
+      toolSchemaBytes: 256,
+      verifiedMinimal: true,
+      verificationStatus: "verified-minimal" as const,
+      provider: "hanzoGen",
+      sandboxMode: "workspace-write",
+      fallbackReason: null,
+    };
+    const projection = {
+      ...v2Projection,
+      thread: {
+        ...v2Projection.thread,
+        activeProviderThreadId: ProviderThreadId.make("provider-thread:1"),
+        modelSelection: { instanceId: ProviderInstanceId.make("hanzoGen"), model: "zen5" },
+      },
+      providerThreads: [
+        {
+          id: ProviderThreadId.make("provider-thread:1"),
+          providerSessionId: ProviderSessionId.make("provider-session:1"),
+          providerInstanceId: ProviderInstanceId.make("hanzoGen"),
+        },
+      ],
+      providerSessions: [
+        {
+          id: ProviderSessionId.make("provider-session:1"),
+          driver: ProviderDriverKind.make("hanzoGen"),
+          providerInstanceId: ProviderInstanceId.make("hanzoGen"),
+          status: "stopped" as const,
+          harnessStatus: verifiedStatus,
+        },
+      ],
+    };
+
+    const derived = deriveThreadHarnessStatus(projection);
+    expect(derived).toEqual(verifiedStatus);
+    expect(presentHarnessProfileStatus(derived, { model: "zen5" })).toEqual({
+      sectionTitle: "Harness",
+      badgeLabel: "Harness · 1 tool · verified minimal",
+      verificationLabel: "1 tool · verified minimal",
+      profileLabel: "minimal",
+      toolCountLabel: "1 (shell)",
+      sandboxLabel: "workspace-write",
+      modelLabel: "zen5",
+      schemaBytesLabel: "256 B",
+      fallbackReason: null,
+      detailLines: [
+        "Profile: minimal",
+        "Tools: 1 (shell)",
+        "Schema: 256 B",
+        "Sandbox: workspace-write",
+        "Model: zen5",
+      ],
+      summaryLine: "minimal · 1 tool · verified minimal · workspace-write · zen5",
+      verifiedMinimal: true,
+      verificationStatus: "verified-minimal",
+    });
+  });
+
+  it("classifies external providers without runtime manifests as external · unverified", () => {
+    const externalProjection = {
+      ...v2Projection,
+      thread: {
+        ...v2Projection.thread,
+        activeProviderThreadId: ProviderThreadId.make("provider-thread:acp"),
+        modelSelection: { instanceId: ProviderInstanceId.make("acpRegistry"), model: "claude" },
+      },
+      providerThreads: [
+        {
+          id: ProviderThreadId.make("provider-thread:acp"),
+          providerSessionId: ProviderSessionId.make("provider-session:acp"),
+          providerInstanceId: ProviderInstanceId.make("acpRegistry"),
+        },
+      ],
+      providerSessions: [
+        {
+          id: ProviderSessionId.make("provider-session:acp"),
+          driver: ProviderDriverKind.make("acpRegistry"),
+          providerInstanceId: ProviderInstanceId.make("acpRegistry"),
+          status: "ready" as const,
+        },
+      ],
+    };
+
+    const derived = deriveThreadHarnessStatus(externalProjection);
+    expect(derived).toMatchObject({
+      verifiedMinimal: false,
+      verificationStatus: "external-unverified",
+      modelFacingToolCount: null,
+      provider: "acpRegistry",
+    });
+    expect(presentHarnessProfileStatus(derived, { model: "claude" })?.verificationLabel).toBe(
+      "external · unverified",
+    );
+    expect(deriveThreadHarnessStatus(null)).toBeNull();
+  });
+
+  it("shows requested -> effective mismatch and structured counts cleanly", () => {
+    const mismatch = presentHarnessProfileStatus(
+      {
+        requestedProfile: "minimal",
+        effectiveProfile: "structured",
+        modelFacingToolCount: 7,
+        toolNames: ["shell", "read", "edit", "grep", "glob", "web", "mcp"],
+        toolSchemaBytes: 4096,
+        verifiedMinimal: false,
+        verificationStatus: "structured",
+        provider: "hanzoGen",
+        sandboxMode: "read-only",
+        fallbackReason: "legacy binary lacks minimal manifest",
+      },
+      { model: "zen5-mini" },
+    );
+    expect(mismatch).toMatchObject({
+      verificationLabel: "7 tools · structured",
+      profileLabel: "minimal → structured",
+      sandboxLabel: "read-only",
+      modelLabel: "zen5-mini",
+      fallbackReason: "legacy binary lacks minimal manifest",
+      verifiedMinimal: false,
+    });
   });
 });

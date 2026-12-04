@@ -83,6 +83,9 @@ export const layer: Layer.Layer<RuntimePolicyV2> = Layer.succeed(RuntimePolicyV2
     return Effect.succeed({
       runtimeMode: input.thread.runtimeMode,
       interactionMode: input.thread.interactionMode,
+      ...(input.thread.harnessProfile === undefined
+        ? {}
+        : { harnessProfile: input.thread.harnessProfile }),
       cwd: input.thread.worktreePath,
     });
   }),
@@ -187,6 +190,9 @@ export const layerFromProjectStore: Layer.Layer<
         return ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
           runtimeMode: providerRuntimeMode(input.thread.runtimeMode, supportedRuntimeModes),
           interactionMode: input.thread.interactionMode,
+          ...(input.thread.harnessProfile === undefined
+            ? {}
+            : { harnessProfile: input.thread.harnessProfile }),
           cwd,
           ...(maxRuntimeMode === undefined ? {} : { maxRuntimeMode }),
         });

@@ -18,6 +18,7 @@ import {
   canResumeThread,
   deriveProviderSubagentStatus,
   deriveProviderExtensionStatuses,
+  deriveThreadHarnessStatus,
   deriveResumableRunId,
   deriveLatestThreadRun,
   deriveRunlessWorkStartedAt,
@@ -1018,6 +1019,7 @@ export function useThreadComposerState(input: {
     extensionStatuses: deriveProviderExtensionStatuses(
       selectedThreadProjection?.projection ?? null,
     ),
+    harnessStatus: deriveThreadHarnessStatus(selectedThreadProjection?.projection ?? null),
     providerSubagentStatus,
     isCompacting,
     compactBeforeSend:

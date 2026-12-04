@@ -13,6 +13,7 @@ export const ZAP_FRAME_METHOD = 0;
 export const ZAP_DESCRIPTOR_METHOD = 1; // GET /.well-known/hanzo/environment
 export const ZAP_SESSION_METHOD = 2; // GET /v1/auth/session
 export const ZAP_SHELL_METHOD = 3; // GET /v1/event/shell
+export const ZAP_HARNESS_STATUS_METHOD = 4; // GET /v1/harness/status
 
 /**
  * A call's promise id has this bit set, and a frame's never does, so a response says which it

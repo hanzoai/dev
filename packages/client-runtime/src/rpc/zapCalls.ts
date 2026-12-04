@@ -1,6 +1,8 @@
+import { HarnessProfileStatus } from "@hanzodev/contracts";
 import type { PreparedHttpAuthorization } from "../connection/model.ts";
 import {
   ZAP_DESCRIPTOR_METHOD,
+  ZAP_HARNESS_STATUS_METHOD,
   ZAP_SESSION_METHOD,
   ZAP_SHELL_METHOD,
 } from "@hanzodev/shared/zapFrames";
@@ -10,7 +12,7 @@ import * as Schema from "effect/Schema";
 import { executeEnvironmentHttpRequest } from "./http.ts";
 import { callZap } from "./zapSocket.ts";
 
-export { ZAP_DESCRIPTOR_METHOD, ZAP_SESSION_METHOD, ZAP_SHELL_METHOD };
+export { ZAP_DESCRIPTOR_METHOD, ZAP_HARNESS_STATUS_METHOD, ZAP_SESSION_METHOD, ZAP_SHELL_METHOD };
 
 /** A runtime reached over ZAP has no HTTP: its address is the `zaps:` URL its calls go to. */
 export const isZapUrl = (url: string): boolean => url.startsWith("zaps:");
@@ -59,3 +61,18 @@ export const zapRouteAnswer = <S extends Schema.Top>(
       Effect.flatMap(Schema.decodeUnknownEffect(Schema.toCodecJson(schema))),
     ),
   );
+
+/** Reads a thread's effective `HarnessProfileStatus` directly over the native ZAP session. */
+export const zapHarnessStatus = (
+  url: string,
+  options: {
+    readonly threadId: string;
+    readonly timeoutMs: number;
+    readonly bearer: string | null;
+  },
+) =>
+  zapRouteAnswer(url, ZAP_HARNESS_STATUS_METHOD, Schema.NullOr(HarnessProfileStatus), {
+    timeoutMs: options.timeoutMs,
+    bearer: options.bearer,
+    query: { threadId: options.threadId },
+  });

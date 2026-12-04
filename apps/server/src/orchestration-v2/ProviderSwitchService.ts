@@ -137,6 +137,9 @@ export const layer: Layer.Layer<
                           modelSelection: current,
                           runtimeMode: projection.thread.runtimeMode,
                           interactionMode: projection.thread.interactionMode,
+                          ...(projection.thread.harnessProfile === undefined
+                            ? {}
+                            : { harnessProfile: projection.thread.harnessProfile }),
                           workspace,
                         },
                   target: {
@@ -148,6 +151,9 @@ export const layer: Layer.Layer<
                     modelSelection: targetModelSelection,
                     runtimeMode: projection.thread.runtimeMode,
                     interactionMode: projection.thread.interactionMode,
+                    ...(projection.thread.harnessProfile === undefined
+                      ? {}
+                      : { harnessProfile: projection.thread.harnessProfile }),
                     workspace,
                     available: targetInstance.value.enabled,
                   },
