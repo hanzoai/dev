@@ -5,6 +5,7 @@ import {
   commentGitHubPull,
   createGitHubPull,
   githubPulls,
+  resetGitHubPullEndpointCache,
   githubRepoPull,
   githubRepoPulls,
   mergeGitHubPull,
@@ -58,7 +59,7 @@ const SAMPLE_PULL = {
   mergedAt: '',
 }
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => { resetGitHubPullEndpointCache(); vi.unstubAllGlobals() })
 
 describe('githubPulls and githubRepoPulls (list endpoints)', () => {
   it('GETs /v1/provider/github/pulls with repo, state, and limit query parameters', async () => {

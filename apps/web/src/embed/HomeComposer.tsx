@@ -8,7 +8,7 @@ import {
   type LocalChatModel,
 } from "@hanzodev/client-runtime/cloud-chat";
 import { type ComposerDispatchMode } from "@hanzodev/client-runtime/state/composer-dispatch";
-import { EnvironmentId, ProjectId, ThreadId, type ModelSelection, type ServerProvider } from "@hanzodev/contracts";
+import { EnvironmentId, ProjectId, ThreadId, type ModelSelection, type RuntimeMode, type ServerProvider } from "@hanzodev/contracts";
 import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
 import { replaceComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
 import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
@@ -39,6 +39,24 @@ const HOME_DRAFT = DraftId.make("dev-home");
 const MAX_CLOUD_FILE_ATTACHMENT_BYTES = 8 * 1024 * 1024;
 const NONE: readonly never[] = [];
 const noop = () => {};
+const RUNTIME_MODE_STORAGE_KEY = "hanzo.chat.runtimeMode";
+const VALID_RUNTIME_MODES: ReadonlySet<RuntimeMode> = new Set([
+  "approval-required",
+  "auto-accept-edits",
+  "auto",
+  "full-access",
+]);
+
+function readStoredRuntimeMode(): RuntimeMode {
+  if (typeof window === "undefined") return "approval-required";
+  try {
+    const raw = window.localStorage.getItem(RUNTIME_MODE_STORAGE_KEY);
+    if (raw && VALID_RUNTIME_MODES.has(raw as RuntimeMode)) return raw as RuntimeMode;
+  } catch {
+    // ignore storage failures
+  }
+  return "approval-required";
+}
 
 type ProviderSkill = ServerProvider["skills"][number];
 
@@ -93,6 +111,7 @@ export type HomeComposerSendResult =
     };
 
 export interface HomeComposerSendMeta {
+  readonly runtimeMode?: RuntimeMode | undefined;
   readonly dispatchMode: CloudChatDispatchMode;
   readonly submissionIntent?: ComposerSubmissionIntent | undefined;
 }
@@ -132,6 +151,8 @@ export function HomeComposer(props: {
   /** Follow-up turns currently queued FIFO on the selected conversation. */
   queuedTurns?: ReadonlyArray<CloudChatQueuedTurn> | undefined;
   onCancelQueuedTurn?: ((id: string) => void) | undefined;
+  runtimeMode?: RuntimeMode | undefined;
+  onRuntimeModeChange?: ((mode: RuntimeMode) => void) | undefined;
   onSelect: (model: string, effort: string | null) => void;
   onSend: (
     prompt: string,
@@ -273,14 +294,25 @@ export function HomeComposer(props: {
     return out;
   })();
 
+  const [localRuntimeMode, setLocalRuntimeMode] = useState<RuntimeMode>(readStoredRuntimeMode);
+  const runtimeMode: RuntimeMode = props.runtimeMode ?? localRuntimeMode;
+  const handleRuntimeModeChange = useStableCallback((nextMode: RuntimeMode) => {
+    setLocalRuntimeMode(nextMode);
+    try {
+      if (typeof window !== "undefined") {
+        window.localStorage.setItem(RUNTIME_MODE_STORAGE_KEY, nextMode);
+      }
+    } catch {
+      // ignore storage failures
+    }
+    props.onRuntimeModeChange?.(nextMode);
+  });
+
   const providers = cloudChatProviders(props.models, props.localModels, {
-    unifiedCloud: true,
     includeLocal: true,
     skills: availableSkills,
   });
-  const selection: ModelSelection = cloudChatSelection(props.models, props.model, props.effort, {
-    unifiedCloud: true,
-  });
+  const selection: ModelSelection = cloudChatSelection(props.models, props.model, props.effort);
   const threadRef = scopeThreadRef(CLOUD_ENVIRONMENT, ThreadId.make(String(draftTarget)));
 
   const setDraftPreparing = (key: string, active: boolean) => {
@@ -366,6 +398,7 @@ export function HomeComposer(props: {
         try {
           outcome = await props.onSend(prompt, readResult.attachments, {
             dispatchMode: options.dispatchMode,
+            runtimeMode,
             submissionIntent: options.submissionIntent,
           });
         } catch (cause) {
@@ -396,6 +429,7 @@ export function HomeComposer(props: {
                   outcome.error ??
                   gt("The previous submission may have started. Confirm before retrying."),
                 dispatchMode: options.dispatchMode,
+            runtimeMode,
               },
             }));
           }
@@ -576,7 +610,7 @@ export function HomeComposer(props: {
             pendingUserInputs={[]}
             activePendingIsResponding={false}
             respondingRequestIds={[]}
-            runtimeMode={"approval-required" as never}
+            runtimeMode={runtimeMode}
             lockedProvider={null}
             providerStatuses={providers as never}
             providerCatalogKnown
@@ -626,7 +660,7 @@ export function HomeComposer(props: {
             onProviderModelSelect={select as never}
             onOpenProviderSetup={openProviderSetup as never}
             getModelDisabledReason={() => null}
-            handleRuntimeModeChange={noop}
+            handleRuntimeModeChange={handleRuntimeModeChange}
             focusComposer={() => composerRef.current?.focusAtEnd()}
             scheduleComposerFocus={() => composerRef.current?.focusAtEnd()}
             setThreadError={showIntakeError}

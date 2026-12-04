@@ -19,7 +19,6 @@ import {
 } from "../Icons";
 
 import { cn } from "~/lib/utils";
-import { Wordmark } from "../Wordmark";
 import { providerClients } from "../settings/providerDriverMeta";
 import { ProviderPackageIcon } from "./ProviderPackageIcon";
 import {
@@ -29,8 +28,8 @@ import {
 } from "../settings/AcpRegistryIcon";
 
 const PROVIDER_ICON_BY_PROVIDER: Partial<Record<ProviderDriverKind, Icon>> = {
-  [ProviderDriverKind.make("hanzo")]: Wordmark,
-  [ProviderDriverKind.make("hanzoGen")]: Wordmark,
+  [ProviderDriverKind.make("hanzo")]: CloudIcon as unknown as Icon,
+  [ProviderDriverKind.make("hanzoGen")]: CloudIcon as unknown as Icon,
   [ProviderDriverKind.make("codex")]: OpenAI,
   [ProviderDriverKind.make("claudeAgent")]: ClaudeAI,
   [ProviderDriverKind.make("antigravity")]: AntigravityIcon,
@@ -110,7 +109,7 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
   badgeClassName?: string;
   indicatorBackground?: string;
 }) {
-  const isHanzoCloud = props.driverKind === "hanzo" && props.displayName === "Hanzo Cloud";
+  const isHanzoCloud = props.driverKind === "hanzo" || props.driverKind === "hanzoGen";
   const isLocalHanzoNode =
     props.driverKind === "local" ||
     props.driverKind === "hanzo-local" ||

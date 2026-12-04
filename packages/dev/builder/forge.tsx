@@ -1121,9 +1121,9 @@ function Issues() {
   // What the org's projects are made from, so an issue is placed on its own repository.
   const made = useRead(signed ? () => sources(target) : null, NONE, [target, signed])
   const orgPulls = useRead<GitHubPullList>(
-    signed ? () => githubPulls(target, { state: 'open', limit: 100 }) : null,
+    signed && tab === 'pulls' ? () => githubPulls(target, { state: 'open', limit: 100 }) : null,
     EMPTY_GITHUB_PULLS,
-    [target, signed, pulled],
+    [target, signed, pulled, tab],
   )
   const projects = useMemo(
     () => assemble({ granted: made.value.hub, linked: made.value.linked, held: made.value.held, sites: made.value.sites, work: list.value }),

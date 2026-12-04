@@ -163,7 +163,11 @@ export interface DevHomeProps {
   environments: readonly DevEnvironment[];
   environment: string | null;
   onEnvironment: (id: string) => void;
-  onHandoff?: (environment: DevEnvironment, prompt: string) => void | Promise<void>;
+  onHandoff?: (
+    environment: DevEnvironment,
+    prompt: string,
+    options?: { readonly model?: string | undefined; readonly effort?: string | null | undefined; readonly runtimeMode?: string | undefined },
+  ) => void | Promise<void>;
   conversation?: string | null;
   onConversation?: (id: string | null) => void;
   className?: string;
@@ -388,7 +392,11 @@ function Home(props: DevHomeProps): ReactNode {
     }
     try {
       setHandoffBlocked(null);
-      await props.onHandoff!(target, prompt);
+      await props.onHandoff!(target, prompt, {
+        model: state.model,
+        effort: state.effort,
+        ...(meta?.runtimeMode ? { runtimeMode: meta.runtimeMode } : {}),
+      });
       return { ok: true };
     } catch (cause) {
       const reason =
@@ -777,7 +785,7 @@ function Home(props: DevHomeProps): ReactNode {
   if (empty) {
     return (
       <div
-        className={`flex min-h-full min-w-0 flex-1 flex-col items-center justify-center py-8 ${props.className ?? ""}`}
+        className={`flex w-full min-h-full min-w-0 flex-1 flex-col items-center justify-center py-8 ${props.className ?? ""}`}
         data-dev-home=""
       >
         <h1 className="mb-5 text-center text-2xl font-medium tracking-tight text-foreground">
@@ -835,7 +843,7 @@ function Home(props: DevHomeProps): ReactNode {
 
   return (
     <div
-      className={`flex min-h-0 min-w-0 flex-1 flex-col ${props.className ?? ""}`}
+      className={`flex w-full min-h-0 min-w-0 flex-1 flex-col ${props.className ?? ""}`}
       data-dev-home=""
     >
       <div

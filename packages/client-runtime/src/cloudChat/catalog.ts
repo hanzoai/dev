@@ -56,8 +56,24 @@ const slug = (value: string) =>
  */
 export function cloudChatDriver(model: CloudChatModel): string {
   const owner = model.provider === undefined ? "" : slug(model.provider);
+  if (owner !== "" && owner !== "hanzo" && owner !== "hanzoai") return OWNERS[owner] ?? owner;
+  const slashIdx = model.id.indexOf("/");
+  if (slashIdx > 0) {
+    const prefix = slug(model.id.slice(0, slashIdx));
+    if (prefix !== "" && prefix !== "hanzo" && prefix !== "hanzoai" && prefix !== "zen") {
+      return OWNERS[prefix] ?? prefix;
+    }
+  }
   if (owner !== "") return OWNERS[owner] ?? owner;
-  return FAMILIES.find((family) => family.pattern.test(model.id))?.driver ?? "hanzo";
+  const family = FAMILIES.find((f) => f.pattern.test(model.id))?.driver;
+  if (family) return family;
+  if (/^kimi[-/]/i.test(model.id)) return "moonshotai";
+  if (/^deepseek[-/]/i.test(model.id)) return "deepseek";
+  if (/^qwen[-/]/i.test(model.id)) return "qwen";
+  if (/^mistral[-/]/i.test(model.id)) return "mistralai";
+  if (/^minimax[-/]/i.test(model.id)) return "minimaxai";
+  if (/^(llama|meta)[-/.]/i.test(model.id)) return "meta";
+  return "hanzo";
 }
 
 const KNOWN_DRIVERS: Readonly<Record<string, true>> = {
@@ -176,24 +192,34 @@ export function cloudChatProviders(
     });
     byDriver.set(driver, list);
   }
-  const cloud: ServerProvider[] = [...byDriver.entries()].map(([driver, providerModels]) => ({
-    instanceId: ProviderInstanceId.make(driver),
-    driver: ProviderDriverKind.make(driver),
-    // A provider the picker does not know is named as the catalog names it.
-    ...(driver in KNOWN_DRIVERS || owners.get(driver) === undefined
-      ? {}
-      : { displayName: owners.get(driver) }),
-    enabled: true,
-    installed: true,
-    version: null,
-    status: "ready",
-    auth: { status: "authenticated" },
-    checkedAt: CHECKED_AT,
-    models: providerModels,
-    slashCommands: [],
-    skills,
-  }));
-  return local === undefined ? cloud : [...cloud, localProvider(local, skills)];
+  const formatDisplayName = (driver: string, owner?: string): string | undefined => {
+    if (driver in KNOWN_DRIVERS) return undefined;
+    if (owner && owner.trim() !== "" && !/^hanzo/i.test(owner)) return owner;
+    return driver
+      .split(/[-_]+/)
+      .filter(Boolean)
+      .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" ");
+  };
+  const cloud: ServerProvider[] = [...byDriver.entries()].map(([driver, providerModels]) => {
+    const displayName = formatDisplayName(driver, owners.get(driver));
+    return {
+      instanceId: ProviderInstanceId.make(driver),
+      driver: ProviderDriverKind.make(driver),
+      ...(displayName !== undefined ? { displayName } : {}),
+      enabled: true,
+      installed: true,
+      version: null,
+      status: "ready",
+      auth: { status: "authenticated" },
+      checkedAt: CHECKED_AT,
+      models: providerModels,
+      slashCommands: [],
+      skills,
+    };
+  });
+  const showLocal = Boolean(options?.includeLocal) || local !== undefined;
+  return showLocal ? [...cloud, localProvider(local ?? [], skills)] : cloud;
 }
 
 /**

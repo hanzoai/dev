@@ -750,7 +750,20 @@ function parsePullList(raw: unknown): GitHubPullList {
  * Gracefully falls back to an empty list if the backend deployment does not yet
  * expose the PR endpoints (HTTP 404 or 501).
  */
+const unavailablePullBases = new Set<string>()
+
+/** Clear cached 404/501 pull-endpoint availability (used by tests). */
+export function resetGitHubPullEndpointCache(): void {
+  unavailablePullBases.clear()
+}
+
+function pullBaseKey(t: Target): string {
+  return (t.api || '').replace(/\/+$/, '').toLowerCase()
+}
+
 export async function githubPulls(t: Target, p: GitHubPullQuery = {}, signal?: AbortSignal): Promise<GitHubPullList> {
+  const baseKey = pullBaseKey(t)
+  if (unavailablePullBases.has(baseKey)) return { ...EMPTY_PULL_LIST }
   try {
     const raw = await call<unknown>(
       t,
@@ -761,7 +774,10 @@ export async function githubPulls(t: Target, p: GitHubPullQuery = {}, signal?: A
     )
     return parsePullList(raw)
   } catch (err) {
-    if (isPullEndpointUnavailable(err)) return { ...EMPTY_PULL_LIST }
+    if (isPullEndpointUnavailable(err)) {
+      unavailablePullBases.add(baseKey)
+      return { ...EMPTY_PULL_LIST }
+    }
     throw err
   }
 }
@@ -780,6 +796,8 @@ export async function githubRepoPulls(
   const o = owner.trim()
   const r = repo.trim()
   if (!o || !r) return { ...EMPTY_PULL_LIST }
+  const baseKey = pullBaseKey(t)
+  if (unavailablePullBases.has(baseKey)) return { ...EMPTY_PULL_LIST }
   try {
     const raw = await call<unknown>(
       t,
@@ -790,7 +808,10 @@ export async function githubRepoPulls(
     )
     return parsePullList(raw)
   } catch (err) {
-    if (isPullEndpointUnavailable(err)) return { ...EMPTY_PULL_LIST }
+    if (isPullEndpointUnavailable(err)) {
+      unavailablePullBases.add(baseKey)
+      return { ...EMPTY_PULL_LIST }
+    }
     throw err
   }
 }

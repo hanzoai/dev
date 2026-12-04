@@ -116,8 +116,28 @@ function Pair({
       live = false;
     };
   }, [pair, runtime, attempt]);
+  const embed = useEmbed();
+  const slot = embed?.slots.workspace;
+  const target = useSyncExternalStore(
+    (notify) => (slot ? slot.subscribe(notify) : () => {}),
+    () => (slot ? slot.get() : null),
+    () => null,
+  );
   if (failed) return <Failure runtime={runtime} retry={() => setAttempt((n) => n + 1)} />;
-  return ready ? <>{children}</> : null;
+  if (!ready) {
+    const connecting = (
+      <div
+        role="status"
+        className="flex min-h-0 min-w-0 flex-1 flex-col items-center justify-center gap-2 p-6 text-center text-sm text-muted-foreground"
+      >
+        <T>
+          Connecting to <Var>{runtime.label}</Var>…
+        </T>
+      </div>
+    );
+    return target ? createPortal(connecting, target) : null;
+  }
+  return <>{children}</>;
 }
 
 /**
