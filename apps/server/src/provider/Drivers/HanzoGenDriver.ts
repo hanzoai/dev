@@ -1,6 +1,5 @@
 import {
   HANZO_GEN_DRIVER_KIND,
-  HANZO_HARNESS_PROFILE_ENV,
   HanzoGenSettings,
   type CodexSettings,
   type ServerProvider,
@@ -16,7 +15,6 @@ import type * as CodexUsageHistory from "../../usage/CodexUsageHistory.ts";
 import type { ProviderDriver, ProviderInstance } from "@hanzodev/provider-core/server/driver";
 import { createCodexProviderInstance, type CodexDriverEnv } from "./CodexDriver.ts";
 import { hanzoUsageReader } from "./HanzoDriver.ts";
-import { HANZO_GEN_PROFILE_ENV } from "../codexLaunchArgs.ts";
 import {
   CURATED_HANZO_MODELS,
   mergeCuratedHanzoModels,
@@ -123,8 +121,6 @@ export const HanzoGenDriver: ProviderDriver<
           ...(environment ?? []),
           { name: "HANZO_GEN", value: "1", sensitive: false },
           ...(genBinary ? [{ name: "HANZO_GEN_BINARY", value: genBinary, sensitive: false }] : []),
-          { name: HANZO_HARNESS_PROFILE_ENV, value: config.harnessProfile, sensitive: false },
-          { name: HANZO_GEN_PROFILE_ENV, value: config.harnessProfile, sensitive: false },
         ],
         enabled,
         config: codexCompatibleConfig,

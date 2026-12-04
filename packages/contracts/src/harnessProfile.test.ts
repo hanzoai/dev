@@ -2,7 +2,6 @@ import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 import {
   DEFAULT_HARNESS_PROFILE,
-  HANZO_HARNESS_PROFILE_ENV,
   HARNESS_PROFILE_OPTIONS,
   HarnessProfile,
   HarnessProfileStatus,
@@ -167,7 +166,6 @@ const decodeHanzoGenSettings = Schema.decodeSync(HanzoGenSettings);
 
 describe("HanzoSettings and HanzoGenSettings harnessProfile", () => {
   it("defaults to structured and accepts minimal or adaptive profiles", () => {
-    expect(HANZO_HARNESS_PROFILE_ENV).toBe("HANZO_HARNESS_PROFILE");
     expect(HARNESS_PROFILE_OPTIONS.map((option) => option.value)).toEqual([
       "structured",
       "adaptive",
