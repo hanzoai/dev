@@ -8,6 +8,7 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   ChartNoAxesColumnIcon,
   CreditCardIcon,
+  FlaskConicalIcon,
   LogOutIcon,
   PlusIcon,
   SmartphoneIcon,
@@ -68,7 +69,7 @@ function Face({ size }: { readonly account: HanzoIamAccount; readonly size: numb
 export const SidebarAccount = memo(function SidebarAccount({
   onNavigate,
 }: {
-  readonly onNavigate: (to: "/usage" | "/settings") => void;
+  readonly onNavigate: (to: "/usage" | "/settings" | "/evals") => void;
 }) {
   const gt = useGT();
   const [phoneOpen, setPhoneOpen] = useState(false);
@@ -172,6 +173,10 @@ export const SidebarAccount = memo(function SidebarAccount({
           <MenuItem onClick={() => onNavigate("/usage")}>
             <ChartNoAxesColumnIcon />
             <T>Usage</T>
+          </MenuItem>
+          <MenuItem onClick={() => onNavigate("/evals")}>
+            <FlaskConicalIcon />
+            <T>Freehand Evals</T>
           </MenuItem>
           <MenuItem onClick={() => onNavigate("/settings")}>
             <SettingsIcon />

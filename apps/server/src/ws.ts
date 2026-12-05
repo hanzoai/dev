@@ -7,6 +7,7 @@ import type * as Scope from "effect/Scope";
 import * as NodeHttpServerRequest from "@effect/platform-node/NodeHttpServerRequest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Orchestrator from "./orchestration-v2/Orchestrator.ts";
+import * as FreehandEvalService from "./freehand/FreehandEvalService.ts";
 import * as PeerLinkRequests from "./peer/PeerLinkRequests.ts";
 import * as PeerLinks from "./peer/PeerLinks.ts";
 
@@ -2838,6 +2839,10 @@ export const layerWsRpc = (
           resourceTelemetry.readHistory(input),
         [WS_METHODS.serverGetUsageSummary]: (input) => usage.readSummary(input),
         [WS_METHODS.serverRefreshUsageRates]: (_input) => usage.refreshRates,
+        [WS_METHODS.harnessFreehandSuites]: (_input) => FreehandEvalService.listFreehandSuites(),
+        [WS_METHODS.harnessFreehandRun]: (input) => FreehandEvalService.runFreehandEval(input),
+        [WS_METHODS.harnessFreehandCloudResults]: (input) =>
+          FreehandEvalService.listFreehandCloudResults(input),
         [WS_METHODS.serverRetryResourceTelemetry]: (_input) => resourceTelemetry.retry,
         [WS_METHODS.serverCheckOtlpEndpoint]: (input) => otlpEndpointCheck.check(input),
         [WS_METHODS.serverListTextGeneratorModels]: (input) => textGenerators.listModels(input),

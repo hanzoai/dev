@@ -236,7 +236,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
     void navigate({ to: "/issues", search: readIssueListPreferences() });
   };
   const signedIn = useHanzoWebAccounts().activeAccount !== null;
-  const handleAccountNavigate = (to: "/usage" | "/settings") => {
+  const handleAccountNavigate = (to: "/usage" | "/settings" | "/evals") => {
     closeMobileSidebar();
     void navigate({ to });
   };
