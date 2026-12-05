@@ -3,12 +3,12 @@ import { NonNegativeInt, TrimmedNonEmptyString } from "./baseSchemas.ts";
 
 export const HarnessProfile = Schema.Literals(["minimal", "adaptive", "structured"]);
 export type HarnessProfile = typeof HarnessProfile.Type;
-export const DEFAULT_HARNESS_PROFILE: HarnessProfile = "structured";
+export const DEFAULT_HARNESS_PROFILE: HarnessProfile = "adaptive";
 
 export const HARNESS_PROFILE_OPTIONS = [
-  { value: "structured", label: "Structured" },
   { value: "adaptive", label: "Adaptive" },
   { value: "minimal", label: "Minimal (1 shell tool)" },
+  { value: "structured", label: "Structured" },
 ] as const;
 
 export const isHarnessProfile = Schema.is(HarnessProfile);
@@ -84,7 +84,7 @@ export function makeExternalHarnessProfileStatus(input: {
   const provider = input.provider.trim() || "external";
   return {
     requestedProfile: input.requestedProfile ?? DEFAULT_HARNESS_PROFILE,
-    effectiveProfile: DEFAULT_HARNESS_PROFILE,
+    effectiveProfile: "structured",
     modelFacingToolCount: null,
     toolNames: [],
     toolSchemaBytes: null,

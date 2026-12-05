@@ -580,11 +580,11 @@ describe("ClientSettings sidebar density and view mode", () => {
 });
 
 describe("HanzoSettings and HanzoGenSettings harnessProfile", () => {
-  it("defaults harnessProfile to structured and decodes explicit minimal/adaptive overrides", () => {
-    expect(decodeHanzoSettings({}).harnessProfile).toBe("structured");
-    expect(decodeHanzoGenSettings({}).harnessProfile).toBe("structured");
+  it("defaults harnessProfile to adaptive and decodes explicit minimal/structured overrides", () => {
+    expect(decodeHanzoSettings({}).harnessProfile).toBe("adaptive");
+    expect(decodeHanzoGenSettings({}).harnessProfile).toBe("adaptive");
     expect(decodeHanzoSettings({ harnessProfile: "minimal" }).harnessProfile).toBe("minimal");
-    expect(decodeHanzoGenSettings({ harnessProfile: "adaptive" }).harnessProfile).toBe("adaptive");
+    expect(decodeHanzoGenSettings({ harnessProfile: "structured" }).harnessProfile).toBe("structured");
     expect(() => decodeHanzoSettings({ harnessProfile: "shell-only" })).toThrow();
   });
 });

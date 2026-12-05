@@ -2,7 +2,6 @@ import type { HarnessProfile } from "@hanzodev/contracts";
 import { tokenizeCliArgs } from "@hanzodev/shared/cliArgs";
 
 const HANZO_DEV_CODEX_LAUNCH_ARGS_ENV = "HANZO_DEV_CODEX_LAUNCH_ARGS";
-export const HANZO_GEN_PROFILE_ENV = "HANZO_GEN_PROFILE";
 
 export const resolveCodexLaunchArgs = (
   launchArgs?: string,

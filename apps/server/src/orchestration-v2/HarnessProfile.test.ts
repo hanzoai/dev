@@ -39,7 +39,6 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as ServerConfig from "../config.ts";
 import * as PortScanner from "../preview/PortScanner.ts";
-import { HANZO_GEN_PROFILE_ENV } from "../provider/codexLaunchArgs.ts";
 import * as CodexAdapterV2 from "./Adapters/CodexAdapterV2.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import { decideProviderSessionTransition } from "./ProviderSessionTransitionPolicy.ts";
@@ -145,7 +144,7 @@ const codexTestDeps = Layer.mergeAll(
 
 describe("Dev control plane effective minimal harness profile (hanzoai/dev#137)", () => {
   it.effect(
-    "propagates --profile and HANZO_GEN_PROFILE on native hanzo-gen/hanzod launch and omits them for external codex",
+    "propagates --profile on native hanzo-gen/hanzod launch without legacy env vars and omits it for external codex",
     () =>
       Effect.gen(function* () {
         const spawned: Array<{
@@ -220,24 +219,24 @@ describe("Dev control plane effective minimal harness profile (hanzoai/dev#137)"
         yield* openOnce(CodexAdapterV2.CODEX_DRIVER_KIND, "/usr/local/bin/codex");
 
         assert.equal(spawned.length, 3);
-        // Native hanzo-gen with explicit minimal
+        // Native hanzo-gen with explicit minimal (CLI --profile only; no HANZO_GEN_PROFILE env)
         assert.include(spawned[0]!.args, "serve");
         assert.include(spawned[0]!.args, "--profile");
         assert.equal(spawned[0]!.args[spawned[0]!.args.indexOf("--profile") + 1], "minimal");
-        assert.equal(spawned[0]!.env[HANZO_GEN_PROFILE_ENV], "minimal");
+        assert.isUndefined(spawned[0]!.env.HANZO_GEN_PROFILE);
 
-        // Native hanzo default stays structured
+        // Native hanzo default stays adaptive (matches hanzoai/gen#33)
         assert.include(spawned[1]!.args, "serve");
         assert.equal(
           spawned[1]!.args[spawned[1]!.args.indexOf("--profile") + 1],
           DEFAULT_HARNESS_PROFILE,
         );
-        assert.equal(spawned[1]!.env[HANZO_GEN_PROFILE_ENV], DEFAULT_HARNESS_PROFILE);
+        assert.isUndefined(spawned[1]!.env.HANZO_GEN_PROFILE);
 
-        // External codex does not receive HANZO_GEN_PROFILE or --profile
+        // External codex does not receive --profile or HANZO_GEN_PROFILE
         assert.include(spawned[2]!.args, "app-server");
         assert.notInclude(spawned[2]!.args, "--profile");
-        assert.isUndefined(spawned[2]!.env[HANZO_GEN_PROFILE_ENV]);
+        assert.isUndefined(spawned[2]!.env.HANZO_GEN_PROFILE);
       }),
   );
 
@@ -688,9 +687,13 @@ describe("Dev control plane effective minimal harness profile (hanzoai/dev#137)"
         const instanceId = ProviderInstanceId.make("hanzoGen");
         const modelSelection: ModelSelection = { instanceId, model: "zen5" };
 
-        // Pooled session ids stay isolated per non-default profile while preserving structured id
+        // Pooled session ids stay isolated per non-default profile while preserving default (adaptive) id
         const defaultSessionId = IdAllocator.derive.providerSession({
           providerInstanceId: instanceId,
+        });
+        const adaptiveSessionId = IdAllocator.derive.providerSession({
+          providerInstanceId: instanceId,
+          harnessProfile: DEFAULT_HARNESS_PROFILE,
         });
         const structuredSessionId = IdAllocator.derive.providerSession({
           providerInstanceId: instanceId,
@@ -700,8 +703,9 @@ describe("Dev control plane effective minimal harness profile (hanzoai/dev#137)"
           providerInstanceId: instanceId,
           harnessProfile: "minimal",
         });
-        assert.equal(defaultSessionId, structuredSessionId);
-        assert.notEqual(minimalSessionId, structuredSessionId);
+        assert.equal(defaultSessionId, adaptiveSessionId);
+        assert.notEqual(minimalSessionId, adaptiveSessionId);
+        assert.notEqual(structuredSessionId, adaptiveSessionId);
 
         // Transition policy restarts runtime when switching harnessProfile
         const baseState = {

@@ -1,5 +1,4 @@
 import {
-  DEFAULT_HARNESS_PROFILE,
   HANZO_GEN_DRIVER_KIND,
   HanzoGenSettings,
   type CodexSettings,
@@ -122,9 +121,6 @@ export const HanzoGenDriver: ProviderDriver<
           ...(environment ?? []),
           { name: "HANZO_GEN", value: "1", sensitive: false },
           ...(genBinary ? [{ name: "HANZO_GEN_BINARY", value: genBinary, sensitive: false }] : []),
-          ...(config.harnessProfile !== DEFAULT_HARNESS_PROFILE
-            ? [{ name: "HANZO_GEN_PROFILE", value: config.harnessProfile, sensitive: false }]
-            : []),
         ],
         enabled,
         config: codexCompatibleConfig,

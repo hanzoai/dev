@@ -20,8 +20,8 @@ const decodeHarnessVerificationStatus = Schema.decodeSync(HarnessVerificationSta
 const decodeHarnessProfileStatus = Schema.decodeSync(HarnessProfileStatus);
 
 describe("HarnessProfile contracts", () => {
-  it("defaults to structured and validates profile & verification literals", () => {
-    expect(DEFAULT_HARNESS_PROFILE).toBe("structured");
+  it("defaults to adaptive and validates profile & verification literals", () => {
+    expect(DEFAULT_HARNESS_PROFILE).toBe("adaptive");
     expect(isHarnessProfile("minimal")).toBe(true);
     expect(isHarnessProfile("shell-only")).toBe(false);
     expect(decodeHarnessProfile("minimal")).toBe("minimal");
@@ -196,15 +196,15 @@ const decodeHanzoSettings = Schema.decodeSync(HanzoSettings);
 const decodeHanzoGenSettings = Schema.decodeSync(HanzoGenSettings);
 
 describe("HanzoSettings and HanzoGenSettings harnessProfile", () => {
-  it("defaults to structured and accepts minimal or adaptive profiles", () => {
+  it("defaults to adaptive and accepts minimal or structured profiles", () => {
     expect(HARNESS_PROFILE_OPTIONS.map((option) => option.value)).toEqual([
-      "structured",
       "adaptive",
       "minimal",
+      "structured",
     ]);
-    expect(decodeHanzoSettings({}).harnessProfile).toBe("structured");
-    expect(decodeHanzoGenSettings({}).harnessProfile).toBe("structured");
+    expect(decodeHanzoSettings({}).harnessProfile).toBe("adaptive");
+    expect(decodeHanzoGenSettings({}).harnessProfile).toBe("adaptive");
     expect(decodeHanzoSettings({ harnessProfile: "minimal" }).harnessProfile).toBe("minimal");
-    expect(decodeHanzoGenSettings({ harnessProfile: "adaptive" }).harnessProfile).toBe("adaptive");
+    expect(decodeHanzoGenSettings({ harnessProfile: "structured" }).harnessProfile).toBe("structured");
   });
 });

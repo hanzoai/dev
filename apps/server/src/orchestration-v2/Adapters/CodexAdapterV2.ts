@@ -135,7 +135,6 @@ import {
 import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
 import {
   codexAppServerArgs,
-  HANZO_GEN_PROFILE_ENV,
   isHanzoDevBinary,
   isNativeHanzoRuntimeDriver,
   resolveCodexLaunchArgs,
@@ -1901,9 +1900,6 @@ export const layerAppServerClientFactory: Layer.Layer<
               ? { DEV_HOME: input.settings.homePath, CODEX_HOME: input.settings.homePath }
               : { CODEX_HOME: input.settings.homePath }
             : {}),
-          ...(nativeHarnessProfile === undefined
-            ? {}
-            : { [HANZO_GEN_PROFILE_ENV]: nativeHarnessProfile }),
         };
         const command = yield* makeCodexAppServerSpawnCommand({
           command: input.settings.binaryPath || "codex",
