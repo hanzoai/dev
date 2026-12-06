@@ -14,6 +14,14 @@ export function landsInChat(input: { readonly signedIn: boolean }): boolean {
 export const CHAT_LANDING_DRAFT_KEY = "chat-landing";
 
 /**
+ * True when a starter chip prompt is an open-ended prefix (e.g. `"Write a clear, concise draft for "`)
+ * that should populate the composer rather than auto-submitting an unfinished sentence.
+ */
+export function isIncompleteStarterPrompt(prompt: string): boolean {
+  return /(?:\s|[:(\u2014-])$/.test(prompt);
+}
+
+/**
  * The picker rows with the Local group's state applied: while the linked Mac is offline its rows
  * say so and cannot be picked, so a local model is never chosen and quietly answered by the cloud.
  */

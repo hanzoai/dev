@@ -31,54 +31,15 @@ import { threadFor } from "./chatOrder";
 import { TalkMode } from "./TalkMode";
 import { useHomeChat } from "./homeChat";
 import { prepareTurn } from "./homeSend";
+import {
+  CHAT_RECOMMENDATIONS,
+  DEV_RECOMMENDATIONS,
+  isIncompleteStarterPrompt,
+} from "./recommendations";
 import type { DevCloud, DevEnvironment } from "./runtime";
 
 let ready: Promise<unknown> | null = null;
 const ensure = () => (ready ??= Promise.resolve(startI18n()).then(whenLocaleReady));
-
-const CHAT_RECOMMENDATIONS: ReadonlyArray<{ readonly label: string; readonly prompt: string }> = [
-  {
-    label: msg("Exoplanet spectroscopy"),
-    prompt:
-      "Walk me through analyzing JWST transmission spectra to detect biosignatures like methane and DMS on temperate exoplanets, including noise modeling and false-positive checks.",
-  },
-  {
-    label: msg("CRISPR prime editing"),
-    prompt:
-      "Design a CRISPR prime-editing pegRNA strategy to correct a point mutation in a human gene, comparing PBS/RTT lengths, off-target risks, and validation assays.",
-  },
-  {
-    label: msg("Quantum error correction"),
-    prompt:
-      "Compare surface-code logical qubits and qLDPC codes from first principles, with error thresholds and a worked syndrome-decoding example.",
-  },
-  {
-    label: msg("Decentralized training"),
-    prompt:
-      "Compare DiLoCo, asynchronous gradient compression, and pipeline parallelism for training frontier AI models across geo-distributed consumer GPUs.",
-  },
-];
-
-const DEV_RECOMMENDATIONS: ReadonlyArray<{ readonly label: string; readonly prompt: string }> = [
-  {
-    label: msg("Review git diff"),
-    prompt: "Review my latest changes and flag any risks, edge cases, or regressions.",
-  },
-  {
-    label: msg("Fix failing tests"),
-    prompt: "Run the test suite, diagnose any failures, and implement minimal verified fixes.",
-  },
-  {
-    label: msg("Benchmark & profile"),
-    prompt:
-      "Profile the hottest path in this repo, design a reproducible microbenchmark, and optimize it.",
-  },
-  {
-    label: msg("Research & prototype"),
-    prompt:
-      "Compare architectural trade-offs with citations and prototype the cleanest solution for ",
-  },
-];
 
 interface DevHandoffBlocked {
   readonly prompt: string;
@@ -223,6 +184,7 @@ function Home(props: DevHomeProps): ReactNode {
     readonly draft: string;
   } | null>(null);
   const [handoffBlocked, setHandoffBlocked] = useState<DevHandoffBlocked | null>(null);
+  const seedPromptRef = useRef<((prompt: string) => void) | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const stickToBottomRef = useRef(true);
   const prevConversationRef = useRef<string | null | undefined>(props.conversation);
@@ -717,6 +679,7 @@ function Home(props: DevHomeProps): ReactNode {
         onTogglePrivate={() => controller.setGhost(!state.ghost)}
         onOpenPersona={() => setPersonaMenuOpen((open) => !open)}
         onToggleWebSearch={() => setWebSearchOn((on) => !on)}
+        seedPromptRef={seedPromptRef}
         onSend={handleSend}
       />
       {props.mode === "dev" && props.environments.some((e) => e.available) ? (
@@ -795,6 +758,10 @@ function Home(props: DevHomeProps): ReactNode {
               key={rec.label}
               type="button"
               onClick={() => {
+                if (isIncompleteStarterPrompt(rec.prompt)) {
+                  seedPromptRef.current?.(rec.prompt);
+                  return;
+                }
                 void handleSend(rec.prompt);
               }}
               className="inline-flex h-8 cursor-pointer items-center rounded-full border border-border/70 bg-transparent px-3.5 text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:bg-accent/50 hover:text-foreground"

@@ -866,4 +866,55 @@ describe("DevHome", () => {
     expect(lastUserMessage?.content).toContain("env: prod");
     await expect.element(page.getByText("Deployment started.")).toBeVisible();
   });
+
+  it("seeds the composer instead of auto-submitting when clicking an incomplete starter prompt chip", async () => {
+    const completions: Array<{ messages?: Array<{ role: string; content: string }> }> = [];
+    const handoffs: Array<{ prompt: string }> = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        const u = String(url);
+        if (u.includes("/v1/models")) return Response.json(models);
+        if (u.endsWith("/v1/chat/completions")) {
+          completions.push(JSON.parse(String(init?.body)));
+          return new Response(
+            'data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n',
+            { headers: { "content-type": "text/event-stream" } },
+          );
+        }
+        return new Response("{}", { status: 404 });
+      }),
+    );
+
+    await using _screen = await render(
+      <DevHome
+        cloud={{ api: "https://api.test/starter-chip-seed", token: async () => "t" }}
+        mode="dev"
+        environments={[{ id: "cloud", kind: "cloud", label: "Cloud", available: true }]}
+        environment="cloud"
+        onEnvironment={() => {}}
+        onHandoff={(_env, prompt) => {
+          handoffs.push({ prompt });
+        }}
+      />,
+      { router: false },
+    );
+
+    await page.getByRole("button", { name: "Research & prototype" }).click();
+    expect(completions).toHaveLength(0);
+    expect(handoffs).toHaveLength(0);
+
+    const editor = page.getByTestId("composer-editor");
+    await expect
+      .element(editor)
+      .toHaveTextContent(
+        "Compare architectural trade-offs with citations and prototype the cleanest solution for",
+      );
+
+    await userEvent.keyboard("rate limiting{Enter}");
+    await vi.waitFor(() => expect(handoffs).toHaveLength(1));
+    expect(handoffs[0]?.prompt).toBe(
+      "Compare architectural trade-offs with citations and prototype the cleanest solution for rate limiting",
+    );
+  });
 });

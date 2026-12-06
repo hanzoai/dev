@@ -3,11 +3,23 @@ import { describe, expect, it } from "vite-plus/test";
 import { cloudChatServerConfig } from "@hanzodev/client-runtime/cloud-chat";
 
 import { buildModelOptions, groupByProvider } from "../../lib/modelOptions";
-import { landsInChat, markLocalOptions } from "./chat-landing.logic";
+import { isIncompleteStarterPrompt, landsInChat, markLocalOptions } from "./chat-landing.logic";
 
 describe("chat landing", () => {
   it("lands a signed-in user in chat, never on an environment gate", () => {
     expect(landsInChat({ signedIn: true })).toBe(true);
+  });
+
+  it("treats trailing-space starter prompts as composer prefixes instead of auto-sending", () => {
+    expect(isIncompleteStarterPrompt("Write a clear, concise draft for ")).toBe(true);
+    expect(
+      isIncompleteStarterPrompt(
+        "Review this code for bugs, edge cases, and performance improvements: ",
+      ),
+    ).toBe(true);
+    expect(
+      isIncompleteStarterPrompt("Review my latest changes and flag any risks or regressions."),
+    ).toBe(false);
   });
 });
 
