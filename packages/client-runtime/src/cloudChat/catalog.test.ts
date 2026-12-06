@@ -108,6 +108,30 @@ describe("cloud chat catalog", () => {
     );
   });
 
+  it("orders unifiedCloud tabs as Zoo Labs (after Enso) -> Local Private AI (Qwen) -> Hanzo Cloud", () => {
+    const providers = cloudChatProviders(
+      [
+        { id: "enso-auto", label: "Enso", provider: "hanzo" },
+        { id: "zen7", label: "Zen 7", provider: "zenlm" },
+        { id: "qwen4:35b-a3b", label: "Qwen4 35B (Local)", provider: "local" },
+        { id: "claude-opus-4-6", label: "Claude Opus 4.6", provider: "anthropic" },
+      ],
+      [],
+      { unifiedCloud: true, includeLocal: true },
+    );
+    expect(providers.map((p) => [p.driver, p.displayName])).toEqual([
+      ["zoo", "Zoo Labs"],
+      ["local", "Local Private AI (Qwen)"],
+      ["hanzo", "Hanzo Cloud"],
+    ]);
+    expect(providers[1]?.models.map((m) => m.slug)).toEqual(["qwen4:35b-a3b"]);
+    expect(
+      cloudChatSelection([{ id: "zen7", label: "Zen 7", provider: "zenlm" }], "zen7", null, {
+        unifiedCloud: true,
+      }).instanceId,
+    ).toBe("zoo");
+  });
+
   it("reads owner and input modalities from the catalog", () => {
     const [vision, plain, unknown] = parseChatModels({
       data: [
@@ -160,13 +184,14 @@ describe("cloud chat catalog", () => {
       { unifiedCloud: true, includeLocal: true },
     );
     expect(providers.map((p) => [p.driver, p.displayName])).toEqual([
-      ["local", "Local device"],
+      ["zoo", "Zoo Labs"],
+      ["local", "Local Private AI"],
       ["hanzo", "Hanzo Cloud"],
     ]);
-    expect(providers[0]?.models.map((m) => m.name)).toEqual(["zen4-mini", "zen-local-7b"]);
-    expect(providers[1]?.models.map((m) => m.slug)).toEqual([
+    expect(providers[0]?.models.map((m) => m.slug)).toEqual(["zen5"]);
+    expect(providers[1]?.models.map((m) => m.name)).toEqual(["Zen Local 7B", "zen4-mini"]);
+    expect(providers[2]?.models.map((m) => m.slug)).toEqual([
       "enso",
-      "zen5",
       "claude-sonnet",
       "gpt-5",
     ]);

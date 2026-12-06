@@ -60,7 +60,16 @@ const slug = (value: string) =>
  */
 export function cloudChatDriver(model: CloudChatModel): string {
   const owner = model.provider === undefined ? "" : slug(model.provider);
-  if (owner !== "") return OWNERS[owner] ?? owner;
+  const resolvedOwner = owner !== "" ? (OWNERS[owner] ?? owner) : "";
+  if (resolvedOwner === LOCAL_CHAT_DRIVER) return LOCAL_CHAT_DRIVER;
+  // Zen / Zoo Labs models always group under Zoo Labs (even when catalog tags owned_by: "hanzo").
+  if (
+    (resolvedOwner === "" || resolvedOwner === "hanzo") &&
+    /^(zoo\/|zooai\/|zenlm\/|hanzo\/)?zen(\d|[-_]|$)/i.test(model.id)
+  ) {
+    return "zoo";
+  }
+  if (resolvedOwner !== "") return resolvedOwner;
   return FAMILIES.find((family) => family.pattern.test(model.id))?.driver ?? "hanzo";
 }
 
@@ -87,38 +96,66 @@ export interface CloudChatProvidersOptions {
   readonly skills?: ServerProvider["skills"] | undefined;
 }
 
-/** The "Local device" group: local Hanzo node (hanzod / Local Zen) models on this device. */
+/** The "Local Private AI" group: local on-device models (Hanzo Engine, Ollama, LM Studio, Qwen, Zen). */
 function localProvider(
   models: ReadonlyArray<LocalChatModel>,
   skills: ServerProvider["skills"] = [],
+  catalogLocalModels: ReadonlyArray<CloudChatModel> = [],
 ): ServerProvider {
+  const catalogItems: ServerProviderModel[] = catalogLocalModels.map((model) => ({
+    slug: model.id,
+    name: model.label,
+    ...(model.provider ? { subProvider: model.provider } : {}),
+    isCustom: false,
+    isDefault: false,
+    capabilities: null,
+  }));
+  const seenSlugs = new Set(catalogItems.map((m) => m.slug));
+  const remoteLocalItems: ServerProviderModel[] = models
+    .filter((model) => !seenSlugs.has(model.id) && !seenSlugs.has(localChatSlug(model.id)))
+    .map((model) => ({
+      slug: localChatSlug(model.id),
+      name: model.id === "" ? "Local Zen (Zoo Labs)" : model.id,
+      ...(model.engine === undefined ? {} : { subProvider: model.engine }),
+      isCustom: false,
+      isDefault: false,
+      capabilities: null,
+    }));
+  const combined =
+    catalogItems.length > 0 || remoteLocalItems.length > 0
+      ? [...catalogItems, ...remoteLocalItems]
+      : [
+          {
+            slug: localChatSlug(""),
+            name: "Local Zen (Zoo Labs)",
+            isCustom: false,
+            isDefault: false,
+            capabilities: null,
+          },
+        ];
+  const hasDetectedQwen = combined.some(
+    (item) => /\bqwen/i.test(item.slug) || /\bqwen/i.test(item.name),
+  );
   return {
     instanceId: ProviderInstanceId.make(LOCAL_CHAT_DRIVER),
     driver: ProviderDriverKind.make(LOCAL_CHAT_DRIVER),
-    displayName: "Local device",
+    displayName: hasDetectedQwen ? "Local Private AI (Qwen)" : "Local Private AI",
     enabled: true,
     installed: true,
     version: null,
     status: "ready",
     auth: { status: "authenticated" },
     checkedAt: CHECKED_AT,
-    models: (models.length > 0 ? models : [{ id: "", engine: undefined }]).map((model) => ({
-      slug: localChatSlug(model.id),
-      name: model.id === "" ? "Local Zen (Hanzo Node)" : model.id,
-      ...(model.engine === undefined ? {} : { subProvider: model.engine }),
-      isCustom: false,
-      isDefault: false,
-      capabilities: null,
-    })),
+    models: combined,
     slashCommands: [],
     skills,
   };
 }
 
 /**
- * Cloud providers from the catalog, plus the Local device group when local models are present.
+ * Cloud providers from the catalog, plus Zoo Labs and Local Private AI.
  * When `options.unifiedCloud` is set (hero composer), orders tabs as:
- *   Enso (anchored at top) -> Local device -> Hanzo Cloud (with all Hanzo Cloud models underneath).
+ *   Enso (1st, anchored at top) -> Zoo Labs (2nd, Zoo icon) -> Local Private AI (3rd, Qwen/local icon) -> Hanzo Cloud (4th).
  */
 export function cloudChatProviders(
   models: ReadonlyArray<CloudChatModel>,
@@ -128,12 +165,24 @@ export function cloudChatProviders(
   const skills = options?.skills ?? [];
   if (options?.unifiedCloud) {
     const cloudModels: ServerProviderModel[] = [];
-    const catalogLocalModels: LocalChatModel[] = [];
+    const zooModels: ServerProviderModel[] = [];
+    const catalogLocalModels: CloudChatModel[] = [];
     for (const [index, model] of models.entries()) {
       if (isEnsoFreeModel(model.id, model.label)) continue;
       const driver = cloudChatDriver(model);
       if (driver === LOCAL_CHAT_DRIVER) {
-        catalogLocalModels.push({ id: model.id, engine: "Hanzo Engine" });
+        catalogLocalModels.push(model);
+        continue;
+      }
+      if (driver === "zoo") {
+        zooModels.push({
+          slug: model.id,
+          name: model.label,
+          subProvider: model.provider ?? "Zoo Labs",
+          isCustom: false,
+          isDefault: false,
+          capabilities: HANZO_REASONING_CAPABILITIES,
+        });
         continue;
       }
       cloudModels.push({
@@ -142,11 +191,26 @@ export function cloudChatProviders(
         ...(model.provider ? { subProvider: model.provider } : {}),
         isCustom: false,
         isDefault: index === 0,
-        capabilities:
-          driver === "hanzo" || driver === "zoo" ? HANZO_REASONING_CAPABILITIES : null,
+        capabilities: driver === "hanzo" ? HANZO_REASONING_CAPABILITIES : null,
       });
     }
-    const mergedLocal = [...(local ?? []), ...catalogLocalModels];
+    const zooProvider: ServerProvider | null =
+      zooModels.length > 0
+        ? {
+            instanceId: ProviderInstanceId.make("zoo"),
+            driver: ProviderDriverKind.make("zoo"),
+            displayName: "Zoo Labs",
+            enabled: true,
+            installed: true,
+            version: null,
+            status: "ready",
+            auth: { status: "authenticated" },
+            checkedAt: CHECKED_AT,
+            models: zooModels,
+            slashCommands: [],
+            skills,
+          }
+        : null;
     const cloudProvider: ServerProvider = {
       instanceId: ProviderInstanceId.make("hanzo"),
       driver: ProviderDriverKind.make("hanzo"),
@@ -161,8 +225,16 @@ export function cloudChatProviders(
       slashCommands: [],
       skills,
     };
-    const showLocal = options.includeLocal || mergedLocal.length > 0 || local !== undefined;
-    return showLocal ? [localProvider(mergedLocal, skills), cloudProvider] : [cloudProvider];
+    const showLocal =
+      options.includeLocal ||
+      catalogLocalModels.length > 0 ||
+      (local !== undefined && local.length > 0) ||
+      local !== undefined;
+    const out: ServerProvider[] = [];
+    if (zooProvider) out.push(zooProvider);
+    if (showLocal) out.push(localProvider(local ?? [], skills, catalogLocalModels));
+    out.push(cloudProvider);
+    return out;
   }
 
   const byDriver = new Map<string, ServerProviderModel[]>();
@@ -242,7 +314,10 @@ export function cloudChatSelection(
     : cloudChatDriver(
         models.find((model) => model.id === modelId) ?? { id: modelId, label: modelId },
       );
-  const driver = options?.unifiedCloud && rawDriver !== LOCAL_CHAT_DRIVER ? "hanzo" : rawDriver;
+  const driver =
+    options?.unifiedCloud && rawDriver !== LOCAL_CHAT_DRIVER && rawDriver !== "zoo"
+      ? "hanzo"
+      : rawDriver;
   const instanceId = ProviderInstanceId.make(driver);
   return effort === null || (rawDriver !== "hanzo" && rawDriver !== "zoo")
     ? { instanceId, model: modelId }

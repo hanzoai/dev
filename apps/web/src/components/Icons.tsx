@@ -597,3 +597,16 @@ export const ZooIcon: Icon = (props) => {
     </svg>
   );
 };
+
+// Qwen brand mark: signature six-petal hexagonal star in Qwen violet (#615CED).
+export const QwenIcon: Icon = (props) => (
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+    <path
+      fill="#615CED"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12.604 2.028a1.25 1.25 0 0 0-1.208 0L7.12 4.496a1.25 1.25 0 0 0-.624 1.082v1.314l-1.14.658a1.25 1.25 0 0 0-.625 1.082v4.936c0 .446.238.859.625 1.082l1.14.658v1.314c0 .446.238.859.624 1.082l4.276 2.468c.386.223.862.223 1.248 0l4.276-2.468a1.25 1.25 0 0 0 .625-1.082v-1.314l1.139-.658a1.25 1.25 0 0 0 .625-1.082V8.632a1.25 1.25 0 0 0-.625-1.082l-1.14-.658V5.578a1.25 1.25 0 0 0-.624-1.082l-4.276-2.468ZM12 7.25l4.114 2.375v4.75L12 16.75l-4.114-2.375v-4.75L12 7.25Z"
+    />
+    <path fill="#8B87FF" d="M12 9.1 14.51 10.55v2.9L12 14.9l-2.51-1.45v-2.9L12 9.1Z" />
+  </svg>
+);
