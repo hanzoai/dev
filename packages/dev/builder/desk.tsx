@@ -30,6 +30,7 @@ import { cards, failure, shell, steps, type ShellLine } from './api/turn.ts'
 import { useKept, useRead } from './data.ts'
 import { formatDeviceLabel, useDevMode } from './dev-mode.ts'
 import { Door } from './door.tsx'
+import { Terminal } from './desk-terminal.tsx'
 import { Environment } from './environment.tsx'
 import { Artifacts, Files } from './files.tsx'
 import { Git } from './git.tsx'
@@ -66,6 +67,9 @@ export function Desk({
   title,
   project,
   sandbox,
+  terminalUrl = '',
+  hostName = '',
+  cwd = '',
   site,
   published,
   events,
@@ -96,6 +100,12 @@ export function Desk({
   project: string
   /** The sandbox the run leased, or '' before it leases one and on a machine. */
   sandbox: string
+  /** Live https terminal URL published by `hanzo link`, or ''. */
+  terminalUrl?: string
+  /** Machine hostname where the session runs, or ''. */
+  hostName?: string
+  /** Working directory on the machine, or ''. */
+  cwd?: string
   /** Where the run's work is published, or '' before it is. */
   site: string
   /** The run's latest publish, which loads the page again. */
@@ -176,6 +186,8 @@ export function Desk({
           key={id}
           id={id}
           sandbox={sandbox}
+          terminalUrl={terminalUrl}
+          hostName={hostName}
           held={held}
           lines={lines}
           live={live}
@@ -201,7 +213,8 @@ export function Desk({
           <Fact label={say('Repository')} value={name || '—'} />
           <Fact label={say('Branch')} value={branch || '—'} />
           <Fact label={say('Base')} value={base || '—'} />
-          <Fact label={say('Runs on')} value={environment || 'sandbox'} />
+          <Fact label={say('Runs on')} value={hostName || environment || 'sandbox'} />
+          {cwd ? <Fact label={say('Directory')} value={cwd} /> : null}
           <Fact label={say('Sandbox')} value={sandbox || '—'} />
           <Fact label={say('Mode')} value={mode || 'build'} />
         </YStack>
@@ -1399,148 +1412,5 @@ function Fact({ label, value }: { label: string; value: string }) {
         {value}
       </SizableText>
     </XStack>
-  )
-}
-
-/**
- * The Terminal tab: a shell in the run's sandbox, in the same working tree as the
- * agent, while the sandbox is kept; and the agent's log, which outlives it. The
- * shell is a tmux session named for the run, so a reopened tab reattaches to it.
- */
-function Terminal({
-  id,
-  sandbox,
-  held,
-  lines,
-  live,
-  failed,
-  refused,
-  retry,
-  onRetry,
-  devMode,
-}: {
-  id: string
-  sandbox: string
-  held: Box['state'] | ''
-  lines: ShellLine[]
-  live: boolean
-  /** Why the run failed, as its last status says it, or ''. */
-  failed: string
-  refused: string
-  retry: string
-  onRetry: () => void
-  devMode: boolean
-}) {
-  const { t } = useI18n()
-  const reachable = Boolean(sandbox) && held === 'running'
-  // The agent log is the tab it opens on; the shell is one press away for everyone whenever the sandbox is reachable.
-  const [log, setLog] = useState(true)
-  const showShell = reachable && !log
-  return (
-    <YStack flex={1} minH={0} bg="$background">
-      <XStack px="$2" py="$1.5" gap="$1" rowGap="$1" flexWrap="wrap" borderBottomWidth={1} borderColor="$borderColor" items="center">
-        {reachable ? (
-          <XStack
-            render="button"
-            aria-label={t('Shell')}
-            aria-pressed={showShell}
-            onPress={() => setLog(false)}
-            px="$2.5"
-            py="$1"
-            minH={30}
-            items="center"
-            focusVisibleStyle={RING}
-          >
-            <SizableText size="$1" color={showShell ? '$ink' : '$soft'}>
-              {t('Shell')}
-            </SizableText>
-          </XStack>
-        ) : null}
-        <XStack
-          render="button"
-          aria-label={t('Agent log')}
-          aria-pressed={!showShell}
-          onPress={() => setLog(true)}
-          px="$2.5"
-          py="$1"
-          minH={30}
-          items="center"
-          focusVisibleStyle={RING}
-        >
-          <SizableText size="$1" color={showShell ? '$soft' : '$ink'}>
-            {t('Agent log')}
-          </SizableText>
-        </XStack>
-      </XStack>
-      {showShell ? <Door which="terminal" sandbox={sandbox} held={held} session={`run-${id.replace(/^sess_/, '').slice(0, 12)}`} /> : <Log lines={lines} live={live} failed={failed} refused={refused} retry={retry} onRetry={onRetry} />}
-    </YStack>
-  )
-}
-
-function Log({
-  lines,
-  live,
-  failed,
-  refused,
-  retry,
-  onRetry,
-}: {
-  lines: ShellLine[]
-  live: boolean
-  failed: string
-  refused: string
-  retry: string
-  onRetry: () => void
-}) {
-  const { t } = useI18n()
-  const prompt = 'workspace'
-  const idle = lines.length === 0 && !live
-  return (
-    <YStack flex={1} minH={0}>
-      <YStack flex={1} minH={0} overflow="scroll" px="$3" py="$3" gap="$1">
-        {idle ? (
-          <YStack flex={1} items="center" justify="center" gap="$3" py="$8">
-            <SizableText size="$2" color="$soft" text="center">
-              {refused || (failed ? t('This session stopped before its first command: {reason}', { reason: failed }) : t('This session finished without writing a command.'))}
-            </SizableText>
-            {refused ? (
-              <Button size="sm" variant="outline" onPress={onRetry}>
-                {retry}
-              </Button>
-            ) : null}
-          </YStack>
-        ) : (
-          lines.map((line, i) =>
-            line.role === 'cmd' ? (
-              <XStack key={i} gap="$2">
-                <SizableText size="$1" color="$soft" fontFamily="$mono" $platform-web={{ whiteSpace: 'pre' }}>
-                  {`${prompt} $`}
-                </SizableText>
-                <SizableText flex={1} size="$1" color="$ink" fontFamily="$mono" $platform-web={{ whiteSpace: 'pre' }}>
-                  {line.text}
-                </SizableText>
-              </XStack>
-            ) : (
-              <SizableText key={i} size="$1" color="$ink" fontFamily="$mono" $platform-web={{ whiteSpace: 'pre' }}>
-                {line.text}
-              </SizableText>
-            ),
-          )
-        )}
-        {live ? (
-          <XStack gap="$2" items="center">
-            <SizableText size="$1" color="$soft" fontFamily="$mono" $platform-web={{ whiteSpace: 'pre' }}>
-              {`${prompt} $`}
-            </SizableText>
-            <YStack width={7} height={14} bg="$ink" />
-          </XStack>
-        ) : null}
-      </YStack>
-      <XStack px="$3" py="$2" borderTopWidth={1} borderColor="$borderColor">
-        <SizableText size="$1" color="$soft">
-          {t('Commands appear here as the run writes them.')}
-        </SizableText>
-      </XStack>
-    </YStack>
   )
 }

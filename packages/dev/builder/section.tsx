@@ -20,6 +20,7 @@ import { useRecents, type Read } from './data.ts'
 import type { Host } from './host.tsx'
 import { nav } from './nav.tsx'
 import { route } from './route.ts'
+import { formatSessionLabel, sessionBucket } from './run-mode.ts'
 
 /** A run's status, as the rail's dot draws it. Anything else is idle. */
 export const DOTS: Record<string, SessionStatus> = {
@@ -75,6 +76,30 @@ export function DevSection({
     press?.()
     onPick?.()
   }
+  const grouped = useMemo(() => {
+    const working: Session[] = []
+    const waiting: Session[] = []
+    const done: Session[] = []
+    for (const s of sessions.value) {
+      const b = sessionBucket(dot(s))
+      if (b === 'working') working.push(s)
+      else if (b === 'waiting') waiting.push(s)
+      else done.push(s)
+    }
+    return { working, waiting, done, hasLive: working.length > 0 || waiting.length > 0 }
+  }, [sessions.value])
+
+  const renderRow = (s: Session) => (
+    <SidebarItem
+      key={s.id}
+      icon={<StatusDot status={dot(s)} />}
+      active={r.kind === 'run' && r.id === s.id}
+      onPress={then(() => host.go(s.id))}
+    >
+      {formatSessionLabel(s, t('Untitled session'))}
+    </SidebarItem>
+  )
+
   return (
     <>
       {nav(host, host.go, t).map((g) => (
@@ -87,30 +112,41 @@ export function DevSection({
         </SidebarSection>
       ))}
       {children}
-      <SidebarSection label={label ?? t('Sessions')}>
-        {!host.person ? (
-          <Note>{t('Sign in to see your sessions.')}</Note>
-        ) : sessions.value.length ? (
-          sessions.value.map((s) => (
-            <SidebarItem
-              key={s.id}
-              icon={<StatusDot status={dot(s)} />}
-              active={r.kind === 'run' && r.id === s.id}
-              onPress={then(() => host.go(s.id))}
-            >
-              {s.title || t('Untitled session')}
-            </SidebarItem>
-          ))
-        ) : (
-          <Note>
-            {sessions.error
-              ? t(sessions.error.message)
-              : sessions.loading
-                ? t('Reading…')
-                : `${t('No sessions yet.')} ${t('Say what to build and it lands here.')}`}
-          </Note>
-        )}
-      </SidebarSection>
+      {grouped.hasLive ? (
+        <>
+          {grouped.working.length ? (
+            <SidebarSection label={t('Working')}>
+              {grouped.working.map(renderRow)}
+            </SidebarSection>
+          ) : null}
+          {grouped.waiting.length ? (
+            <SidebarSection label={t('Waiting on you')}>
+              {grouped.waiting.map(renderRow)}
+            </SidebarSection>
+          ) : null}
+          {grouped.done.length ? (
+            <SidebarSection label={t('Done')}>
+              {grouped.done.map(renderRow)}
+            </SidebarSection>
+          ) : null}
+        </>
+      ) : (
+        <SidebarSection label={label ?? t('Sessions')}>
+          {!host.person ? (
+            <Note>{t('Sign in to see your sessions.')}</Note>
+          ) : sessions.value.length ? (
+            sessions.value.map(renderRow)
+          ) : (
+            <Note>
+              {sessions.error
+                ? t(sessions.error.message)
+                : sessions.loading
+                  ? t('Reading…')
+                  : `${t('No sessions yet.')} ${t('Say what to build and it lands here.')}`}
+            </Note>
+          )}
+        </SidebarSection>
+      )}
     </>
   )
 }

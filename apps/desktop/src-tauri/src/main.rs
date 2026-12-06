@@ -283,12 +283,39 @@ fn main() {
             } else {
                 "Hanzo Dev"
             };
+            let (init_w, init_h, min_w, min_h, pos) = app
+                .primary_monitor()
+                .ok()
+                .flatten()
+                .map(|mon| {
+                    let scale = mon.scale_factor().max(0.5);
+                    let area = mon.work_area();
+                    let wx = area.position.x as f64 / scale;
+                    let wy = area.position.y as f64 / scale;
+                    let ww = (area.size.width as f64 / scale).max(360.0);
+                    let wh = (area.size.height as f64 / scale).max(420.0);
+                    let max_w = (ww - 48.0).min(ww * 0.90).max(360.0);
+                    let max_h = (wh - 48.0).min(wh * 0.90).max(420.0);
+                    let mw = 380.0_f64.min(max_w).floor();
+                    let mh = 420.0_f64.min(max_h).floor();
+                    let w = 1240.0_f64.min(max_w).max(mw).floor();
+                    let h = 780.0_f64.min(max_h).max(mh).floor();
+                    let x = (wx + ((ww - w) / 2.0).max(8.0)).floor();
+                    let y = (wy + ((wh - h) / 2.0).max(8.0)).floor();
+                    (w, h, mw, mh, Some((x, y)))
+                })
+                .unwrap_or((1240.0, 780.0, 380.0, 420.0, None));
+
             let mut win_builder = WebviewWindowBuilder::new(app, "main", webview_url)
                 .title(title)
-                .inner_size(1360.0, 860.0)
-                .min_inner_size(400.0, 560.0)
+                .inner_size(init_w, init_h)
+                .min_inner_size(min_w, min_h)
+                .resizable(true)
                 .background_color(tauri::window::Color(0, 0, 0, 255))
                 .initialization_script(&init_script);
+            if let Some((x, y)) = pos {
+                win_builder = win_builder.position(x, y);
+            }
 
             #[cfg(target_os = "macos")]
             {

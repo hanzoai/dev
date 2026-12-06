@@ -51,6 +51,8 @@ export interface Session {
   pr: string
   /** The sandbox the run leased, once it has one. It is gone when the run ends. */
   sandbox: string
+  /** Live https terminal URL published by `hanzo link` while active, or ''. */
+  terminal: string
   /** The org the run is in, which the public build route is addressed by. */
   org: string
   /** Whether its story is open to the public build route. Only a run that names a project can be. */
@@ -106,6 +108,7 @@ export function session(raw: unknown): Session {
     mode: str(s.mode),
     pr: str(s.pr),
     sandbox: str(s.sandbox),
+    terminal: str(s.terminal),
     org: str(s.org),
     published: s.published === true,
     channel: str(s.channel),
