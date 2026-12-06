@@ -33,11 +33,15 @@ const OWNERS: Readonly<Record<string, string>> = {
   openrouter: "openrouter",
   hanzo: "hanzo",
   hanzoai: "hanzo",
-  zen: "hanzo",
-  zenlm: "hanzo",
+  zoo: "zoo",
+  "zoo-labs": "zoo",
+  zoolabs: "zoo",
+  zen: "zoo",
+  zenlm: "zoo",
 };
 
 const FAMILIES: ReadonlyArray<{ readonly driver: string; readonly pattern: RegExp }> = [
+  { driver: "zoo", pattern: /^(zoo\/|zooai\/|zenlm\/)?zen(\d|[-_]|$)/i },
   { driver: "claudeAgent", pattern: /^(anthropic\/)?claude/i },
   { driver: "codex", pattern: /^(openai\/)?(gpt|o\d|codex)/i },
   { driver: "grok", pattern: /^(xai\/)?grok/i },
@@ -62,6 +66,7 @@ export function cloudChatDriver(model: CloudChatModel): string {
 
 const KNOWN_DRIVERS: Readonly<Record<string, true>> = {
   hanzo: true,
+  zoo: true,
   claudeAgent: true,
   codex: true,
   grok: true,
@@ -137,7 +142,8 @@ export function cloudChatProviders(
         ...(model.provider ? { subProvider: model.provider } : {}),
         isCustom: false,
         isDefault: index === 0,
-        capabilities: driver === "hanzo" ? HANZO_REASONING_CAPABILITIES : null,
+        capabilities:
+          driver === "hanzo" || driver === "zoo" ? HANZO_REASONING_CAPABILITIES : null,
       });
     }
     const mergedLocal = [...(local ?? []), ...catalogLocalModels];
@@ -171,8 +177,8 @@ export function cloudChatProviders(
       name: model.label,
       isCustom: false,
       isDefault: index === 0,
-      // Only Hanzo's own models take an effort here; the chat route forwards it as-is.
-      capabilities: driver === "hanzo" ? HANZO_REASONING_CAPABILITIES : null,
+      // Hanzo and Zoo Zen models take an effort here; the chat route forwards it as-is.
+      capabilities: driver === "hanzo" || driver === "zoo" ? HANZO_REASONING_CAPABILITIES : null,
     });
     byDriver.set(driver, list);
   }
@@ -238,7 +244,7 @@ export function cloudChatSelection(
       );
   const driver = options?.unifiedCloud && rawDriver !== LOCAL_CHAT_DRIVER ? "hanzo" : rawDriver;
   const instanceId = ProviderInstanceId.make(driver);
-  return effort === null || rawDriver !== "hanzo"
+  return effort === null || (rawDriver !== "hanzo" && rawDriver !== "zoo")
     ? { instanceId, model: modelId }
     : { instanceId, model: modelId, options: [{ id: REASONING_EFFORT_ID, value: effort }] };
 }

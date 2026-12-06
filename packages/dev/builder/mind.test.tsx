@@ -109,8 +109,8 @@ describe('the kept choice', () => {
 })
 
 describe('the catalog', () => {
-  it('names a model as the catalog does, and the router as Enso Auto', () => {
-    expect(nameOf(ENSO, [])).toBe('Enso Auto')
+  it('names a model as the catalog does, and the router as Enso', () => {
+    expect(nameOf(ENSO, [])).toBe('Enso')
     expect(nameOf('zen6', CATALOG)).toBe('Zen 6')
   })
 

@@ -93,6 +93,21 @@ describe("cloud chat catalog", () => {
     expect(providers[2]?.displayName).toBe("Mistral");
   });
 
+  it("maps Zoo Labs Zen 7 models to the zoo driver with reasoning capabilities", () => {
+    const providers = cloudChatProviders([
+      { id: "enso-auto", label: "Enso", provider: "hanzo" },
+      { id: "zen7", label: "Zen 7", provider: "zenlm" },
+      { id: "zen7-coder", label: "Zen 7 Coder" },
+    ]);
+    expect(providers.map((p) => [p.driver, p.models.map((m) => m.slug)])).toEqual([
+      ["hanzo", ["enso-auto"]],
+      ["zoo", ["zen7", "zen7-coder"]],
+    ]);
+    expect(providers[1]?.models[0]?.capabilities?.optionDescriptors?.[0]?.id).toBe(
+      "reasoningEffort",
+    );
+  });
+
   it("reads owner and input modalities from the catalog", () => {
     const [vision, plain, unknown] = parseChatModels({
       data: [

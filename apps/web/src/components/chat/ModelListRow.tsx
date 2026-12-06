@@ -12,7 +12,8 @@ import { cn } from "~/lib/utils";
 import { modelPickerModelKey } from "./modelPickerKeys";
 import { ensoModelGap, isEnsoModel } from "@hanzodev/client-runtime/enso-ring";
 import { EnsoRing } from "./EnsoRing";
-import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
+import { ZooIcon } from "../Icons";
+import { isZooZenModel, ProviderInstanceIcon } from "./ProviderInstanceIcon";
 
 export const ModelListRow = memo(function ModelListRow(props: {
   index: number;
@@ -66,6 +67,8 @@ export const ModelListRow = memo(function ModelListRow(props: {
           dot={props.isSelected ? (props.ensoRing?.dot ?? false) : false}
           className="size-4 shrink-0"
         />
+      ) : isZooZenModel(props.slug, props.subProvider) ? (
+        <ZooIcon className="size-4 shrink-0" aria-hidden="true" />
       ) : (
         <ProviderInstanceIcon
           driverKind={props.driverKind}

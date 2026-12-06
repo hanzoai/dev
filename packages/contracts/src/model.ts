@@ -221,6 +221,7 @@ export const MODEL_SLUG_ALIASES_BY_PROVIDER: Partial<
 export const PROVIDER_DISPLAY_NAMES: Partial<Record<ProviderDriverKind, string>> = {
   [HANZO_DRIVER_KIND]: "Hanzo",
   [HANZO_GEN_DRIVER_KIND]: "Hanzo Gen",
+  [ProviderDriverKind.make("zoo")]: "Zoo Labs",
   [ProviderDriverKind.make("antigravity")]: "Antigravity",
   [CODEX_DRIVER_KIND]: "Codex",
   [CLAUDE_DRIVER_KIND]: "Claude",

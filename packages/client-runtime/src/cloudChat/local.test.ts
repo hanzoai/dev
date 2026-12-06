@@ -109,12 +109,12 @@ describe("local chat routing", () => {
     expect(cloudCalls).toEqual([]);
     const fresh = make(() => null);
     fresh.controller.selectModel(localChatSlug("zen4"));
-    expect(fresh.controller.getState().model).toBe("enso-flash");
+    expect(fresh.controller.getState().model).toBe("enso-auto");
   });
 
   it("keeps cloud as the default and cloud models on api.hanzo.ai", async () => {
     const { controller, cloudCalls } = make(() => hostOf([]));
-    expect(controller.getState().model).toBe("enso-flash");
+    expect(controller.getState().model).toBe("enso-auto");
     await controller.send("hi");
     expect(cloudCalls[0]).toContain("https://api.hanzo.ai/v1/chat/completions");
   });

@@ -13,6 +13,7 @@ import {
   ProjectId,
   ThreadId,
   type ModelSelection,
+  type ProviderInstanceId,
   type ServerProvider,
 } from "@hanzodev/contracts";
 import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
@@ -340,6 +341,21 @@ export function HomeComposer(props: {
   });
   const threadRef = scopeThreadRef(CLOUD_ENVIRONMENT, ThreadId.make(String(draftTarget)));
 
+  // Keep the persisted composer draft store aligned with the controlled cloud-chat selection so a
+  // stale draft override (e.g. cached enso-flash) never blocks switching back to Enso or any model.
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- reconciles external controlled props.model against persisted composerDraftStore selection for this draftTarget
+  useLayoutEffect(() => {
+    const store = useComposerDraftStore.getState();
+    const existing = store.getComposerDraft(draftTarget);
+    const storedSelection = existing?.modelSelectionByProvider?.[selection.instanceId];
+    const mismatched =
+      existing?.activeProvider !== selection.instanceId ||
+      (storedSelection !== undefined && storedSelection.model !== selection.model);
+    if (mismatched) {
+      store.setModelSelection(draftTarget, selection, { explicit: true });
+    }
+  }, [draftTarget, selection.instanceId, selection.model]);
+
   const setDraftPreparing = (key: string, active: boolean) => {
     if (active) inFlightDraftsRef.current.add(key);
     else inFlightDraftsRef.current.delete(key);
@@ -500,9 +516,12 @@ export function HomeComposer(props: {
     },
   );
 
-  const select = useStableCallback((_instance: unknown, model: string) =>
-    props.onSelect(model, null),
-  );
+  const select = useStableCallback((instanceId: ProviderInstanceId, model: string) => {
+    useComposerDraftStore
+      .getState()
+      .setModelSelection(draftTarget, { instanceId, model }, { explicit: true });
+    props.onSelect(model, null);
+  });
   const openProviderSetup = useStableCallback((instanceId: unknown) => {
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("hanzo:open-providers", { detail: { instanceId } }));
