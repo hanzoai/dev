@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import { collectComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
-import { SKILL_MENTION_PATTERN } from "@hanzodev/shared/composerInlineTokens";
+import { collectComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
+import { SKILL_MENTION_PATTERN } from "@hanzo/dev-shared/composerInlineTokens";
 
 import { renderWebhookPrompt, type WebhookRequest } from "./webhookTemplate.ts";
 

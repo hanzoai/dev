@@ -1,6 +1,6 @@
-import type { RunId, ScreenReaderAnnouncements } from "@hanzodev/contracts";
+import type { RunId, ScreenReaderAnnouncements } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
-import { searchToolLabelParts } from "@hanzodev/shared/toolActivity";
+import { searchToolLabelParts } from "@hanzo/dev-shared/toolActivity";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";

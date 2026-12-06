@@ -1,6 +1,6 @@
-import { createDeviceEnvironmentAtoms } from "@hanzodev/client-runtime/state/device";
-import { resolveDeviceHubAccess } from "@hanzodev/client-runtime/state/deviceHubAccess";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { createDeviceEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/device";
+import { resolveDeviceHubAccess } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";

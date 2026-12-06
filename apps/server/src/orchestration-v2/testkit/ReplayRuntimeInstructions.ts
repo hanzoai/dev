@@ -1,6 +1,6 @@
-import type { ProviderDriverKind, ProviderReplayTranscript } from "@hanzodev/contracts";
+import type { ProviderDriverKind, ProviderReplayTranscript } from "@hanzo/dev-contracts";
 
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
 
 export function materializeReplayTranscriptRuntimeInstructions(
   transcript: ProviderReplayTranscript,

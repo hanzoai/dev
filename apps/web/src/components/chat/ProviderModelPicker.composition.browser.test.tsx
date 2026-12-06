@@ -2,8 +2,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ResolvedKeybindingsConfig,
-} from "@hanzodev/contracts";
-import { compileResolvedKeybindingsConfig } from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-contracts";
+import { compileResolvedKeybindingsConfig } from "@hanzo/dev-shared/keybindings";
 import { useState } from "react";
 import { expect, it } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

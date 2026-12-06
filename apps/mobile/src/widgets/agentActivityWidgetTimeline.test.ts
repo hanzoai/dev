@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import type { RelayAgentActivityAggregateState } from "@hanzodev/contracts/relay";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import type { RelayAgentActivityAggregateState } from "@hanzo/dev-contracts/relay";
 
 import {
   AGENT_ACTIVITY_WIDGET_STALE_AFTER_MS,

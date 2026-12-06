@@ -1,9 +1,9 @@
-import { ComposerContextId, EnvironmentId } from "@hanzodev/contracts";
+import { ComposerContextId, EnvironmentId } from "@hanzo/dev-contracts";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@hanzodev/shared/composerContextClipboard";
+} from "@hanzo/dev-shared/composerContextClipboard";
 import { expect, it } from "vite-plus/test";
 
 import { copySnapshot } from "./copySnapshot";

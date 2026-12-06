@@ -7,8 +7,8 @@ import {
   type VoiceDraftSnapshot,
   type VoiceInputControllerDependencies,
   type VoiceInputState,
-} from "@hanzodev/client-runtime/voice-input";
-import type { PreparedConnection } from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/voice-input";
+import type { PreparedConnection } from "@hanzo/dev-client-runtime/connection";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
@@ -18,9 +18,9 @@ import type {
   SpeechPostProcessingOptions,
   SpeechStreamText,
   SpeechTranscriptionOptions,
-} from "@hanzodev/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@hanzodev/contracts";
-import { resolveSpeechVocabulary } from "@hanzodev/shared/speech";
+} from "@hanzo/dev-contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@hanzo/dev-contracts";
+import { resolveSpeechVocabulary } from "@hanzo/dev-shared/speech";
 import { useEffect, useSyncExternalStore } from "react";
 
 import { toastManager } from "../components/ui/toast";

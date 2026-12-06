@@ -1,8 +1,8 @@
 import {
   RelayAgentActivityAggregateState,
   RelayAgentAwarenessPhase,
-} from "@hanzodev/contracts/relay";
-import { stableStringify } from "@hanzodev/shared/relaySigning";
+} from "@hanzo/dev-contracts/relay";
+import { stableStringify } from "@hanzo/dev-shared/relaySigning";
 import * as Mac from "effect/crypto/Mac";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

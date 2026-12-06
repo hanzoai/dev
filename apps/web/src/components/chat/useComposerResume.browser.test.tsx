@@ -1,5 +1,5 @@
-import { EnvironmentId, ProviderInstanceId, RunId, ThreadId } from "@hanzodev/contracts";
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
+import { EnvironmentId, ProviderInstanceId, RunId, ThreadId } from "@hanzo/dev-contracts";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 

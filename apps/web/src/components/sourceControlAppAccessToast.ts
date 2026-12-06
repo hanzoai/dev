@@ -1,6 +1,6 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { appSignInTargetForRemote } from "@hanzodev/client-runtime/source-control-clients";
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { appSignInTargetForRemote } from "@hanzo/dev-client-runtime/source-control-clients";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

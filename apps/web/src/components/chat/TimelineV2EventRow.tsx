@@ -1,11 +1,11 @@
 import { WorkLogBlock } from "./WorkLog";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
 import { environmentThreadDetails } from "../../state/threads";
 import {
   subagentGroupSummary,
   summarizeSubagentStatuses,
-} from "@hanzodev/client-runtime/state/subagent-display";
+} from "@hanzo/dev-client-runtime/state/subagent-display";
 import { useGT, useMessages } from "gt-react";
 import { memo, use, useState } from "react";
 import { ChevronDownIcon } from "lucide-react";

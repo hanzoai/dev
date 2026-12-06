@@ -1,10 +1,10 @@
-import { resolvePullRequestAuthorFilter, SourceControlProviderKind } from "@hanzodev/contracts";
+import { resolvePullRequestAuthorFilter, SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as Semaphore from "effect/Semaphore";
-import { rollupCheckStatuses } from "@hanzodev/source-control-core/server/pullRequestChecks";
-import type { PullRequestCapabilities, PullRequestViewerPermissions } from "@hanzodev/contracts";
+import { rollupCheckStatuses } from "@hanzo/dev-source-control-core/server/pullRequestChecks";
+import type { PullRequestCapabilities, PullRequestViewerPermissions } from "@hanzo/dev-contracts";
 
 import * as AzureDevOpsPullRequestCli from "./AzureDevOpsPullRequestCli.ts";
 import {
@@ -28,7 +28,7 @@ import {
   type ProviderChangeRequestSummary,
   type ProviderDiffSlice,
   type PullRequestProviderApi,
-} from "@hanzodev/source-control-core/server/PullRequestProvider";
+} from "@hanzo/dev-source-control-core/server/PullRequestProvider";
 import type {
   AzureDevOpsChangeEntry,
   AzureDevOpsItemContent,

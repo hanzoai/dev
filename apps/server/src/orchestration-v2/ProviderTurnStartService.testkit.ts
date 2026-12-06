@@ -1,4 +1,4 @@
-import { SourceControlProviderError, SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderError, SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as ServerConfig from "../config.ts";

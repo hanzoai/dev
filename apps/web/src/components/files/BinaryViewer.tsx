@@ -3,8 +3,8 @@ import {
   decodeFilePreviewText,
   filePreviewKind,
   hostPreviewMimeTypeFromExtension,
-} from "@hanzodev/shared/filePreview";
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
+} from "@hanzo/dev-shared/filePreview";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
 import { ChevronLeftIcon, ChevronRightIcon, FileIcon, FolderIcon } from "lucide-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";

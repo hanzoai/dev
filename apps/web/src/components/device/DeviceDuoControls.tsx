@@ -5,8 +5,8 @@ import {
   duoHoldOrientation,
   type DuoCommand,
   type DuoControlState,
-} from "@hanzodev/client-runtime/device/duo-control";
-import type { DeviceScreenSize } from "@hanzodev/client-runtime/device/stream";
+} from "@hanzo/dev-client-runtime/device/duo-control";
+import type { DeviceScreenSize } from "@hanzo/dev-client-runtime/device/stream";
 import { DeviceDuoGlyph } from "./DeviceDuoGlyph";
 import { Button } from "~/components/ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";

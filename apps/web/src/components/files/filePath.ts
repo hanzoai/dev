@@ -1,5 +1,5 @@
-import type { ProjectEntry } from "@hanzodev/contracts";
-import { isWindowsAbsolutePath, isHostPath } from "@hanzodev/shared/path";
+import type { ProjectEntry } from "@hanzo/dev-contracts";
+import { isWindowsAbsolutePath, isHostPath } from "@hanzo/dev-shared/path";
 
 export interface FileBreadcrumb {
   label: string;

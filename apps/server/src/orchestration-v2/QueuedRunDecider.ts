@@ -1,4 +1,4 @@
-import type { OrchestrationV2Run, RunId } from "@hanzodev/contracts";
+import type { OrchestrationV2Run, RunId } from "@hanzo/dev-contracts";
 import * as Result from "effect/Result";
 
 import { decide } from "./DevWasm.ts";

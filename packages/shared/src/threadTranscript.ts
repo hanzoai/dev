@@ -1,4 +1,4 @@
-import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@hanzodev/contracts";
+import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 
 export function threadTranscriptHeader(

@@ -1,13 +1,13 @@
-import { createEnvironmentProjectAtoms } from "@hanzodev/client-runtime/state/projects";
-import { createProjectEnvironmentAtoms } from "@hanzodev/client-runtime/state/projects";
-import { createEnvironmentRpcQueryAtomFamily } from "@hanzodev/client-runtime/state/runtime";
-import { WS_METHODS } from "@hanzodev/contracts";
+import { createEnvironmentProjectAtoms } from "@hanzo/dev-client-runtime/state/projects";
+import { createProjectEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/projects";
+import { createEnvironmentRpcQueryAtomFamily } from "@hanzo/dev-client-runtime/state/runtime";
+import { WS_METHODS } from "@hanzo/dev-contracts";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell, environmentSnapshotAtom, expectsPrimaryEnvironment } from "./shell";
-import { parseScopedProjectKey } from "@hanzodev/client-runtime/environment";
-import { AVAILABLE_CONNECTION_STATE } from "@hanzodev/client-runtime/connection";
+import { parseScopedProjectKey } from "@hanzo/dev-client-runtime/environment";
+import { AVAILABLE_CONNECTION_STATE } from "@hanzo/dev-client-runtime/connection";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { serverEnvironment } from "./server";
 

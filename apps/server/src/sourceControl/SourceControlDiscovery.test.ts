@@ -4,7 +4,7 @@ import {
   VcsProcessExitError,
   VcsProcessSpawnError,
   VcsProcessTimeoutError,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { assert, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
@@ -16,15 +16,15 @@ import * as PlatformError from "effect/PlatformError";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,
-} from "@hanzodev/source-control-core/server/discovery";
-import type * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
+} from "@hanzo/dev-source-control-core/server/discovery";
+import type * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
 import {
   fakeDiscovery,
   fakeSourceControlProvider,
-} from "@hanzodev/source-control-testing/fakeSourceControlDriver";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { SpawnExecutableResolution } from "@hanzodev/shared/shell";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+} from "@hanzo/dev-source-control-testing/fakeSourceControlDriver";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { SpawnExecutableResolution } from "@hanzo/dev-shared/shell";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";

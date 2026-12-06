@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@hanzodev/contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@hanzo/dev-contracts";
 import { useState } from "react";
 
 function toThreadRef(

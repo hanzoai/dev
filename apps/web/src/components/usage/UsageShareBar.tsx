@@ -1,4 +1,4 @@
-import { formatPercent } from "@hanzodev/shared/usageFormat";
+import { formatPercent } from "@hanzo/dev-shared/usageFormat";
 import { useMessages } from "gt-react";
 import type { ReactNode } from "react";
 

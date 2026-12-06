@@ -1,5 +1,5 @@
-import { isSshRemoteUrl } from "@hanzodev/shared/sourceControl";
-import { parseDiffFilePaths } from "@hanzodev/source-control-core/server/diffFileRevisions";
+import { isSshRemoteUrl } from "@hanzo/dev-shared/sourceControl";
+import { parseDiffFilePaths } from "@hanzo/dev-source-control-core/server/diffFileRevisions";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -75,8 +75,8 @@ import {
   type SourceControlProviderInfo,
   SourceControlProviderKind,
   type ThreadPullRequestKey,
-} from "@hanzodev/contracts";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-contracts";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 
 import * as ProjectService from "../project/ProjectService.ts";
@@ -84,8 +84,8 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as PullRequestFilesViewed from "../persistence/PullRequestFilesViewed.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
-import type { SourceControlProviderContext } from "@hanzodev/source-control-core/server/SourceControlProvider";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+import type { SourceControlProviderContext } from "@hanzo/dev-source-control-core/server/SourceControlProvider";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 import {
   type ProviderChangeRequest,
   type ProviderChangeRequestDetail,
@@ -98,7 +98,7 @@ import {
   type ProviderChangeRequestWatchFingerprint,
   type PullRequestProviderApi,
   PullRequestProviderError,
-} from "@hanzodev/source-control-core/server/PullRequestProvider";
+} from "@hanzo/dev-source-control-core/server/PullRequestProvider";
 import * as PullRequestReadCache from "./PullRequestReadCache.ts";
 import * as PullRequestProviderRegistry from "./PullRequestProviderRegistry.ts";
 import * as ViewedFiles from "./pullRequestViewedFiles.ts";

@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import { visibleLinkedThreads } from "@hanzodev/client-runtime/state/threads";
-import { AuthOrchestrationOperateScope, threadIssueKeysEqual } from "@hanzodev/contracts";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import { visibleLinkedThreads } from "@hanzo/dev-client-runtime/state/threads";
+import { AuthOrchestrationOperateScope, threadIssueKeysEqual } from "@hanzo/dev-contracts";
 import type {
   EnvironmentId,
   IssueDetail,
   IssueRef,
   ScopedThreadRef,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { Link2Icon, Link2OffIcon, MessageSquareIcon } from "lucide-react";
 import { msg, T, useGT } from "gt-react";
 import { useState } from "react";

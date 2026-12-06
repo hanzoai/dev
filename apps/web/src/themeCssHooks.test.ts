@@ -2,7 +2,7 @@
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-import { THEME_CSS_HOOKS } from "@hanzodev/shared/themeCss";
+import { THEME_CSS_HOOKS } from "@hanzo/dev-shared/themeCss";
 import { expect, it } from "vite-plus/test";
 
 const sourceDirectory = import.meta.dirname;

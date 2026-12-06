@@ -2,8 +2,8 @@ import type {
   PreviewAutomationResizeInput,
   PreviewViewportPresetId,
   PreviewViewportSetting,
-} from "@hanzodev/contracts";
-import { PREVIEW_VIEWPORT_PRESET_IDS } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import { PREVIEW_VIEWPORT_PRESET_IDS } from "@hanzo/dev-contracts";
 
 export interface PreviewViewportPreset {
   readonly id: PreviewViewportPresetId;

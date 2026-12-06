@@ -1,4 +1,4 @@
-import { AuthGrantScope } from "@hanzodev/contracts";
+import { AuthGrantScope } from "@hanzo/dev-contracts";
 import { Flag } from "effect/cli";
 
 export const authScopesFlag = (defaults: ReadonlyArray<AuthGrantScope>) =>

@@ -1,12 +1,12 @@
-import { fileBasename } from "@hanzodev/shared/path";
-import { fileLinkLabel } from "@hanzodev/shared/fileLinks";
+import { fileBasename } from "@hanzo/dev-shared/path";
+import { fileLinkLabel } from "@hanzo/dev-shared/fileLinks";
 import {
   inlineCodeFilePathCandidate,
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
-} from "@hanzodev/shared/markdownLinks";
-import { parseThreadLinkHref } from "@hanzodev/shared/threadLinks";
-import { videoMimeType } from "@hanzodev/shared/video";
+} from "@hanzo/dev-shared/markdownLinks";
+import { parseThreadLinkHref } from "@hanzo/dev-shared/threadLinks";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 
 import type { MARKDOWN_FILE_ICON_SOURCES } from "./markdownFileIcons.generated";
 

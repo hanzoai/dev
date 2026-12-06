@@ -1,4 +1,4 @@
-import type { ScreenReaderAnnouncements } from "@hanzodev/contracts";
+import type { ScreenReaderAnnouncements } from "@hanzo/dev-contracts";
 import { memo, useEffect, useRef } from "react";
 
 import { useLiveRegion } from "../../hooks/useLiveRegion";
@@ -9,7 +9,7 @@ import {
   nextThreadAnnouncement,
   type ThreadActivitySnapshot,
   type ThreadAnnouncementMemory,
-} from "@hanzodev/client-runtime/state/thread-activity-announcement";
+} from "@hanzo/dev-client-runtime/state/thread-activity-announcement";
 import {
   nextTurnDetailAnnouncement,
   NO_TURN_DETAIL,

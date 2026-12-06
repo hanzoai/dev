@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { diffWordsWithSpace } from "diff";
 import { AsyncResult } from "effect/reactivity";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { EnvironmentId, ProjectId, type PullRequestDiffResult } from "@hanzodev/contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { EnvironmentId, ProjectId, type PullRequestDiffResult } from "@hanzo/dev-contracts";
 
 import { combinePullRequestDiffPages } from "../pull-requests/pullRequestDiffPages";
 import { createPullRequestDiffHighlightFiles } from "../pull-requests/pullRequestDiffHighlightFiles";

@@ -8,10 +8,10 @@ import {
   type ProjectId,
   type ProviderDriverKind,
   type ProviderInstanceId,
-} from "@hanzodev/contracts";
-import * as AcpRegistryRuntimeCoordinator from "@hanzodev/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import type { ProviderInstance } from "@hanzodev/provider-core/server/driver";
+} from "@hanzo/dev-contracts";
+import * as AcpRegistryRuntimeCoordinator from "@hanzo/dev-provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import type { ProviderInstance } from "@hanzo/dev-provider-core/server/driver";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";

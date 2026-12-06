@@ -2,8 +2,8 @@ import {
   type ModelCapabilities,
   type ProviderOptionChoice,
   type ProviderOptionDescriptor,
-} from "@hanzodev/contracts";
-import { createModelCapabilities } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { createModelCapabilities } from "@hanzo/dev-shared/model";
 import * as Predicate from "effect/Predicate";
 
 // xhigh/max require per-model thinkingLevelMap opt-in; global advertising makes set_thinking_level fail.

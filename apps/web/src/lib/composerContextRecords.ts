@@ -1,13 +1,13 @@
 import {
   capitalizeTerm,
   sourceControlClients,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   COMPOSER_CONTEXT_PREVIEW_COMMENT_MAX_CHARS,
   COMPOSER_CONTEXT_REVIEW_DIFF_MAX_CHARS,
   COMPOSER_CONTEXT_REVIEW_TEXT_MAX_CHARS,
   COMPOSER_CONTEXT_TERMINAL_TEXT_MAX_CHARS,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type {
   ComposerContextId,
   ComposerContextRecord,
@@ -25,15 +25,15 @@ import type {
   TerminalContextRecord,
   ThreadContextRecord,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { decodeMsg, msg } from "gt-react";
-import { upgradeLegacyContextMessage } from "@hanzodev/shared/composerContextLegacy";
-import { encodeComposerContextFragment } from "@hanzodev/shared/composerContextClipboard";
+import { upgradeLegacyContextMessage } from "@hanzo/dev-shared/composerContextLegacy";
+import { encodeComposerContextFragment } from "@hanzo/dev-shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   sanitizeComposerContextLabel,
   toKindScopedComposerContextId,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 
 import {
   type ComposerContextReference,

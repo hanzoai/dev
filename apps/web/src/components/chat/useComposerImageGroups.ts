@@ -1,5 +1,5 @@
 import { type ComposerImageAttachment, type DraftId } from "../../composerDraftStore";
-import { type ScopedThreadRef } from "@hanzodev/contracts";
+import { type ScopedThreadRef } from "@hanzo/dev-contracts";
 import {
   getPendingSnapShotAnimations,
   pendingSnapShotAnimationIdsForTarget,

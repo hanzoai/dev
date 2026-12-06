@@ -8,18 +8,18 @@ import type {
   EnvironmentThreadStructure,
   ThreadStructure,
   ThreadStructureVisibleTurnItem,
-} from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/shell";
 import {
   EMPTY_THREAD_HISTORY_META,
   type EnvironmentThreadStatus,
   type ThreadHistoryMeta,
-} from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-client-runtime/state/threads";
 import {
   arrayElementsEqual,
   parseThreadKey,
   threadKey,
-} from "@hanzodev/client-runtime/state/entities";
-import type { ScopedProjectRef, ScopedThreadRef } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/entities";
+import type { ScopedProjectRef, ScopedThreadRef } from "@hanzo/dev-contracts";
 import type {
   EnvironmentId,
   OrchestrationV2ProjectedTurnItem,
@@ -28,8 +28,8 @@ import type {
   NodeId,
   ThreadId,
   TurnItemId,
-} from "@hanzodev/contracts";
-import type { ThreadCheckpointSummary } from "@hanzodev/client-runtime/state/thread-checkpoints";
+} from "@hanzo/dev-contracts";
+import type { ThreadCheckpointSummary } from "@hanzo/dev-client-runtime/state/thread-checkpoints";
 import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentProjects } from "./projects";

@@ -2,24 +2,24 @@ import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 import {
   IssueTrackerKind,
   type IssueTrackerProjectBinding,
   SourceControlProviderKind,
   type OrchestrationProjectShell,
   type ProjectId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   IssueTrackerError,
   type IssueTrackerApi,
   type StandaloneIssueTrackerApi,
   type TrackerIssueDetail,
-} from "@hanzodev/source-control-core/server/IssueTracker";
+} from "@hanzo/dev-source-control-core/server/IssueTracker";
 
 import { PersistenceSqlError } from "../persistence/Errors.ts";
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
-import { normalizeGitRemoteUrl } from "@hanzodev/shared/git";
+import { normalizeGitRemoteUrl } from "@hanzo/dev-shared/git";
 
 import * as ProjectService from "../project/ProjectService.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";

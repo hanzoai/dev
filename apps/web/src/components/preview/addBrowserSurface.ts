@@ -1,8 +1,8 @@
 import {
   mapAtomCommandResult,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
-import type { ScopedThreadRef } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
 
 import type { BrowserSettingsReadError, OpenPreviewMutation } from "~/browser/openFileInPreview";
 import { useRightPanelStore } from "~/rightPanelStore";

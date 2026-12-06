@@ -1,5 +1,5 @@
-import { scopeProjectRef, scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { type DesktopBridge, EnvironmentId, ProjectId, ThreadId } from "@hanzodev/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { type DesktopBridge, EnvironmentId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import {

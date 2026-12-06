@@ -5,9 +5,9 @@ import {
   normalizeDevinToolCall,
   extractDevinSubagentUpdate,
   makeAcpRegistryAdapterV2,
-} from "@hanzodev/provider-acp-registry/testing";
-import { AcpRegistrySettings } from "@hanzodev/provider-acp-registry/settings";
-import { AcpRegistryCatalog } from "@hanzodev/provider-acp-registry/server/AcpRegistrySupport";
+} from "@hanzo/dev-provider-acp-registry/testing";
+import { AcpRegistrySettings } from "@hanzo/dev-provider-acp-registry/settings";
+import { AcpRegistryCatalog } from "@hanzo/dev-provider-acp-registry/server/AcpRegistrySupport";
 import { decodeAcpReplayTranscript, makeAcpReplayRuntime } from "./AcpAdapterV2.testkit.ts";
 // @effect-diagnostics nodeBuiltinImport:off
 import * as NodeFS from "node:fs";
@@ -31,11 +31,11 @@ import {
   type OrchestrationV2UserInputQuestion,
   type ProviderOptionDescriptor,
   type ProviderUserInputAnswers,
-} from "@hanzodev/contracts";
-import { GrokSettings } from "@hanzodev/provider-grok/settings";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { deriveBlockedOnThreadWait } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
-import { resolveSelfInvocation } from "@hanzodev/shared/nodeRuntime";
+} from "@hanzo/dev-contracts";
+import { GrokSettings } from "@hanzo/dev-provider-grok/settings";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { deriveBlockedOnThreadWait } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
+import { resolveSelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -59,26 +59,26 @@ import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import { writeFakeCli } from "@hanzodev/provider-testing/fakeCli";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
+import { writeFakeCli } from "@hanzo/dev-provider-testing/fakeCli";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
 import {
   ACP_EMPTY_OPTION_VALUE,
   ACP_SESSION_MODE_OPTION_ID,
   acpProviderOptionDescriptors,
-} from "@hanzodev/provider-acp/server/sessionConfig";
+} from "@hanzo/dev-provider-acp/server/sessionConfig";
 import {
   extractXAiAcpSubagentUpdate,
   makeGrokAdapterV2,
   makeXAiPromptCompletionRuntime,
   normalizeXAiAcpToolCallState,
   registerXAiBackgroundTaskTracking,
-} from "@hanzodev/provider-grok/testing";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-provider-grok/testing";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import { makeTurnInput } from "./AcpAdapterV2.testkit.ts";
-import type * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+import type * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import {
   AcpProviderCapabilitiesV2,
   acpPerTurnPromptUsage,
@@ -92,15 +92,15 @@ import {
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
   type AcpAdapterV2SubagentUpdate,
-} from "@hanzodev/provider-acp/server/adapter";
+} from "@hanzo/dev-provider-acp/server/adapter";
 
 import { appendUserInputAttachmentPaths } from "../../provider/userInputAttachments.ts";
 
-import { makeGrokAcpAdapterFlavor } from "@hanzodev/provider-grok/testing";
+import { makeGrokAcpAdapterFlavor } from "@hanzo/dev-provider-grok/testing";
 import {
   acpRegistryPromptFailure,
   registerMistralVibeAcpExtensions,
-} from "@hanzodev/provider-acp-registry/testing";
+} from "@hanzo/dev-provider-acp-registry/testing";
 
 const DEFAULT_GROK_SETTINGS = Schema.decodeSync(GrokSettings)({});
 const DROID_SETTINGS = Schema.decodeSync(AcpRegistrySettings)({ agentId: "factory-droid" });

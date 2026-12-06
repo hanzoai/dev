@@ -1,11 +1,11 @@
-import type { ServerProviderUpdateRequiredModel } from "@hanzodev/contracts";
-import * as ModelCatalog from "@hanzodev/provider-core/server/ModelCatalog";
-import type { ServerProviderDraft } from "@hanzodev/provider-core/server/snapshotProbe";
-import { codexModelFamily } from "@hanzodev/shared/model";
-import { compareSemverVersions, parseSemver } from "@hanzodev/shared/semver";
+import type { ServerProviderUpdateRequiredModel } from "@hanzo/dev-contracts";
+import * as ModelCatalog from "@hanzo/dev-provider-core/server/ModelCatalog";
+import type { ServerProviderDraft } from "@hanzo/dev-provider-core/server/snapshotProbe";
+import { codexModelFamily } from "@hanzo/dev-shared/model";
+import { compareSemverVersions, parseSemver } from "@hanzo/dev-shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { TrimmedNonEmptyString } from "@hanzodev/contracts";
+import { TrimmedNonEmptyString } from "@hanzo/dev-contracts";
 
 const CODEX_MATCHING: ModelCatalog.CatalogMatching = { family: codexModelFamily };
 

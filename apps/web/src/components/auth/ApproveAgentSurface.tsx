@@ -1,11 +1,11 @@
 import { useAuth, useHanzoSession } from "../../cloud/hanzoWebAuth";
 import { useAtomValue } from "@effect/atom-react";
-import { managedRelaySessionAtom } from "@hanzodev/client-runtime/relay";
+import { managedRelaySessionAtom } from "@hanzo/dev-client-runtime/relay";
 import {
   type ConnectMcpApprovalCall,
   ConnectMcpApprovalUnavailableError,
-} from "@hanzodev/client-runtime/state/connectMcpApproval";
-import { type AuthMcpApprovalDetails, EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/connectMcpApproval";
+import { type AuthMcpApprovalDetails, EnvironmentId } from "@hanzo/dev-contracts";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { msg, T, useGT } from "gt-react";

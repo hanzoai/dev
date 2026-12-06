@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { pipe } from "effect/Function";
 import { ChevronsLeftRightEllipsisIcon, PlusIcon, TerminalIcon } from "lucide-react";
@@ -8,15 +8,15 @@ import { T, useGT, useMessages, Var } from "gt-react";
 import {
   type DesktopDiscoveredSshHost,
   type DesktopSshEnvironmentTarget,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
-} from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/connection";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import * as Option from "effect/Option";
 
 import { cn } from "../../lib/utils";

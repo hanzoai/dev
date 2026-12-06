@@ -1,5 +1,5 @@
-import type { OlderSettledScope } from "@hanzodev/client-runtime/state/threads";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { OlderSettledScope } from "@hanzo/dev-client-runtime/state/threads";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { useMemo, useSyncExternalStore } from "react";
 
 import { keepMarked } from "../../i18n/messages";

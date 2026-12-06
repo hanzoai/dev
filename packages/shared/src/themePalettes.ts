@@ -43,7 +43,7 @@ export type ThemeAppearance = "light" | "dark";
 
 /**
  * Appearance engine contract aligned with `@hanzo/theme` (`AppearanceConfig`).
- * Kept in sync so switching `@hanzodev/shared/themePalettes` to `@hanzo/theme`
+ * Kept in sync so switching `@hanzo/dev-shared/themePalettes` to `@hanzo/theme`
  * is a drop-in swap.
  */
 export interface AppearanceConfig {

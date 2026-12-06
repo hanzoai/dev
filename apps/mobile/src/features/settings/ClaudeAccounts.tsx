@@ -1,16 +1,16 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useGT } from "gt-react-native";
 import type { MenuAction } from "@react-native-menu/menu";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   isManagedSettingPath,
   type ProviderInstanceId,
   type ProviderInstanceMutation,
   type ServerProvider,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useRef, useState } from "react";
 import { TextInput, View } from "react-native";
 import { m } from "../../i18n/messages";

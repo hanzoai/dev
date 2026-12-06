@@ -1,4 +1,4 @@
-import { type ProviderDriverKind, type ProviderInstanceId } from "@hanzodev/contracts";
+import { type ProviderDriverKind, type ProviderInstanceId } from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
 import { CheckIcon, StarIcon } from "lucide-react";
@@ -10,7 +10,7 @@ import { Kbd } from "../ui/kbd";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { cn } from "~/lib/utils";
 import { modelPickerModelKey } from "./modelPickerKeys";
-import { ensoModelGap, isEnsoModel } from "@hanzodev/client-runtime/enso-ring";
+import { ensoModelGap, isEnsoModel } from "@hanzo/dev-client-runtime/enso-ring";
 import { EnsoRing } from "./EnsoRing";
 import { ZooIcon } from "../Icons";
 import { isZooZenModel, ProviderInstanceIcon } from "./ProviderInstanceIcon";

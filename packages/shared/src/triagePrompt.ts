@@ -1,4 +1,4 @@
-import { TRIAGE_PROMPT_FILE_NAME } from "@hanzodev/contracts";
+import { TRIAGE_PROMPT_FILE_NAME } from "@hanzo/dev-contracts";
 
 const PLAYBOOK_LINK_START = `[${TRIAGE_PROMPT_FILE_NAME}](`;
 

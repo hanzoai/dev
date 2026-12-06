@@ -1,4 +1,4 @@
-import { EnvironmentId, MessageId, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 

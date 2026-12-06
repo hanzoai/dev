@@ -1,4 +1,4 @@
-import type { DesktopWslState } from "@hanzodev/contracts";
+import type { DesktopWslState } from "@hanzo/dev-contracts";
 import { AsyncResult, AtomRegistry } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 

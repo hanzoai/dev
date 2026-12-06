@@ -10,7 +10,7 @@ import * as Base64Url from "effect/encoding/Base64Url";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { RelayHanzoChatLink } from "@hanzodev/contracts/relay";
+import { RelayHanzoChatLink } from "@hanzo/dev-contracts/relay";
 
 import * as RelayConfiguration from "../Config.ts";
 
@@ -70,7 +70,7 @@ export class HanzoChatAccounts extends Context.Service<
       readonly userId: string;
     }) => Effect.Effect<void, HanzoChatNotConfigured | HanzoChatRequestFailed>;
   }
->()("hanzodev-relay/hanzochat/HanzoChatAccounts") {}
+>()("hanzo-dev-relay/hanzochat/HanzoChatAccounts") {}
 
 /** Token format shared with Hanzo Chat: `<base64url JSON payload>.<base64url HMAC-SHA256>`. */
 export const signLinkToken = (

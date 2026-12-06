@@ -1,9 +1,9 @@
-import { VcsProcessExitError } from "@hanzodev/contracts";
+import { VcsProcessExitError } from "@hanzo/dev-contracts";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import * as GitLabPullRequestCli from "./GitLabPullRequestCli.ts";

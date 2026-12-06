@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { EnvironmentId, ScopedThreadRef } from "@hanzodev/contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { EnvironmentId, ScopedThreadRef } from "@hanzo/dev-contracts";
 
 import { useProjects } from "~/state/entities";
 

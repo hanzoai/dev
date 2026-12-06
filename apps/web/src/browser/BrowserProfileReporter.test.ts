@@ -1,5 +1,5 @@
-import type { EnvironmentServerConfig } from "@hanzodev/client-runtime/connection";
-import { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentServerConfig } from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

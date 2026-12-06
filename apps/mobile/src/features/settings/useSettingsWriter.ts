@@ -1,9 +1,9 @@
 import { useGT } from "gt-react-native";
-import type { EnvironmentId, ServerSettingsPatch } from "@hanzodev/contracts";
+import type { EnvironmentId, ServerSettingsPatch } from "@hanzo/dev-contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 
 import * as Dialog from "../../components/ui/Dialog";
 import { serverEnvironment } from "../../state/server";

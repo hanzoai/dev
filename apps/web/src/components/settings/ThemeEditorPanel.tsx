@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   MousePointer2Icon,
   PaintbrushIcon,

@@ -1,5 +1,5 @@
 import { useSyncLayout } from "@legendapp/list/react";
-import { type OrchestrationV2CheckpointFileTotals, type RunId } from "@hanzodev/contracts";
+import { type OrchestrationV2CheckpointFileTotals, type RunId } from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react";
 import { type MouseEvent, type ReactNode, memo, useLayoutEffect, useRef, useState } from "react";
 import { type TurnDiffFileChange } from "../../types";

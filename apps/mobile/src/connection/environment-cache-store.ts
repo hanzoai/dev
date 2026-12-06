@@ -6,8 +6,8 @@ import {
   makeStoredShellSnapshotEncoder,
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
-} from "@hanzodev/client-runtime/platform";
-import { type EnvironmentId, ServerConfig, VcsListRefsResult } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/platform";
+import { type EnvironmentId, ServerConfig, VcsListRefsResult } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

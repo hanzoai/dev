@@ -2,8 +2,8 @@ import { useGT } from "gt-react-native";
 import { FilePreviewGallery, useFilePreviewGallery } from "./ui/FilePreviewGallery";
 import { composerImageGallery } from "../lib/composerImageGallery";
 import { SymbolView } from "./ui/AppSymbol";
-import { imageMimeType } from "@hanzodev/shared/image";
-import { videoMimeType } from "@hanzodev/shared/video";
+import { imageMimeType } from "@hanzo/dev-shared/image";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { Paths } from "expo-file-system";
@@ -25,7 +25,7 @@ import { type MediaActionsSource } from "../lib/mediaActionsSource";
 import { PresentationSource } from "./ui/NativePresentation";
 import type { FilePreviewSource } from "./ui/FilePreviewModal";
 import { isPdfFile } from "../lib/filePreview";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import {
   retryComposerAttachmentUpload,
   useComposerAttachmentUploadState,

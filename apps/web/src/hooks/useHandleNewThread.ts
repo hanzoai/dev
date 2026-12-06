@@ -2,8 +2,8 @@ import {
   scopedProjectKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@hanzodev/client-runtime/environment";
-import { DEFAULT_SERVER_SETTINGS, type ScopedProjectRef, type ThreadId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/environment";
+import { DEFAULT_SERVER_SETTINGS, type ScopedProjectRef, type ThreadId } from "@hanzo/dev-contracts";
 import { type AnyRouter, useRouter } from "@tanstack/react-router";
 import {
   composerDraftHasUserContent,
@@ -19,8 +19,8 @@ import {
   deriveLogicalProjectKeyFromSettings,
   getProjectOrderKey,
   selectProjectGroupingSettings,
-} from "@hanzodev/client-runtime/state/project-grouping";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-client-runtime/state/project-grouping";
+import { resolveNewThreadEnvMode, resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import {
   readProject,
   readProjects,
@@ -36,7 +36,7 @@ import {
   resolveNewThreadModelSelectionOverride,
   threadHasStarted,
 } from "../lib/chatThreadActions";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import { readHanzoProjectFile } from "../lib/hanzoProjectFileDefaults";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentSummaries } from "../state/presentation";
@@ -51,7 +51,7 @@ import { defaultProjectFallbackReadyAtom } from "../state/projects";
 import { useThreadRouteTarget } from "./useThreadRouteTarget";
 import { readUnloadedThreadCount } from "../state/olderSettledShelf";
 import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";
-import { resolveNewThreadModelSelection } from "@hanzodev/shared/usageLimits";
+import { resolveNewThreadModelSelection } from "@hanzo/dev-shared/usageLimits";
 
 export const LAST_USED_PROJECT_STORAGE_KEY = "hanzodev:last-used-project:v1";
 export const lastUsedProjectKeySchema = Schema.NullOr(Schema.String);

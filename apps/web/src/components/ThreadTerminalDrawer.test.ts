@@ -5,7 +5,7 @@ import {
   EMPTY_TERMINAL_BUFFER_STATE,
   INITIAL_TERMINAL_OUTPUT_CURSOR,
   nextTerminalAttachSeedState,
-} from "@hanzodev/client-runtime/state/terminal";
+} from "@hanzo/dev-client-runtime/state/terminal";
 
 import {
   clampDrawerHeight,

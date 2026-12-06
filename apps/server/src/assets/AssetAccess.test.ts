@@ -10,9 +10,9 @@ import {
   SOURCE_CONTROL_MEDIA_ASSET,
   ThreadId,
   TurnItemId,
-} from "@hanzodev/contracts";
-import { PROJECT_FAVICON_FALLBACK_MARKER } from "@hanzodev/shared/projectFavicon";
-import { MCP_APP_MAX_HTML_BYTES } from "@hanzodev/shared/mcpApp";
+} from "@hanzo/dev-contracts";
+import { PROJECT_FAVICON_FALLBACK_MARKER } from "@hanzo/dev-shared/projectFavicon";
+import { MCP_APP_MAX_HTML_BYTES } from "@hanzo/dev-shared/mcpApp";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -37,12 +37,12 @@ import { assetFileResponse } from "../http.ts";
 import { ASSET_ROUTE_PREFIX, issueAssetUrl, readMcpAppHtml, resolveAsset } from "./AssetAccess.ts";
 import * as NativeAppIconResolver from "./NativeAppIconResolver.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
-import { symlinksSupported } from "@hanzodev/shared/testing/symlinks";
-import { fakeSourceControlDriverInstance } from "@hanzodev/source-control-testing/fakeSourceControlDriver";
+import { symlinksSupported } from "@hanzo/dev-shared/testing/symlinks";
+import { fakeSourceControlDriverInstance } from "@hanzo/dev-source-control-testing/fakeSourceControlDriver";
 import * as BuiltInDrivers from "../sourceControl/builtInDrivers.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { sourceControlMediaResponse } from "./sourceControlMediaResponse.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 vi.mock("node:fs/promises", async (importOriginal) => {
   const actual = await importOriginal<typeof NodeFSP>();

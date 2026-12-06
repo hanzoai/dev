@@ -3,7 +3,7 @@ import {
   type KeybindingCommand,
   type KeybindingRule,
   type ResolvedKeybindingsConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

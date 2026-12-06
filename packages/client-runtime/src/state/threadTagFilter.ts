@@ -4,7 +4,7 @@ import {
   type OrchestrationV2ThreadShell,
   type ScopedThreadRef,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { threadKey } from "./entities.ts";
 

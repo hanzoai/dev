@@ -4,16 +4,16 @@ import type {
   OrchestrationV2ProviderGoal,
   OrchestrationV2ProviderSession,
   ThreadId,
-} from "@hanzodev/contracts";
-import type { EnvironmentThreadShell, ThreadStructure } from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-contracts";
+import type { EnvironmentThreadShell, ThreadStructure } from "@hanzo/dev-client-runtime/state/shell";
 import {
   presentPendingBackgroundWork,
   presentProviderGoal,
   type RunStopPresentation,
-} from "@hanzodev/client-runtime/state/thread-execution";
-import { childThreadInputsTitle } from "@hanzodev/client-runtime/state/threads";
-import { commandDisplayText } from "@hanzodev/client-runtime/work-log/command-label";
-import { formatDuration } from "@hanzodev/shared/orchestrationTimingCopy";
+} from "@hanzo/dev-client-runtime/state/thread-execution";
+import { childThreadInputsTitle } from "@hanzo/dev-client-runtime/state/threads";
+import { commandDisplayText } from "@hanzo/dev-client-runtime/work-log/command-label";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 import { msg, T, Var } from "gt-react";
 import {

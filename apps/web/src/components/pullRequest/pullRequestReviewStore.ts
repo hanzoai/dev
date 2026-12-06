@@ -1,4 +1,4 @@
-import type { PullRequestRef, PullRequestReviewCommentDraft } from "@hanzodev/contracts";
+import type { PullRequestRef, PullRequestReviewCommentDraft } from "@hanzo/dev-contracts";
 import { create } from "zustand";
 
 export type PendingReviewComment = PullRequestReviewCommentDraft & { readonly id: string };

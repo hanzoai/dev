@@ -1,4 +1,4 @@
-import { type OrchestrationV2TurnItem } from "@hanzodev/contracts";
+import { type OrchestrationV2TurnItem } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 
 export function subagentGroupTiming(

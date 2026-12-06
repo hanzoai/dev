@@ -11,9 +11,9 @@ import { assert, describe, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { SpawnExecutableResolution } from "@hanzodev/shared/shell";
-import { mergeUsage } from "@hanzodev/shared/usageMerge";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { SpawnExecutableResolution } from "@hanzo/dev-shared/shell";
+import { mergeUsage } from "@hanzo/dev-shared/usageMerge";
 import {
   EnvironmentId,
   ProviderDriverKind,
@@ -22,7 +22,7 @@ import {
   type UsageSource,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Duration from "effect/Duration";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
@@ -44,17 +44,17 @@ import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as Sqlite from "../persistence/Sqlite.ts";
 import * as CodexUsageHistory from "./CodexUsageHistory.ts";
-import * as CursorAccountReader from "@hanzodev/provider-cursor/server/CursorAccountReader";
-import * as CursorUsageAccounts from "@hanzodev/provider-cursor/server/CursorUsageAccounts";
+import * as CursorAccountReader from "@hanzo/dev-provider-cursor/server/CursorAccountReader";
+import * as CursorUsageAccounts from "@hanzo/dev-provider-cursor/server/CursorUsageAccounts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as AntigravityUsage from "../provider/Drivers/AntigravityUsage.ts";
 import * as ProviderHostLive from "../provider/ProviderHostLive.ts";
-import { totalTokens, type UsageRecord } from "@hanzodev/provider-core/server/usage";
+import { totalTokens, type UsageRecord } from "@hanzo/dev-provider-core/server/usage";
 import * as UsageService from "./UsageService.ts";
 import { DESKTOP_HOST_SCOPE_ENV, physicalSourceIdOf } from "./usageTranscriptReader.ts";
 import * as MuseSdk from "../../../../packages/provider-muse/src/server/sdk.ts";
-import { MuseUsageHome } from "@hanzodev/provider-muse/server";
+import { MuseUsageHome } from "@hanzo/dev-provider-muse/server";
 import { makeScanCacheWriter, SCAN_CACHE_FILE_NAME } from "./usageScanCache.ts";
 
 vi.mock("node:fs/promises", { spy: true });

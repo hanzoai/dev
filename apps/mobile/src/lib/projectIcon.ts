@@ -1,6 +1,6 @@
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
-import { ProjectIconColor, type ProjectIconOverride } from "@hanzodev/contracts";
-import { isProjectFaviconFallbackUrl } from "@hanzodev/shared/projectFavicon";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
+import { ProjectIconColor, type ProjectIconOverride } from "@hanzo/dev-contracts";
+import { isProjectFaviconFallbackUrl } from "@hanzo/dev-shared/projectFavicon";
 import type { AppSymbolName } from "../components/ui/AppSymbol";
 
 export type ProjectIconGlyph =

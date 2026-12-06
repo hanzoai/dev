@@ -1,24 +1,24 @@
 import { useAtomMount } from "@effect/atom-react";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 
-import { EnvironmentProject, EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
+import { EnvironmentProject, EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   createVcsStatusRevalidationAtomFamily,
   type GitActionRequestInput,
   type VcsActionOperation,
   type VcsRef,
-} from "@hanzodev/client-runtime/state/vcs";
+} from "@hanzo/dev-client-runtime/state/vcs";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   EnvironmentAuthorizationError,
   type GitRunStackedActionResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   dedupeRemoteBranchesWithLocalMatches,
   sanitizeFeatureBranchName,
-} from "@hanzodev/shared/git";
+} from "@hanzo/dev-shared/git";
 import * as Cause from "effect/Cause";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";

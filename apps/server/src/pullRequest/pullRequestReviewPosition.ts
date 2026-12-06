@@ -1,4 +1,4 @@
-import type { PullRequestReviewPosition } from "@hanzodev/contracts";
+import type { PullRequestReviewPosition } from "@hanzo/dev-contracts";
 
 import { HUNK_HEADER, headerPath } from "./pullRequestReviewGuideNormalize.ts";
 

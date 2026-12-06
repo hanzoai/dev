@@ -1,4 +1,4 @@
-import { managedCapabilityDenial } from "@hanzodev/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@hanzo/dev-client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import {
   ChevronRightIcon,
@@ -14,14 +14,14 @@ import {
   connectReachabilityHelpUrl,
   formatConnectReachable,
   resolveEnvironmentMachineKind,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   connectionRoutes,
   hasSavedBearerRoute,
   connectionErrorText,
   connectionStatusText,
   environmentMcpUrl,
-} from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/connection";
 import * as Option from "effect/Option";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";

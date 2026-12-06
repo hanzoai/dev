@@ -8,37 +8,37 @@ import {
   resolveSnoozePresets,
   snoozeWakeLabel,
   threadWokeAt,
-} from "@hanzodev/client-runtime/state/thread-settled";
+} from "@hanzo/dev-client-runtime/state/thread-settled";
 import {
   hasUnseenRunFailure,
   type SnoozePreset,
-} from "@hanzodev/client-runtime/state/thread-settled";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import { resolveThreadProviderStack } from "@hanzodev/client-runtime/state/models";
+} from "@hanzo/dev-client-runtime/state/thread-settled";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import { resolveThreadProviderStack } from "@hanzo/dev-client-runtime/state/models";
 import {
   threadSearchMatchKey,
   threadSearchSubject,
-} from "@hanzodev/client-runtime/state/thread-search";
+} from "@hanzo/dev-client-runtime/state/thread-search";
 import {
   foldSearchQuery,
   rankSearchItems,
   scoreThreadSearch,
-} from "@hanzodev/shared/paletteSearch";
+} from "@hanzo/dev-shared/paletteSearch";
 import {
   createInboxReturnTracker,
   isThreadWorking,
   sortInboxThreadsByReturn,
   sortWorkingThreadsBySend,
-} from "@hanzodev/client-runtime/state/thread-inbox";
+} from "@hanzo/dev-client-runtime/state/thread-inbox";
 import {
   sortActiveThreadsByOrderKey,
   resolveSettledThreadTimestamp,
   resolveThreadActivityTimestamp,
   sortPinnedThreadsByOrderKey,
   sortSettledThreads,
-} from "@hanzodev/client-runtime/state/thread-sort";
-import { isListedThreadLineage, type EnvironmentId, type ProjectId } from "@hanzodev/contracts";
-import type { SnoozePresetSetting } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-client-runtime/state/thread-sort";
+import { isListedThreadLineage, type EnvironmentId, type ProjectId } from "@hanzo/dev-contracts";
+import type { SnoozePresetSetting } from "@hanzo/dev-contracts/settings";
 import type { MenuAction } from "@react-native-menu/menu";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";

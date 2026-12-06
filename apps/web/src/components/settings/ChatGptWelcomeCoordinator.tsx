@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { usesChatGptSharing } from "@hanzodev/shared/usageLimits";
+import { usesChatGptSharing } from "@hanzo/dev-shared/usageLimits";
 import { T, Var } from "gt-react";
 import { useState } from "react";
 import { environmentPresentations } from "../../state/presentation";

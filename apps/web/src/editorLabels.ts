@@ -1,4 +1,4 @@
-import { EDITORS, type EditorId } from "@hanzodev/contracts";
+import { EDITORS, type EditorId } from "@hanzo/dev-contracts";
 
 import { getLocalFileManagerName } from "~/lib/utils";
 import { msg } from "gt-react";

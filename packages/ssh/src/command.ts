@@ -1,5 +1,5 @@
-import type { DesktopSshEnvironmentTarget } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import type { DesktopSshEnvironmentTarget } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

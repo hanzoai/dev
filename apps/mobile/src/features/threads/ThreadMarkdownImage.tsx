@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { AssetResource, EnvironmentId } from "@hanzodev/contracts";
+import type { AssetResource, EnvironmentId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";

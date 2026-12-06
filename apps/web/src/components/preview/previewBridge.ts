@@ -1,4 +1,4 @@
-import { PreviewCaptureFailure, type PreviewCaptureFailureEncoded } from "@hanzodev/contracts";
+import { PreviewCaptureFailure, type PreviewCaptureFailureEncoded } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

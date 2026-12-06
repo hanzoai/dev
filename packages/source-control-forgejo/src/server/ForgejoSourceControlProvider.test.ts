@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -12,10 +12,10 @@ import * as TestClock from "effect/testing/TestClock";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
-import { VcsProcessSpawnError, VcsProcessTimeoutError } from "@hanzodev/contracts";
-import { firstNonEmptyLine } from "@hanzodev/source-control-core/server/discovery";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+import { VcsProcessSpawnError, VcsProcessTimeoutError } from "@hanzo/dev-contracts";
+import { firstNonEmptyLine } from "@hanzo/dev-source-control-core/server/discovery";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 
 import * as ForgejoCli from "./ForgejoCli.ts";
 import * as ForgejoPullRequestProvider from "./ForgejoPullRequestProvider.ts";

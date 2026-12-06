@@ -1,5 +1,5 @@
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
-import { CodexSettings, ProviderDriverKind, type HarnessProfile } from "@hanzodev/contracts";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
+import { CodexSettings, ProviderDriverKind, type HarnessProfile } from "@hanzo/dev-contracts";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import type * as Signature from "effect/crypto/Signature";
@@ -15,11 +15,11 @@ import { ChildProcessSpawner } from "effect/process";
 
 import type * as CodexUsageHistory from "../../usage/CodexUsageHistory.ts";
 import { makeCodexTextGeneration } from "../../textGeneration/CodexTextGeneration.ts";
-import * as ProviderLatestVersions from "@hanzodev/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@hanzo/dev-provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
 import * as ServerConfig from "../../config.ts";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
 import {
   createCodexAdapterV2,
   type CodexAdapterV2DriverEnv,
@@ -33,28 +33,28 @@ import {
   withCodexAppServerClient,
 } from "../CodexProvider.ts";
 import { isHanzoDevBinary, resolveCodexLaunchArgs } from "../codexLaunchArgs.ts";
-import { makeManagedServerProvider } from "@hanzodev/provider-core/server/managedProvider";
-import * as ModelCatalog from "@hanzodev/provider-core/server/ModelCatalog";
+import { makeManagedServerProvider } from "@hanzo/dev-provider-core/server/managedProvider";
+import * as ModelCatalog from "@hanzo/dev-provider-core/server/ModelCatalog";
 import { applyCodexModelCatalog } from "../codexModelCatalog.ts";
 import type {
   ProviderDriver,
   ProviderDriverCreateInput,
   ProviderInstance,
-} from "@hanzodev/provider-core/server/driver";
-import { withInstanceIdentity } from "@hanzodev/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
+} from "@hanzo/dev-provider-core/server/driver";
+import { withInstanceIdentity } from "@hanzo/dev-provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeCachedProviderMaintenanceResolution,
   makePackageManagedProviderMaintenanceResolver,
   resolveProviderMaintenanceCapabilitiesEffect,
   type ProviderMaintenanceCapabilities,
-} from "@hanzodev/provider-core/server/maintenanceResolver";
+} from "@hanzo/dev-provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@hanzodev/provider-core/server/snapshotSettings";
+} from "@hanzo/dev-provider-core/server/snapshotSettings";
 import {
   codexContinuationIdentity,
   codexHomeLaunchArgs,
@@ -67,7 +67,7 @@ import * as CodexInstallation from "../CodexInstallation.ts";
 import * as CodexManagedTokenBroker from "../CodexManagedTokenBroker.ts";
 import * as ServerSecretStore from "../../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../../environment/ServerEnvironment.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 const decodeCodexSettings = Schema.decodeSync(CodexSettings);
 
 const DRIVER_KIND = ProviderDriverKind.make("codex");

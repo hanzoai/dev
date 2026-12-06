@@ -1,4 +1,4 @@
-import { readHtmlRenderContentHeight } from "@hanzodev/shared/htmlRender";
+import { readHtmlRenderContentHeight } from "@hanzo/dev-shared/htmlRender";
 
 import { isInSideChatPane } from "../../lib/sideChatPane";
 import { registerCommands } from "../../shortcuts/dispatcher";

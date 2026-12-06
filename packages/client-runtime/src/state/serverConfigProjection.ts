@@ -2,7 +2,7 @@ import {
   applyServerProviderDeltas,
   type ServerConfig,
   type ServerConfigStreamEvent,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Equal from "effect/Equal";
 import * as Option from "effect/Option";
 

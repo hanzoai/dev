@@ -4,7 +4,7 @@ import * as NodeCrypto from "node:crypto";
 
 import { vi } from "vite-plus/test";
 import { assert, describe, it } from "@effect/vitest";
-import { ManagedRelay } from "@hanzodev/client-runtime/relay";
+import { ManagedRelay } from "@hanzo/dev-client-runtime/relay";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { FetchHttpClient } from "effect/http";

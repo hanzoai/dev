@@ -1,4 +1,4 @@
-import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@hanzodev/contracts";
+import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@hanzo/dev-contracts";
 import * as Result from "effect/Result";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

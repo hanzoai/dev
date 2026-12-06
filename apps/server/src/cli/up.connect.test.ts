@@ -1,8 +1,8 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as NetService from "@hanzodev/shared/Net";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as NetService from "@hanzo/dev-shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

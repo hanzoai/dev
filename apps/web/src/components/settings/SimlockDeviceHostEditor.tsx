@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { useId, useState, type ReactNode } from "react";
@@ -7,7 +7,7 @@ import {
   type EnvironmentId,
   type SettingsSecretValue,
   type SimlockDeviceHostConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";

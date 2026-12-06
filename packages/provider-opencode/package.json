@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/provider-opencode",
+  "name": "@hanzo/dev-provider-opencode",
   "private": true,
   "type": "module",
   "exports": {
@@ -49,9 +49,9 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/provider-core": "workspace:*",
-    "@hanzodev/shared": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-provider-core": "workspace:*",
+    "@hanzo/dev-shared": "workspace:*",
     "@opencode-ai/sdk": "^1.3.15",
     "@opencode/client": "2.0.28",
     "@opencode/protocol": "2.0.28",
@@ -61,7 +61,7 @@
   "devDependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@hanzodev/provider-testing": "workspace:*",
+    "@hanzo/dev-provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

@@ -3,10 +3,10 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as TestClock from "effect/testing/TestClock";
-import { SourceControlProviderKind, type PullRequestReaction } from "@hanzodev/contracts";
+import { SourceControlProviderKind, type PullRequestReaction } from "@hanzo/dev-contracts";
 
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 import * as GitHubPullRequestApi from "./GitHubPullRequestApi.ts";
 import type {
   GitHubPullRequestCore,

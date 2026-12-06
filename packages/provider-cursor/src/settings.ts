@@ -1,4 +1,4 @@
-import { CustomModelSetting, makeProviderSettingsSchema, TrimmedString } from "@hanzodev/contracts";
+import { CustomModelSetting, makeProviderSettingsSchema, TrimmedString } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

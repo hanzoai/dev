@@ -43,7 +43,7 @@ import {
   type ProviderInstanceId,
   type RunId,
   type RuntimeRequestId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -61,43 +61,43 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
 import * as OpenCode2Client from "./OpenCode2Client.ts";
 import * as OpenCode2Server from "./OpenCode2Server.ts";
 import * as OpenCodeRuntime from "../OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "../providerErrorMessage.ts";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
-import { hanzoOrchestrationSystemPrompt } from "@hanzodev/provider-core/server/orchestrationInstructions";
-import { SKILL_MENTION_PATTERN } from "@hanzodev/shared/composerInlineTokens";
-import { HTML_RENDER_TOOL_NAME } from "@hanzodev/shared/htmlRender";
-import { htmlRenderFromToolItem } from "@hanzodev/shared/toolOutput";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
-import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@hanzodev/shared/model";
-import { causeErrorTag } from "@hanzodev/shared/observability";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
+import { hanzoOrchestrationSystemPrompt } from "@hanzo/dev-provider-core/server/orchestrationInstructions";
+import { SKILL_MENTION_PATTERN } from "@hanzo/dev-shared/composerInlineTokens";
+import { HTML_RENDER_TOOL_NAME } from "@hanzo/dev-shared/htmlRender";
+import { htmlRenderFromToolItem } from "@hanzo/dev-shared/toolOutput";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
+import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@hanzo/dev-shared/model";
+import { causeErrorTag } from "@hanzo/dev-shared/observability";
 
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@hanzodev/provider-core/server/attachmentPrompt";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+} from "@hanzo/dev-provider-core/server/attachmentPrompt";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
-} from "@hanzodev/provider-core/server/notification";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+} from "@hanzo/dev-provider-core/server/notification";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@hanzodev/provider-core/server/failure";
+} from "@hanzo/dev-provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@hanzodev/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import { turnScopedSelectionTransition } from "@hanzodev/provider-core/server/selectionTransition";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import { turnScopedSelectionTransition } from "@hanzo/dev-provider-core/server/selectionTransition";
 import { OPENCODE_PROVIDER, openCodePermissionRequestKind } from "../adapter.ts";
 import {
   openCodeCodeModeHtmlRenders,
@@ -1703,7 +1703,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
     });
 
     const syncRoster = Effect.fnUntraced(function* (state: ThreadState) {
-      const roster: Array<import("@hanzodev/contracts").OrchestrationV2PendingBackgroundTask> =
+      const roster: Array<import("@hanzo/dev-contracts").OrchestrationV2PendingBackgroundTask> =
         runningCalls(state)
           .filter((call) => call.background)
           .map((call) => ({

@@ -30,10 +30,10 @@ import type {
   ProjectSearchContentsInput,
   ProjectSearchContentsResult,
   ProjectSearchEntriesResult,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { PROJECT_FAVICON_EXTENSIONS, isProjectFaviconPath } from "@hanzodev/shared/projectFavicon";
-import { scoreSubsequenceMatch } from "@hanzodev/shared/searchRanking";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { PROJECT_FAVICON_EXTENSIONS, isProjectFaviconPath } from "@hanzo/dev-shared/projectFavicon";
+import { scoreSubsequenceMatch } from "@hanzo/dev-shared/searchRanking";
 
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import { type IgnoreDecision, type IgnoreFile, parseIgnoreFile } from "./IgnorePatterns.ts";

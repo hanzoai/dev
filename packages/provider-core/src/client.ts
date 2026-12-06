@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@hanzodev/contracts";
+import type { ProviderDriverKind } from "@hanzo/dev-contracts";
 import type * as Schema from "effect/Schema";
 
 export type ProviderSettingsSchema = {

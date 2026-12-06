@@ -1,19 +1,19 @@
 import { T, msg, useGT, useMessages } from "gt-react";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { DownloadIcon } from "lucide-react";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { useRemoveClonedProject } from "../../hooks/useRemoveClonedProject";
 import { sourceControlEnvironment } from "../../state/sourceControl";
 import { useProjectClone } from "../../state/projectClones";
-import { projectCloneDisplayName, type ScopedProjectRef } from "@hanzodev/contracts";
-import { projectCloneProgressSummary } from "@hanzodev/client-runtime/contract-labels";
+import { projectCloneDisplayName, type ScopedProjectRef } from "@hanzo/dev-contracts";
+import { projectCloneProgressSummary } from "@hanzo/dev-client-runtime/contract-labels";
 import { dismissProjectFileCopy, useProjectFileCopy } from "../../lib/addProjectToMachine";
 import { type ComposerBannerStackItem } from "./ComposerBannerStack";
 import { useAtomCommand } from "../../state/use-atom-command";

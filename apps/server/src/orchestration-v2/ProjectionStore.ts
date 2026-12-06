@@ -1,9 +1,9 @@
-import type { ProjectThreadAwarenessV2Input } from "@hanzodev/shared/agentAwareness";
-import { applyOrchestrationV2ThreadVisit, pendingGuestMessageCount } from "@hanzodev/contracts";
+import type { ProjectThreadAwarenessV2Input } from "@hanzo/dev-shared/agentAwareness";
+import { applyOrchestrationV2ThreadVisit, pendingGuestMessageCount } from "@hanzo/dev-contracts";
 import { applyThreadPullRequestLinkUpdate } from "../sourceControl/threadPullRequests.ts";
 import { projectTurnItemForWire } from "./WireProjection.ts";
 import * as Stream from "effect/Stream";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import { makeThreadFind } from "./ThreadFind.ts";
 import { unsentManualContinuationSource } from "./manualContinuation.ts";
 import type {
@@ -11,14 +11,14 @@ import type {
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
   OrchestrationV2ThreadHistoryPage,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   latestRootProviderFailure,
   latestUnheldRun,
   runRanAfter,
   threadErrorSummary,
   usageLimitRunPresentedAsLatest,
-} from "@hanzodev/shared/orchestrationV2ThreadError";
+} from "@hanzo/dev-shared/orchestrationV2ThreadError";
 import { threadPullRequestsOf } from "../sourceControl/threadPullRequests.ts";
 import {
   anchorsModelSwitch,
@@ -53,7 +53,7 @@ import type {
   ProviderThreadId,
   ProviderTurnId,
   RunAttemptId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   IDLE_COMPACTION_TEXT,
   idleCompactionOf,
@@ -86,12 +86,12 @@ import {
   NodeId,
   ProjectId,
   ProviderInstanceId,
-} from "@hanzodev/contracts";
-import { createOrchestrationV2TurnItemVisibility } from "@hanzodev/shared/orchestrationV2Timeline";
+} from "@hanzo/dev-contracts";
+import { createOrchestrationV2TurnItemVisibility } from "@hanzo/dev-shared/orchestrationV2Timeline";
 import {
   deriveBlockedOnThreadWait,
   derivePendingBackgroundWork,
-} from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
+} from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -101,7 +101,7 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import type * as Statement from "effect/sql/Statement";
 
-import { MCP_APP_OUTPUT_KEY } from "@hanzodev/shared/mcpApp";
+import { MCP_APP_OUTPUT_KEY } from "@hanzo/dev-shared/mcpApp";
 import { threadHtmlRenderAttachmentIds } from "../attachmentStore.ts";
 import { readableSearchText } from "./messageSearchIndex.ts";
 import {

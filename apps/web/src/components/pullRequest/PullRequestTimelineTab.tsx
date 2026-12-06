@@ -2,9 +2,9 @@ import {
   parsePullRequestAnchor,
   pullRequestAnchorMatchesUrl,
   resolvePullRequestReviewAnchor,
-} from "@hanzodev/shared/pullRequestAnchor";
+} from "@hanzo/dev-shared/pullRequestAnchor";
 import { holdLinkedNodeInView } from "./holdLinkedNodeInView";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { useAtomCommand } from "~/state/use-atom-command";
 import type {
   EnvironmentId,
@@ -13,7 +13,7 @@ import type {
   PullRequestDetailView,
   PullRequestRef,
   ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   ChevronDownIcon,
   CircleCheckIcon,
@@ -51,12 +51,12 @@ import {
   type PullRequestTimelineEvent,
   type PullRequestTimelineThread,
 } from "./pullRequestDetail.logic";
-import { canEditPullRequestComment } from "@hanzodev/client-runtime/pull-request-editing";
+import { canEditPullRequestComment } from "@hanzo/dev-client-runtime/pull-request-editing";
 import { PullRequestMarkdown } from "./PullRequestMarkdown";
 import { PullRequestMoreReplies } from "./PullRequestMoreReplies";
 import { PullRequestMarkdownEditor } from "./PullRequestMarkdownEditor";
 import { PullRequestReactionBar } from "./PullRequestReactions";
-import { canReactPullRequestComment } from "@hanzodev/client-runtime/pull-request-reactions";
+import { canReactPullRequestComment } from "@hanzo/dev-client-runtime/pull-request-reactions";
 import { PullRequestResolveThreadButton } from "./PullRequestResolveThreadButton";
 import {
   PullRequestActorAvatar,

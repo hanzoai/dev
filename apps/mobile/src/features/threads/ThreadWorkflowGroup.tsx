@@ -1,17 +1,17 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   isActiveSubagentStatus,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
-} from "@hanzodev/client-runtime/state/subagentRuntime";
+} from "@hanzo/dev-client-runtime/state/subagentRuntime";
 import {
   ThreadId,
   type EnvironmentId,
   type OrchestrationV2Subagent,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import { deriveSubagentElapsedMs } from "@hanzodev/shared/orchestrationTiming";
-import { formatDuration } from "@hanzodev/shared/orchestrationTimingCopy";
+} from "@hanzo/dev-contracts";
+import { deriveSubagentElapsedMs } from "@hanzo/dev-shared/orchestrationTiming";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTimingCopy";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useState, type ReactNode } from "react";
 import { ScrollView, View } from "react-native";

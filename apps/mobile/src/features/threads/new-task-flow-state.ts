@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
-import type { EnvironmentShellStatus } from "@hanzodev/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentShellStatus } from "@hanzo/dev-client-runtime/state/shell";
+import type { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 
 import { scopedProjectKey } from "../../lib/scopedEntities";

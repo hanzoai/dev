@@ -1,6 +1,6 @@
-import { pullRequestFilterProjects } from "@hanzodev/client-runtime/pull-request-project-filter";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/models";
-import type { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import { pullRequestFilterProjects } from "@hanzo/dev-client-runtime/pull-request-project-filter";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/models";
+import type { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 
 import type { IssuesSearch } from "./IssuesPage";
 

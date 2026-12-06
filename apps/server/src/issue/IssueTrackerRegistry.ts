@@ -1,13 +1,13 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { IssueTrackerKind } from "@hanzodev/contracts";
-import * as LinearDriver from "@hanzodev/issue-tracker-linear/server/driver";
+import type { IssueTrackerKind } from "@hanzo/dev-contracts";
+import * as LinearDriver from "@hanzo/dev-issue-tracker-linear/server/driver";
 import {
   isStandaloneIssueTracker,
   type IssueTrackerApi,
   type StandaloneIssueTrackerApi,
-} from "@hanzodev/source-control-core/server/IssueTracker";
+} from "@hanzo/dev-source-control-core/server/IssueTracker";
 
 import * as BuiltInDrivers from "../sourceControl/builtInDrivers.ts";
 import * as IssueTrackerHostLive from "./IssueTrackerHostLive.ts";

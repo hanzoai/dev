@@ -1,4 +1,4 @@
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import { useNavigation } from "@react-navigation/native";
 import { useGT } from "gt-react-native";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";

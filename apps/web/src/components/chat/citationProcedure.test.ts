@@ -1,4 +1,4 @@
-import { MessageId, RunId } from "@hanzodev/contracts";
+import { MessageId, RunId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 import type { TimelineEntry } from "../../session-logic";
 import {

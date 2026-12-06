@@ -1,5 +1,5 @@
-import type { PreviewSessionSnapshot } from "@hanzodev/contracts";
-import { isLoopbackHost } from "@hanzodev/shared/preview";
+import type { PreviewSessionSnapshot } from "@hanzo/dev-contracts";
+import { isLoopbackHost } from "@hanzo/dev-shared/preview";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

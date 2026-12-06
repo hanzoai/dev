@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
-import { threadKey } from "@hanzodev/client-runtime/state/entities";
+import { threadKey } from "@hanzo/dev-client-runtime/state/entities";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { ThreadDetailsSection } from "./ThreadDetailsSection";
 import { SectionHeaderStatus } from "../ui/collapsible-section-header";
 import { SubagentTooltipContent } from "./SubagentTooltipContent";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { scopedThreadKey, scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   deriveWorkflowGroups,
   projectedSubagentsToRuntime,
   type RuntimeSubagent,
-} from "@hanzodev/client-runtime/state/subagentRuntime";
-import { formatSubagentDisplayTitle } from "@hanzodev/client-runtime/state/subagent-display";
-import { deriveProviderSubagentStatus } from "@hanzodev/client-runtime/state/thread-execution";
+} from "@hanzo/dev-client-runtime/state/subagentRuntime";
+import { formatSubagentDisplayTitle } from "@hanzo/dev-client-runtime/state/subagent-display";
+import { deriveProviderSubagentStatus } from "@hanzo/dev-client-runtime/state/thread-execution";
 import {
   deriveThreadRelationshipGraph,
   immediateThreadRelationships,
@@ -23,11 +23,11 @@ import {
   resolveMergeBackTargetThreadId,
   type ThreadRelationshipEdge,
   type ThreadRelationshipWalkRow,
-} from "@hanzodev/client-runtime/state/thread-relationships";
+} from "@hanzo/dev-client-runtime/state/thread-relationships";
 import {
   canDetachThreadProviderSession,
   resolveLatestMergeBackRun,
-} from "@hanzodev/client-runtime/state/thread-workflows";
+} from "@hanzo/dev-client-runtime/state/thread-workflows";
 import {
   isOrchestrationV2WorkActive,
   isProviderNativeSubagentThread,
@@ -39,8 +39,8 @@ import {
   type OrchestrationV2ThreadShell,
   type ServerProvider,
   type ThreadId,
-} from "@hanzodev/contracts";
-import { deriveSubagentElapsedMs } from "@hanzodev/shared/orchestrationTiming";
+} from "@hanzo/dev-contracts";
+import { deriveSubagentElapsedMs } from "@hanzo/dev-shared/orchestrationTiming";
 import { groupBy } from "effect/Array";
 import * as DateTime from "effect/DateTime";
 import { useNavigate, useRouter } from "@tanstack/react-router";

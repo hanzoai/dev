@@ -1,7 +1,7 @@
 import {
   alternateComposerDispatchAction,
   type ActiveTurnComposerAction,
-} from "@hanzodev/client-runtime/state/composer-dispatch";
+} from "@hanzo/dev-client-runtime/state/composer-dispatch";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

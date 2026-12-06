@@ -1,6 +1,6 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@hanzodev/contracts";
-import { normalizeTerminalOutput, terminalOutputPlainText } from "@hanzodev/shared/terminalOutput";
+import type { ProviderReplayTranscript } from "@hanzo/dev-contracts";
+import { normalizeTerminalOutput, terminalOutputPlainText } from "@hanzo/dev-shared/terminalOutput";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {

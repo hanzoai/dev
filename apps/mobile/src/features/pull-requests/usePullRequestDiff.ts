@@ -1,10 +1,10 @@
-import type { ChangeRequestTerminology } from "@hanzodev/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   EnvironmentId,
   ProjectId,
   type PullRequestListEntry,
   type PullRequestSummary,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { RegistryContext, useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { useLocale, useMessages } from "gt-react-native";

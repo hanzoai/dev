@@ -1,5 +1,5 @@
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { pathSetupCommand, resolveCommandPath } from "@hanzodev/shared/shell";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { pathSetupCommand, resolveCommandPath } from "@hanzo/dev-shared/shell";
 import * as Console from "effect/Console";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

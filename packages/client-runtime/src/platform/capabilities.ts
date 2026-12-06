@@ -3,7 +3,7 @@ import {
   type DesktopSshEnvironmentBootstrap,
   type DesktopSshEnvironmentTarget,
   EnvironmentId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
@@ -31,14 +31,14 @@ export class CloudSession extends Context.Service<
     readonly identity: Effect.Effect<Option.Option<CloudSessionIdentity>>;
     readonly iamToken: Effect.Effect<string, ConnectionAttemptError>;
   }
->()("@hanzodev/client-runtime/platform/capabilities/CloudSession") {}
+>()("@hanzo/dev-client-runtime/platform/capabilities/CloudSession") {}
 
 export class RelayDeviceIdentity extends Context.Service<
   RelayDeviceIdentity,
   {
     readonly deviceId: Effect.Effect<Option.Option<string>, ConnectionAttemptError>;
   }
->()("@hanzodev/client-runtime/platform/capabilities/RelayDeviceIdentity") {}
+>()("@hanzo/dev-client-runtime/platform/capabilities/RelayDeviceIdentity") {}
 
 /**
  * A random id this client keeps across launches. Environments it connects to
@@ -47,7 +47,7 @@ export class RelayDeviceIdentity extends Context.Service<
  */
 export class AnalyticsDevice extends Context.Reference<{
   readonly id: Effect.Effect<Option.Option<string>>;
-}>("@hanzodev/client-runtime/platform/capabilities/AnalyticsDevice", {
+}>("@hanzo/dev-client-runtime/platform/capabilities/AnalyticsDevice", {
   defaultValue: () => ({ id: Effect.succeedNone }),
 }) {}
 
@@ -56,14 +56,14 @@ export class ClientPresentation extends Context.Service<
   {
     readonly metadata: AuthClientPresentationMetadata;
   }
->()("@hanzodev/client-runtime/platform/capabilities/ClientPresentation") {}
+>()("@hanzo/dev-client-runtime/platform/capabilities/ClientPresentation") {}
 
 export class PrimaryEnvironmentAuth extends Context.Service<
   PrimaryEnvironmentAuth,
   {
     readonly bearerToken: Effect.Effect<Option.Option<string>, ConnectionAttemptError>;
   }
->()("@hanzodev/client-runtime/platform/capabilities/PrimaryEnvironmentAuth") {}
+>()("@hanzo/dev-client-runtime/platform/capabilities/PrimaryEnvironmentAuth") {}
 
 export class SshEnvironmentGateway extends Context.Service<
   SshEnvironmentGateway,
@@ -92,4 +92,4 @@ export class SshEnvironmentGateway extends Context.Service<
       target: DesktopSshEnvironmentTarget,
     ) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@hanzodev/client-runtime/platform/capabilities/SshEnvironmentGateway") {}
+>()("@hanzo/dev-client-runtime/platform/capabilities/SshEnvironmentGateway") {}

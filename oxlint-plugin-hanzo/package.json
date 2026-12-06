@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/oxlint-plugin-hanzo",
+  "name": "@hanzo/dev-oxlint-plugin-hanzo",
   "private": true,
   "type": "module",
   "scripts": {

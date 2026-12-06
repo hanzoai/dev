@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@hanzodev/contracts";
-import { RelayManagedEndpoint } from "@hanzodev/contracts/relay";
+import { EnvironmentId } from "@hanzo/dev-contracts";
+import { RelayManagedEndpoint } from "@hanzo/dev-contracts/relay";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 import type * as Option from "effect/Option";
@@ -8,7 +8,7 @@ import * as Schema from "effect/Schema";
 import type { ConnectionAttemptError } from "../connection/model.ts";
 
 export class RemoteDpopAccessToken extends Schema.Class<RemoteDpopAccessToken>(
-  "@hanzodev/client-runtime/authorization/RemoteDpopAccessToken",
+  "@hanzo/dev-client-runtime/authorization/RemoteDpopAccessToken",
 )({
   environmentId: EnvironmentId,
   accountId: Schema.optionalKey(Schema.String),
@@ -28,7 +28,7 @@ export class RemoteDpopAccessTokenStore extends Context.Service<
     readonly put: (token: RemoteDpopAccessToken) => Effect.Effect<void, ConnectionAttemptError>;
     readonly remove: (environmentId: EnvironmentId) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@hanzodev/client-runtime/authorization/tokenStore/RemoteDpopAccessTokenStore") {}
+>()("@hanzo/dev-client-runtime/authorization/tokenStore/RemoteDpopAccessTokenStore") {}
 
 export const make = (service: RemoteDpopAccessTokenStore["Service"]) =>
   RemoteDpopAccessTokenStore.of(service);

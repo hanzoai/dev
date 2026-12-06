@@ -1,4 +1,4 @@
-import type { TurnTokenUsage } from "@hanzodev/contracts";
+import type { TurnTokenUsage } from "@hanzo/dev-contracts";
 import type * as EffectCodexSchema from "effect-codex-app-server/schema";
 
 type CodexCumulativeTokenUsage = {

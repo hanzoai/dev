@@ -1,4 +1,4 @@
-import { resolveLocaleSelection } from "@hanzodev/client-runtime/locales";
+import { resolveLocaleSelection } from "@hanzo/dev-client-runtime/locales";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
 import { GTProvider, initializeGT, useLocale } from "gt-react-native";

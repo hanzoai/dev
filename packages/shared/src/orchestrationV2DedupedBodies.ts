@@ -7,7 +7,7 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 
 /**

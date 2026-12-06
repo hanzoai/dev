@@ -1,4 +1,4 @@
-import { type EnvironmentId, type MessageId, type ThreadId } from "@hanzodev/contracts";
+import { type EnvironmentId, type MessageId, type ThreadId } from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { type Dispatch, type SetStateAction, useEffect } from "react";
 import { selectHandoffImageResources } from "../../session-logic";

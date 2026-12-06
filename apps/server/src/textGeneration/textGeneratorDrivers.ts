@@ -1,4 +1,4 @@
-import type { TextGeneratorKind, TextGeneratorModel } from "@hanzodev/contracts";
+import type { TextGeneratorKind, TextGeneratorModel } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {

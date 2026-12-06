@@ -1,4 +1,4 @@
-import type { AuthPairingLink } from "@hanzodev/contracts";
+import type { AuthPairingLink } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

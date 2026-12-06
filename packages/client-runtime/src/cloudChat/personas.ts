@@ -4,7 +4,7 @@
  * turn's system message and the model it is pinned to answers. The roster is `GET /v1/agents`;
  * `GET /v1/agents/{name}` adds `instructions`.
  */
-import { buildHanzoApiHeaders } from "@hanzodev/shared/hanzoIamAuth";
+import { buildHanzoApiHeaders } from "@hanzo/dev-shared/hanzoIamAuth";
 
 import {
   CloudChatError,

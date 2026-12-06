@@ -1,9 +1,9 @@
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
-import type { ChatAttachment } from "@hanzodev/contracts";
-import { assistantCitationsToPlainText } from "@hanzodev/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
-import { truncate } from "@hanzodev/shared/String";
+import type { ChatAttachment } from "@hanzo/dev-contracts";
+import { assistantCitationsToPlainText } from "@hanzo/dev-shared/assistantCitations";
+import { replaceComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
+import { truncate } from "@hanzo/dev-shared/String";
 
 import { collectComposerModelMentions } from "../composerModelMentions.ts";
 

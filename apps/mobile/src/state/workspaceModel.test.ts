@@ -1,17 +1,17 @@
 import {
   EMPTY_SHELL_STATE,
   type EnvironmentShellSummary,
-} from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/shell";
 import {
   BearerConnectionProfile,
   BearerConnectionTarget,
-} from "@hanzodev/client-runtime/connection";
-import { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
 
 import { isEnvironmentShellPending, projectWorkspaceState } from "./workspaceModel";
-import { projectEnvironmentConnectionSummary as projectWorkspaceEnvironment } from "@hanzodev/client-runtime/state/presentation";
+import { projectEnvironmentConnectionSummary as projectWorkspaceEnvironment } from "@hanzo/dev-client-runtime/state/presentation";
 import type { EnvironmentPresentation } from "./environments";
 
 const ENVIRONMENT_ID = EnvironmentId.make("environment-1");

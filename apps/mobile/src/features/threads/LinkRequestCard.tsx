@@ -11,17 +11,17 @@ import {
   type LinkRequestItem,
   linkRequestTarget,
   rankMachinesByHint,
-} from "@hanzodev/client-runtime/link-request";
+} from "@hanzo/dev-client-runtime/link-request";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   AuthAccessWriteScope,
   type AuthMcpClientAccess,
   type EnvironmentId,
   type OrchestrationV2ProjectedTurnItem,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";

@@ -3,15 +3,15 @@ import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import type { GitCommandError } from "@hanzodev/contracts";
+import type { GitCommandError } from "@hanzo/dev-contracts";
 
 import { assert, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 
 import * as GitLabCli from "./GitLabCli.ts";
 import * as GitLabSourceControlProvider from "./GitLabSourceControlProvider.ts";

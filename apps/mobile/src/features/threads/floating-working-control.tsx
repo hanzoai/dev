@@ -1,4 +1,4 @@
-import type { SubagentPillSegment } from "@hanzodev/client-runtime/state/thread-subagents";
+import type { SubagentPillSegment } from "@hanzo/dev-client-runtime/state/thread-subagents";
 import { GlassContainer, GlassView } from "expo-glass-effect";
 import { useGT } from "gt-react-native";
 import { type ReactNode, useEffect, useRef, useState } from "react";

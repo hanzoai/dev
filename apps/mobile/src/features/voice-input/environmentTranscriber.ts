@@ -6,7 +6,7 @@ import {
   VOICE_RECORDING_LIMIT_SECONDS,
   throwIfVoiceTranscriptionAborted,
   type VoiceTranscriber,
-} from "@hanzodev/client-runtime/voice-input";
+} from "@hanzo/dev-client-runtime/voice-input";
 
 const pcmBytesPerSecond = 16_000 * 2;
 const maxPcmBytes = pcmBytesPerSecond * VOICE_RECORDING_LIMIT_SECONDS;

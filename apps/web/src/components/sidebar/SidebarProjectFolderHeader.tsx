@@ -1,6 +1,6 @@
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/models";
-import { scopedThreadKey, scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { ContextMenuSource } from "@hanzodev/contracts";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/models";
+import { scopedThreadKey, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { ContextMenuSource } from "@hanzo/dev-contracts";
 import { ChevronDownIcon, SquarePenIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo } from "react";

@@ -1,7 +1,7 @@
 import { useCloudChat } from "../cloud/cloudChat";
 import { HanzoLoginMasthead, HanzoSignInPanel } from "../cloud/HanzoSignInPanel";
 import { getHanzoWebAuthController, useAuth } from "../cloud/hanzoWebAuth";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { Link, useRouter } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
 import { ArrowUpIcon, ChevronDownIcon, HammerIcon } from "lucide-react";

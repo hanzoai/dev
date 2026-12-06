@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@hanzodev/contracts";
+import type { ResolvedKeybindingsConfig } from "@hanzo/dev-contracts";
 import { useGT } from "gt-react";
 import { PinIcon, PinOffIcon } from "lucide-react";
 import type { KeyboardEvent } from "react";

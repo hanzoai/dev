@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@hanzodev/contracts";
+import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@hanzo/dev-contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -12,10 +12,10 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@hanzodev/provider-core/server/ProviderLatestVersions";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
+import * as ProviderLatestVersions from "@hanzo/dev-provider-core/server/ProviderLatestVersions";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
 import type { PiSettings } from "../settings.ts";
 import { PiDriver } from "./driver.ts";
 

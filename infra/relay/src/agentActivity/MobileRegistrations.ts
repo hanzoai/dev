@@ -3,7 +3,7 @@ import type {
   RelayAgentActivitySnapshotResponse,
   RelayDeviceRegistrationRequest,
   RelayLiveActivityRegistrationRequest,
-} from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts/relay";
 import * as DateTime from "effect/DateTime";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -39,7 +39,7 @@ export class MobileRegistrations extends Context.Service<
       readonly userId: string;
     }) => Effect.Effect<RelayAgentActivitySnapshotResponse, MobileRegistrationError>;
   }
->()("hanzodev-relay/agentActivity/MobileRegistrations") {}
+>()("hanzo-dev-relay/agentActivity/MobileRegistrations") {}
 
 const make = Effect.gen(function* () {
   const rows = yield* AgentActivityRows.AgentActivityRows;

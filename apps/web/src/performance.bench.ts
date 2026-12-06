@@ -1,11 +1,11 @@
-import { ProjectId } from "@hanzodev/contracts";
+import { ProjectId } from "@hanzo/dev-contracts";
 import {
   getLatestThreadForProject,
   sortActiveThreadsByOrderKey,
   sortPinnedThreadsByOrderKey,
   sortThreads,
-} from "@hanzodev/client-runtime/state/thread-sort";
-import { formatHourShort, formatRelativeHourShort } from "@hanzodev/shared/usageFormat";
+} from "@hanzo/dev-client-runtime/state/thread-sort";
+import { formatHourShort, formatRelativeHourShort } from "@hanzo/dev-shared/usageFormat";
 import { describe, test } from "vite-plus/test";
 
 const projectId = ProjectId.make("benchmark-project");

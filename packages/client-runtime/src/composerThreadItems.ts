@@ -4,12 +4,12 @@ import {
   type EnvironmentMachineKind,
   type ScopedThreadRef,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   foldSearchQuery,
   rankSearchItems,
   scoreThreadSearch,
-} from "@hanzodev/shared/paletteSearch";
+} from "@hanzo/dev-shared/paletteSearch";
 
 import type { EnvironmentThreadShell } from "./state/models.ts";
 import { threadSearchSubject, type ThreadSearchShell } from "./state/threadSearch.ts";

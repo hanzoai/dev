@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { type AssetResource, EnvironmentId } from "@hanzodev/contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { type AssetResource, EnvironmentId } from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { render } from "../../../test/render";

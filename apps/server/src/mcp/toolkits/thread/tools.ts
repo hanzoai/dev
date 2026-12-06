@@ -20,7 +20,7 @@ import {
   NonNegativeInt,
   ProjectId,
   clampedPositiveInt,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Schema from "effect/Schema";
 import { Tool, Toolkit } from "effect/ai";

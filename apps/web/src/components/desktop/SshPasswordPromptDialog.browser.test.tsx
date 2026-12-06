@@ -1,4 +1,4 @@
-import type { DesktopSshPasswordPromptRequest } from "@hanzodev/contracts";
+import type { DesktopSshPasswordPromptRequest } from "@hanzo/dev-contracts";
 import { expect, it } from "vite-plus/test";
 
 import { render, stubGlobal } from "../../../test/render";

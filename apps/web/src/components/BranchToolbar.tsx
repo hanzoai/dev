@@ -1,16 +1,16 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   ClipboardApiUnavailableError,
   ClipboardWriteError,
   writeTextToClipboard,
 } from "../hooks/useCopyToClipboard";
 import * as Schema from "effect/Schema";
-import { formatFilePathForClipboard } from "@hanzodev/client-runtime/media-actions";
+import { formatFilePathForClipboard } from "@hanzo/dev-client-runtime/media-actions";
 import { readLocalApi } from "../localApi";
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { ComposerContextLabel } from "./ComposerContextLabel";
-import { scopeProjectRef, scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { EnvironmentId, ProjectId, ThreadId } from "@hanzodev/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { EnvironmentId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { m as resolveMessage } from "../i18n/messages";
 import { FolderGit2Icon, FolderGitIcon, FolderIcon, PlusIcon, ScaleIcon } from "lucide-react";

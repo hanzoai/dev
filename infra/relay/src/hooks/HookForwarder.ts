@@ -12,13 +12,13 @@ import * as HttpClient from "effect/http/HttpClient";
 import type * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
-import { EnvironmentId } from "@hanzodev/contracts";
-import { RelayApi, type RelayHookDeliveryProofPayload } from "@hanzodev/contracts/relay";
+import { EnvironmentId } from "@hanzo/dev-contracts";
+import { RelayApi, type RelayHookDeliveryProofPayload } from "@hanzo/dev-contracts/relay";
 import {
   normalizeRelayIssuer,
   RELAY_HOOK_DELIVERY_HEADER,
   RELAY_HOOK_DELIVERY_TYP,
-} from "@hanzodev/shared/relayJwt";
+} from "@hanzo/dev-shared/relayJwt";
 
 import * as RelayConfiguration from "../Config.ts";
 import * as CloudMintSigner from "../auth/CloudMintSigner.ts";
@@ -100,7 +100,7 @@ export class HookRateLimiter extends Context.Service<
     readonly allowHook: (key: string) => Effect.Effect<boolean>;
     readonly allowEndpoint: (endpointKey: string) => Effect.Effect<boolean>;
   }
->()("hanzodev-relay/hooks/HookForwarder/HookRateLimiter") {}
+>()("hanzo-dev-relay/hooks/HookForwarder/HookRateLimiter") {}
 
 export class HookForwarder extends Context.Service<
   HookForwarder,
@@ -109,7 +109,7 @@ export class HookForwarder extends Context.Service<
       request: HttpServerRequest.HttpServerRequest,
     ) => Effect.Effect<HttpServerResponse.HttpServerResponse>;
   }
->()("hanzodev-relay/hooks/HookForwarder") {}
+>()("hanzo-dev-relay/hooks/HookForwarder") {}
 
 class HookBodyTooLarge extends Schema.TaggedError<HookBodyTooLarge>()("HookBodyTooLarge", {}) {}
 

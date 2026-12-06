@@ -3,13 +3,13 @@ import {
   PrimaryConnectionTarget,
   RelayConnectionTarget,
   type PreparedConnection,
-} from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/connection";
 import type * as Effect from "effect/Effect";
 import {
   EnvironmentId,
   type EnvironmentSpeechModel,
   type EnvironmentSpeechStatus,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 import { render } from "../../../test/render";
@@ -33,15 +33,15 @@ vi.mock(import("../../state/session"), { spy: true });
 // The real connection runtime authorizes relay requests with a signed-in cloud session.
 vi.mock("../../connection/runtime", async () => {
   const [{ ManagedRelay }, rpc, { Atom }, Context, Effect, Layer] = await Promise.all([
-    import("@hanzodev/client-runtime/relay"),
-    import("@hanzodev/client-runtime/rpc"),
+    import("@hanzo/dev-client-runtime/relay"),
+    import("@hanzo/dev-client-runtime/rpc"),
     import("effect/reactivity"),
     import("effect/Context"),
     import("effect/Effect"),
     import("effect/Layer"),
   ]);
   type AuthorizedHttp =
-    import("@hanzodev/client-runtime/authorization").AuthorizedRemoteHttpEnvironment;
+    import("@hanzo/dev-client-runtime/authorization").AuthorizedRemoteHttpEnvironment;
   // Services resolve by key, and client-runtime does not export this one.
   class RemoteEnvironmentAuthorization extends Context.Service<
     RemoteEnvironmentAuthorization,
@@ -51,7 +51,7 @@ vi.mock("../../connection/runtime", async () => {
       }) => Effect.Effect<AuthorizedHttp>;
     }
     // @effect-diagnostics-next-line deterministicKeys:off
-  >()("@hanzodev/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
+  >()("@hanzo/dev-client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
   return {
     connectionAtomRuntime: Atom.runtime(
       Layer.mergeAll(

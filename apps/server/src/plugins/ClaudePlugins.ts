@@ -8,13 +8,13 @@ import {
   type Plugin,
   type PluginId,
   type PluginListResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   isCommandMissingCause,
   spawnAndCollect,
-} from "@hanzodev/provider-core/server/snapshotProbe";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-provider-core/server/snapshotProbe";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import * as Effect from "effect/Effect";
 import { ChildProcess } from "effect/process";
 

@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import type { ScopedThreadRef } from "@hanzodev/contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
 
 import { selectThreadRightPanelState, useRightPanelStore } from "../rightPanelStore";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../terminalUiStateStore";

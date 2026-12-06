@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/source-control-github",
+  "name": "@hanzo/dev-source-control-github",
   "private": true,
   "type": "module",
   "exports": {
@@ -19,17 +19,17 @@
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/provider-core": "workspace:*",
-    "@hanzodev/shared": "workspace:*",
-    "@hanzodev/source-control-core": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-provider-core": "workspace:*",
+    "@hanzo/dev-shared": "workspace:*",
+    "@hanzo/dev-source-control-core": "workspace:*",
     "effect": "catalog:",
     "yaml": "catalog:"
   },
   "devDependencies": {
     "@effect/graphql-generator": "catalog:",
     "@effect/vitest": "catalog:",
-    "@hanzodev/source-control-testing": "workspace:*",
+    "@hanzo/dev-source-control-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

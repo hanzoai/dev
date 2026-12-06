@@ -29,7 +29,7 @@ import * as HttpServerResponse from "effect/http/HttpServerResponse";
 import {
   buildConnectAuthorizeRequestUrl,
   buildConnectAuthorizeUrl,
-} from "@hanzodev/shared/connectAuth";
+} from "@hanzo/dev-shared/connectAuth";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ExternalLauncher from "../process/externalLauncher.ts";

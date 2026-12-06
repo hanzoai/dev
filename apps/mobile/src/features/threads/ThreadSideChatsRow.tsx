@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react-native";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 

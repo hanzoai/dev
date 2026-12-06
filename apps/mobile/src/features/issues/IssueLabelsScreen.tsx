@@ -6,9 +6,9 @@ import {
   issuePicksFor,
   issueWriteAfterPicks,
   noIssuePicks,
-} from "@hanzodev/client-runtime/issue-selection";
-import { isSelected, toggleSelection } from "@hanzodev/client-runtime/pull-request-selection";
-import type { IssueLabelCandidate } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/issue-selection";
+import { isSelected, toggleSelection } from "@hanzo/dev-client-runtime/pull-request-selection";
+import type { IssueLabelCandidate } from "@hanzo/dev-contracts";
 import { msg, useGT } from "gt-react-native";
 import { useEffect, useState } from "react";
 

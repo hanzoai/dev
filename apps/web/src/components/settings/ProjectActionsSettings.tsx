@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
-import { AuthSettingsWriteScope } from "@hanzodev/contracts";
-import { EnvironmentId, type HanzoProjectFileScript } from "@hanzodev/contracts";
+import { AuthSettingsWriteScope } from "@hanzo/dev-contracts";
+import { EnvironmentId, type HanzoProjectFileScript } from "@hanzo/dev-contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzo/dev-shared/keybindings";
 import { ChevronDownIcon, PlusIcon } from "lucide-react";
 import { T, useGT } from "gt-react";
 import { useState } from "react";

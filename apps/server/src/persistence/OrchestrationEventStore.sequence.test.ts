@@ -1,4 +1,4 @@
-import { CommandId, EventId, ProviderSessionId, ThreadId } from "@hanzodev/contracts";
+import { CommandId, EventId, ProviderSessionId, ThreadId } from "@hanzo/dev-contracts";
 import { assert, it } from "@effect/vitest";
 import * as Arr from "effect/Array";
 import * as DateTime from "effect/DateTime";

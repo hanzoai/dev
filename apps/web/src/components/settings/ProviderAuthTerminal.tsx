@@ -1,4 +1,4 @@
-import type { ProviderAuthResponse } from "@hanzodev/contracts";
+import type { ProviderAuthResponse } from "@hanzo/dev-contracts";
 import { useGT } from "gt-react";
 import { useEffect, useRef, useState } from "react";
 import { GhosttyTerminalSurface } from "../../terminal/ghostty/surface";

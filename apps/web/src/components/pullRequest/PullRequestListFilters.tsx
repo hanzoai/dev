@@ -7,7 +7,7 @@ import type {
   PullRequestListFilters,
   PullRequestListState,
   SourceControlProviderKind,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

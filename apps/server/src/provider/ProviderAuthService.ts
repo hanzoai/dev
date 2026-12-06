@@ -7,7 +7,7 @@ import {
   type ProviderAuthState,
   type ProviderInstanceId,
   type ProviderSessionId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Function from "effect/Function";
@@ -18,9 +18,9 @@ import * as Semaphore from "effect/Semaphore";
 import * as ProviderSessionManager from "../orchestration-v2/ProviderSessionManager.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
-import type { ProviderAuthController } from "@hanzodev/provider-core/server/auth";
+import type { ProviderAuthController } from "@hanzo/dev-provider-core/server/auth";
 
-export type { ProviderAuthController } from "@hanzodev/provider-core/server/auth";
+export type { ProviderAuthController } from "@hanzo/dev-provider-core/server/auth";
 
 interface ProviderAuthTarget {
   readonly instanceId: ProviderInstanceId;

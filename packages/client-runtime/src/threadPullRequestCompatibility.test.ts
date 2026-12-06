@@ -1,5 +1,5 @@
-import type { ExecutionEnvironmentCapabilities } from "@hanzodev/contracts";
-import { ThreadId } from "@hanzodev/contracts";
+import type { ExecutionEnvironmentCapabilities } from "@hanzo/dev-contracts";
+import { ThreadId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 import {
   canStartThreadPullRequestWatch,

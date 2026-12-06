@@ -8,27 +8,27 @@ import {
   type ToolActivityIcon,
   type OrchestrationV2TurnItem,
   type ThreadId,
-} from "@hanzodev/contracts";
-import type { ToolCallVisibility } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts";
+import type { ToolCallVisibility } from "@hanzo/dev-contracts/settings";
 import {
   resolveHanzoMcpSummaryAction,
   resolveHanzoMcpToolDefinition,
   type HanzoMcpToolDefinition,
   type HanzoMcpToolSummaryAction,
-} from "@hanzodev/shared/hanzoMcpToolPresentation";
-import { classifyMarkdownImageSource } from "@hanzodev/client-runtime/markdown-images";
-import { resolveMediaSource } from "@hanzodev/client-runtime/media-source";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { isWorkspaceImagePreviewPath } from "@hanzodev/shared/mediaPreview";
-import { formatTokens } from "@hanzodev/shared/usageFormat";
-import { classifyToolActivity } from "@hanzodev/shared/toolActivity";
-import { toolOutputIndicatesFailure } from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-shared/hanzoMcpToolPresentation";
+import { classifyMarkdownImageSource } from "@hanzo/dev-client-runtime/markdown-images";
+import { resolveMediaSource } from "@hanzo/dev-client-runtime/media-source";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { isWorkspaceImagePreviewPath } from "@hanzo/dev-shared/mediaPreview";
+import { formatTokens } from "@hanzo/dev-shared/usageFormat";
+import { classifyToolActivity } from "@hanzo/dev-shared/toolActivity";
+import { toolOutputIndicatesFailure } from "@hanzo/dev-shared/toolOutput";
 
 import {
   summarizeHanzoToolCalls,
   hanzoToolResultIndicatesFailure,
   type HanzoToolSummaryCall,
-} from "@hanzodev/client-runtime/hanzoToolSummary";
+} from "@hanzo/dev-client-runtime/hanzoToolSummary";
 import { mFallback, msg } from "gt-i18n";
 import { hanzoToolSentence } from "./hanzoToolSentences.ts";
 import type { MFunctionType } from "gt-i18n/types";
@@ -87,7 +87,7 @@ export function contextCompactionLabel(
 }
 
 export interface WorkLogPresentationEntry {
-  readonly questionAnswer?: import("@hanzodev/contracts").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@hanzo/dev-contracts").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly label: string;

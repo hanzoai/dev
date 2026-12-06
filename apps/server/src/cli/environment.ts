@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess, EnvironmentId, type PeerLinkSummary } from "@hanzodev/contracts";
+import { AuthMcpClientAccess, EnvironmentId, type PeerLinkSummary } from "@hanzo/dev-contracts";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

@@ -3,12 +3,12 @@ import type {
   ServerProviderResetCredits,
   ServerProviderUsageLimits,
   ServerProviderUsageWindow,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import type * as CodexErrors from "effect-codex-app-server/errors";
 
-import { clampPercent, makeUsageLimits } from "@hanzodev/provider-core/server/usageLimits";
+import { clampPercent, makeUsageLimits } from "@hanzo/dev-provider-core/server/usageLimits";
 
 interface CodexRateLimitWindow {
   readonly usedPercent: number;

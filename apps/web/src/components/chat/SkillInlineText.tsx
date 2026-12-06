@@ -1,9 +1,9 @@
-import { collectComposerModelMentions } from "@hanzodev/client-runtime/composer-model-mentions";
-import type { EnvironmentId, ScopedThreadRef, ServerProviderSkill } from "@hanzodev/contracts";
-import { formatProviderSkillDisplayName } from "@hanzodev/shared/inlineSkills";
+import { collectComposerModelMentions } from "@hanzo/dev-client-runtime/composer-model-mentions";
+import type { EnvironmentId, ScopedThreadRef, ServerProviderSkill } from "@hanzo/dev-contracts";
+import { formatProviderSkillDisplayName } from "@hanzo/dev-shared/inlineSkills";
 import { T, useGT } from "gt-react";
 import { Children, cloneElement, isValidElement, type ReactNode } from "react";
-import { matchInlineSkills } from "@hanzodev/shared/inlineSkills";
+import { matchInlineSkills } from "@hanzo/dev-shared/inlineSkills";
 
 import { useRightPanelStore } from "~/rightPanelStore";
 import { SKILL_CHIP_ICON_SVG } from "../composerInlineChip";

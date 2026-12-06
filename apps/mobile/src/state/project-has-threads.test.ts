@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 

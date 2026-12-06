@@ -1,8 +1,8 @@
-import { AuthSettingsWriteScope } from "@hanzodev/contracts";
+import { AuthSettingsWriteScope } from "@hanzo/dev-contracts";
 import { readEnvironmentScope } from "../../state/session";
 import { useRef, useState } from "react";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import type { SshDeviceHostConfig } from "@hanzodev/contracts";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import type { SshDeviceHostConfig } from "@hanzo/dev-contracts";
 import { deviceEnvironment } from "../../state/device";
 import { useAtomCommand } from "../../state/use-atom-command";
 import {

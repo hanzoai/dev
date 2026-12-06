@@ -4,7 +4,7 @@ import {
   type AttachmentCreateUploadUrlInput,
   type AttachmentCreateUploadUrlResult,
   type AttachmentDeleteInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";

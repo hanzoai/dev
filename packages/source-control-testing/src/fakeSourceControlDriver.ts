@@ -2,14 +2,14 @@ import {
   SourceControlProviderKind,
   type PullRequestReviewCapabilities,
   type PullRequestReviewerCapabilities,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   providerAuth,
   type SourceControlProviderDiscoverySpec,
-} from "@hanzodev/source-control-core/server/discovery";
-import type { SourceControlDriverInstance } from "@hanzodev/source-control-core/server/driver";
-import type { PullRequestProviderApi } from "@hanzodev/source-control-core/server/PullRequestProvider";
-import type * as SourceControlProvider from "@hanzodev/source-control-core/server/SourceControlProvider";
+} from "@hanzo/dev-source-control-core/server/discovery";
+import type { SourceControlDriverInstance } from "@hanzo/dev-source-control-core/server/driver";
+import type { PullRequestProviderApi } from "@hanzo/dev-source-control-core/server/PullRequestProvider";
+import type * as SourceControlProvider from "@hanzo/dev-source-control-core/server/SourceControlProvider";
 import * as Effect from "effect/Effect";
 
 const FULL_REVIEW: PullRequestReviewCapabilities = {

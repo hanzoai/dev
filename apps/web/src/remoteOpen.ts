@@ -1,10 +1,10 @@
-import type { ConnectionTarget } from "@hanzodev/client-runtime/connection";
+import type { ConnectionTarget } from "@hanzo/dev-client-runtime/connection";
 import {
   REMOTE_CAPABLE_EDITOR_IDS,
   type EditorId,
   type EnvironmentId,
   type RemoteOpenTarget,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";

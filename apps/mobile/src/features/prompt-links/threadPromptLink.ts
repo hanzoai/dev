@@ -1,8 +1,8 @@
 import * as Dialog from "../../components/ui/Dialog";
 import type { NavigationState, PartialState } from "@react-navigation/native";
-import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@hanzodev/contracts";
-import type { LinkedPrompt } from "@hanzodev/shared/promptLinks";
-import { parseThreadLinkPrompt } from "@hanzodev/shared/promptLinksCopy";
+import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@hanzo/dev-contracts";
+import type { LinkedPrompt } from "@hanzo/dev-shared/promptLinks";
+import { parseThreadLinkPrompt } from "@hanzo/dev-shared/promptLinksCopy";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react-native";

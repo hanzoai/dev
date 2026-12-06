@@ -1,11 +1,11 @@
 import * as Dialog from "../../components/ui/Dialog";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useRememberThreadProject } from "./useRememberThreadProject";
 import { useOpenPullRequest } from "../../native/useOpenPullRequest";
 import { makeTurnCommandMetadata } from "../../lib/commandMetadata";
 import { buildProjectThreadStartTurnInput } from "../../lib/projectThreadStartTurn";
 import { useWorktreeSetup } from "./use-worktree-setup";
-import { worktreeSetupAgentStarted } from "@hanzodev/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@hanzo/dev-client-runtime/worktree-setup";
 import { AppBar } from "../../components/ui/AppBar";
 import {
   StackActions,
@@ -34,13 +34,13 @@ import {
   MessageId,
   ThreadId,
   type ProjectScript,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   projectScriptCwd,
   projectScriptRuntimeEnv,
   projectScriptTerminalInput,
   resolveProjectScripts,
-} from "@hanzodev/shared/projectScripts";
+} from "@hanzo/dev-shared/projectScripts";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { useConnectionsReady } from "../../state/workspace";
 import { useEnvironmentShellReadiness } from "../../state/shell";
@@ -55,7 +55,7 @@ import { LoadingScreen } from "../../components/LoadingScreen";
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { useDelayedStatus } from "../../lib/useDelayedStatus";
 import { connectionRetryLabel } from "./floating-working-status";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import { useThreadShell } from "../../state/entities";
 import { NATIVE_LIQUID_GLASS_SUPPORTED } from "../../native/native-glass";
 import { connectionTone } from "../connection/connectionTone";
@@ -70,7 +70,7 @@ import { uuidv4 } from "../../lib/uuid";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { useSelectedThreadDetailState } from "../../state/use-thread-detail";
 import { useThreadSelection } from "../../state/use-thread-selection";
@@ -95,13 +95,13 @@ import { useSelectedThreadGitState } from "../../state/use-selected-thread-git-s
 import { useSelectedThreadRequests } from "../../state/use-selected-thread-requests";
 import { useSelectedThreadWorktree } from "../../state/use-selected-thread-worktree";
 import { useThreadComposerState } from "../../state/use-thread-composer-state";
-import { resolveMergeBackTargetThreadId } from "@hanzodev/client-runtime/state/thread-relationships";
-import { resolveLatestMergeBackRun } from "@hanzodev/client-runtime/state/thread-workflows";
+import { resolveMergeBackTargetThreadId } from "@hanzo/dev-client-runtime/state/thread-relationships";
+import { resolveLatestMergeBackRun } from "@hanzo/dev-client-runtime/state/thread-workflows";
 import { threadEnvironment } from "../../state/threads";
 import {
   EMPTY_ENVIRONMENT_THREAD_STATE,
   threadErrorText,
-} from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-client-runtime/state/threads";
 import { useProjects } from "../../state/entities";
 import {
   projectThreadContentPresentation,

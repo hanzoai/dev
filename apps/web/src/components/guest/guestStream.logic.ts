@@ -13,16 +13,16 @@ import {
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
   type ThreadGuestMessage,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";
-import { applyOrchestrationV2ProjectionEvent } from "@hanzodev/client-runtime/state/orchestration-v2-projection";
+import { applyOrchestrationV2ProjectionEvent } from "@hanzo/dev-client-runtime/state/orchestration-v2-projection";
 import {
   mergeOlderHistoryIntoProjection,
   mergeOlderSubagentsIntoProjection,
-} from "@hanzodev/client-runtime/state/thread-history-merge";
-import { boundedSnapshotProjection } from "@hanzodev/shared/orchestrationV2BoundedSnapshot";
+} from "@hanzo/dev-client-runtime/state/thread-history-merge";
+import { boundedSnapshotProjection } from "@hanzo/dev-shared/orchestrationV2BoundedSnapshot";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

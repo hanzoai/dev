@@ -1,5 +1,5 @@
 import { vi } from "vite-plus/test";
-import { historyResponseItems } from "@hanzodev/provider-core/server/handoffBudget";
+import { historyResponseItems } from "@hanzo/dev-provider-core/server/handoffBudget";
 import { assert, describe, it } from "@effect/vitest";
 import {
   CommandId,
@@ -23,8 +23,8 @@ import {
   ThreadId,
   TurnItemId,
   ProviderDriverKind,
-} from "@hanzodev/contracts";
-import { derivePendingBackgroundWork } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
+} from "@hanzo/dev-contracts";
+import { derivePendingBackgroundWork } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -48,7 +48,7 @@ import {
   CodexProviderCapabilitiesV2,
   canReuseCodexContextUsage,
 } from "../Adapters/CodexAdapterV2.ts";
-import { AcpProviderCapabilitiesV2 } from "@hanzodev/provider-acp/server/adapter";
+import { AcpProviderCapabilitiesV2 } from "@hanzo/dev-provider-acp/server/adapter";
 import * as EventSink from "../EventSink.ts";
 import * as EventStore from "../EventStore.ts";
 import * as LegacyV1ThreadImporter from "../legacy/LegacyV1ThreadImporter.ts";
@@ -59,15 +59,15 @@ import * as ProjectionReplay from "./ProjectionReplay.ts";
 import * as ProjectionStore from "../ProjectionStore.ts";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import * as ProviderSessionManager from "../ProviderSessionManager.ts";
-import { makeProviderFailure } from "@hanzodev/provider-core/server/failure";
+import { makeProviderFailure } from "@hanzo/dev-provider-core/server/failure";
 import {
   CLAUDE_MODEL_SELECTION,
   CODEX_MODEL_SELECTION,
   GROK_MODEL_SELECTION,
 } from "./fixtures/shared.ts";
 import * as ProviderReplayHarness from "./ProviderReplayHarness.ts";
-import { checkpointWorkspace } from "@hanzodev/provider-testing/replayWorkspace";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import { checkpointWorkspace } from "@hanzo/dev-provider-testing/replayWorkspace";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 

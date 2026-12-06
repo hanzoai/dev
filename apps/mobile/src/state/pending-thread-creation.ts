@@ -1,11 +1,11 @@
 import {
   presentThreadShell,
   type EnvironmentThreadShell,
-} from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/shell";
 import type { LocalThreadMessage } from "../lib/threadActivity";
-import { DEFAULT_PROVIDER_INTERACTION_MODE, DEFAULT_RUNTIME_MODE } from "@hanzodev/contracts";
-import { threadKey } from "@hanzodev/client-runtime/state/entities";
-import { asLaunchingThread } from "@hanzodev/client-runtime/state/thread-inbox";
+import { DEFAULT_PROVIDER_INTERACTION_MODE, DEFAULT_RUNTIME_MODE } from "@hanzo/dev-contracts";
+import { threadKey } from "@hanzo/dev-client-runtime/state/entities";
+import { asLaunchingThread } from "@hanzo/dev-client-runtime/state/thread-inbox";
 import { Atom } from "effect/reactivity";
 import * as DateTime from "effect/DateTime";
 

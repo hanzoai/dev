@@ -1,12 +1,12 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { RegistryContext } from "@effect/atom-react";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { useContext } from "react";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "../../composerDraftStore";

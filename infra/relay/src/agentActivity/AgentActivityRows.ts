@@ -1,5 +1,5 @@
-import type { RelayAgentActivityState } from "@hanzodev/contracts/relay";
-import { RelayAgentActivityState as RelayAgentActivityStateSchema } from "@hanzodev/contracts/relay";
+import type { RelayAgentActivityState } from "@hanzo/dev-contracts/relay";
+import { RelayAgentActivityState as RelayAgentActivityStateSchema } from "@hanzo/dev-contracts/relay";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -89,7 +89,7 @@ export class AgentActivityRows extends Context.Service<
       readonly threadId: string;
     }) => Effect.Effect<RelayAgentActivityState | null, AgentActivityRowListPersistenceError>;
   }
->()("hanzodev-relay/agentActivity/AgentActivityRows") {}
+>()("hanzo-dev-relay/agentActivity/AgentActivityRows") {}
 
 const decodeJsonString = Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown));
 

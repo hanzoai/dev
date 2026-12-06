@@ -13,17 +13,17 @@ import {
   type OrchestrationV2ThreadProjection,
   type ThreadGuestMessage,
   type ThreadGuestMessageStatus,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { LegendListRef } from "@legendapp/list/react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
 import {
   deriveRunlessWorkStartedAt,
   deriveThreadActivityRun,
   deriveThreadStructureRuntime,
-} from "@hanzodev/client-runtime/state/thread-execution";
-import { createQuestionHistoryProjector } from "@hanzodev/client-runtime/state/thread-requests";
+} from "@hanzo/dev-client-runtime/state/thread-execution";
+import { createQuestionHistoryProjector } from "@hanzo/dev-client-runtime/state/thread-requests";
 import { ArrowUpIcon, PaperclipIcon, XIcon } from "lucide-react";
 import {
   useEffect,

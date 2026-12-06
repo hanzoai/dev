@@ -1,6 +1,6 @@
-import type { InlineSkill } from "@hanzodev/shared/inlineSkills";
-import type { OrchestrationV2SearchThreadResult, ScopedThreadRef } from "@hanzodev/contracts";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import type { InlineSkill } from "@hanzo/dev-shared/inlineSkills";
+import type { OrchestrationV2SearchThreadResult, ScopedThreadRef } from "@hanzo/dev-contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { orchestrationEnvironment } from "~/state/orchestration";
 import { useThreadProjection } from "~/state/entities";

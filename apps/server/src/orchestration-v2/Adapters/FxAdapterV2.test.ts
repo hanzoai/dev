@@ -11,15 +11,15 @@ import {
   RunId,
   type RuntimeMode,
   ThreadId,
-} from "@hanzodev/contracts";
-import { ACP_PROTOCOL } from "@hanzodev/provider-acp/server/adapter";
-import { FxSettings } from "@hanzodev/provider-fx/settings";
-import { FX_DRIVER_KIND, makeFxAdapterV2 } from "@hanzodev/provider-fx/testing";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import { ProviderAdapterV2RuntimePolicy } from "@hanzodev/provider-core/server/ProviderAdapter";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import { resolveSelfInvocation } from "@hanzodev/shared/nodeRuntime";
+} from "@hanzo/dev-contracts";
+import { ACP_PROTOCOL } from "@hanzo/dev-provider-acp/server/adapter";
+import { FxSettings } from "@hanzo/dev-provider-fx/settings";
+import { FX_DRIVER_KIND, makeFxAdapterV2 } from "@hanzo/dev-provider-fx/testing";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import { ProviderAdapterV2RuntimePolicy } from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import { resolveSelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
 import * as DateTime from "effect/DateTime";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

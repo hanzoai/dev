@@ -1,5 +1,5 @@
-import { MISSING_FILE_ACCESS_MESSAGE } from "@hanzodev/client-runtime/state/assets";
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import { MISSING_FILE_ACCESS_MESSAGE } from "@hanzo/dev-client-runtime/state/assets";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { type ReactElement } from "react";
 import remarkGfm from "remark-gfm";
@@ -14,8 +14,8 @@ import { useRightPanelStore } from "../rightPanelStore";
 import {
   CHAT_USER_MARKDOWN_REMARK_PLUGINS,
   remarkEnableOrderedListNumbers,
-} from "@hanzodev/shared/markdownPipeline";
-import { setMarkdownTaskChecked } from "@hanzodev/shared/markdownTaskList";
+} from "@hanzo/dev-shared/markdownPipeline";
+import { setMarkdownTaskChecked } from "@hanzo/dev-shared/markdownTaskList";
 import { HostImageUrlContext } from "./chat/hostImageUrl";
 import { getSyntaxHighlighterPromise } from "~/lib/syntaxHighlighting";
 
@@ -69,7 +69,7 @@ vi.mock(import("../state/server"), async (original) => {
   };
 });
 vi.mock(import("../state/session"), async (original) => {
-  const { AuthStandardClientScopes } = await import("@hanzodev/contracts");
+  const { AuthStandardClientScopes } = await import("@hanzo/dev-contracts");
   const granted = new Set<string>(AuthStandardClientScopes);
   const hasScope = (environmentId: unknown, scope: string) =>
     environmentId !== null && granted.has(scope);

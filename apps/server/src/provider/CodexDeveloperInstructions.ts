@@ -1,11 +1,11 @@
 import type { V2TurnStartParams__AdditionalContextEntry } from "effect-codex-app-server/schema";
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
 
 import {
   HANZO_DEV_BROWSER_TOOL_INSTRUCTIONS,
   HANZO_DEV_DEVICE_TOOL_INSTRUCTIONS,
   HANZO_DEV_ORCHESTRATION_SECTIONS,
-} from "@hanzodev/provider-core/server/orchestrationInstructions";
+} from "@hanzo/dev-provider-core/server/orchestrationInstructions";
 
 /** Codex silently truncates additionalContext values over 1,000 tokens, counted as UTF-8 bytes / 4. */
 export const CODEX_ADDITIONAL_CONTEXT_VALUE_MAX_BYTES = 4_000;

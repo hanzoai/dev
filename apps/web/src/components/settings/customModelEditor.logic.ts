@@ -2,8 +2,8 @@ import {
   type ModelCapabilities,
   ProviderDriverKind,
   type ProviderOptionDescriptor,
-} from "@hanzodev/contracts";
-import { type CustomModelDefinition, createModelCapabilities } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { type CustomModelDefinition, createModelCapabilities } from "@hanzo/dev-shared/model";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

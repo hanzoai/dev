@@ -1,5 +1,5 @@
-import type { ServerSettings, ServerSettingsPatch } from "@hanzodev/contracts";
-import { isModelSelectionProviderEnabled } from "@hanzodev/shared/serverSettings";
+import type { ServerSettings, ServerSettingsPatch } from "@hanzo/dev-contracts";
+import { isModelSelectionProviderEnabled } from "@hanzo/dev-shared/serverSettings";
 import * as Struct from "effect/Struct";
 
 import type { EnvironmentConnectionPhase } from "../connection/presentation.ts";

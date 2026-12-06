@@ -5,12 +5,12 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as PlatformError from "effect/PlatformError";
 import { ChildProcessSpawner } from "effect/process";
-import { VcsProcessExitError, VcsProcessSpawnError } from "@hanzodev/contracts";
+import { VcsProcessExitError, VcsProcessSpawnError } from "@hanzo/dev-contracts";
 
-import type * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { SpawnExecutableResolution } from "@hanzodev/shared/shell";
+import type * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { SpawnExecutableResolution } from "@hanzo/dev-shared/shell";
 import { AzureCliInstallLocation, type AzureCliInstall } from "./azureCliLauncher.ts";
 import * as AzureDevOpsCli from "./AzureDevOpsCli.ts";
 import { primaryRemoteUrl, scopeAzureCliArgs } from "./AzureDevOpsCli.ts";

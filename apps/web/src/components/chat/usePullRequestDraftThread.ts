@@ -1,17 +1,17 @@
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import type { UnifiedSettings } from "@hanzodev/contracts";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import type { UnifiedSettings } from "@hanzo/dev-contracts";
 import { useStableCallback } from "../../hooks/useStableCallback";
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
 import { DEFAULT_INTERACTION_MODE } from "../../types";
 import { newDraftId, newThreadId } from "~/lib/utils";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@hanzodev/client-runtime/state/project-grouping";
+} from "@hanzo/dev-client-runtime/state/project-grouping";
 import { buildDraftThreadRouteParams } from "../../threadRoutes";
 import {
   type DraftCheckoutPullRequest,

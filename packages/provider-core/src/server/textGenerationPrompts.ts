@@ -1,11 +1,11 @@
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import { limitTitleMessage } from "./threadTitleContext.ts";
-import type { BranchNamingOptions, ChatAttachment } from "@hanzodev/contracts";
+import type { BranchNamingOptions, ChatAttachment } from "@hanzo/dev-contracts";
 
 import { limitSection } from "./textGenerationUtils.ts";
 import type { ReviewGuideStackLayer } from "./textGeneration.ts";
-import type { TextGenerationPolicy } from "@hanzodev/provider-core/server/textGenerationPolicy";
+import type { TextGenerationPolicy } from "@hanzo/dev-provider-core/server/textGenerationPolicy";
 
 const EARLIER_CONTENT_TRUNCATION_MARKER = "[Earlier content truncated]\n\n";
 

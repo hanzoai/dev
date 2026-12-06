@@ -1,6 +1,6 @@
 import * as DateTime from "effect/DateTime";
-import { clampPercent } from "@hanzodev/provider-core/server/usageLimits";
-import type { ProviderUsageLimitsReport } from "@hanzodev/provider-core/server/snapshot";
+import { clampPercent } from "@hanzo/dev-provider-core/server/usageLimits";
+import type { ProviderUsageLimitsReport } from "@hanzo/dev-provider-core/server/snapshot";
 
 import { LATEST_DATE_MS, type MuseSubscriptionUsage } from "./protocol.ts";
 

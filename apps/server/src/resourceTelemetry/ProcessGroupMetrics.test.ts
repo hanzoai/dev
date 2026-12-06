@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ResourceTelemetryProcess, ResourceTelemetrySnapshot } from "@hanzodev/contracts";
+import type { ResourceTelemetryProcess, ResourceTelemetrySnapshot } from "@hanzo/dev-contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

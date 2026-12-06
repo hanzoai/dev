@@ -1,10 +1,10 @@
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import { describe, expect, it } from "vite-plus/test";
 import type { ComposerThreadDraftState } from "../../composerDraftStore";
 import { formatInlineContextReference } from "../../lib/composerContextReferences";
 import { threadContextReference } from "../../lib/composerContextRecords";
-import { threadContextRecord } from "@hanzodev/shared/composerContextReferences";
+import { threadContextRecord } from "@hanzo/dev-shared/composerContextReferences";
 import {
   approvalRedirectNotice,
   composerDraftContentChanged,

@@ -1,4 +1,4 @@
-import { trimOptionalString as trimmed } from "@hanzodev/source-control-core/server/pullRequestUtils";
+import { trimOptionalString as trimmed } from "@hanzo/dev-source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
@@ -35,14 +35,14 @@ import type {
   PullRequestLabelCandidateList,
   PullRequestState,
   PullRequestThreadComment,
-} from "@hanzodev/contracts";
-import { quoteGitPatchPath } from "@hanzodev/shared/gitPatchPath";
-import { decodeJsonResult } from "@hanzodev/shared/schemaJson";
+} from "@hanzo/dev-contracts";
+import { quoteGitPatchPath } from "@hanzo/dev-shared/gitPatchPath";
+import { decodeJsonResult } from "@hanzo/dev-shared/schemaJson";
 import {
   dedupeChecks,
   rollupCheckStatuses,
-} from "@hanzodev/source-control-core/server/pullRequestChecks";
-import type { ProviderChangeRequestSummary } from "@hanzodev/source-control-core/server/PullRequestProvider";
+} from "@hanzo/dev-source-control-core/server/pullRequestChecks";
+import type { ProviderChangeRequestSummary } from "@hanzo/dev-source-control-core/server/PullRequestProvider";
 
 import type * as GitHubSchema from "../../schema/github.graphql.ts";
 import type {

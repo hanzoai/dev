@@ -1,4 +1,4 @@
-import { SourceControlProviderKind, type VcsStatusResult } from "@hanzodev/contracts";
+import { SourceControlProviderKind, type VcsStatusResult } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { sourceControlClients } from "../sourceControlClients.ts";

@@ -1,4 +1,4 @@
-import { cutLineNoteStart } from "@hanzodev/shared/diffCutLines";
+import { cutLineNoteStart } from "@hanzo/dev-shared/diffCutLines";
 import type { NativeReviewDiffRow, NativeReviewDiffTheme } from "../diffs/nativeReviewDiffSurface";
 import type { NativeReviewDiffFile } from "../diffs/nativeReviewDiffTypes";
 import * as Arr from "effect/Array";

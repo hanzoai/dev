@@ -1,16 +1,16 @@
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
-import type { PhoneViewer } from "@hanzodev/client-runtime/device/phone-viewer";
+import type { PhoneViewer } from "@hanzo/dev-client-runtime/device/phone-viewer";
 import type {
   DeviceAccessorySource,
   DeviceModelSource,
-} from "@hanzodev/client-runtime/device/model";
-import type { DeviceShapeProfile } from "@hanzodev/client-runtime/device/shape-profile";
-import type { createPhoneInteraction } from "@hanzodev/client-runtime/device/phone-interaction";
-import type { DeviceScreenSize, DeviceStreamClient } from "@hanzodev/client-runtime/device/stream";
+} from "@hanzo/dev-client-runtime/device/model";
+import type { DeviceShapeProfile } from "@hanzo/dev-client-runtime/device/shape-profile";
+import type { createPhoneInteraction } from "@hanzo/dev-client-runtime/device/phone-interaction";
+import type { DeviceScreenSize, DeviceStreamClient } from "@hanzo/dev-client-runtime/device/stream";
 import { mountDeviceViewer } from "./mountDeviceViewer";
 
-const loadPhoneViewer = () => import("@hanzodev/client-runtime/device/phone-viewer");
+const loadPhoneViewer = () => import("@hanzo/dev-client-runtime/device/phone-viewer");
 
 export function DevicePhoneViewport(props: {
   readonly profile: DeviceShapeProfile;

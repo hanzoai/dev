@@ -1,4 +1,4 @@
-import type { PullRequestCheck, PullRequestChecks, PullRequestDetail } from "@hanzodev/contracts";
+import type { PullRequestCheck, PullRequestChecks, PullRequestDetail } from "@hanzo/dev-contracts";
 
 export function resolvePullRequestDetailChecks(
   detail: PullRequestDetail | null,

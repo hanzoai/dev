@@ -1,13 +1,13 @@
 import {
   createMcpApprovalCodeCommand,
   createPeerPairingCodeCommand,
-} from "@hanzodev/client-runtime/state/peerPairingCode";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/peerPairingCode";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   AuthMcpClientAccess,
   AuthPairingCredentialResult,
   EnvironmentId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";

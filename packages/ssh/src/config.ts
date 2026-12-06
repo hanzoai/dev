@@ -1,4 +1,4 @@
-import type { DesktopDiscoveredSshHost } from "@hanzodev/contracts";
+import type { DesktopDiscoveredSshHost } from "@hanzo/dev-contracts";
 
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";

@@ -3,9 +3,9 @@ import {
   canEditPullRequestChangeRequest,
   canEditPullRequestComment,
   canEditPullRequestMaintainerEdits,
-} from "@hanzodev/client-runtime/pull-request-editing";
-import { canReactPullRequestComment } from "@hanzodev/client-runtime/pull-request-reactions";
-import type { PullRequestComment, PullRequestDetail } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/pull-request-editing";
+import { canReactPullRequestComment } from "@hanzo/dev-client-runtime/pull-request-reactions";
+import type { PullRequestComment, PullRequestDetail } from "@hanzo/dev-contracts";
 import { usePullRequestConnected } from "./usePullRequestConnected";
 import { composerPullRequests } from "../../state/pull-requests";
 import { pullRequestTarget, type PullRequestParams } from "./usePullRequestDiff";

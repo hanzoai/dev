@@ -1,6 +1,6 @@
-import { formatFilePathForClipboard } from "@hanzodev/client-runtime/media-actions";
-import { resolvePathLinkTarget } from "@hanzodev/shared/fileLinks";
-import { resolveFilesystemReadAccess } from "@hanzodev/client-runtime/state/filesystem";
+import { formatFilePathForClipboard } from "@hanzo/dev-client-runtime/media-actions";
+import { resolvePathLinkTarget } from "@hanzo/dev-shared/fileLinks";
+import { resolveFilesystemReadAccess } from "@hanzo/dev-client-runtime/state/filesystem";
 import { environmentSession } from "../../state/session";
 import {
   StackActions,
@@ -12,17 +12,17 @@ import { useGT, useMessages } from "gt-react-native";
 import { type ComponentProps, type ReactNode, useId, useState } from "react";
 import { Platform, View } from "react-native";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
-import { EnvironmentId, type ProjectReadFileResult, ThreadId } from "@hanzodev/contracts";
-import { videoMimeType } from "@hanzodev/shared/video";
+import { EnvironmentId, type ProjectReadFileResult, ThreadId } from "@hanzo/dev-contracts";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import {
   isWorkspaceBrowserPreviewPath,
   isWorkspaceImagePreviewPath,
   mediaMimeTypeFromExtension,
-} from "@hanzodev/shared/filePreview";
-import { mediaFileReference } from "@hanzodev/client-runtime/media-reference";
+} from "@hanzo/dev-shared/filePreview";
+import { mediaFileReference } from "@hanzo/dev-client-runtime/media-reference";
 
 import { ScreenContent } from "../../components/ui/ScreenContent";
-import { filePreviewDelimiter, parseDelimitedPreview } from "@hanzodev/shared/delimitedPreview";
+import { filePreviewDelimiter, parseDelimitedPreview } from "@hanzo/dev-shared/delimitedPreview";
 import { DelimitedFilePreview } from "./DelimitedFilePreview";
 import { AudioFilePreview } from "./AudioFilePreview";
 import { EmptyState } from "../../components/ui/EmptyState";

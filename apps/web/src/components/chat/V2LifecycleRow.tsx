@@ -1,7 +1,7 @@
 import { T, Var, msg, useGT, useMessages } from "gt-react";
 import { ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { AgentElapsed } from "./AgentElapsed";
-import { projectedSubagentsToRuntime } from "@hanzodev/client-runtime/state/subagentRuntime";
+import { projectedSubagentsToRuntime } from "@hanzo/dev-client-runtime/state/subagentRuntime";
 import type { ReactNode } from "react";
 import { useThreadShell, useProject } from "../../state/entities";
 import { useEnvironment } from "../../state/environments";
@@ -9,7 +9,7 @@ import { buildThreadRouteParams } from "../../threadRoutes";
 import { useNavigate } from "@tanstack/react-router";
 import { SubagentTooltipContent } from "./SubagentTooltipContent";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef, scopeProjectRef } from "@hanzodev/client-runtime/environment";
+import { scopeThreadRef, scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
 import { environmentThreadDetails } from "../../state/threads";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";
 import { MiddleTruncate } from "../ui/middle-truncate";
@@ -20,11 +20,11 @@ import {
   type HandoffEndpoints,
   type HandoffTimelineRun,
   resolveModelSwitchChange,
-} from "@hanzodev/client-runtime/handoff";
+} from "@hanzo/dev-client-runtime/handoff";
 import {
   formatSubagentDisplayTitle,
   subagentCardDetail,
-} from "@hanzodev/client-runtime/state/subagent-display";
+} from "@hanzo/dev-client-runtime/state/subagent-display";
 import {
   ProviderDriverKind,
   type ModelSelection,
@@ -39,8 +39,8 @@ import {
   type EnvironmentId,
   type NodeId,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
-import type { TimestampFormat } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts";
+import type { TimestampFormat } from "@hanzo/dev-contracts/settings";
 import {
   BotIcon,
   ChevronRightIcon,
@@ -70,7 +70,7 @@ import { subagentResumedSince } from "./V2LifecycleRow.logic";
 import { Button, InlineButton } from "../ui/button";
 import { Wordmark } from "../Wordmark";
 
-export type { HandoffTimelineRun } from "@hanzodev/client-runtime/handoff";
+export type { HandoffTimelineRun } from "@hanzo/dev-client-runtime/handoff";
 
 export function V2LifecycleRow(props: {
   readonly item: OrchestrationV2TurnItem;

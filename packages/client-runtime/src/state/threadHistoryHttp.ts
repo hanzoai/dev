@@ -1,4 +1,4 @@
-import type { ThreadId } from "@hanzodev/contracts";
+import type { ThreadId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 

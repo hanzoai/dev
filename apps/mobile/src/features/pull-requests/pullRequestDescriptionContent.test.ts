@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { MarkdownNode } from "../../lib/markdownDocument";
-import { splitPullRequestBody } from "@hanzodev/client-runtime/pull-request-markdown";
+import { splitPullRequestBody } from "@hanzo/dev-client-runtime/pull-request-markdown";
 import { pullRequestDescriptionContent } from "./pullRequestDescriptionContent";
 
 describe("PR attachments", () => {

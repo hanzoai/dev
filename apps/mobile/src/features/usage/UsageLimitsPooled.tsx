@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { EnvironmentId } from "@hanzodev/contracts";
-import { providerClients } from "@hanzodev/client-runtime/provider-clients";
-import { normalizeProviderAccentColor } from "@hanzodev/client-runtime/state/provider-instance-display";
+import { EnvironmentId } from "@hanzo/dev-contracts";
+import { providerClients } from "@hanzo/dev-client-runtime/provider-clients";
+import { normalizeProviderAccentColor } from "@hanzo/dev-client-runtime/state/provider-instance-display";
 import {
   collectLimitAccounts,
   collectLimitPools,
@@ -11,12 +11,12 @@ import {
   remainingPercent,
   type LimitAccount,
   type LimitPoolWindow,
-} from "@hanzodev/shared/usageLimits";
+} from "@hanzo/dev-shared/usageLimits";
 import {
   collectExternalUsageLinks,
   collectLimitNotices,
   cursorUsageWindowDetails,
-} from "@hanzodev/shared/usageLimitsCopy";
+} from "@hanzo/dev-shared/usageLimitsCopy";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";
 import { Fragment, type ReactNode, useId, useState } from "react";
 import { Linking, Pressable, View } from "react-native";

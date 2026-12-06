@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -11,18 +11,18 @@ import * as Stream from "effect/Stream";
 import {
   SourceControlProviderError,
   type SourceControlProviderDiscoveryItem,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import * as BuiltInDrivers from "./builtInDrivers.ts";
 import { sourceControlDefinitions } from "./sourceControlDefinitions.ts";
-import * as SourceControlProvider from "@hanzodev/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@hanzo/dev-source-control-core/server/SourceControlProvider";
 import {
   probeSourceControlProvider,
   refineUnknownRemoteProvider,
   type SourceControlProviderDiscoverySpec,
   type UnknownRemoteVerdict,
-} from "@hanzodev/source-control-core/server/discovery";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
+} from "@hanzo/dev-source-control-core/server/discovery";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
 
 import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";

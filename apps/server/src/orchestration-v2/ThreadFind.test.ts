@@ -1,5 +1,5 @@
 import { assert, it, describe } from "@effect/vitest";
-import { searchableMessageSegments } from "@hanzodev/shared/threadFindText";
+import { searchableMessageSegments } from "@hanzo/dev-shared/threadFindText";
 import {
   EventId,
   MessageId,
@@ -14,7 +14,7 @@ import {
   ProviderInstanceId,
   ThreadId,
   type OrchestrationV2DomainEvent,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -35,7 +35,7 @@ import {
 } from "./threadHistoryPaging.ts";
 import { projectTurnItemForWire } from "./WireProjection.ts";
 
-vi.mock("@hanzodev/shared/threadFindText", { spy: true });
+vi.mock("@hanzo/dev-shared/threadFindText", { spy: true });
 
 const layerTest = Layer.mergeAll(EventStore.layer, ProjectionStore.layer, ProjectStore.layer).pipe(
   Layer.provideMerge(SqlitePersistence.layerMemory),

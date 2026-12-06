@@ -1,5 +1,5 @@
-import { usesChatGptSharing } from "@hanzodev/shared/usageLimits";
-import type { ServerProvider } from "@hanzodev/contracts";
+import { usesChatGptSharing } from "@hanzo/dev-shared/usageLimits";
+import type { ServerProvider } from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react";
 import { useId } from "react";
 import { OpenAI } from "../Icons";

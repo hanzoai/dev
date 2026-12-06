@@ -1,5 +1,5 @@
-import { ServerProvider } from "@hanzodev/contracts";
-import type { UsageSummary } from "@hanzodev/usage";
+import { ServerProvider } from "@hanzo/dev-contracts";
+import type { UsageSummary } from "@hanzo/dev-usage";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Base64Url from "effect/encoding/Base64Url";

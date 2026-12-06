@@ -14,7 +14,7 @@ import {
   type AuthSessionState,
   type EnvironmentCloudLinkStateResult,
   type ServerProvider,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 
@@ -54,7 +54,7 @@ const state = vi.hoisted(() => ({
   closeTerminal: vi.fn(),
 }));
 
-vi.mock(import("@hanzodev/client-runtime/state/session"), async (original) => {
+vi.mock(import("@hanzo/dev-client-runtime/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,

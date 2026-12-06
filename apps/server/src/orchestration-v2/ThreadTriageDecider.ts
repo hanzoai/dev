@@ -1,4 +1,4 @@
-import type { OrchestrationV2AppThread, OrchestrationV2Command } from "@hanzodev/contracts";
+import type { OrchestrationV2AppThread, OrchestrationV2Command } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 

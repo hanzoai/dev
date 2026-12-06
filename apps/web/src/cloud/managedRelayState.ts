@@ -7,19 +7,19 @@ import {
   managedRelaySessionAtom,
   readManagedRelaySnapshotState,
   unlinkManagedRelayHanzoChat,
-} from "@hanzodev/client-runtime/relay";
+} from "@hanzo/dev-client-runtime/relay";
 import {
   createAtomCommandScheduler,
   createRuntimeCommand,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   DEFAULT_MANAGED_TUNNEL_LIMIT,
   HANZOCHAT_PLAN_TUNNEL_LIMITS,
   type RelayClientDeviceRecord,
   type RelayClientEnvironmentRecord,
   type RelayHanzoChatLinkResponse,
-} from "@hanzodev/contracts/relay";
-import type { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts/relay";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

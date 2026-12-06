@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { T, useGT, useLocale, Var } from "gt-react-native";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
@@ -6,12 +6,12 @@ import {
   cancelEnvironmentSpeechModelDownload,
   downloadEnvironmentSpeechModel,
   selectEnvironmentSpeechModel,
-} from "@hanzodev/client-runtime/voice-input";
+} from "@hanzo/dev-client-runtime/voice-input";
 import {
   AuthSettingsWriteScope,
   type EnvironmentId,
   type EnvironmentSpeechModel,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { type ReactNode, useEffect, useState } from "react";
 import { Platform, Text as NativeText, View } from "react-native";

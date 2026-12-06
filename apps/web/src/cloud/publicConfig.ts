@@ -2,8 +2,8 @@ import {
   DEFAULT_HANZO_IAM_CLIENT_ID,
   DEFAULT_HANZO_IAM_ISSUER,
   normalizeHanzoIssuer,
-} from "@hanzodev/shared/hanzoIamAuth";
-import { normalizeSecureRelayUrl } from "@hanzodev/shared/relayUrl";
+} from "@hanzo/dev-shared/hanzoIamAuth";
+import { normalizeSecureRelayUrl } from "@hanzo/dev-shared/relayUrl";
 
 export interface CloudPublicConfig {
   readonly iamIssuer: string;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { ResourceTelemetryProcess } from "@hanzodev/contracts";
+import type { ResourceTelemetryProcess } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 
 import {

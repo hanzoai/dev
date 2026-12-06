@@ -1,8 +1,8 @@
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useEffect, useImperativeHandle, useRef, useState, type RefObject } from "react";
 import { m } from "~/i18n/messages";
-import { parseDelimitedPreview } from "@hanzodev/shared/delimitedPreview";
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
+import { parseDelimitedPreview } from "@hanzo/dev-shared/delimitedPreview";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
 import { useClientSettings } from "~/hooks/useSettings";
 import { FileSurfaceFailure, FileSurfaceLoading, FileSurfaceNotice } from "./fileSurfaceChrome";
 import { PREVIEW_PAGE_ROWS, type TextPreviewResult } from "./largeTextProtocol";

@@ -1,4 +1,4 @@
-import { createIssueTrackerEnvironmentAtoms } from "@hanzodev/client-runtime/state/issue-trackers";
+import { createIssueTrackerEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/issue-trackers";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

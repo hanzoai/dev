@@ -1,7 +1,7 @@
-import type { EnvironmentServerConfig } from "@hanzodev/client-runtime/connection";
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
-import { AuthPreviewOperateScope, type EnvironmentId } from "@hanzodev/contracts";
-import type { ClientSettings } from "@hanzodev/contracts/settings";
+import type { EnvironmentServerConfig } from "@hanzo/dev-client-runtime/connection";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
+import { AuthPreviewOperateScope, type EnvironmentId } from "@hanzo/dev-contracts";
+import type { ClientSettings } from "@hanzo/dev-contracts/settings";
 import { Atom } from "effect/reactivity";
 
 import {

@@ -1,36 +1,42 @@
-import * as NodeFS from "node:fs";
-import * as NodePath from "node:path";
+import { copyFileSync, existsSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 
-const root = NodePath.resolve(import.meta.dirname, "..");
-const dist = NodePath.resolve(root, "dist");
+const root = resolve(import.meta.dirname, "..");
+const dist = resolve(root, "dist");
 
 for (const required of [
   "core.js",
   "keymap.js",
+  "runtime.js",
+  "cloud-chat.js",
   "index.css",
   "builder/index.js",
   "builder/index.d.ts",
 ]) {
-  const full = NodePath.resolve(dist, required);
-  if (!NodeFS.existsSync(full)) {
+  const full = resolve(dist, required);
+  if (!existsSync(full)) {
     console.error(`@hanzo/dev assemble: missing required build output ${required}`);
     process.exit(1);
   }
 }
 
-NodeFS.copyFileSync(NodePath.resolve(root, "core.d.ts"), NodePath.resolve(dist, "core.d.ts"));
-NodeFS.copyFileSync(NodePath.resolve(root, "keymap.d.ts"), NodePath.resolve(dist, "keymap.d.ts"));
+copyFileSync(resolve(root, "core.d.ts"), resolve(dist, "core.d.ts"));
+copyFileSync(resolve(root, "keymap.d.ts"), resolve(dist, "keymap.d.ts"));
+copyFileSync(resolve(root, "runtime.d.ts"), resolve(dist, "runtime.d.ts"));
+copyFileSync(resolve(root, "cloud-chat.d.ts"), resolve(dist, "cloud-chat.d.ts"));
 
-NodeFS.writeFileSync(
-  NodePath.resolve(dist, "index.js"),
+writeFileSync(
+  resolve(dist, "index.js"),
   'export * from "./core.js";\nexport * from "./builder/index.js";\n',
   "utf8",
 );
 
-NodeFS.writeFileSync(
-  NodePath.resolve(dist, "index.d.ts"),
+writeFileSync(
+  resolve(dist, "index.d.ts"),
   'export * from "./core.js";\nexport * from "./builder/index.js";\n',
   "utf8",
 );
 
-console.log("@hanzo/dev dist assembled: index.js, index.d.ts, core.d.ts, keymap.d.ts");
+console.log(
+  "@hanzo/dev dist assembled: index.js, core.d.ts, keymap.d.ts, runtime.d.ts, cloud-chat.d.ts",
+);

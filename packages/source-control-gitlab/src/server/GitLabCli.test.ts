@@ -6,10 +6,10 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import { ChildProcessSpawner } from "effect/process";
 
-import { VcsProcessExitError } from "@hanzodev/contracts";
+import { VcsProcessExitError } from "@hanzo/dev-contracts";
 
-import type * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+import type * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 import * as GitLabCli from "./GitLabCli.ts";
 
 const mockedRun = vi.fn<SourceControlHost.SourceControlHost["Service"]["process"]["run"]>();

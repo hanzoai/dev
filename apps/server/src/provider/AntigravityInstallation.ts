@@ -1,14 +1,14 @@
 // @effect-diagnostics nodeBuiltinImport:off - Effect has no incremental digest or free-space query.
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
 import * as ModelManifest from "./ModelManifest.ts";
 import { resolveProviderCompatibility } from "./providerCompatibility.ts";
-import { cliArchiveTarCommand } from "@hanzodev/shared/cliRelease";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
+import { cliArchiveTarCommand } from "@hanzo/dev-shared/cliRelease";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
 import * as EffectNodeStream from "@effect/platform-node/NodeStream";
-import { ProviderDriverKind, type ProviderInstallState } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@hanzodev/shared/nodeRuntime";
-import { resolveCommandPath } from "@hanzodev/shared/shell";
+import { ProviderDriverKind, type ProviderInstallState } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveNodeExecutable, nodeRuntimeUnavailableMessage } from "@hanzo/dev-shared/nodeRuntime";
+import { resolveCommandPath } from "@hanzo/dev-shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";

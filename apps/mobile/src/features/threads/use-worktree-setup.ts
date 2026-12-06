@@ -1,5 +1,5 @@
-import type { EnvironmentId, ThreadId, WorktreeSetupSnapshot } from "@hanzodev/contracts";
-import { resolveVisibleWorktreeSetup } from "@hanzodev/client-runtime/worktree-setup";
+import type { EnvironmentId, ThreadId, WorktreeSetupSnapshot } from "@hanzo/dev-contracts";
+import { resolveVisibleWorktreeSetup } from "@hanzo/dev-client-runtime/worktree-setup";
 import { useState } from "react";
 import { useEnvironmentQuery } from "../../state/query";
 import { vcsEnvironment } from "../../state/vcs";

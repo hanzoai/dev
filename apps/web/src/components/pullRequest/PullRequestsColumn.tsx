@@ -1,4 +1,4 @@
-import type { PullRequestInvolvement, PullRequestListState } from "@hanzodev/contracts";
+import type { PullRequestInvolvement, PullRequestListState } from "@hanzo/dev-contracts";
 import { T, useGT, useMessages } from "gt-react";
 import { Plug2Icon, SearchIcon } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";

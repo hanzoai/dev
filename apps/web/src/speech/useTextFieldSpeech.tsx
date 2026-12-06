@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import type { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 
 import {

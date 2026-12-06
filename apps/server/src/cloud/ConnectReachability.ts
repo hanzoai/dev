@@ -4,8 +4,8 @@ import {
   connectReachabilityHelpUrl,
   type EnvironmentConnectReachability,
   formatConnectReachable,
-} from "@hanzodev/contracts";
-import { readTailscaleExitNode, type TailscaleExitNode } from "@hanzodev/tailscale";
+} from "@hanzo/dev-contracts";
+import { readTailscaleExitNode, type TailscaleExitNode } from "@hanzo/dev-tailscale";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

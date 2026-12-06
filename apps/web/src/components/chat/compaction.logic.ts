@@ -1,4 +1,4 @@
-import type { ProviderDriverKind, ProviderInstanceId } from "@hanzodev/contracts";
+import type { ProviderDriverKind, ProviderInstanceId } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";

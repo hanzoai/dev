@@ -1,14 +1,14 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import { EnvironmentRegistry } from "@hanzodev/client-runtime/connection";
-import { createEnvironmentSubscriptionAtomFamily } from "@hanzodev/client-runtime/state/runtime";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import { EnvironmentRegistry } from "@hanzo/dev-client-runtime/connection";
+import { createEnvironmentSubscriptionAtomFamily } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   AuthFilesystemReadScope,
   DEFAULT_SERVER_SETTINGS,
   EnvironmentId,
   ProjectId,
   type VcsListRefsResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Queue from "effect/Queue";

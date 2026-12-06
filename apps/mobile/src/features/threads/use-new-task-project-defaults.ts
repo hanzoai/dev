@@ -1,10 +1,10 @@
-import { resolveFilesystemReadAccess } from "@hanzodev/client-runtime/state/filesystem";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import type { ProjectReadFileResult } from "@hanzodev/contracts";
-import { DEFAULT_SERVER_SETTINGS, HANZO_PROJECT_FILE_NAME } from "@hanzodev/contracts";
-import { resolveNewThreadEnvMode, resolveProjectSettings } from "@hanzodev/shared/projectSettings";
-import { parseHanzoProjectFile } from "@hanzodev/shared/hanzoProjectFile";
+import { resolveFilesystemReadAccess } from "@hanzo/dev-client-runtime/state/filesystem";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import type { ProjectReadFileResult } from "@hanzo/dev-contracts";
+import { DEFAULT_SERVER_SETTINGS, HANZO_PROJECT_FILE_NAME } from "@hanzo/dev-contracts";
+import { resolveNewThreadEnvMode, resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
+import { parseHanzoProjectFile } from "@hanzo/dev-shared/hanzoProjectFile";
 
 import { m } from "../../i18n/messages";
 import { useEnvironmentServerConfig } from "../../state/entities";

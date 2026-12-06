@@ -1,4 +1,4 @@
-import { decodeSpeechPcmRequest } from "@hanzodev/shared/speech";
+import { decodeSpeechPcmRequest } from "@hanzo/dev-shared/speech";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
@@ -9,7 +9,7 @@ import {
   type EnvironmentSpeechModels,
   EnvironmentVoiceBodyLimit,
   SPEECH_MAX_OPTIONS_BYTES,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as ByteSize from "effect/ByteSize";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

@@ -1,16 +1,16 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   executeAtomQuery,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import { scopedProjectKey } from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { scopedProjectKey } from "@hanzo/dev-client-runtime/environment";
 import type {
   EnvironmentId,
   ProjectCloneSnapshot,
   ProjectId,
   ScopedProjectRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 import { create } from "zustand";
 

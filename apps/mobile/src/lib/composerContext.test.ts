@@ -6,15 +6,15 @@ import {
   ThreadId,
   type OrchestrationMessageContext,
   type ServerProviderSkill,
-} from "@hanzodev/contracts";
-import { collectComposerInlineTokens } from "@hanzodev/shared/composerInlineTokens";
-import { serializeAssistantCitation } from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-contracts";
+import { collectComposerInlineTokens } from "@hanzo/dev-shared/composerInlineTokens";
+import { serializeAssistantCitation } from "@hanzo/dev-shared/assistantCitations";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
   formatComposerContextReference,
   projectComposerContextForProvider,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 import {
   assistantCitationDraftWithinLimit,

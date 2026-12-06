@@ -1,4 +1,4 @@
-import { managedRelaySessionAtom } from "@hanzodev/client-runtime/relay";
+import { managedRelaySessionAtom } from "@hanzo/dev-client-runtime/relay";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { appAtomRegistry } from "../../state/atom-registry";

@@ -1,6 +1,6 @@
-import { threadPullRequestLinkMode } from "@hanzodev/client-runtime/thread-pull-request-compatibility";
-import type { PullRequestDetail } from "@hanzodev/contracts";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { threadPullRequestLinkMode } from "@hanzo/dev-client-runtime/thread-pull-request-compatibility";
+import type { PullRequestDetail } from "@hanzo/dev-contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { useMemo } from "react";

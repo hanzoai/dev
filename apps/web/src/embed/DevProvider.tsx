@@ -4,7 +4,7 @@ import { T, Var } from "gt-react";
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { startAppServices } from "../appInit";
 import { connectPairing } from "../connection/onboarding";
 import { I18nProvider } from "../i18n/I18nProvider";

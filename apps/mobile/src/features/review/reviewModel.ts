@@ -3,9 +3,9 @@ import type { ChangeTypes, FileDiffMetadata } from "@pierre/diffs/types";
 import {
   checkpointFileTotals,
   type ThreadCheckpointSummary,
-} from "@hanzodev/client-runtime/state/thread-checkpoints";
-import type { ReviewDiffPreviewSource } from "@hanzodev/contracts";
-import { quoteGitPatchPath } from "@hanzodev/shared/gitPatchPath";
+} from "@hanzo/dev-client-runtime/state/thread-checkpoints";
+import type { ReviewDiffPreviewSource } from "@hanzo/dev-contracts";
+import { quoteGitPatchPath } from "@hanzo/dev-shared/gitPatchPath";
 import * as Arr from "effect/Array";
 import { pipe } from "effect/Function";
 import * as Order from "effect/Order";

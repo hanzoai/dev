@@ -1,5 +1,5 @@
-import type { ChangeRequestProjectIdentity } from "@hanzodev/source-control-core/shared/definition";
-import { recognizeRemoteWith } from "@hanzodev/source-control-core/shared/definition";
+import type { ChangeRequestProjectIdentity } from "@hanzo/dev-source-control-core/shared/definition";
+import { recognizeRemoteWith } from "@hanzo/dev-source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";

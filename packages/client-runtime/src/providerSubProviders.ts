@@ -1,4 +1,4 @@
-import type { ServerProviderSubProvider } from "@hanzodev/contracts";
+import type { ServerProviderSubProvider } from "@hanzo/dev-contracts";
 
 export interface SubProviderGroup<Model> {
   readonly subProvider: ServerProviderSubProvider;

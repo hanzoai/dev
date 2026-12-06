@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@hanzodev/contracts";
+import { OrchestratorMcpFailure } from "@hanzo/dev-contracts";
 import { OrchestratorToolkit } from "./tools.ts";
 import * as Effect from "effect/Effect";
 

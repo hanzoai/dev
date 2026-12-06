@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { SOURCE_CONTROL_MEDIA_ASSET, type EnvironmentId } from "@hanzodev/contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { SOURCE_CONTROL_MEDIA_ASSET, type EnvironmentId } from "@hanzo/dev-contracts";
 import type { FilePreviewItem } from "../../components/ui/FilePreviewModal.types";
 
 export interface PullRequestMediaLocation {

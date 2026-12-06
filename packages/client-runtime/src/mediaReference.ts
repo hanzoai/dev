@@ -1,6 +1,6 @@
-import { isWindowsAbsolutePath } from "@hanzodev/shared/path";
+import { isWindowsAbsolutePath } from "@hanzo/dev-shared/path";
 
-import { safeDecodeURIComponent } from "@hanzodev/shared/markdownLinks";
+import { safeDecodeURIComponent } from "@hanzo/dev-shared/markdownLinks";
 
 export type MediaReference =
   | {

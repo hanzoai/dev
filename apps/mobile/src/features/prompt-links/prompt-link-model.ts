@@ -1,4 +1,4 @@
-import type { PromptLinkRepository } from "@hanzodev/shared/promptLinks";
+import type { PromptLinkRepository } from "@hanzo/dev-shared/promptLinks";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

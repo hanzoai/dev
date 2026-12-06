@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@hanzodev/contracts";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@hanzo/dev-contracts";
 
 import type { ThreadListV2ListItem } from "../threads/threadListV2";
 import {

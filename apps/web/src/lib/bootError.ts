@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@hanzodev/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@hanzo/dev-contracts";
 
 const FALLBACK_TRIAGE_COMMAND = "npx hanzo triage";
 const DOWNLOAD_URL = "https://dev.hanzo.ai/download";

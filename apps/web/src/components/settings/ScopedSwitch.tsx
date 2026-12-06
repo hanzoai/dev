@@ -1,4 +1,4 @@
-import type { ServerSettings } from "@hanzodev/contracts";
+import type { ServerSettings } from "@hanzo/dev-contracts";
 import type { ComponentProps } from "react";
 
 import { Switch } from "../ui/switch";

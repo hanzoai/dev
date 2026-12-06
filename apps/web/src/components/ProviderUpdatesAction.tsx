@@ -1,11 +1,11 @@
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { AuthProvidersManageScope, PROVIDER_DISPLAY_NAMES } from "@hanzodev/contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { AuthProvidersManageScope, PROVIDER_DISPLAY_NAMES } from "@hanzo/dev-contracts";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { useRef, useState } from "react";
 import { T, useGT } from "gt-react";
 

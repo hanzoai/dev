@@ -1,4 +1,4 @@
-import type { ExecutionEnvironmentPlatformOs, FileManagerRevealKind } from "@hanzodev/contracts";
+import type { ExecutionEnvironmentPlatformOs, FileManagerRevealKind } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

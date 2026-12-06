@@ -9,9 +9,9 @@ import {
   type OrchestrationV2ThreadStreamItem,
   type OrchestrationV2TurnItem,
   type ThreadId as ThreadIdType,
-} from "@hanzodev/contracts";
-import { boundedSnapshotProjection } from "@hanzodev/shared/orchestrationV2BoundedSnapshot";
-import { pendingBackgroundTurnItems } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
+} from "@hanzo/dev-contracts";
+import { boundedSnapshotProjection } from "@hanzo/dev-shared/orchestrationV2BoundedSnapshot";
+import { pendingBackgroundTurnItems } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

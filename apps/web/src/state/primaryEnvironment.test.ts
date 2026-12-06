@@ -3,8 +3,8 @@ import {
   PrimaryConnectionTarget,
   SshConnectionTarget,
   RelayConnectionTarget,
-} from "@hanzodev/client-runtime/connection";
-import { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";
 

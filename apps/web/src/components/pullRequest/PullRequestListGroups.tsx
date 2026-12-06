@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestAction } from "@hanzodev/contracts";
+import type { EnvironmentId, PullRequestAction } from "@hanzo/dev-contracts";
 import { EyeIcon, LayersIcon, PenLineIcon, UsersIcon, type LucideIcon } from "lucide-react";
 import { useMessages } from "gt-react";
 import { useDeferredValue, type RefCallback } from "react";

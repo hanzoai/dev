@@ -3,7 +3,7 @@ import {
   executeAtomQuery,
   type AtomQueryOptions,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { AsyncResult, type Atom } from "effect/reactivity";
 import { useContext } from "react";
 

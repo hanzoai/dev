@@ -13,8 +13,8 @@ import {
   ProviderSessionId,
   ProviderThreadId,
   ThreadId,
-} from "@hanzodev/contracts";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-contracts";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

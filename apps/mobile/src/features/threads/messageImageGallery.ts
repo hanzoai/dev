@@ -1,5 +1,5 @@
-import type { ChatAttachment, EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import { imageMimeType } from "@hanzodev/shared/image";
+import type { ChatAttachment, EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import { imageMimeType } from "@hanzo/dev-shared/image";
 import type { FilePreviewItem } from "../../components/ui/FilePreviewModal.types";
 import { markdownImageSources } from "../../lib/markdownImageSources";
 import { resolveMarkdownMediaPreview } from "../../lib/markdownMedia";

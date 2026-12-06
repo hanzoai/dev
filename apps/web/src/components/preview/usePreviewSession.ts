@@ -3,8 +3,8 @@ import {
   parseScopedThreadKey,
   scopeThreadRef,
   scopedThreadKey,
-} from "@hanzodev/client-runtime/environment";
-import { type EnvironmentId, type ScopedThreadRef, ThreadId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/environment";
+import { type EnvironmentId, type ScopedThreadRef, ThreadId } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
 

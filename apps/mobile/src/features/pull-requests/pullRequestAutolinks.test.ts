@@ -1,4 +1,4 @@
-import { changeRequestReferenceAutolinker } from "@hanzodev/client-runtime/pull-request-markdown";
+import { changeRequestReferenceAutolinker } from "@hanzo/dev-client-runtime/pull-request-markdown";
 import { describe, expect, it } from "vite-plus/test";
 
 import { linkReferenceAutolinks } from "./pullRequestAutolinks";

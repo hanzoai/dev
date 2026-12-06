@@ -23,7 +23,7 @@ import {
   ThreadId,
   WsRpcGroup,
   type OrchestrationV2ThreadProjection,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 const { values } = NodeUtil.parseArgs({
   options: {

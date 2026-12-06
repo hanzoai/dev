@@ -1,4 +1,4 @@
-import type { PullRequestCheck, PullRequestCheckStatus } from "@hanzodev/contracts";
+import type { PullRequestCheck, PullRequestCheckStatus } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { dedupeChecks } from "./pullRequestChecks.ts";

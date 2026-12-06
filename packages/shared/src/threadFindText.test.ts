@@ -1,4 +1,4 @@
-import { EnvironmentId, MessageId, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@hanzo/dev-contracts";
 import { expect, it } from "vite-plus/test";
 import { serializeAssistantCitation } from "./assistantCitations.ts";
 import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "./composerContextReferences.ts";

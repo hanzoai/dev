@@ -1,4 +1,4 @@
-import type { RelayEnvironmentEndpointFailure } from "@hanzodev/contracts/relay";
+import type { RelayEnvironmentEndpointFailure } from "@hanzo/dev-contracts/relay";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

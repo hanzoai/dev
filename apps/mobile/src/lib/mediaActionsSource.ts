@@ -1,5 +1,5 @@
-import type { MediaReference } from "@hanzodev/client-runtime/media-reference";
-import type { AssetResource, EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import type { MediaReference } from "@hanzo/dev-client-runtime/media-reference";
+import type { AssetResource, EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import type { FileBackedComposerAttachment } from "./composerImages";
 
 export type MediaActionsSource = {

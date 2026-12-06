@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@hanzodev/contracts";
+import type { PreviewViewportSetting } from "@hanzo/dev-contracts";
 import { useState } from "react";
 import { expect, it } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

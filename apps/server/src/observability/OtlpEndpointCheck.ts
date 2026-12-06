@@ -2,8 +2,8 @@ import type {
   OtlpEndpointCheckInput,
   OtlpEndpointCheckResult,
   OtlpSignal,
-} from "@hanzodev/contracts";
-import { layerOtlpSerialization } from "@hanzodev/shared/observability";
+} from "@hanzo/dev-contracts";
+import { layerOtlpSerialization } from "@hanzo/dev-shared/observability";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

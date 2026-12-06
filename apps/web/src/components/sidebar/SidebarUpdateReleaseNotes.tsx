@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@hanzodev/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@hanzo/dev-contracts";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 

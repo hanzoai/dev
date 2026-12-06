@@ -1,7 +1,7 @@
 import "~/index.css";
 
-import { EnvironmentId, MessageId, ThreadId } from "@hanzodev/contracts";
-import { serializeAssistantCitation } from "@hanzodev/shared/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@hanzo/dev-contracts";
+import { serializeAssistantCitation } from "@hanzo/dev-shared/assistantCitations";
 import { expect, it } from "vite-plus/test";
 
 import { formatInlineContextReference } from "~/lib/composerContextReferences";

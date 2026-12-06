@@ -1,4 +1,4 @@
-import type { EnvironmentCloudLinkStateResult } from "@hanzodev/contracts";
+import type { EnvironmentCloudLinkStateResult } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { cloudChangeReplacesLink } from "./hanzoConnectState";

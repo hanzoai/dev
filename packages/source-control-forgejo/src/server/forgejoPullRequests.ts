@@ -1,7 +1,7 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import * as Option from "effect/Option";
-import type { ChangeRequest } from "@hanzodev/contracts";
+import type { ChangeRequest } from "@hanzo/dev-contracts";
 
 const Repository = Schema.Struct({
   full_name: Schema.String,

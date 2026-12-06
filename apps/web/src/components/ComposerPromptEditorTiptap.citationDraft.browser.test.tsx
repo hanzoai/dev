@@ -1,8 +1,8 @@
-import { EnvironmentId, MessageId, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@hanzo/dev-contracts";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-shared/assistantCitations";
 import { createRef, useState } from "react";
 import { expect, it } from "vite-plus/test";
 

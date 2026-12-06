@@ -8,9 +8,9 @@ import {
   CommandId,
   EnvironmentId,
   type ServerLifecycleStreamEvent,
-} from "@hanzodev/contracts";
-import { DEFAULT_SIGNAL_EXPORT } from "@hanzodev/shared/observability";
-import * as OtelEnvironment from "@hanzodev/shared/otelEnvironment";
+} from "@hanzo/dev-contracts";
+import { DEFAULT_SIGNAL_EXPORT } from "@hanzo/dev-shared/observability";
+import * as OtelEnvironment from "@hanzo/dev-shared/otelEnvironment";
 import { HttpServer } from "effect/http";
 import * as NetAddress from "effect/net/NetAddress";
 import * as Deferred from "effect/Deferred";

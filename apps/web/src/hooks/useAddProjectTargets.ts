@@ -1,6 +1,6 @@
-import { canCreateProjectInEnvironment } from "@hanzodev/client-runtime/operations/projects";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@hanzodev/contracts";
+import { canCreateProjectInEnvironment } from "@hanzo/dev-client-runtime/operations/projects";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import { AuthSourceControlWriteScope, resolveEnvironmentMachineKind } from "@hanzo/dev-contracts";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import { useEnvironments } from "../state/environments";

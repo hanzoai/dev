@@ -1,7 +1,7 @@
 /* oxlint-disable react/no-array-index-key -- Captured table cells have stable positions and may contain identical values. */
 import { useGT } from "gt-react-native";
 import { ScrollView, View } from "react-native";
-import type { parseDelimitedPreview } from "@hanzodev/shared/delimitedPreview";
+import type { parseDelimitedPreview } from "@hanzo/dev-shared/delimitedPreview";
 import { AppText as Text } from "../../components/ui/AppText";
 import { FilePreviewNotice } from "./FilePreviewFeedback";
 

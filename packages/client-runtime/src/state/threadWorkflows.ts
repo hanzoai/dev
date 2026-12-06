@@ -3,8 +3,8 @@ import {
   isCompactionCommandMessage,
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2ProviderCapabilities,
-} from "@hanzodev/contracts";
-import { copySorted } from "@hanzodev/shared/Array";
+} from "@hanzo/dev-contracts";
+import { copySorted } from "@hanzo/dev-shared/Array";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

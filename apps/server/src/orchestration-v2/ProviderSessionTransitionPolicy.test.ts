@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderDriverKind, ProviderInstanceId } from "@hanzodev/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@hanzo/dev-contracts";
 
 import { decideProviderSessionTransition } from "./ProviderSessionTransitionPolicy.ts";
 

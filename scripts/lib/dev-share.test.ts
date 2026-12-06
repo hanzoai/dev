@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import * as NetService from "@hanzodev/shared/Net";
+import * as NetService from "@hanzo/dev-shared/Net";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Sink from "effect/Sink";

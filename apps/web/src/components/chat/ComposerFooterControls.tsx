@@ -1,5 +1,5 @@
-import type { ModelSelection, ProviderInstanceId, RuntimeMode } from "@hanzodev/contracts";
-import { createModelSelection } from "@hanzodev/shared/model";
+import type { ModelSelection, ProviderInstanceId, RuntimeMode } from "@hanzo/dev-contracts";
+import { createModelSelection } from "@hanzo/dev-shared/model";
 import { T, useGT, useMessages } from "gt-react";
 import { type ComponentProps, memo, useId, useRef, useState } from "react";
 

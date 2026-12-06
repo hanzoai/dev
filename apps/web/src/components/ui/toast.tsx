@@ -10,7 +10,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { type ScopedThreadRef, type ThreadId } from "@hanzodev/contracts";
+import { type ScopedThreadRef, type ThreadId } from "@hanzo/dev-contracts";
 import {
   CircleAlertIcon,
   CircleCheckIcon,

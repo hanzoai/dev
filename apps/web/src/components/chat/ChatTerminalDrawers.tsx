@@ -1,9 +1,9 @@
-import type { ResolvedKeybindingsConfig } from "@hanzodev/contracts";
+import type { ResolvedKeybindingsConfig } from "@hanzo/dev-contracts";
 import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeThreadRef,
-} from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-client-runtime/environment";
 import { useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useComposerDraftStore } from "../../composerDraftStore";

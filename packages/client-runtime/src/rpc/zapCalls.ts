@@ -1,11 +1,11 @@
-import { HarnessProfileStatus } from "@hanzodev/contracts";
+import { HarnessProfileStatus } from "@hanzo/dev-contracts";
 import type { PreparedHttpAuthorization } from "../connection/model.ts";
 import {
   ZAP_DESCRIPTOR_METHOD,
   ZAP_HARNESS_STATUS_METHOD,
   ZAP_SESSION_METHOD,
   ZAP_SHELL_METHOD,
-} from "@hanzodev/shared/zapFrames";
+} from "@hanzo/dev-shared/zapFrames";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

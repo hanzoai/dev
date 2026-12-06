@@ -2,8 +2,8 @@ import {
   type LinkedPrompt,
   promptLinkAppPath,
   promptLinkDeepLink,
-} from "@hanzodev/shared/promptLinks";
-import { parseNewThreadLink, parseThreadLinkPrompt } from "@hanzodev/shared/promptLinksCopy";
+} from "@hanzo/dev-shared/promptLinks";
+import { parseNewThreadLink, parseThreadLinkPrompt } from "@hanzo/dev-shared/promptLinksCopy";
 import { useLocation } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 import { msg, T, useGT, useMessages } from "gt-react";

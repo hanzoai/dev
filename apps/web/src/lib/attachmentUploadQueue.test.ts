@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { Atom, AsyncResult } from "effect/reactivity";
 import { appAtomRegistry } from "../rpc/atomRegistry";
@@ -22,7 +22,7 @@ const mocks = vi.hoisted(() => ({
   readPreparedConnection: vi.fn(),
 }));
 
-vi.mock("@hanzodev/client-runtime/state/runtime", () => ({
+vi.mock("@hanzo/dev-client-runtime/state/runtime", () => ({
   executeAtomQuery: mocks.executeAtomQuery,
   runAtomCommand: mocks.runAtomCommand,
   squashAtomCommandFailure: (result: { readonly error: unknown }) => result.error,

@@ -19,7 +19,7 @@ import {
   type OrchestrationV2DomainEvent,
   type RepositoryIdentity,
   type OrchestrationV2TurnItem,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import {
   diagnosticOutput,

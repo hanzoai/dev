@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, type ServerConfig } from "@hanzodev/contracts";
+import { EnvironmentId, ProjectId, type ServerConfig } from "@hanzo/dev-contracts";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";

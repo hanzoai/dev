@@ -2,7 +2,7 @@ import {
   ProviderDriverKind,
   type ModelCapabilities,
   type ServerProviderModel,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { getProviderModelCapabilities } from "./providerModels";

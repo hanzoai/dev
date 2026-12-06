@@ -10,8 +10,8 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as TestConsole from "effect/testing/TestConsole";
 import { Command } from "effect/cli";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as NetService from "@hanzodev/shared/Net";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as NetService from "@hanzo/dev-shared/Net";
 import { afterEach, expect, vi } from "vite-plus/test";
 
 import packageJson from "../../package.json" with { type: "json" };

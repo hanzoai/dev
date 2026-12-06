@@ -1,4 +1,4 @@
-import type { ServerConfig } from "@hanzodev/contracts";
+import type { ServerConfig } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";

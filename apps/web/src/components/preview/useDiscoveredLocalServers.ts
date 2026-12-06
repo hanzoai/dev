@@ -1,7 +1,7 @@
-import type { DiscoveredLocalServer } from "@hanzodev/contracts";
-import { isLoopbackHost } from "@hanzodev/shared/preview";
+import type { DiscoveredLocalServer } from "@hanzo/dev-contracts";
+import { isLoopbackHost } from "@hanzo/dev-shared/preview";
 
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { resolveDiscoveredServerUrl } from "~/browser/browserTargetResolver";
 import { useDiscoveredPortsState } from "~/portDiscoveryState";
 

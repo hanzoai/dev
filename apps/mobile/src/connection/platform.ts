@@ -1,14 +1,14 @@
-import { ClientCapabilities, PlatformConnectionSource } from "@hanzodev/client-runtime/platform";
+import { ClientCapabilities, PlatformConnectionSource } from "@hanzo/dev-client-runtime/platform";
 import {
   ConnectionBlockedError,
   ConnectionTransientError,
   Connectivity,
   Wakeups,
-} from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/connection";
 import {
   managedRelayAccountChanges,
   managedRelaySessionAtom,
-} from "@hanzodev/client-runtime/relay";
+} from "@hanzo/dev-client-runtime/relay";
 import * as Clock from "effect/Clock";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";

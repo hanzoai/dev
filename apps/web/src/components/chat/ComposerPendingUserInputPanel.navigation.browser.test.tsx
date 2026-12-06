@@ -5,8 +5,8 @@ import {
   ThreadId,
   TurnItemId,
   type OrchestrationV2ThreadProjection,
-} from "@hanzodev/contracts";
-import { makeThreadRequestsResolvedAnnouncer } from "@hanzodev/client-runtime/state/thread-requests";
+} from "@hanzo/dev-contracts";
+import { makeThreadRequestsResolvedAnnouncer } from "@hanzo/dev-client-runtime/state/thread-requests";
 import { useLayoutEffect, useRef, type ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

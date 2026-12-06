@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProviderInstanceId, ThreadId } from "@hanzodev/contracts";
+import type { EnvironmentId, ProviderInstanceId, ThreadId } from "@hanzo/dev-contracts";
 import type * as Effect from "effect/Effect";
 
 /**

@@ -1,5 +1,5 @@
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
-import { isAttachmentOnlyBootstrapPrompt } from "@hanzodev/shared/composerContextReferences";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
+import { isAttachmentOnlyBootstrapPrompt } from "@hanzo/dev-shared/composerContextReferences";
 import {
   CommandId,
   type ChatAttachment,
@@ -10,8 +10,8 @@ import {
   type ServerSettingsError,
   TextGenerationError,
   type ThreadId,
-} from "@hanzodev/contracts";
-import { isLocalEngineInstanceId } from "@hanzodev/shared/localAi";
+} from "@hanzo/dev-contracts";
+import { isLocalEngineInstanceId } from "@hanzo/dev-shared/localAi";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -29,8 +29,8 @@ import * as ProjectStore from "./ProjectStore.ts";
 import { forkInheritedRunOrdinals, ProjectionStoreThreadNotFoundError } from "./ProjectionStore.ts";
 import * as ThreadManagementService from "./ThreadManagementService.ts";
 
-import { formatThreadTitleContext } from "@hanzodev/provider-core/server/threadTitleContext";
-export { formatThreadTitleContext } from "@hanzodev/provider-core/server/threadTitleContext";
+import { formatThreadTitleContext } from "@hanzo/dev-provider-core/server/threadTitleContext";
+export { formatThreadTitleContext } from "@hanzo/dev-provider-core/server/threadTitleContext";
 
 export class ThreadTitleRegenerationService extends Context.Service<
   ThreadTitleRegenerationService,

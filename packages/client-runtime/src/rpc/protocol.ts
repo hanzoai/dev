@@ -1,4 +1,4 @@
-import { WsRpcGroup } from "@hanzodev/contracts";
+import { WsRpcGroup } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import { RpcClient } from "effect/rpc";
 

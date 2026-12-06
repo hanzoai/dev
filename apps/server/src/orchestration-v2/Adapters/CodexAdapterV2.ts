@@ -1,7 +1,7 @@
 import { pipe } from "effect/Function";
 import * as DocumentText from "../../provider/DocumentText.ts";
 import { revertCodexThread } from "../../provider/CodexThreadRevert.ts";
-import { historyResponseItems } from "@hanzodev/provider-core/server/handoffBudget";
+import { historyResponseItems } from "@hanzo/dev-provider-core/server/handoffBudget";
 import { makeProviderTextDeltaCoalescer } from "./ProviderTextDeltaCoalescer.ts";
 import {
   mcpToolPresentation,
@@ -14,7 +14,7 @@ import {
   completeCodexTurnTokenUsage,
   type CodexTurnTokenUsageState,
 } from "../../provider/CodexTurnTokenUsage.ts";
-import type { ManagedServerProvider } from "@hanzodev/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@hanzo/dev-provider-core/server/snapshot";
 import type { CodexEffectiveRuntime } from "../../provider/CodexManagedRuntime.ts";
 import { classifyCodexManagedError } from "../../provider/CodexManagedErrors.ts";
 import {
@@ -48,19 +48,19 @@ import {
   type ServerProviderModel,
   isDelegatedAppThread,
   ThreadId,
-} from "@hanzodev/contracts";
-import { SKILL_MENTION_PATTERN } from "@hanzodev/shared/composerInlineTokens";
-import { AgentScope } from "@hanzodev/shared/AgentScope";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-contracts";
+import { SKILL_MENTION_PATTERN } from "@hanzo/dev-shared/composerInlineTokens";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import {
   COMPUTER_USE_TOOL_SOURCE,
   dynamicToolSurface,
   dynamicToolTitle,
-} from "@hanzodev/shared/toolActivity";
-import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@hanzodev/shared/model";
-import { appendGeneratedImageEmbeds } from "@hanzodev/shared/generatedImageMarkdown";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
-import { mcpToolResultOutput } from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-shared/toolActivity";
+import { getModelSelectionStringOptionValue, modelSelectionsEqual } from "@hanzo/dev-shared/model";
+import { appendGeneratedImageEmbeds } from "@hanzo/dev-shared/generatedImageMarkdown";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
+import { mcpToolResultOutput } from "@hanzo/dev-shared/toolOutput";
 import type {
   ChatAttachment,
   HarnessProfile,
@@ -88,7 +88,7 @@ import type {
   ProviderTurnId,
   ProviderInstanceId,
   RuntimeMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as CodexClient from "effect-codex-app-server/client";
 import * as CodexErrors from "effect-codex-app-server/errors";
 import * as CodexSchema from "effect-codex-app-server/schema";
@@ -117,7 +117,7 @@ import { resolveAttachmentPath, resolveAttachmentPathById } from "../../attachme
 import * as PortScanner from "../../preview/PortScanner.ts";
 import { getCodexServiceTierOptionValue } from "../../codexModelOptions.ts";
 import { ServerConfig } from "../../config.ts";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
 import { buildCodexAdditionalContext } from "../../provider/CodexDeveloperInstructions.ts";
 import {
   describeMcpElicitation,
@@ -132,7 +132,7 @@ import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
 } from "../../provider/EventNdjsonLogger.ts";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
 import {
   codexAppServerArgs,
   isHanzoDevBinary,
@@ -143,40 +143,40 @@ import {
   requestHanzodHarnessProfile,
   type HanzodHarnessStatusResult,
 } from "../../provider/hanzodZapClient.ts";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import * as McpProviderSession from "@hanzodev/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import * as McpProviderSession from "@hanzo/dev-provider-core/server/mcpSession";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
 import {
   MCP_APP_EXTENSION_ID,
   MCP_APP_MIME_TYPE,
   MCP_APP_OUTPUT_KEY,
   MCP_APP_RESOURCE_SCHEME,
-} from "@hanzodev/shared/mcpApp";
+} from "@hanzo/dev-shared/mcpApp";
 import { snapshotMcpApp } from "../../mcpApps/McpAppSnapshot.ts";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriverCreateInput,
-} from "@hanzodev/provider-core/server/adapterDriver";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
-import { backgroundWorkNotification } from "@hanzodev/provider-core/server/notification";
+} from "@hanzo/dev-provider-core/server/adapterDriver";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
+import { backgroundWorkNotification } from "@hanzo/dev-provider-core/server/notification";
 import {
   makeProviderFailure,
   makeProviderFailureTurnItem,
   makeProviderRetryTurnItem,
   PROVIDER_RETRY_BUDGET_MS,
-} from "@hanzodev/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@hanzodev/provider-core/server/selectionTransition";
+} from "@hanzo/dev-provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@hanzo/dev-provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@hanzodev/provider-core/server/attachmentPrompt";
+} from "@hanzo/dev-provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@hanzodev/provider-core/server/subagentProjection";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 
 const CODEX_CAPACITY_MAX_RETRIES = 5;
 // How long Stop waits for Codex to end the turn before the user is offered Force stop.

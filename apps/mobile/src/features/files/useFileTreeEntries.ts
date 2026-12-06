@@ -1,11 +1,11 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useAtomMount, useAtomSubscribe } from "@effect/atom-react";
-import { executeAtomQuery } from "@hanzodev/client-runtime/state/runtime";
+import { executeAtomQuery } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   ProjectListEntriesError,
   type EnvironmentId,
   type ProjectEntry,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { useLayoutEffect, useRef, useState } from "react";

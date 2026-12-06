@@ -5,7 +5,7 @@ import {
   type UsageModelFilter,
   type UsageSummary,
   type UsageSummaryInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";

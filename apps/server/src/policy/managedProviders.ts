@@ -18,16 +18,16 @@ import {
   resolveProviderInstanceEnabled,
   type RuntimeMode,
   type ServerSettings,
-} from "@hanzodev/contracts";
-import { acpRegistryClient } from "@hanzodev/provider-acp-registry/client";
-import { cursorClient } from "@hanzodev/provider-cursor/client";
-import { fxClient } from "@hanzodev/provider-fx/client";
-import { grokClient } from "@hanzodev/provider-grok/client";
-import { kiroClient } from "@hanzodev/provider-kiro/client";
-import { museClient } from "@hanzodev/provider-muse/client";
-import { openCodeClient } from "@hanzodev/provider-opencode/client";
-import { piClient } from "@hanzodev/provider-pi/client";
-import type { ProviderClientDefinition } from "@hanzodev/provider-core/client";
+} from "@hanzo/dev-contracts";
+import { acpRegistryClient } from "@hanzo/dev-provider-acp-registry/client";
+import { cursorClient } from "@hanzo/dev-provider-cursor/client";
+import { fxClient } from "@hanzo/dev-provider-fx/client";
+import { grokClient } from "@hanzo/dev-provider-grok/client";
+import { kiroClient } from "@hanzo/dev-provider-kiro/client";
+import { museClient } from "@hanzo/dev-provider-muse/client";
+import { openCodeClient } from "@hanzo/dev-provider-opencode/client";
+import { piClient } from "@hanzo/dev-provider-pi/client";
+import type { ProviderClientDefinition } from "@hanzo/dev-provider-core/client";
 
 interface KnownDriver {
   readonly label: string;

@@ -1,13 +1,13 @@
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon, PaperclipIcon } from "lucide-react";
-import { markdownImageSourceFragment } from "@hanzodev/client-runtime/markdown-images";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { markdownImageSourceFragment } from "@hanzo/dev-client-runtime/markdown-images";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   SOURCE_CONTROL_MEDIA_ASSET,
   type AssetResource,
   type EnvironmentId,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { createContext, useContext } from "react";
 import type { PluggableList } from "unified";
 

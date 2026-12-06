@@ -1,4 +1,4 @@
-import type { DevicePlatform, EnvironmentId } from "@hanzodev/contracts";
+import type { DevicePlatform, EnvironmentId } from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { T, useGT } from "gt-react";
@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "~/lib/utils";
 import { Button } from "~/components/ui/button";
 import { renewDeviceHubAccess, useDeviceHubAccess } from "~/state/device";
-import { resolveDeviceShape } from "@hanzodev/client-runtime/device/shape-profile";
+import { resolveDeviceShape } from "@hanzo/dev-client-runtime/device/shape-profile";
 import { deviceKeyboard, deviceModel } from "./deviceModels";
 import { fitDeviceFrame } from "./deviceFrameLayout";
 import { DeviceDuoViewport } from "./DeviceDuoViewport";
@@ -26,7 +26,7 @@ import {
 import type {
   DeviceHardwareButton,
   DeviceScreenSize,
-} from "@hanzodev/client-runtime/device/stream";
+} from "@hanzo/dev-client-runtime/device/stream";
 import { observeResize } from "~/lib/observeResize";
 
 const NO_SESSION_ATOM = Atom.make<DeviceStreamSession | null>(null).pipe(

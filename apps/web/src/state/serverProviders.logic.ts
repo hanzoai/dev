@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@hanzodev/contracts";
+import type { ServerProvider } from "@hanzo/dev-contracts";
 
 const CHECKED_AT_ONLY_KEYS = new Set(["usageLimits", "versionAdvisory"]);
 

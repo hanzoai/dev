@@ -1,12 +1,12 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@hanzodev/contracts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { ProviderInstanceId } from "@hanzo/dev-contracts";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";

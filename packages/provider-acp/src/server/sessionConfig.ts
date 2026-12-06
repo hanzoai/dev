@@ -1,4 +1,4 @@
-import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@hanzodev/contracts";
+import type { ProviderOptionChoice, ProviderOptionDescriptor } from "@hanzo/dev-contracts";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
 import type { AcpSessionModeState } from "./runtimeModel.ts";

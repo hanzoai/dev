@@ -1,6 +1,6 @@
-import { isActiveSubagentStatus } from "@hanzodev/client-runtime/state/subagentRuntime";
-import type { OrchestrationV2Subagent } from "@hanzodev/contracts";
-import { formatDuration } from "@hanzodev/shared/orchestrationTimingCopy";
+import { isActiveSubagentStatus } from "@hanzo/dev-client-runtime/state/subagentRuntime";
+import type { OrchestrationV2Subagent } from "@hanzo/dev-contracts";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 
 import { m, type MessageResolver } from "../../i18n/messages";

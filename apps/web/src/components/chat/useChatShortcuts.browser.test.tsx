@@ -1,4 +1,4 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@hanzodev/contracts";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@hanzo/dev-contracts";
 import { useEffect, useState } from "react";
 import { expect, it } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

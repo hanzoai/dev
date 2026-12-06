@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopUpdateState } from "@hanzodev/contracts";
+import type { DesktopBridge, DesktopUpdateState } from "@hanzo/dev-contracts";
 import { msg, T } from "gt-react";
 import { ArrowRightIcon } from "lucide-react";
 

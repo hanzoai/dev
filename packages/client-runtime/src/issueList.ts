@@ -9,7 +9,7 @@ import type {
   IssueTrackerSummary,
   SourceControlProviderKind,
   ProjectId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { mergeIssueListPage } from "./state/issues.ts";
 import { sourceControlClients } from "./sourceControlClients.ts";

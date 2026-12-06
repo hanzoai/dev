@@ -4,8 +4,8 @@ import {
   ProviderInstanceId,
   type OrchestrationV2ProviderCapabilities,
   type ProviderSetupError,
-} from "@hanzodev/contracts";
-import type { SelfInvocation } from "@hanzodev/shared/nodeRuntime";
+} from "@hanzo/dev-contracts";
+import type { SelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -15,10 +15,10 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@hanzodev/provider-core/server/runtimeInstructions";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import { PULL_REQUEST_LINKING_INSTRUCTIONS } from "@hanzo/dev-provider-core/server/runtimeInstructions";
 import type { AntigravityAuth } from "../../provider/AntigravityAuth.ts";
-import type * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
 import {
   antigravityAppendsSystemPrompt,
   antigravityPermissionMode,
@@ -51,7 +51,7 @@ import {
   makeAcpAdapterV2,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
-} from "@hanzodev/provider-acp/server/adapter";
+} from "@hanzo/dev-provider-acp/server/adapter";
 
 const ANTIGRAVITY_PROVIDER = ProviderDriverKind.make("antigravity");
 

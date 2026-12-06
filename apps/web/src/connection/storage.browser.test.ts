@@ -1,6 +1,6 @@
-import { Persistence } from "@hanzodev/client-runtime/platform";
-import { EnvironmentQueryStore } from "@hanzodev/client-runtime/state/query-persistence";
-import { EnvironmentId } from "@hanzodev/contracts";
+import { Persistence } from "@hanzo/dev-client-runtime/platform";
+import { EnvironmentQueryStore } from "@hanzo/dev-client-runtime/state/query-persistence";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

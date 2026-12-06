@@ -5,8 +5,8 @@ import {
   ProjectId,
   type ThreadId,
   VcsProcessSpawnError,
-} from "@hanzodev/contracts";
-import { foldLatinDiacritics, newProjectFolderName } from "@hanzodev/shared/path";
+} from "@hanzo/dev-contracts";
+import { foldLatinDiacritics, newProjectFolderName } from "@hanzo/dev-shared/path";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";

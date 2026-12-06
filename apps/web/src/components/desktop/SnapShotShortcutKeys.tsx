@@ -1,4 +1,4 @@
-import type { SnapShotShortcut } from "@hanzodev/contracts";
+import type { SnapShotShortcut } from "@hanzo/dev-contracts";
 import { snapShotShortcutKeyLabels } from "../../lib/snapShotShortcut";
 import { Kbd, KbdGroup } from "../ui/kbd";
 

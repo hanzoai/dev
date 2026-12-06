@@ -6,7 +6,7 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useEffect } from "react";
@@ -31,7 +31,7 @@ vi.mock(import("~/state/environments"), () => ({
   useEnvironments: (() => ({ environments: state.environments })) as never,
   useEnvironmentProviders: () => state.providers,
 }));
-vi.mock(import("@hanzodev/client-runtime/state/session"), async (original) => {
+vi.mock(import("@hanzo/dev-client-runtime/state/session"), async (original) => {
   const actual = await original();
   return {
     ...actual,

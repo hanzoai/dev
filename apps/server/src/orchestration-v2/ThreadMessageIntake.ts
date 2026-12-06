@@ -1,6 +1,6 @@
-import { remapComposerContextAttachments } from "@hanzodev/shared/composerContextReferences";
+import { remapComposerContextAttachments } from "@hanzo/dev-shared/composerContextReferences";
 import { appendUserInputAttachmentPaths } from "../provider/userInputAttachments.ts";
-import type { ChatAttachment, OrchestrationV2Command } from "@hanzodev/contracts";
+import type { ChatAttachment, OrchestrationV2Command } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
@@ -97,7 +97,7 @@ export const dispatchCommand = Effect.fn("ThreadMessageIntake.dispatchCommand")(
     yield* AttachmentClaims.validateAttachmentLimits(Object.values(incomingByQuestionId).flat());
     const claimedPaths: string[] = [];
     const prepared = yield* Effect.gen(function* () {
-      const attachmentsByQuestionId: import("@hanzodev/contracts").UserInputAttachments = {};
+      const attachmentsByQuestionId: import("@hanzo/dev-contracts").UserInputAttachments = {};
       for (const [questionId, attachments] of Object.entries(incomingByQuestionId)) {
         const claimed = yield* AttachmentClaims.claimPendingAttachments({
           threadId: command.threadId,

@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { parsePullRequestAnchor } from "@hanzodev/shared/pullRequestAnchor";
-import type { EnvironmentId, ScopedThreadRef } from "@hanzodev/contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { parsePullRequestAnchor } from "@hanzo/dev-shared/pullRequestAnchor";
+import type { EnvironmentId, ScopedThreadRef } from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { type MouseEvent } from "react";
@@ -9,9 +9,9 @@ import { msg } from "gt-react";
 import {
   resolveChangeRequestLinkTarget,
   resolvePullRequestPreviewTarget,
-} from "@hanzodev/client-runtime/change-request-links";
+} from "@hanzo/dev-client-runtime/change-request-links";
 
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 
 import { canOpenLinksInApp } from "../browser/browserLinkTarget";
 import { useOpenLink } from "../browser/useOpenLink";

@@ -3,7 +3,7 @@ import {
   TERMINAL_SEQUENCE_GROUND,
   terminalSequenceEnd,
   terminalSequenceStateAfter,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 export interface TerminalOutputChunk {
   readonly startOffset: number;

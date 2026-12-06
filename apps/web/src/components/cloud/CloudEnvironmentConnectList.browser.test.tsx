@@ -1,6 +1,6 @@
-import { BearerConnectionTarget } from "@hanzodev/client-runtime/connection";
-import type { Discovery } from "@hanzodev/client-runtime/relay";
-import { EnvironmentId } from "@hanzodev/contracts";
+import { BearerConnectionTarget } from "@hanzo/dev-client-runtime/connection";
+import type { Discovery } from "@hanzo/dev-client-runtime/relay";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { describe, expect, it, vi } from "vite-plus/test";
 

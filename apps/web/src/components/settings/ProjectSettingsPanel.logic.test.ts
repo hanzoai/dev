@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, ProjectId, SourceControlProviderKind, ThreadId } from "@hanzodev/contracts";
-import { planProjectRemoval } from "@hanzodev/client-runtime/state/projects";
+import { EnvironmentId, ProjectId, SourceControlProviderKind, ThreadId } from "@hanzo/dev-contracts";
+import { planProjectRemoval } from "@hanzo/dev-client-runtime/state/projects";
 
 import { buildSidebarProjectSnapshots } from "../../sidebarProjectGrouping";
 import type { Project } from "../../types";

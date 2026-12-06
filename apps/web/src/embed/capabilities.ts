@@ -1,6 +1,6 @@
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@hanzodev/contracts";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@hanzo/dev-contracts";
 
 import { useEnvironments } from "../state/environments";
 import { useProject, useThreadShell } from "../state/entities";

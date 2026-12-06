@@ -4,7 +4,7 @@ import type {
   PullRequestFilterOptions,
   PullRequestReferenceCandidate,
   PullRequestReferenceSigil,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { replaceTextRange } from "./composerTrigger.ts";
 

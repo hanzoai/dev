@@ -1,21 +1,21 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { T, useGT } from "gt-react-native";
 import { ScreenScrollView as ScrollView } from "../../components/ui/ScreenScrollView";
 import { AppText as Text, AppTextInput } from "../../components/ui/AppText";
 import { Button } from "../../components/ui/Button";
 import { ProjectFavicon } from "../../components/ProjectFavicon";
 import * as Dialog from "../../components/ui/Dialog";
-import { AuthOrchestrationOperateScope } from "@hanzodev/contracts";
-import { planProjectRemoval } from "@hanzodev/client-runtime/state/projects";
+import { AuthOrchestrationOperateScope } from "@hanzo/dev-contracts";
+import { planProjectRemoval } from "@hanzo/dev-client-runtime/state/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   deriveProjectGroupLabel,
   type ProjectGroup,
-} from "@hanzodev/client-runtime/state/project-grouping";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/project-grouping";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import { useNavigation } from "@react-navigation/native";
 import { useRef, useState } from "react";
 import { Platform, Pressable, View } from "react-native";

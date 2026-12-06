@@ -5,8 +5,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 
 import * as GitHubAppAccess from "./GitHubAppAccess.ts";
 import { cascadeRebaseStack } from "./githubStackRebase.ts";

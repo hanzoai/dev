@@ -1,12 +1,12 @@
-import { type AntigravitySettings, UsageReadError } from "@hanzodev/contracts";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
+import { type AntigravitySettings, UsageReadError } from "@hanzo/dev-contracts";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
 import type {
   ProviderUsageInstance,
   ProviderUsageReader,
   ProviderUsageScan,
-} from "@hanzodev/provider-core/server/usage";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-provider-core/server/usage";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";

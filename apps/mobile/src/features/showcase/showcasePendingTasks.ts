@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import {
   CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
@@ -6,7 +6,7 @@ import {
   MessageId,
   ProviderInstanceId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import type { QueuedThreadMessage } from "../../state/thread-outbox-model";
 

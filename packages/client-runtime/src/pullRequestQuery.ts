@@ -1,4 +1,4 @@
-import type { PullRequestListFilters } from "@hanzodev/contracts";
+import type { PullRequestListFilters } from "@hanzo/dev-contracts";
 
 const REVIEW_VALUES: Record<string, PullRequestListFilters["review"]> = {
   approved: "approved",

@@ -4,7 +4,7 @@ import {
   RelayJwtError,
   signRelayJwt,
   verifyRelayJwt,
-} from "@hanzodev/shared/relayJwt";
+} from "@hanzo/dev-shared/relayJwt";
 import * as Context from "effect/Context";
 import * as Signature from "effect/crypto/Signature";
 import type * as Duration from "effect/Duration";
@@ -34,7 +34,7 @@ export class CloudMintSigner extends Context.Service<
       },
     ) => Effect.Effect<A, RelayJwtError>;
   }
->()("hanzodev-relay/auth/CloudMintSigner") {}
+>()("hanzo-dev-relay/auth/CloudMintSigner") {}
 
 // Parsed on first use and kept; a failed parse is retried so a bad key fails requests, not boot.
 const cacheSuccess = <A, E>(load: Effect.Effect<A, E>) => {

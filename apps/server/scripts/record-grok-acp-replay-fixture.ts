@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { type ProviderReplayEntry } from "@hanzodev/contracts";
-import { GrokSettings } from "@hanzodev/provider-grok/settings";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveSelfInvocation } from "@hanzodev/shared/nodeRuntime";
+import { type ProviderReplayEntry } from "@hanzo/dev-contracts";
+import { GrokSettings } from "@hanzo/dev-provider-grok/settings";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveSelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
 import * as Clock from "effect/Clock";
 import * as Console from "effect/Console";
 import * as Config from "effect/Config";
@@ -15,26 +15,26 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
 import {
   GROK_DEFAULT_INSTANCE_ID,
   GROK_PROVIDER,
   grokLaunchRuntimeMode,
   makeGrokAdapterV2,
-} from "@hanzodev/provider-grok/testing";
-import { ACP_PROTOCOL } from "@hanzodev/provider-acp/server/adapter";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+} from "@hanzo/dev-provider-grok/testing";
+import { ACP_PROTOCOL } from "@hanzo/dev-provider-acp/server/adapter";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import * as ProviderAdapterRegistry from "../src/orchestration-v2/ProviderAdapterRegistry.ts";
 import { provideDeterministicTestRuntime } from "../src/orchestration-v2/testkit/DeterministicRuntime.ts";
 import { ORCHESTRATOR_REPLAY_FIXTURES } from "../src/orchestration-v2/testkit/fixtures/index.ts";
 import { materializeFixtureInput } from "../src/orchestration-v2/testkit/fixtures/shared.ts";
 import { runOrchestratorV2Scenario } from "../src/orchestration-v2/testkit/OrchestratorScenario.ts";
 import * as ProviderReplayHarness from "../src/orchestration-v2/testkit/ProviderReplayHarness.ts";
-import { checkpointWorkspace } from "@hanzodev/provider-testing/replayWorkspace";
-import { makeGrokAcpRuntime } from "@hanzodev/provider-grok/testing";
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
+import { checkpointWorkspace } from "@hanzo/dev-provider-testing/replayWorkspace";
+import { makeGrokAcpRuntime } from "@hanzo/dev-provider-grok/testing";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
 import * as Result from "effect/Result";
 
 const wallClock = Clock.Clock.defaultValue();

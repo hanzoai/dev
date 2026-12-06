@@ -7,7 +7,7 @@ import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type PreviewAnnotationPayload,
   type ThreadContextRecord,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   type ComposerFileAttachment,
   type ComposerThreadDraftState,
@@ -52,7 +52,7 @@ import {
 } from "../../lib/attachmentUploadQueue";
 import { remainingComposerAttachmentSlots } from "./composerThreadImport";
 import { composerImageDedupKey } from "./composerAttachmentFiles";
-import { replaceComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
+import { replaceComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
 import { resizeSnapShotSource } from "../../lib/snapShotSource";
 import { registerCommands } from "../../shortcuts/dispatcher";
 import { selectThreadTerminalUiState, useTerminalUiStateStore } from "../../terminalUiStateStore";

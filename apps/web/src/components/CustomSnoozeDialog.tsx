@@ -7,7 +7,7 @@ import {
   localSnoozeTime,
   resolveCustomSnooze,
   type CustomSnoozeInput,
-} from "@hanzodev/client-runtime/state/thread-settled";
+} from "@hanzo/dev-client-runtime/state/thread-settled";
 import { Button } from "./ui/button";
 import { CalendarIcon, Settings2Icon } from "lucide-react";
 import { Calendar } from "./ui/calendar";

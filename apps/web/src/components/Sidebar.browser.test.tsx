@@ -1,8 +1,8 @@
 import appCss from "../index.css?inline";
-import type { EnvironmentServerConfig } from "@hanzodev/client-runtime/connection";
+import type { EnvironmentServerConfig } from "@hanzo/dev-client-runtime/connection";
 import * as shelfHooks from "../state/olderSettledShelf";
 import { createWorkspaceFocusController, workspaceAreaProps } from "../lib/workspaceFocus";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import {
   DEFAULT_CLIENT_SETTINGS,
   EnvironmentId,
@@ -10,8 +10,8 @@ import {
   ProjectId,
   ThreadId,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
-import { isMacPlatform } from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-contracts";
+import { isMacPlatform } from "@hanzo/dev-shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -47,7 +47,7 @@ vi.mock("../state/use-orchestration-command", { spy: true });
 vi.mock("../localApi", { spy: true });
 vi.mock(import("../state/server"), async (original) => {
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@hanzodev/shared/keybindings");
+  const { compileResolvedKeybindingsConfig } = await import("@hanzo/dev-shared/keybindings");
   // The desktop defaults: holding Mod alone already matches a thread jump.
   const keybindings = compileResolvedKeybindingsConfig([
     { key: "mod+1", command: "thread.jump.1" },

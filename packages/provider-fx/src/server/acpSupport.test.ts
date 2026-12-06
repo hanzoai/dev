@@ -1,12 +1,12 @@
 import { assert, describe, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@hanzodev/contracts";
+import { ProviderInstanceId } from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import { ProviderAdapterV2RuntimePolicy } from "@hanzodev/provider-core/server/ProviderAdapter";
+import { ProviderAdapterV2RuntimePolicy } from "@hanzo/dev-provider-core/server/ProviderAdapter";
 
 import {
   applyFxModelSelection,

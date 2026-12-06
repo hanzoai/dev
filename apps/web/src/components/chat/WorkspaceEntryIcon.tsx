@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
 import { useMessages } from "gt-react";
 
 import { useFileMetadata } from "../../hooks/useFileMetadata";

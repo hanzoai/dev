@@ -1,10 +1,10 @@
-import { createAttachmentEnvironmentAtoms } from "@hanzodev/client-runtime/state/attachments";
-import type { AtomCommand } from "@hanzodev/client-runtime/state/runtime";
+import { createAttachmentEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/attachments";
+import type { AtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
   type EnvironmentId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";

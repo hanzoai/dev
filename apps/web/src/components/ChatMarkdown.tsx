@@ -1,37 +1,37 @@
 import { A2UISurface, parseA2UI, type A2UIActionEvent } from "@hanzo/ui/a2ui";
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { resolvePathLinkTarget } from "@hanzodev/shared/fileLinks";
+import { resolvePathLinkTarget } from "@hanzo/dev-shared/fileLinks";
 import { clientHostEnvironmentAtom } from "../state/clientHostEnvironment";
-import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@hanzodev/shared/fileLinks";
+import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@hanzo/dev-shared/fileLinks";
 import {
   isWindowsDrivePathHref,
   normalizeMarkdownLinkDestination,
   extractInlineCodeSpans,
   extractMarkdownLinkHrefs,
   inlineCodeFilePathCandidate,
-} from "@hanzodev/shared/markdownLinks";
-import { taskListMarkerOffset } from "@hanzodev/shared/markdownTaskList";
-import { isHostPath, resolveWorkspaceFilePath } from "@hanzodev/shared/path";
+} from "@hanzo/dev-shared/markdownLinks";
+import { taskListMarkerOffset } from "@hanzo/dev-shared/markdownTaskList";
+import { isHostPath, resolveWorkspaceFilePath } from "@hanzo/dev-shared/path";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   SOURCE_CONTROL_MEDIA_ASSET,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   CHAT_MARKDOWN_REMARK_PLUGINS,
   CHAT_MARKDOWN_REMARK_PLUGINS_WITH_BREAKS,
   CHAT_MARKDOWN_REHYPE_PLUGINS,
   decodeMarkdownLinkEscapes,
   remarkAssistantInsights,
-} from "@hanzodev/shared/markdownPipeline";
+} from "@hanzo/dev-shared/markdownPipeline";
 import { useAtomValue } from "@effect/atom-react";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@hanzodev/shared/composerContextClipboard";
+} from "@hanzo/dev-shared/composerContextClipboard";
 import {
   FileSpreadsheetIcon,
   FileTextIcon,
@@ -57,22 +57,22 @@ import {
   type ScopedThreadRef,
   type ServerProviderSkill,
   type ThreadPullRequestKey,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   CodexArtifactTemplate,
   CodexArtifactTemplateKind,
-} from "@hanzodev/shared/codexArtifactTemplates";
-import { codexArtifactTemplatePresentationLabel } from "@hanzodev/shared/codexArtifactTemplatesCopy";
+} from "@hanzo/dev-shared/codexArtifactTemplates";
+import { codexArtifactTemplatePresentationLabel } from "@hanzo/dev-shared/codexArtifactTemplatesCopy";
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@hanzodev/client-runtime/markdown-images";
-import { mediaUrlReference } from "@hanzodev/client-runtime/media-reference";
-import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@hanzodev/shared/mediaPreview";
+} from "@hanzo/dev-client-runtime/markdown-images";
+import { mediaUrlReference } from "@hanzo/dev-client-runtime/media-reference";
+import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@hanzo/dev-shared/mediaPreview";
 import { InlineAudioPreview } from "./files/InlineAudioPreview";
 import { HostImageUrlContext } from "./chat/hostImageUrl";
 import * as Cause from "effect/Cause";
@@ -99,17 +99,17 @@ import type {
 import { createIncrementalMarkdownPlugin } from "../markdown-incremental";
 import type { Pluggable, PluggableList } from "unified";
 import { defaultUrlTransform } from "react-markdown";
-import { parseAssistantCitationHref } from "@hanzodev/shared/assistantCitations";
-import { parseComposerContextHref } from "@hanzodev/shared/composerContextReferences";
-import { parseThreadLinkHref } from "@hanzodev/shared/threadLinks";
+import { parseAssistantCitationHref } from "@hanzo/dev-shared/assistantCitations";
+import { parseComposerContextHref } from "@hanzo/dev-shared/composerContextReferences";
+import { parseThreadLinkHref } from "@hanzo/dev-shared/threadLinks";
 import { AssistantCitationEmbed } from "./chat/AssistantCitationChip";
 import { MarkdownThreadLink } from "./chat/MarkdownThreadLink";
-import { mathKind } from "@hanzodev/shared/markdownMath";
+import { mathKind } from "@hanzo/dev-shared/markdownMath";
 import remarkMath from "remark-math";
 import {
   artifactTemplateFromHastProperties,
   renderCodexInlineDirectivesAsMarkdown,
-} from "@hanzodev/shared/codexMarkdownDirectives";
+} from "@hanzo/dev-shared/codexMarkdownDirectives";
 import { renderSkillInlineMarkdownChildren } from "./chat/SkillInlineText";
 import { MarkdownMath } from "./chat/MarkdownMath";
 import {
@@ -156,7 +156,7 @@ import {
   markdownFileEditorTarget,
   resolveMarkdownFileHostPath,
 } from "../markdownFileHostPath";
-import { isMarkdownFileLinkLabel } from "@hanzodev/shared/markdownLinks";
+import { isMarkdownFileLinkLabel } from "@hanzo/dev-shared/markdownLinks";
 import { isElectron } from "../env";
 import { readLocalApi } from "../localApi";
 import { appAtomRegistry } from "../rpc/atomRegistry";
@@ -189,13 +189,13 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@hanzodev/client-runtime/workspace-basename-lookup";
-import { resolvePullRequestPreviewTarget } from "@hanzodev/client-runtime/change-request-links";
+} from "@hanzo/dev-client-runtime/workspace-basename-lookup";
+import { resolvePullRequestPreviewTarget } from "@hanzo/dev-client-runtime/change-request-links";
 import {
   mayContainStandaloneIssueLink,
   resolveIssueLinkTarget,
-} from "@hanzodev/client-runtime/issue-links";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/issue-links";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { useOpenChangeRequestLink } from "~/lib/openPullRequestLink";
 import { textDirection } from "~/textDirection";
 import { useOpenLink } from "../browser/useOpenLink";

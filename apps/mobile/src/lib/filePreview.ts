@@ -1,4 +1,4 @@
-import { filePreviewKind } from "@hanzodev/shared/filePreview";
+import { filePreviewKind } from "@hanzo/dev-shared/filePreview";
 
 export function inlineFilePreviewKind(file: { readonly name: string; readonly mimeType?: string }) {
   return filePreviewKind(file) === "audio" ? "audio" : null;

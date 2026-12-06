@@ -1,5 +1,5 @@
-import type { ComposerContextRecord, EnvironmentId } from "@hanzodev/contracts";
-import { imageMimeType } from "@hanzodev/shared/image";
+import type { ComposerContextRecord, EnvironmentId } from "@hanzo/dev-contracts";
+import { imageMimeType } from "@hanzo/dev-shared/image";
 import type { FilePreviewItem } from "../components/ui/FilePreviewModal.types";
 import { composerImageGallery } from "./composerImageGallery";
 import type { DraftComposerAttachment } from "./composerImages";

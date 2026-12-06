@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/secret-provider-definitions",
+  "name": "@hanzo/dev-secret-provider-definitions",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,7 +12,7 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@hanzodev/secret-provider-core": "workspace:*",
-    "@hanzodev/secret-provider-onepassword": "workspace:*"
+    "@hanzo/dev-secret-provider-core": "workspace:*",
+    "@hanzo/dev-secret-provider-onepassword": "workspace:*"
   }
 }

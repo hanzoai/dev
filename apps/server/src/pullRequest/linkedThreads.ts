@@ -12,10 +12,10 @@ import {
   type OrchestrationV2DomainEvent,
   type ThreadId,
   type ThreadPullRequestKey,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 

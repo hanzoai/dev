@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@hanzodev/contracts";
-import { acceptsTrackSwitchRelease } from "@hanzodev/shared/cliRelease";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import type { DesktopBridge, DesktopUpdateChannel, DesktopUpdateState } from "@hanzo/dev-contracts";
+import { acceptsTrackSwitchRelease } from "@hanzo/dev-shared/cliRelease";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

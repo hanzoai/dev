@@ -13,10 +13,10 @@ import { THREAD_LIST_ROW_LAYOUT } from "../threads/threadListAnimations";
 import {
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@hanzodev/client-runtime/state/shell";
-import { pickableProjectGroups } from "@hanzodev/client-runtime/state/project-grouping";
-import { threadSearchMatchKey } from "@hanzodev/client-runtime/state/thread-search";
-import { type EnvironmentId, type SidebarProjectGroupingMode } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/shell";
+import { pickableProjectGroups } from "@hanzo/dev-client-runtime/state/project-grouping";
+import { threadSearchMatchKey } from "@hanzo/dev-client-runtime/state/thread-search";
+import { type EnvironmentId, type SidebarProjectGroupingMode } from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
 import {
   use,

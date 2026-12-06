@@ -12,12 +12,12 @@ import {
   DEFAULT_TEXT_GENERATION_REASONING_EFFORT,
   type ServerProviderModel,
   TextGenerationError,
-} from "@hanzodev/contracts";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-contracts";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 
 import { resolveAttachmentPath } from "../attachmentStore.ts";
 import * as ServerConfig from "../config.ts";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
 import {
   codexExecLaunchArgs,
   codexMcpListLaunchArgs,
@@ -25,18 +25,18 @@ import {
   resolveCodexLaunchArgs,
 } from "../provider/codexLaunchArgs.ts";
 import { codexAppServerEnvironment } from "../provider/CodexProvider.ts";
-import * as TextGenerationOperations from "@hanzodev/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@hanzo/dev-provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@hanzodev/provider-core/server/textGenerationUtils";
+} from "@hanzo/dev-provider-core/server/textGenerationUtils";
 import {
   codexModelFamily,
   getModelSelectionStringOptionValue,
   readCustomModelEntries,
-} from "@hanzodev/shared/model";
+} from "@hanzo/dev-shared/model";
 import { getCodexServiceTierOptionValue } from "../codexModelOptions.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 const CODEX_TIMEOUT_MS = 180_000;
 const CODEX_MCP_LIST_TIMEOUT_MS = 10_000;
@@ -69,7 +69,7 @@ export const makeCodexTextGeneration = Effect.fn("makeCodexTextGeneration")(func
   getModels: Effect.Effect<ReadonlyArray<ServerProviderModel>> = Effect.succeed([]),
   resolveRuntime?: Effect.Effect<
     import("../provider/CodexManagedRuntime.ts").CodexEffectiveRuntime,
-    import("@hanzodev/contracts").ProviderSetupError,
+    import("@hanzo/dev-contracts").ProviderSetupError,
     Scope.Scope
   >,
 ) {

@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@hanzodev/contracts";
+import type { ServerProviderSkill } from "@hanzo/dev-contracts";
 
 export function matchesSlashSkillQuery(skill: ServerProviderSkill, query: string): boolean {
   if (!skill.enabled) return false;

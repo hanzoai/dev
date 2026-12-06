@@ -1,15 +1,15 @@
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
 // The CLI catalog honors ignored/disabled skills and nested plugin skills that flat scans miss.
-import type { ServerProviderSkill } from "@hanzodev/contracts";
+import type { ServerProviderSkill } from "@hanzo/dev-contracts";
 import type { GrokSettings } from "../settings.ts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as ChildProcess from "effect/process/ChildProcess";
-import { SKILL_MENTION_PATTERN } from "@hanzodev/shared/composerInlineTokens";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import { SKILL_MENTION_PATTERN } from "@hanzo/dev-shared/composerInlineTokens";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 
-import { spawnAndCollect } from "@hanzodev/provider-core/server/snapshotProbe";
+import { spawnAndCollect } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import { grokProbeEnvironment } from "./probeEnvironment.ts";
 
 const GROK_SKILLS_PROBE_TIMEOUT_MS = 4_000;

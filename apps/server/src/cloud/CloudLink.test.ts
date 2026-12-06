@@ -1,7 +1,7 @@
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- Effect's Crypto has no generateKeyPairSync.
 import * as NodeCrypto from "node:crypto";
-import { EnvironmentId } from "@hanzodev/contracts";
-import { RELAY_MINT_REQUEST_TYP, signRelayJwt } from "@hanzodev/shared/relayJwt";
+import { EnvironmentId } from "@hanzo/dev-contracts";
+import { RELAY_MINT_REQUEST_TYP, signRelayJwt } from "@hanzo/dev-shared/relayJwt";
 import { assert, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

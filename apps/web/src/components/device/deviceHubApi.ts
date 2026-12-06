@@ -1,6 +1,6 @@
-import { withDeviceHubQuery } from "@hanzodev/client-runtime/state/deviceHubAccess";
-import type { DeviceHubAccess } from "@hanzodev/client-runtime/state/deviceHubAccess";
-import type { DevicePlatform } from "@hanzodev/contracts";
+import { withDeviceHubQuery } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
+import type { DevicePlatform } from "@hanzo/dev-contracts";
 
 export interface DeviceAxElement {
   readonly id: string;

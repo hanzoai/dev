@@ -80,7 +80,7 @@ vi.mock("expo-image", () => ({
 }));
 vi.mock("expo/fetch", () => ({ fetch: vi.fn() }));
 vi.mock("react-native-svg", () => ({ parse: vi.fn(), SvgAst: () => null }));
-vi.mock("@hanzodev/client-runtime/state/assets", () => ({ MISSING_FILE_ACCESS_MESSAGE: "" }));
+vi.mock("@hanzo/dev-client-runtime/state/assets", () => ({ MISSING_FILE_ACCESS_MESSAGE: "" }));
 vi.mock("../../components/ui/AppActivityIndicator", () => ({ AppActivityIndicator: () => null }));
 vi.mock("../../components/ui/FilePreviewGallery", () => ({
   useFilePreviewGallery: () => (source: unknown) => source,

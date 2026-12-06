@@ -1,4 +1,4 @@
-import type { ProviderApprovalDecision, ProviderApprovalOption } from "@hanzodev/contracts";
+import type { ProviderApprovalDecision, ProviderApprovalOption } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import type * as EffectCodexSchema from "effect-codex-app-server/schema";
 

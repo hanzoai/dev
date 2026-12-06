@@ -1,19 +1,19 @@
 import { msg } from "gt-react";
-import { errorDisplayMessage, thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage, thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import type { ThreadPreviewState } from "../../previewStateStore";
-import { formatFilePathForClipboard } from "@hanzodev/client-runtime/media-actions";
-import { resolvePathLinkTarget } from "@hanzodev/shared/fileLinks";
+import { formatFilePathForClipboard } from "@hanzo/dev-client-runtime/media-actions";
+import { resolvePathLinkTarget } from "@hanzo/dev-shared/fileLinks";
 import { useStableCallback } from "../../hooks/useStableCallback";
-import { type ScopedThreadRef, type RunId } from "@hanzodev/contracts";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import { type ScopedThreadRef, type RunId } from "@hanzo/dev-contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import { useEffect } from "react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { useDiffPanelStore } from "../../diffPanelStore";
 import { type ThreadPanelPresentation } from "../../rightPanelLayout";
 import {

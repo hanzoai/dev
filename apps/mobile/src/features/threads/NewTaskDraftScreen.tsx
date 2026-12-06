@@ -1,5 +1,5 @@
 import { T, useGT, useMessages } from "gt-react-native";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { DraftEnvironmentControl } from "./DraftEnvironmentControl";
 import { NativeScrollEdgeEffectsContext } from "../../native/NativeScrollViewMarker";
 import { DraftThreadHeader } from "./DraftThreadHeader";
@@ -13,14 +13,14 @@ import { scopedProjectKey } from "../../lib/scopedEntities";
 import { connectionTone } from "../connection/connectionTone";
 import { runtimeConnectionErrorText } from "../connection/environmentStatusText";
 import { AppBar } from "../../components/ui/AppBar";
-import { ThreadId } from "@hanzodev/contracts";
+import { ThreadId } from "@hanzo/dev-contracts";
 
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
-import { pickableProjectGroups } from "@hanzodev/client-runtime/state/project-grouping";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { pickableProjectGroups } from "@hanzo/dev-client-runtime/state/project-grouping";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   CommonActions,
   StackActions,
@@ -39,7 +39,7 @@ import {
   DEFAULT_PROVIDER_INTERACTION_MODE,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   resolveEnvironmentMachineKind,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { ComposerEditor, type ComposerEditorHandle } from "../../components/ComposerEditor";
 import { composerContextImportsAtom } from "../../state/use-composer-drafts";
@@ -55,7 +55,7 @@ import {
 
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppText as Text } from "../../components/ui/AppText";
-import { threadContextsOutsideEnvironment } from "@hanzodev/shared/composerContextReferences";
+import { threadContextsOutsideEnvironment } from "@hanzo/dev-shared/composerContextReferences";
 
 import { makeTurnCommandMetadata } from "../../lib/commandMetadata";
 
@@ -580,7 +580,7 @@ export function NewTaskDraftScreen(props: {
     locked: isComposerInteractionLocked,
   });
 
-  async function handleStart(): Promise<import("@hanzodev/contracts").MessageId | null> {
+  async function handleStart(): Promise<import("@hanzo/dev-contracts").MessageId | null> {
     const selectedProject = flow.selectedProject;
     const draftKey = flow.draftKey;
     if (

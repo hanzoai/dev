@@ -1,4 +1,4 @@
-import type { AssetResource, EnvironmentId } from "@hanzodev/contracts";
+import type { AssetResource, EnvironmentId } from "@hanzo/dev-contracts";
 
 import type { FileBackedComposerAttachment } from "../../lib/composerImages";
 import type { MediaActionsSource } from "../../lib/mediaActionsSource";

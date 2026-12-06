@@ -1,4 +1,4 @@
-import type { PullRequestReviewPosition, PullRequestReviewThread } from "@hanzodev/contracts";
+import type { PullRequestReviewPosition, PullRequestReviewThread } from "@hanzo/dev-contracts";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

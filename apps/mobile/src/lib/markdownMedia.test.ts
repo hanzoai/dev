@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveMarkdownMediaPreview } from "./markdownMedia";

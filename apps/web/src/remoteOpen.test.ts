@@ -2,8 +2,8 @@ import {
   PrimaryConnectionTarget,
   RelayConnectionTarget,
   SshConnectionTarget,
-} from "@hanzodev/client-runtime/connection";
-import { buildRemoteOpenUrl, EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import { buildRemoteOpenUrl, EnvironmentId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { remoteFallbackEditors, resolveRemoteOpenState } from "./remoteOpen";

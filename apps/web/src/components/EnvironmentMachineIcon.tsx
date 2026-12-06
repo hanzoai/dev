@@ -1,4 +1,4 @@
-import type { EnvironmentMachineKind } from "@hanzodev/contracts";
+import type { EnvironmentMachineKind } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 import { CloudIcon, LaptopIcon, MonitorIcon, ServerIcon, type LucideProps } from "lucide-react";
 import type { FunctionComponent, SVGProps } from "react";

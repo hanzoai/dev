@@ -1,4 +1,4 @@
-import { secondTick } from "@hanzodev/client-runtime/clock";
+import { secondTick } from "@hanzo/dev-client-runtime/clock";
 import { useSyncExternalStore } from "react";
 
 export function useNowSecond(): number {

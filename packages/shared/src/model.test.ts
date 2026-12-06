@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderInstanceId, type ModelCapabilities } from "@hanzodev/contracts";
+import { ProviderInstanceId, type ModelCapabilities } from "@hanzo/dev-contracts";
 
 import {
   applyClaudePromptEffortPrefix,

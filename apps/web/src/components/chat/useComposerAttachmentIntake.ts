@@ -6,7 +6,7 @@ import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   type ComposerContextReference,
   collectInlineContextIds,
@@ -38,14 +38,14 @@ import {
 import {
   fileAttachmentTooLargeMessage,
   formatAttachmentSize,
-} from "@hanzodev/client-runtime/state/attachments";
+} from "@hanzo/dev-client-runtime/state/attachments";
 import { fileContextReference, imageContextReference } from "~/lib/composerContextRecords";
 import { isMacPlatform, randomUUID } from "~/lib/utils";
 import {
   nextPastedTextFileName,
   pastedTextDisposition,
   wouldTextPasteExceedLimit,
-} from "@hanzodev/client-runtime/text-paste";
+} from "@hanzo/dev-client-runtime/text-paste";
 import {
   inheritComposerImageThumbnail,
   prepareImageForAttachment,

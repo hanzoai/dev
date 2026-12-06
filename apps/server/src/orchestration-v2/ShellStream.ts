@@ -10,16 +10,16 @@ import type {
   OrchestrationV2StoredEvent,
   ProjectId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   isListedThreadLineage,
   isLiveSubagentShell,
   isOlderSettledThreadShell,
   OrchestrationProjectShell as ProjectShellSchema,
   OrchestrationV2ThreadShell as ThreadShellSchema,
-} from "@hanzodev/contracts";
-import { turnItemCanChangeUserWait } from "@hanzodev/shared/agentAwareness";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+} from "@hanzo/dev-contracts";
+import { turnItemCanChangeUserWait } from "@hanzo/dev-shared/agentAwareness";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 // @effect-diagnostics-next-line nodeBuiltinImport:off - a synchronous digest of a few project rows.
 import * as NodeCrypto from "node:crypto";
 import type * as Arr from "effect/Array";

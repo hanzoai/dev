@@ -1,4 +1,4 @@
-import type { AssetResource, EnvironmentId } from "@hanzodev/contracts";
+import type { AssetResource, EnvironmentId } from "@hanzo/dev-contracts";
 import { useEffect, useRef, useState } from "react";
 
 import { useAssetUrlState } from "~/assets/assetUrls";

@@ -8,7 +8,7 @@ import {
   MessageId,
   ThreadId,
   type AssistantCitation,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   assistantCitationLabel,
   assistantCitationsToPlainText,

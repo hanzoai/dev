@@ -1,10 +1,10 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
-import type { PullRequestComment } from "@hanzodev/contracts";
+import type { PullRequestComment } from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useGT } from "gt-react-native";
 import { useRef, useState } from "react";

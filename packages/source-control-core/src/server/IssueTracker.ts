@@ -24,8 +24,8 @@ import type {
   IssueTrackerScope,
   IssueViewerPermissions,
   StandaloneIssueTrackerDescriptor,
-} from "@hanzodev/contracts";
-import { IssueTrackerKind as IssueTrackerKindSchema } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import { IssueTrackerKind as IssueTrackerKindSchema } from "@hanzo/dev-contracts";
 import type { IssueLink } from "../shared/definition.ts";
 
 /**

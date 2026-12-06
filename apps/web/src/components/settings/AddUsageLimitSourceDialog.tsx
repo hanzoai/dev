@@ -1,4 +1,4 @@
-import type { EnvironmentId, SecretReference, UnifiedSettings } from "@hanzodev/contracts";
+import type { EnvironmentId, SecretReference, UnifiedSettings } from "@hanzo/dev-contracts";
 import { T, useGT, Var } from "gt-react";
 import { useId, useState } from "react";
 

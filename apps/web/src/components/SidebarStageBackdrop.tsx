@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentIdentificationMode } from "@hanzodev/contracts";
+import type { EnvironmentIdentificationMode } from "@hanzo/dev-contracts";
 import { useId } from "react";
 
 import { APP_STAGE_LABEL } from "../branding";

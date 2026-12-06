@@ -1,4 +1,4 @@
-import type { ProviderDriverKind } from "@hanzodev/contracts";
+import type { ProviderDriverKind } from "@hanzo/dev-contracts";
 
 import type {
   HttpTransferMeasurement,

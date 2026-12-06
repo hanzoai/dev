@@ -1,4 +1,4 @@
-import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@hanzodev/contracts";
+import type { KeybindingCommand, ResolvedKeybindingsConfig } from "@hanzo/dev-contracts";
 
 import { resolveShortcutCommand, type ShortcutMatchContext } from "../keybindings";
 import { isEditableFocused } from "../lib/editableFocus";

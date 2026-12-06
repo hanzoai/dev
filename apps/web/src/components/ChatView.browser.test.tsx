@@ -1,5 +1,5 @@
 import { createMemoryHistory } from "@tanstack/react-router";
-import { scopeProjectRef, scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   EnvironmentId,
   IssueTrackerKind,
@@ -10,12 +10,12 @@ import {
   type IssueDetail,
   type IssueRef,
   type ThreadIssueLink,
-} from "@hanzodev/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@hanzo/dev-contracts/settings";
 import {
   compileResolvedKeybindingsConfig,
   mergeWithDefaultKeybindings,
-} from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-shared/keybindings";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import { expect, it, vi } from "vite-plus/test";

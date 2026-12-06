@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
-import { DEFAULT_CLIENT_SETTINGS } from "@hanzodev/contracts/settings";
-import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@hanzodev/contracts";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzo/dev-shared/keybindings";
+import { DEFAULT_CLIENT_SETTINGS } from "@hanzo/dev-contracts/settings";
+import { AuthOrchestrationOperateScope, AuthSourceControlWriteScope } from "@hanzo/dev-contracts";
 import { act, render } from "../../test/render";
 import { CommandPalette } from "./CommandPalette";
 import { openCommandPalette } from "../commandPaletteBus";

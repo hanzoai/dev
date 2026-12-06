@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import * as Dialog from "../../components/ui/Dialog";
 import {
   StackActions,
@@ -6,26 +6,26 @@ import {
   type PartialState,
   type StackActionType,
 } from "@react-navigation/native";
-import { availableScratchWorkspaceRoot } from "@hanzodev/client-runtime/operations/projects";
+import { availableScratchWorkspaceRoot } from "@hanzo/dev-client-runtime/operations/projects";
 import {
   findPromptLinkProjects,
   findPromptLinkPullRequestThread,
   resolvePromptLinkModelSelection,
-} from "@hanzodev/client-runtime/prompt-links";
+} from "@hanzo/dev-client-runtime/prompt-links";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import type {
   LinkedPrompt,
   PromptLinkPullRequest,
   PromptLinkRepository,
-} from "@hanzodev/shared/promptLinks";
-import { parseNewThreadLink } from "@hanzodev/shared/promptLinksCopy";
+} from "@hanzo/dev-shared/promptLinks";
+import { parseNewThreadLink } from "@hanzo/dev-shared/promptLinksCopy";
 import { Atom, type AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react-native";
 

@@ -1,8 +1,8 @@
-import { EnvironmentAuthInvalidError } from "@hanzodev/contracts";
+import { EnvironmentAuthInvalidError } from "@hanzo/dev-contracts";
 import {
   RelayEnvironmentEndpointUnavailableError,
   type RelayProtectedError,
-} from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 
 import { presentConnectionDiagnosis } from "./diagnosis.ts";

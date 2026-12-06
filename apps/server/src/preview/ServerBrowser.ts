@@ -47,12 +47,12 @@ import {
   ThreadId,
   SERVER_BROWSER_AUTOMATION_CLIENT_ID,
   type PreviewAppearancePreference,
-} from "@hanzodev/contracts";
-import { AgentScope, agentScopeLauncherScript } from "@hanzodev/shared/AgentScope";
-import { writeFileStringAtomically } from "@hanzodev/shared/atomicWrite";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { normalizePreviewUrl } from "@hanzodev/shared/preview";
-import { resolvePreviewViewport } from "@hanzodev/shared/previewViewport";
+} from "@hanzo/dev-contracts";
+import { AgentScope, agentScopeLauncherScript } from "@hanzo/dev-shared/AgentScope";
+import { writeFileStringAtomically } from "@hanzo/dev-shared/atomicWrite";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { normalizePreviewUrl } from "@hanzo/dev-shared/preview";
+import { resolvePreviewViewport } from "@hanzo/dev-shared/previewViewport";
 import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";

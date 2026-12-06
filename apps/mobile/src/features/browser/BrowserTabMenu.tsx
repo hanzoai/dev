@@ -9,8 +9,8 @@ import {
   type PreviewAdjustInput,
   type PreviewSessionSnapshot,
   type PreviewViewportSetting,
-} from "@hanzodev/contracts";
-import { PREVIEW_VIEWPORT_PRESETS } from "@hanzodev/shared/previewViewport";
+} from "@hanzo/dev-contracts";
+import { PREVIEW_VIEWPORT_PRESETS } from "@hanzo/dev-shared/previewViewport";
 import { msg, useGT, useMessages } from "gt-react-native";
 
 import { ControlPill } from "../../components/ui/ControlPill";

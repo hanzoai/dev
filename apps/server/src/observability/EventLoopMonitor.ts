@@ -2,8 +2,8 @@
 import * as NodeOS from "node:os";
 import * as NodePerfHooks from "node:perf_hooks";
 
-import type { ServerEventLoopStall } from "@hanzodev/contracts";
-import { RotatingFileSink, RotatingFileSinkError } from "@hanzodev/shared/logging";
+import type { ServerEventLoopStall } from "@hanzo/dev-contracts";
+import { RotatingFileSink, RotatingFileSinkError } from "@hanzo/dev-shared/logging";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

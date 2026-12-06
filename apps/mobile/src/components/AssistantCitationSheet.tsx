@@ -1,5 +1,5 @@
-import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH, type AssistantCitation } from "@hanzodev/contracts";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH, type AssistantCitation } from "@hanzo/dev-contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import { useState } from "react";
 import { T, useGT } from "gt-react-native";
 import { Platform, ScrollView, TextInput, View } from "react-native";

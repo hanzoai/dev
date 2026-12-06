@@ -1,5 +1,5 @@
-import type { ClientConnectionMethod, EnvironmentId } from "@hanzodev/contracts";
-import type { RelayProtectedError } from "@hanzodev/contracts/relay";
+import type { ClientConnectionMethod, EnvironmentId } from "@hanzo/dev-contracts";
+import type { RelayProtectedError } from "@hanzo/dev-contracts/relay";
 import type { ManagedRelayClientError } from "../relay/managedRelay.ts";
 import { msg } from "gt-i18n";
 import { dpopFailureText, relayProtectedErrorText } from "../relay/errorPresentation.ts";

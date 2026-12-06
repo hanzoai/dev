@@ -1,24 +1,24 @@
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react";
-import { worktreeSetupAgentStarted } from "@hanzodev/client-runtime/worktree-setup";
-import { resolveUserMessagePresentation } from "@hanzodev/client-runtime/user-message";
+import { worktreeSetupAgentStarted } from "@hanzo/dev-client-runtime/worktree-setup";
+import { resolveUserMessagePresentation } from "@hanzo/dev-client-runtime/user-message";
 import {
   isLiveSubagentTurnItem,
   waitingOnSubagentsLabel,
-} from "@hanzodev/client-runtime/state/subagentRuntime";
+} from "@hanzo/dev-client-runtime/state/subagentRuntime";
 import * as Equal from "effect/Equal";
 import { shallow } from "zustand/vanilla/shallow";
-import { claudeResumeCompactionAge } from "@hanzodev/shared/claudeCompaction";
+import { claudeResumeCompactionAge } from "@hanzo/dev-shared/claudeCompaction";
 import {
   IDLE_COMPACTING_LABELS,
   IDLE_COMPACTION_TITLES,
-} from "@hanzodev/client-runtime/user-message";
-import type { HandoffTimelineRun } from "@hanzodev/client-runtime/handoff";
-import { renderCodexDirectivesForCopy } from "@hanzodev/shared/codexMarkdownDirectives";
+} from "@hanzo/dev-client-runtime/user-message";
+import type { HandoffTimelineRun } from "@hanzo/dev-client-runtime/handoff";
+import { renderCodexDirectivesForCopy } from "@hanzo/dev-shared/codexMarkdownDirectives";
 import {
   commandDisplayText,
   commandProgramName,
-} from "@hanzodev/client-runtime/work-log/command-label";
+} from "@hanzo/dev-client-runtime/work-log/command-label";
 import {
   liveActivityToolStatus,
   normalizeCompactToolLabel,
@@ -31,7 +31,7 @@ import {
   type ToolGroupSummaryKind,
   liveThoughtLine,
   workEntryHiddenByToolCallVisibility,
-} from "@hanzodev/client-runtime/work-log/presentation";
+} from "@hanzo/dev-client-runtime/work-log/presentation";
 import {
   deriveRevertTurnCountByUserMessageId,
   isStreamingMessageTextUpdate,
@@ -63,23 +63,23 @@ import {
   RunId,
   type ThreadId,
   type TurnItemId,
-} from "@hanzodev/contracts";
-import type { ThreadRunSummary } from "@hanzodev/client-runtime/state/shell";
-import type { ToolCallVisibility } from "@hanzodev/contracts/settings";
-import { resolveHanzoMcpToolDefinition } from "@hanzodev/shared/hanzoMcpToolPresentation";
-import { compactDynamicToolOutput } from "@hanzodev/shared/toolOutput";
-import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@hanzodev/shared/htmlRender";
-import { mcpAppReferencesEqual, type McpAppReference } from "@hanzodev/shared/mcpApp";
-import { formatDuration } from "@hanzodev/shared/orchestrationTimingCopy";
+} from "@hanzo/dev-contracts";
+import type { ThreadRunSummary } from "@hanzo/dev-client-runtime/state/shell";
+import type { ToolCallVisibility } from "@hanzo/dev-contracts/settings";
+import { resolveHanzoMcpToolDefinition } from "@hanzo/dev-shared/hanzoMcpToolPresentation";
+import { compactDynamicToolOutput } from "@hanzo/dev-shared/toolOutput";
+import { htmlRenderReferencesEqual, type HtmlRenderReference } from "@hanzo/dev-shared/htmlRender";
+import { mcpAppReferencesEqual, type McpAppReference } from "@hanzo/dev-shared/mcpApp";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTimingCopy";
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";
 import { m, type MessageResolver } from "../../i18n/messages";
-import { collectToolFilePaths } from "@hanzodev/shared/toolActivity";
+import { collectToolFilePaths } from "@hanzo/dev-shared/toolActivity";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@hanzodev/shared/toolActivityCopy";
-import { isWindowsAbsolutePath } from "@hanzodev/shared/path";
+} from "@hanzo/dev-shared/toolActivityCopy";
+import { isWindowsAbsolutePath } from "@hanzo/dev-shared/path";
 
 export function timelineEntryRunId(entry: TimelineEntry): RunId | null {
   if (entry.kind === "message") {

@@ -5,14 +5,14 @@ import {
   normalizeProviderAccentColor,
   providerAccentForegroundColor,
   providerInstanceInitials,
-} from "@hanzodev/client-runtime/state/provider-instance-display";
+} from "@hanzo/dev-client-runtime/state/provider-instance-display";
 import { useId, useState } from "react";
-import { resolveOfficialAcpRegistryIconUrl } from "@hanzodev/contracts";
+import { resolveOfficialAcpRegistryIconUrl } from "@hanzo/dev-contracts";
 import { useAppearancePreferences } from "../features/settings/appearance/AppearancePreferencesProvider";
 import { EnsoRing } from "./EnsoRing";
 import { AppText as Text } from "./ui/AppText";
 import { cn } from "../lib/cn";
-import { getProviderClient, openRouterIcon } from "@hanzodev/client-runtime/provider-clients";
+import { getProviderClient, openRouterIcon } from "@hanzo/dev-client-runtime/provider-clients";
 
 type ProviderIconProps = {
   readonly provider: string | null | undefined;

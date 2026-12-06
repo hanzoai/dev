@@ -1,12 +1,12 @@
-import { collectComposerModelMentions } from "@hanzodev/client-runtime/composer-model-mentions";
-import type { AssistantCitation } from "@hanzodev/contracts";
-import { collectAssistantCitations } from "@hanzodev/shared/assistantCitations";
-import { collectComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
+import { collectComposerModelMentions } from "@hanzo/dev-client-runtime/composer-model-mentions";
+import type { AssistantCitation } from "@hanzo/dev-contracts";
+import { collectAssistantCitations } from "@hanzo/dev-shared/assistantCitations";
+import { collectComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   type ComposerInlineToken,
-} from "@hanzodev/shared/composerInlineTokens";
+} from "@hanzo/dev-shared/composerInlineTokens";
 
 export type ComposerPromptSegment =
   | {

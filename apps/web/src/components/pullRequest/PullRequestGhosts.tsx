@@ -1,4 +1,4 @@
-import type { PullRequestListEntry, PullRequestSummary } from "@hanzodev/contracts";
+import type { PullRequestListEntry, PullRequestSummary } from "@hanzo/dev-contracts";
 import {
   ArrowLeftIcon,
   ChevronRightIcon,
@@ -14,7 +14,7 @@ import type { ReactNode } from "react";
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 
 import { readLocalApi } from "~/localApi";
 import { cn } from "~/lib/utils";

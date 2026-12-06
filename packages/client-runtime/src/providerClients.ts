@@ -6,17 +6,17 @@ import {
   HanzoSettings,
   isProviderDriverKind,
   ProviderDriverKind,
-} from "@hanzodev/contracts";
-import { acpRegistryClient } from "@hanzodev/provider-acp-registry/client";
-import { makeProviderClientRegistry, type ProviderIcon } from "@hanzodev/provider-core/client";
-import { modelShortName } from "@hanzodev/provider-core/modelShortName";
-import { cursorClient } from "@hanzodev/provider-cursor/client";
-import { fxClient } from "@hanzodev/provider-fx/client";
-import { grokClient } from "@hanzodev/provider-grok/client";
-import { kiroClient } from "@hanzodev/provider-kiro/client";
-import { museClient } from "@hanzodev/provider-muse/client";
-import { openCodeClient } from "@hanzodev/provider-opencode/client";
-import { piClient } from "@hanzodev/provider-pi/client";
+} from "@hanzo/dev-contracts";
+import { acpRegistryClient } from "@hanzo/dev-provider-acp-registry/client";
+import { makeProviderClientRegistry, type ProviderIcon } from "@hanzo/dev-provider-core/client";
+import { modelShortName } from "@hanzo/dev-provider-core/modelShortName";
+import { cursorClient } from "@hanzo/dev-provider-cursor/client";
+import { fxClient } from "@hanzo/dev-provider-fx/client";
+import { grokClient } from "@hanzo/dev-provider-grok/client";
+import { kiroClient } from "@hanzo/dev-provider-kiro/client";
+import { museClient } from "@hanzo/dev-provider-muse/client";
+import { openCodeClient } from "@hanzo/dev-provider-opencode/client";
+import { piClient } from "@hanzo/dev-provider-pi/client";
 
 const hanzoIcon: ProviderIcon = {
   viewBox: "0 0 67 67",

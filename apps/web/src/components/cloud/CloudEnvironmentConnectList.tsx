@@ -2,7 +2,7 @@ import {
   errorDisplayMessage,
   findErrorTraceId,
   thrownErrorMessage,
-} from "@hanzodev/client-runtime/errors";
+} from "@hanzo/dev-client-runtime/errors";
 import {
   connectionErrorText,
   type ConnectionTarget,
@@ -10,22 +10,22 @@ import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
   orchestrationProtocolCompatibilityError,
-} from "@hanzodev/client-runtime/connection";
-import { relayOfflineReasonMessage } from "@hanzodev/client-runtime/relay";
+} from "@hanzo/dev-client-runtime/connection";
+import { relayOfflineReasonMessage } from "@hanzo/dev-client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   type EnvironmentId,
   resolveEnvironmentMachineKind,
   type ServerConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,
-} from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts/relay";
 import * as Option from "effect/Option";
 import { T, useGT, useMessages } from "gt-react";
 import { type ReactNode, useEffect, useEffectEvent, useState } from "react";

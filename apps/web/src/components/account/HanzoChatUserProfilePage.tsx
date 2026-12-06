@@ -1,4 +1,4 @@
-import { HANZOCHAT_PLAN_TUNNEL_LIMITS, type RelayHanzoChatLink } from "@hanzodev/contracts/relay";
+import { HANZOCHAT_PLAN_TUNNEL_LIMITS, type RelayHanzoChatLink } from "@hanzo/dev-contracts/relay";
 import { MessageSquareIcon } from "lucide-react";
 import { T, useGT, Var } from "gt-react";
 import type { ReactNode } from "react";

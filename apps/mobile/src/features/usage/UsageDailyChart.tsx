@@ -1,6 +1,6 @@
 import { View } from "react-native";
 
-import type { DailyTotals } from "@hanzodev/shared/usageMerge";
+import type { DailyTotals } from "@hanzo/dev-shared/usageMerge";
 
 import { buildChartDays, type UsageChartMetric } from "./usageChartData";
 import { useProviderColors } from "./usageProviders";

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { DEFAULT_TERMINAL_ID } from "@hanzodev/contracts";
+import { DEFAULT_TERMINAL_ID } from "@hanzo/dev-contracts";
 
-import { getTerminalLabel } from "@hanzodev/shared/terminalLabels";
+import { getTerminalLabel } from "@hanzo/dev-shared/terminalLabels";
 
 import {
   nextOpenTerminalId,

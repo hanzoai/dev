@@ -3,8 +3,8 @@ import {
   type EnvironmentId,
   type HanzoProjectFile,
   type HanzoProjectFileScript,
-} from "@hanzodev/contracts";
-import { parseHanzoProjectFile } from "@hanzodev/shared/hanzoProjectFile";
+} from "@hanzo/dev-contracts";
+import { parseHanzoProjectFile } from "@hanzo/dev-shared/hanzoProjectFile";
 
 import { useProjectFileQuery } from "~/components/files/projectFilesQueryState";
 

@@ -1,4 +1,4 @@
-import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@hanzodev/contracts";
+import type { ConfirmDialogOptions, ConfirmDialogVariant } from "@hanzo/dev-contracts";
 
 export type ConfirmDialogState =
   | { readonly status: "idle" }

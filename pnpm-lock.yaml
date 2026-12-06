@@ -407,7 +407,7 @@ importers:
       '@fontsource-variable/inter':
         specifier: ^5.3.0
         version: 5.3.0
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../../packages/shared
       astro:
@@ -450,30 +450,30 @@ importers:
       '@formatjs/intl-pluralrules':
         specifier: 5.4.6
         version: 5.4.6
+      '@hanzo/dev-client-runtime':
+        specifier: workspace:*
+        version: link:../../packages/client-runtime
+      '@hanzo/dev-contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@hanzo/dev-mobile-highlights-native':
+        specifier: file:./modules/hanzo-highlights
+        version: file:apps/mobile/modules/hanzo-highlights(react-native-nitro-modules@0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0))
+      '@hanzo/dev-mobile-review-diff-native':
+        specifier: file:./modules/hanzo-review-diff
+        version: file:apps/mobile/modules/hanzo-review-diff
+      '@hanzo/dev-mobile-source-text':
+        specifier: file:./modules/hanzo-source-text
+        version: file:apps/mobile/modules/hanzo-source-text(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)
+      '@hanzo/dev-mobile-terminal-native':
+        specifier: file:./modules/hanzo-terminal
+        version: file:apps/mobile/modules/hanzo-terminal
+      '@hanzo/dev-shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@hanzo/font':
         specifier: 1.11.0
         version: 1.11.0
-      '@hanzodev/client-runtime':
-        specifier: workspace:*
-        version: link:../../packages/client-runtime
-      '@hanzodev/contracts':
-        specifier: workspace:*
-        version: link:../../packages/contracts
-      '@hanzodev/mobile-highlights-native':
-        specifier: file:./modules/hanzo-highlights
-        version: file:apps/mobile/modules/hanzo-highlights(react-native-nitro-modules@0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0))
-      '@hanzodev/mobile-review-diff-native':
-        specifier: file:./modules/hanzo-review-diff
-        version: file:apps/mobile/modules/hanzo-review-diff
-      '@hanzodev/mobile-source-text':
-        specifier: file:./modules/hanzo-source-text
-        version: file:apps/mobile/modules/hanzo-source-text(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)
-      '@hanzodev/mobile-terminal-native':
-        specifier: file:./modules/hanzo-terminal
-        version: file:apps/mobile/modules/hanzo-terminal
-      '@hanzodev/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
       '@legendapp/list':
         specifier: 3.7.3
         version: 3.7.3(react-dom@19.3.0(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)
@@ -754,67 +754,67 @@ importers:
       '@hanzo/browser':
         specifier: 0.1.0
         version: 0.1.0
-      '@hanzodev/issue-tracker-linear':
+      '@hanzo/dev-issue-tracker-linear':
         specifier: workspace:*
         version: link:../../packages/issue-tracker-linear
-      '@hanzodev/provider-acp':
+      '@hanzo/dev-provider-acp':
         specifier: workspace:*
         version: link:../../packages/provider-acp
-      '@hanzodev/provider-acp-registry':
+      '@hanzo/dev-provider-acp-registry':
         specifier: workspace:*
         version: link:../../packages/provider-acp-registry
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../../packages/provider-core
-      '@hanzodev/provider-cursor':
+      '@hanzo/dev-provider-cursor':
         specifier: workspace:*
         version: link:../../packages/provider-cursor
-      '@hanzodev/provider-fx':
+      '@hanzo/dev-provider-fx':
         specifier: workspace:*
         version: link:../../packages/provider-fx
-      '@hanzodev/provider-grok':
+      '@hanzo/dev-provider-grok':
         specifier: workspace:*
         version: link:../../packages/provider-grok
-      '@hanzodev/provider-kiro':
+      '@hanzo/dev-provider-kiro':
         specifier: workspace:*
         version: link:../../packages/provider-kiro
-      '@hanzodev/provider-muse':
+      '@hanzo/dev-provider-muse':
         specifier: workspace:*
         version: link:../../packages/provider-muse
-      '@hanzodev/provider-opencode':
+      '@hanzo/dev-provider-opencode':
         specifier: workspace:*
         version: link:../../packages/provider-opencode
-      '@hanzodev/provider-pi':
+      '@hanzo/dev-provider-pi':
         specifier: workspace:*
         version: link:../../packages/provider-pi
-      '@hanzodev/source-control-azure-devops':
+      '@hanzo/dev-source-control-azure-devops':
         specifier: workspace:*
         version: link:../../packages/source-control-azure-devops
-      '@hanzodev/source-control-bitbucket':
+      '@hanzo/dev-source-control-bitbucket':
         specifier: workspace:*
         version: link:../../packages/source-control-bitbucket
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../../packages/source-control-core
-      '@hanzodev/source-control-cursor-origin':
+      '@hanzo/dev-source-control-cursor-origin':
         specifier: workspace:*
         version: link:../../packages/source-control-cursor-origin
-      '@hanzodev/source-control-definitions':
+      '@hanzo/dev-source-control-definitions':
         specifier: workspace:*
         version: link:../../packages/source-control-definitions
-      '@hanzodev/source-control-forgejo':
+      '@hanzo/dev-source-control-forgejo':
         specifier: workspace:*
         version: link:../../packages/source-control-forgejo
-      '@hanzodev/source-control-gitcafe':
+      '@hanzo/dev-source-control-gitcafe':
         specifier: workspace:*
         version: link:../../packages/source-control-gitcafe
-      '@hanzodev/source-control-github':
+      '@hanzo/dev-source-control-github':
         specifier: workspace:*
         version: link:../../packages/source-control-github
-      '@hanzodev/source-control-gitlab':
+      '@hanzo/dev-source-control-gitlab':
         specifier: workspace:*
         version: link:../../packages/source-control-gitlab
-      '@hanzodev/usage':
+      '@hanzo/dev-usage':
         specifier: workspace:*
         version: link:../../packages/usage
       '@muse-code/sdk':
@@ -881,34 +881,34 @@ importers:
       '@handy-computer/models':
         specifier: 0.2.3
         version: 0.2.3
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@hanzodev/provider-testing':
+      '@hanzo/dev-provider-testing':
         specifier: workspace:*
         version: link:../../packages/provider-testing
-      '@hanzodev/secret-provider-core':
+      '@hanzo/dev-secret-provider-core':
         specifier: workspace:*
         version: link:../../packages/secret-provider-core
-      '@hanzodev/secret-provider-definitions':
+      '@hanzo/dev-secret-provider-definitions':
         specifier: workspace:*
         version: link:../../packages/secret-provider-definitions
-      '@hanzodev/secret-provider-onepassword':
+      '@hanzo/dev-secret-provider-onepassword':
         specifier: workspace:*
         version: link:../../packages/secret-provider-onepassword
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../../packages/shared
-      '@hanzodev/source-control-testing':
+      '@hanzo/dev-source-control-testing':
         specifier: workspace:*
         version: link:../../packages/source-control-testing
-      '@hanzodev/ssh':
+      '@hanzo/dev-ssh':
         specifier: workspace:*
         version: link:../../packages/ssh
-      '@hanzodev/tailscale':
+      '@hanzo/dev-tailscale':
         specifier: workspace:*
         version: link:../../packages/tailscale
-      '@hanzodev/web':
+      '@hanzo/dev-web':
         specifier: workspace:*
         version: link:../web
       '@opencode-ai/sdk':
@@ -974,6 +974,27 @@ importers:
       '@effect/atom-react':
         specifier: 4.1.2
         version: 4.1.2(effect@4.1.3)(react@19.3.0)(scheduler@0.28.0)
+      '@hanzo/dev-client-runtime':
+        specifier: workspace:*
+        version: link:../../packages/client-runtime
+      '@hanzo/dev-contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
+      '@hanzo/dev-provider-core':
+        specifier: workspace:*
+        version: link:../../packages/provider-core
+      '@hanzo/dev-secret-provider-definitions':
+        specifier: workspace:*
+        version: link:../../packages/secret-provider-definitions
+      '@hanzo/dev-secret-provider-onepassword':
+        specifier: workspace:*
+        version: link:../../packages/secret-provider-onepassword
+      '@hanzo/dev-shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+      '@hanzo/dev-usage':
+        specifier: workspace:*
+        version: link:../../packages/usage
       '@hanzo/font':
         specifier: 1.11.0
         version: 1.11.0
@@ -983,27 +1004,6 @@ importers:
       '@hanzo/voice':
         specifier: 0.1.19
         version: 0.1.19(react@19.3.0)
-      '@hanzodev/client-runtime':
-        specifier: workspace:*
-        version: link:../../packages/client-runtime
-      '@hanzodev/contracts':
-        specifier: workspace:*
-        version: link:../../packages/contracts
-      '@hanzodev/provider-core':
-        specifier: workspace:*
-        version: link:../../packages/provider-core
-      '@hanzodev/secret-provider-definitions':
-        specifier: workspace:*
-        version: link:../../packages/secret-provider-definitions
-      '@hanzodev/secret-provider-onepassword':
-        specifier: workspace:*
-        version: link:../../packages/secret-provider-onepassword
-      '@hanzodev/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
-      '@hanzodev/usage':
-        specifier: workspace:*
-        version: link:../../packages/usage
       '@legendapp/list':
         specifier: 3.7.3
         version: 3.7.3(react-dom@19.3.0(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)
@@ -1251,13 +1251,13 @@ importers:
       '@effect/platform-node':
         specifier: 4.1.2
         version: 4.1.2(bufferutil@4.1.0)(effect@4.1.3)(redis@6.2.1)(utf-8-validate@6.0.6)
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../packages/contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../packages/provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../packages/shared
       effect:
@@ -1297,13 +1297,13 @@ importers:
       '@effect/sql-sqlite-do':
         specifier: 'catalog:'
         version: 4.1.2(effect@4.1.3)
-      '@hanzodev/client-runtime':
+      '@hanzo/dev-client-runtime':
         specifier: workspace:*
         version: link:../../packages/client-runtime
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@noble/curves':
@@ -1408,49 +1408,49 @@ importers:
 
   packages/client-runtime:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/issue-tracker-linear':
+      '@hanzo/dev-issue-tracker-linear':
         specifier: workspace:*
         version: link:../issue-tracker-linear
-      '@hanzodev/provider-acp-registry':
+      '@hanzo/dev-provider-acp-registry':
         specifier: workspace:*
         version: link:../provider-acp-registry
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/provider-cursor':
+      '@hanzo/dev-provider-cursor':
         specifier: workspace:*
         version: link:../provider-cursor
-      '@hanzodev/provider-fx':
+      '@hanzo/dev-provider-fx':
         specifier: workspace:*
         version: link:../provider-fx
-      '@hanzodev/provider-grok':
+      '@hanzo/dev-provider-grok':
         specifier: workspace:*
         version: link:../provider-grok
-      '@hanzodev/provider-kiro':
+      '@hanzo/dev-provider-kiro':
         specifier: workspace:*
         version: link:../provider-kiro
-      '@hanzodev/provider-muse':
+      '@hanzo/dev-provider-muse':
         specifier: workspace:*
         version: link:../provider-muse
-      '@hanzodev/provider-opencode':
+      '@hanzo/dev-provider-opencode':
         specifier: workspace:*
         version: link:../provider-opencode
-      '@hanzodev/provider-pi':
+      '@hanzo/dev-provider-pi':
         specifier: workspace:*
         version: link:../provider-pi
-      '@hanzodev/secret-provider-definitions':
+      '@hanzo/dev-secret-provider-definitions':
         specifier: workspace:*
         version: link:../secret-provider-definitions
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
-      '@hanzodev/source-control-definitions':
+      '@hanzo/dev-source-control-definitions':
         specifier: workspace:*
         version: link:../source-control-definitions
       '@pierre/diffs':
@@ -1611,10 +1611,10 @@ importers:
 
   packages/issue-tracker-linear:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
@@ -1636,13 +1636,13 @@ importers:
 
   packages/provider-acp:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       diff:
@@ -1670,16 +1670,16 @@ importers:
 
   packages/provider-acp-registry:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-acp':
+      '@hanzo/dev-provider-acp':
         specifier: workspace:*
         version: link:../provider-acp
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       '@noble/hashes':
@@ -1695,7 +1695,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/provider-testing':
+      '@hanzo/dev-provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@types/node':
@@ -1710,10 +1710,10 @@ importers:
 
   packages/provider-core:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -1738,13 +1738,13 @@ importers:
       '@cursor/sdk':
         specifier: 1.3.1
         version: 1.3.1(patch_hash=74bb82d3804752a413af72c7ffedc5fb24039216ab85e3330874a4892a0fdce9)(zod@4.6.7)
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -1763,7 +1763,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/provider-testing':
+      '@hanzo/dev-provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@types/node':
@@ -1775,16 +1775,16 @@ importers:
 
   packages/provider-fx:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-acp':
+      '@hanzo/dev-provider-acp':
         specifier: workspace:*
         version: link:../provider-acp
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -1797,7 +1797,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/provider-testing':
+      '@hanzo/dev-provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@types/node':
@@ -1812,16 +1812,16 @@ importers:
 
   packages/provider-grok:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-acp':
+      '@hanzo/dev-provider-acp':
         specifier: workspace:*
         version: link:../provider-acp
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -1834,7 +1834,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/provider-testing':
+      '@hanzo/dev-provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@types/node':
@@ -1849,16 +1849,16 @@ importers:
 
   packages/provider-kiro:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-acp':
+      '@hanzo/dev-provider-acp':
         specifier: workspace:*
         version: link:../provider-acp
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -1871,7 +1871,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/provider-testing':
+      '@hanzo/dev-provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@types/node':
@@ -1886,13 +1886,13 @@ importers:
 
   packages/provider-muse:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       '@muse-code/sdk':
@@ -1908,7 +1908,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/provider-testing':
+      '@hanzo/dev-provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@types/node':
@@ -1920,13 +1920,13 @@ importers:
 
   packages/provider-opencode:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       '@opencode-ai/sdk':
@@ -1951,7 +1951,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/provider-testing':
+      '@hanzo/dev-provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@types/node':
@@ -1963,13 +1963,13 @@ importers:
 
   packages/provider-pi:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -1982,7 +1982,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/provider-testing':
+      '@hanzo/dev-provider-testing':
         specifier: workspace:*
         version: link:../provider-testing
       '@types/node':
@@ -1997,13 +1997,13 @@ importers:
       '@effect/platform-node':
         specifier: 4.1.2
         version: 4.1.2(bufferutil@4.1.0)(effect@4.1.3)(redis@6.2.1)(utf-8-validate@6.0.6)
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -2022,7 +2022,7 @@ importers:
 
   packages/secret-provider-core:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
       effect:
@@ -2044,25 +2044,25 @@ importers:
 
   packages/secret-provider-definitions:
     dependencies:
-      '@hanzodev/secret-provider-core':
+      '@hanzo/dev-secret-provider-core':
         specifier: workspace:*
         version: link:../secret-provider-core
-      '@hanzodev/secret-provider-onepassword':
+      '@hanzo/dev-secret-provider-onepassword':
         specifier: workspace:*
         version: link:../secret-provider-onepassword
 
   packages/secret-provider-onepassword:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/secret-provider-core':
+      '@hanzo/dev-secret-provider-core':
         specifier: workspace:*
         version: link:../secret-provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -2084,7 +2084,7 @@ importers:
 
   packages/shared:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
       '@noble/curves':
@@ -2172,13 +2172,13 @@ importers:
 
   packages/source-control-azure-devops:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       diff:
@@ -2194,7 +2194,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/source-control-testing':
+      '@hanzo/dev-source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@types/node':
@@ -2206,16 +2206,16 @@ importers:
 
   packages/source-control-bitbucket:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
@@ -2228,7 +2228,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/source-control-testing':
+      '@hanzo/dev-source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@types/node':
@@ -2240,10 +2240,10 @@ importers:
 
   packages/source-control-core:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -2265,16 +2265,16 @@ importers:
       '@effect/platform-node':
         specifier: 4.1.2
         version: 4.1.2(bufferutil@4.1.0)(effect@4.1.3)(redis@6.2.1)(utf-8-validate@6.0.6)
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
@@ -2293,43 +2293,43 @@ importers:
 
   packages/source-control-definitions:
     dependencies:
-      '@hanzodev/source-control-azure-devops':
+      '@hanzo/dev-source-control-azure-devops':
         specifier: workspace:*
         version: link:../source-control-azure-devops
-      '@hanzodev/source-control-bitbucket':
+      '@hanzo/dev-source-control-bitbucket':
         specifier: workspace:*
         version: link:../source-control-bitbucket
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
-      '@hanzodev/source-control-cursor-origin':
+      '@hanzo/dev-source-control-cursor-origin':
         specifier: workspace:*
         version: link:../source-control-cursor-origin
-      '@hanzodev/source-control-forgejo':
+      '@hanzo/dev-source-control-forgejo':
         specifier: workspace:*
         version: link:../source-control-forgejo
-      '@hanzodev/source-control-gitcafe':
+      '@hanzo/dev-source-control-gitcafe':
         specifier: workspace:*
         version: link:../source-control-gitcafe
-      '@hanzodev/source-control-github':
+      '@hanzo/dev-source-control-github':
         specifier: workspace:*
         version: link:../source-control-github
-      '@hanzodev/source-control-gitlab':
+      '@hanzo/dev-source-control-gitlab':
         specifier: workspace:*
         version: link:../source-control-gitlab
 
   packages/source-control-forgejo:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
@@ -2342,7 +2342,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/source-control-testing':
+      '@hanzo/dev-source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@types/node':
@@ -2354,16 +2354,16 @@ importers:
 
   packages/source-control-gitcafe:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
@@ -2373,7 +2373,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/source-control-testing':
+      '@hanzo/dev-source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@types/node':
@@ -2388,16 +2388,16 @@ importers:
       '@effect/platform-node':
         specifier: 4.1.2
         version: 4.1.2(bufferutil@4.1.0)(effect@4.1.3)(redis@6.2.1)(utf-8-validate@6.0.6)
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/provider-core':
+      '@hanzo/dev-provider-core':
         specifier: workspace:*
         version: link:../provider-core
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
@@ -2413,7 +2413,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/source-control-testing':
+      '@hanzo/dev-source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@types/node':
@@ -2425,13 +2425,13 @@ importers:
 
   packages/source-control-gitlab:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
@@ -2444,7 +2444,7 @@ importers:
       '@effect/vitest':
         specifier: 4.1.2
         version: 4.1.2(patch_hash=299510b71c36537a832a67e9d160a5f112a5f326a29e95c41cb45fc8234e47c7)(@astrojs/compiler-rs@0.5.1)(@types/node@24.12.4)(@vitest/browser-playwright@5.0.5)(@vitest/ui@5.0.5)(@volar/typescript@2.4.28(typescript@6.0.3))(bufferutil@4.1.0)(effect@4.1.3)(esbuild@0.28.2)(jiti@2.7.0)(jsdom@30.1.0(@noble/hashes@1.8.0))(playwright@1.64.1)(terser@5.48.0)(typescript@6.0.3)(unrun@0.2.39)(utf-8-validate@6.0.6)(yaml@2.9.0)
-      '@hanzodev/source-control-testing':
+      '@hanzo/dev-source-control-testing':
         specifier: workspace:*
         version: link:../source-control-testing
       '@types/node':
@@ -2459,13 +2459,13 @@ importers:
       '@effect/platform-node':
         specifier: 4.1.2
         version: 4.1.2(bufferutil@4.1.0)(effect@4.1.3)(redis@6.2.1)(utf-8-validate@6.0.6)
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
-      '@hanzodev/source-control-core':
+      '@hanzo/dev-source-control-core':
         specifier: workspace:*
         version: link:../source-control-core
       effect:
@@ -2478,10 +2478,10 @@ importers:
 
   packages/ssh:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -2503,10 +2503,10 @@ importers:
 
   packages/tailscale:
     dependencies:
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../contracts
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../shared
       effect:
@@ -2550,13 +2550,13 @@ importers:
       '@effect/platform-node':
         specifier: 4.1.2
         version: 4.1.2(bufferutil@4.1.0)(effect@4.1.3)(redis@6.2.1)(utf-8-validate@6.0.6)
-      '@hanzodev/contracts':
+      '@hanzo/dev-contracts':
         specifier: workspace:*
         version: link:../packages/contracts
-      '@hanzodev/shared':
+      '@hanzo/dev-shared':
         specifier: workspace:*
         version: link:../packages/shared
-      '@hanzodev/tailscale':
+      '@hanzo/dev-tailscale':
         specifier: workspace:*
         version: link:../packages/tailscale
       agent-device:
@@ -4443,6 +4443,23 @@ packages:
     resolution: {integrity: sha512-GXIII1BdDDJJWriiKeLZk4xp28XL3xg7ZNzCaslKgJfbwIHc6JKa1AJiUcuMUjPoDD/10B6oOvFEsvEXbHbs4w==}
     hasBin: true
 
+  '@hanzo/dev-mobile-highlights-native@file:apps/mobile/modules/hanzo-highlights':
+    resolution: {directory: apps/mobile/modules/hanzo-highlights, type: directory}
+    peerDependencies:
+      react-native-nitro-modules: '*'
+
+  '@hanzo/dev-mobile-review-diff-native@file:apps/mobile/modules/hanzo-review-diff':
+    resolution: {directory: apps/mobile/modules/hanzo-review-diff, type: directory}
+
+  '@hanzo/dev-mobile-source-text@file:apps/mobile/modules/hanzo-source-text':
+    resolution: {directory: apps/mobile/modules/hanzo-source-text, type: directory}
+    peerDependencies:
+      react: '*'
+      react-native: '*'
+
+  '@hanzo/dev-mobile-terminal-native@file:apps/mobile/modules/hanzo-terminal':
+    resolution: {directory: apps/mobile/modules/hanzo-terminal, type: directory}
+
   '@hanzo/event@0.3.73':
     resolution: {integrity: sha512-JQHhp05Hytcqni7nIsoj+A4SzKEwefV40IJ8GMDLXvOcl2jIMc4b4OElDr1/iUNX5lCiC5QtgQVqseY805Ja3A==}
     peerDependencies:
@@ -4585,23 +4602,6 @@ packages:
     resolution: {integrity: sha512-YutRs56u2jAq/DcVujvKLDSq7JeeTdUxk5iIQM4LF7L0WMCD/UL5aiVQEdDIvUP71BrSg2LL0UYTWFNnSrSeXw==}
     peerDependencies:
       react: '>=18'
-
-  '@hanzodev/mobile-highlights-native@file:apps/mobile/modules/hanzo-highlights':
-    resolution: {directory: apps/mobile/modules/hanzo-highlights, type: directory}
-    peerDependencies:
-      react-native-nitro-modules: '*'
-
-  '@hanzodev/mobile-review-diff-native@file:apps/mobile/modules/hanzo-review-diff':
-    resolution: {directory: apps/mobile/modules/hanzo-review-diff, type: directory}
-
-  '@hanzodev/mobile-source-text@file:apps/mobile/modules/hanzo-source-text':
-    resolution: {directory: apps/mobile/modules/hanzo-source-text, type: directory}
-    peerDependencies:
-      react: '*'
-      react-native: '*'
-
-  '@hanzodev/mobile-terminal-native@file:apps/mobile/modules/hanzo-terminal':
-    resolution: {directory: apps/mobile/modules/hanzo-terminal, type: directory}
 
   '@hanzogui/accordion@8.3.5':
     resolution: {integrity: sha512-w1m3dGC8TYG9Nrile3ltON1smpa1B1MAB7aQY+UlX93OtMOl6BvaDXzK6VfFqvV7P+6qGfMqZOkvujCAomvREA==}
@@ -15258,6 +15258,19 @@ snapshots:
 
   '@hanzo/design@0.5.45': {}
 
+  '@hanzo/dev-mobile-highlights-native@file:apps/mobile/modules/hanzo-highlights(react-native-nitro-modules@0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0))':
+    dependencies:
+      react-native-nitro-modules: 0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)
+
+  '@hanzo/dev-mobile-review-diff-native@file:apps/mobile/modules/hanzo-review-diff': {}
+
+  '@hanzo/dev-mobile-source-text@file:apps/mobile/modules/hanzo-source-text(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)':
+    dependencies:
+      react: 19.3.0
+      react-native: 0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6)
+
+  '@hanzo/dev-mobile-terminal-native@file:apps/mobile/modules/hanzo-terminal': {}
+
   '@hanzo/event@0.3.73(react@19.3.0)':
     dependencies:
       '@hanzo/events': 0.3.7
@@ -15452,19 +15465,6 @@ snapshots:
   '@hanzo/voice@0.1.19(react@19.3.0)':
     dependencies:
       react: 19.3.0
-
-  '@hanzodev/mobile-highlights-native@file:apps/mobile/modules/hanzo-highlights(react-native-nitro-modules@0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0))':
-    dependencies:
-      react-native-nitro-modules: 0.37.2(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)
-
-  '@hanzodev/mobile-review-diff-native@file:apps/mobile/modules/hanzo-review-diff': {}
-
-  '@hanzodev/mobile-source-text@file:apps/mobile/modules/hanzo-source-text(react-native@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(react@19.3.0)':
-    dependencies:
-      react: 19.3.0
-      react-native: 0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.7(supports-color@8.1.1))(bufferutil@4.1.0)(supports-color@8.1.1)(utf-8-validate@6.0.6))(@types/react@19.3.0)(bufferutil@4.1.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.0.6)
-
-  '@hanzodev/mobile-terminal-native@file:apps/mobile/modules/hanzo-terminal': {}
 
   '@hanzogui/accordion@8.3.5(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:

@@ -1,5 +1,5 @@
-import { resolveEnvironmentMachineKind } from "@hanzodev/contracts";
-import { fileBasename } from "@hanzodev/shared/path";
+import { resolveEnvironmentMachineKind } from "@hanzo/dev-contracts";
+import { fileBasename } from "@hanzo/dev-shared/path";
 import { useLocation } from "@tanstack/react-router";
 import { CheckIcon, ChevronDownIcon, FolderIcon, LayersIcon } from "lucide-react";
 import { Fragment, useState, type ReactNode } from "react";

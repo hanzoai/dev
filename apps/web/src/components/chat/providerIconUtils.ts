@@ -1,5 +1,5 @@
-import type { ProviderDriverKind } from "@hanzodev/contracts";
-import { resolveModelShortName } from "@hanzodev/client-runtime/provider-clients";
+import type { ProviderDriverKind } from "@hanzo/dev-contracts";
+import { resolveModelShortName } from "@hanzo/dev-client-runtime/provider-clients";
 
 export type ModelEsque = {
   slug: string;

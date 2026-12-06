@@ -1,5 +1,5 @@
-import { ServerSettings, SourceControlProviderKind } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { ServerSettings, SourceControlProviderKind } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -7,8 +7,8 @@ import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
 
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 import * as GitHubAppSignIn from "./GitHubAppSignIn.ts";

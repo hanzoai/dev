@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import * as NetService from "@hanzodev/shared/Net";
+import * as NetService from "@hanzo/dev-shared/Net";
 import * as Effect from "effect/Effect";
 import * as CliError from "effect/cli/CliError";
 import * as FileSystem from "effect/FileSystem";

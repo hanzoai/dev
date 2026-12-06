@@ -3,7 +3,7 @@ import {
   connectLoopbackRedirectUri,
   CONNECT_OAUTH_SCOPES,
   type ConnectAuthorizeRequest,
-} from "@hanzodev/shared/connectAuth";
+} from "@hanzo/dev-shared/connectAuth";
 
 import { isHostedStaticApp } from "../hostedPairing";
 import { hasCloudPublicConfig, resolveCloudPublicConfig } from "./publicConfig";

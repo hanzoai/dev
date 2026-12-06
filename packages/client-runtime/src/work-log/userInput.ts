@@ -1,5 +1,5 @@
-import { type UserInputAttachmentAnswerPayload } from "@hanzodev/contracts";
-import { composerContextProviderTextForDisplay } from "@hanzodev/shared/composerContextReferences";
+import { type UserInputAttachmentAnswerPayload } from "@hanzo/dev-contracts";
+import { composerContextProviderTextForDisplay } from "@hanzo/dev-shared/composerContextReferences";
 
 function record(value: unknown): Record<string, unknown> | undefined {
   return value !== null && typeof value === "object" && !Array.isArray(value)

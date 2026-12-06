@@ -1,4 +1,4 @@
-import type { Wakeups } from "@hanzodev/client-runtime/connection";
+import type { Wakeups } from "@hanzo/dev-client-runtime/connection";
 
 const MOBILE_LONG_BACKGROUND_AFTER_MS = 10_000;
 

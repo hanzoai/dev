@@ -1,5 +1,5 @@
-import type { ProjectReadFileResult } from "@hanzodev/contracts";
-import { EnvironmentId } from "@hanzodev/contracts";
+import type { ProjectReadFileResult } from "@hanzo/dev-contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 

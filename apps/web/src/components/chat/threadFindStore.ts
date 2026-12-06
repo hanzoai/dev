@@ -2,13 +2,13 @@ import type {
   OrchestrationThreadSearchMatch,
   OrchestrationV2SearchThreadResult,
   ScopedThreadRef,
-} from "@hanzodev/contracts";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import {
   findSearchTokenRanges,
   messagePhrase,
   messageSearchTokens,
-} from "@hanzodev/shared/paletteSearch";
+} from "@hanzo/dev-shared/paletteSearch";
 import { create } from "zustand";
 import type { ThreadFindPositionReader, ThreadFindStart } from "./threadFind";
 

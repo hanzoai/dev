@@ -1,6 +1,6 @@
-import type { ThreadStructureRuntime } from "@hanzodev/client-runtime/state/shell";
+import type { ThreadStructureRuntime } from "@hanzo/dev-client-runtime/state/shell";
 import { msg } from "gt-react";
-import { resolveThreadWorkingStartedAt } from "@hanzodev/client-runtime/state/models";
+import { resolveThreadWorkingStartedAt } from "@hanzo/dev-client-runtime/state/models";
 import {
   type AssetResource,
   type OrchestrationV2Checkpoint,
@@ -15,30 +15,30 @@ import {
   type ToolActivitySource,
   type ThreadId,
   type TurnItemId,
-} from "@hanzodev/contracts";
-import { extractToolActivityPresentation } from "@hanzodev/client-runtime/work-log/tool-presentation";
-import { classifyToolActivity, collectToolFilePaths } from "@hanzodev/shared/toolActivity";
-import { formatReadToolLabel, formatSearchToolLabel } from "@hanzodev/shared/toolActivityCopy";
-import type { HtmlRenderReference } from "@hanzodev/shared/htmlRender";
-import { turnItemDetailRevision } from "@hanzodev/client-runtime/work-log/item-detail";
-import type { McpAppReference } from "@hanzodev/shared/mcpApp";
+} from "@hanzo/dev-contracts";
+import { extractToolActivityPresentation } from "@hanzo/dev-client-runtime/work-log/tool-presentation";
+import { classifyToolActivity, collectToolFilePaths } from "@hanzo/dev-shared/toolActivity";
+import { formatReadToolLabel, formatSearchToolLabel } from "@hanzo/dev-shared/toolActivityCopy";
+import type { HtmlRenderReference } from "@hanzo/dev-shared/htmlRender";
+import { turnItemDetailRevision } from "@hanzo/dev-client-runtime/work-log/item-detail";
+import type { McpAppReference } from "@hanzo/dev-shared/mcpApp";
 import {
   htmlRenderFromToolItem,
   mcpAppFromToolItem,
   sentMessageFromToolItem,
-} from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-shared/toolOutput";
 import {
   contextCompactionLabel,
   workEntryIndicatesToolFailure,
-} from "@hanzodev/client-runtime/work-log/presentation";
-import type { ThreadCheckpointSummary } from "@hanzodev/client-runtime/state/thread-checkpoints";
+} from "@hanzo/dev-client-runtime/work-log/presentation";
+import type { ThreadCheckpointSummary } from "@hanzo/dev-client-runtime/state/thread-checkpoints";
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@hanzodev/client-runtime/state/thread-requests";
-import type { ThreadRunSummary, ThreadRuntimeSummary } from "@hanzodev/client-runtime/state/shell";
-import { threadRuntimeHasInterruptibleRun } from "@hanzodev/client-runtime/state/thread-execution";
-import { turnItemIsWorkspacePreparation } from "@hanzodev/client-runtime/state/turn-item-presentation";
+} from "@hanzo/dev-client-runtime/state/thread-requests";
+import type { ThreadRunSummary, ThreadRuntimeSummary } from "@hanzo/dev-client-runtime/state/shell";
+import { threadRuntimeHasInterruptibleRun } from "@hanzo/dev-client-runtime/state/thread-execution";
+import { turnItemIsWorkspacePreparation } from "@hanzo/dev-client-runtime/state/turn-item-presentation";
 
 import {
   isImageAttachment,
@@ -56,7 +56,7 @@ import { shallow } from "zustand/vanilla/shallow";
 export {
   workEntryDisplayIndicatesToolFailure,
   workEntryIndicatesToolFailure,
-} from "@hanzodev/client-runtime/work-log/presentation";
+} from "@hanzo/dev-client-runtime/work-log/presentation";
 
 export type WorkLogToolLifecycleStatus =
   | "idle"
@@ -67,7 +67,7 @@ export type WorkLogToolLifecycleStatus =
   | "stopped";
 
 export interface WorkLogEntry {
-  readonly questionAnswer?: import("@hanzodev/contracts").UserInputAttachmentAnswerPayload;
+  readonly questionAnswer?: import("@hanzo/dev-contracts").UserInputAttachmentAnswerPayload;
   readonly id: string;
   readonly createdAt: string;
   readonly runId?: RunId | null;

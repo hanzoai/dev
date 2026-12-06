@@ -1,9 +1,9 @@
-import type { ProjectFaviconTarget } from "@hanzodev/client-runtime/project-favicon-cache";
+import type { ProjectFaviconTarget } from "@hanzo/dev-client-runtime/project-favicon-cache";
 import {
   createAssetEnvironmentAtoms,
   createProjectFaviconUrlAtomFamily,
   projectFaviconResource,
-} from "@hanzodev/client-runtime/state/assets";
+} from "@hanzo/dev-client-runtime/state/assets";
 import { Atom } from "effect/reactivity";
 
 import { connectionAtomRuntime } from "../connection/runtime";

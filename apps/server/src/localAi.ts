@@ -4,13 +4,13 @@
  * LM Studio): `GET /v1/local-ai/models` lists them, `POST /v1/local-ai/chat` relays the engine's SSE
  * reply unchanged. Nothing here reaches past loopback: a model no engine here serves is an error.
  */
-import { AuthOrchestrationOperateScope } from "@hanzodev/contracts";
+import { AuthOrchestrationOperateScope } from "@hanzo/dev-contracts";
 import {
   BUILT_IN_LOCAL_ENGINES,
   isLocalEngineInstanceId,
   probeLocalEngines,
   type LocalEngineStatus,
-} from "@hanzodev/shared/localAi";
+} from "@hanzo/dev-shared/localAi";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";

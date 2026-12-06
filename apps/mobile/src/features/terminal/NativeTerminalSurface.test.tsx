@@ -2,7 +2,7 @@ import {
   applyTerminalAttachStreamEvent,
   EMPTY_TERMINAL_BUFFER_STATE,
   terminalOutputReplay,
-} from "@hanzodev/client-runtime/state/terminal";
+} from "@hanzo/dev-client-runtime/state/terminal";
 import { act, useImperativeHandle, useLayoutEffect, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import type { NativeSyntheticEvent } from "react-native";

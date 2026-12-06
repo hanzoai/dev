@@ -3,9 +3,9 @@ import {
   canEditPullRequestMaintainerEdits,
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@hanzodev/client-runtime/pull-request-editing";
-import type { ChangeRequestTerminology } from "@hanzodev/client-runtime/source-control-clients";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/pull-request-editing";
+import type { ChangeRequestTerminology } from "@hanzo/dev-client-runtime/source-control-clients";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   EnvironmentId,
   PullRequestAction,
@@ -13,7 +13,7 @@ import type {
   PullRequestMergeMethod,
   PullRequestRef,
   ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   ArrowUpRightIcon,
   BookOpenIcon,

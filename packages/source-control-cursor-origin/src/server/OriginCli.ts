@@ -14,14 +14,14 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { HttpClient, HttpClientRequest } from "effect/http";
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
-import { collectUint8StreamText } from "@hanzodev/provider-core/server/collectStreamText";
-import { decodeJsonResult } from "@hanzodev/shared/schemaJson";
-import { parseGitRemoteHost } from "@hanzodev/source-control-core/shared/definition";
+import { collectUint8StreamText } from "@hanzo/dev-provider-core/server/collectStreamText";
+import { decodeJsonResult } from "@hanzo/dev-shared/schemaJson";
+import { parseGitRemoteHost } from "@hanzo/dev-source-control-core/shared/definition";
 import { CURSOR_ORIGIN_GIT_HOST } from "../shared/definition.ts";
-import { retryAtFromHeader } from "@hanzodev/source-control-core/server/SourceControlRateLimit";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import type { SourceControlProviderContext } from "@hanzodev/source-control-core/server/SourceControlProvider";
-import { repositoryPathFromRemoteUrl } from "@hanzodev/source-control-core/server/SourceControlProvider";
+import { retryAtFromHeader } from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import type { SourceControlProviderContext } from "@hanzo/dev-source-control-core/server/SourceControlProvider";
+import { repositoryPathFromRemoteUrl } from "@hanzo/dev-source-control-core/server/SourceControlProvider";
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 const MISSING_TOKEN_TTL_MS = 10_000;
@@ -217,7 +217,7 @@ export class OriginCli extends Context.Service<
       readonly context?: SourceControlProviderContext;
     }) => Effect.Effect<string, OriginCliError>;
   }
->()("@hanzodev/source-control-cursor-origin/server/OriginCli") {}
+>()("@hanzo/dev-source-control-cursor-origin/server/OriginCli") {}
 
 const make = Effect.gen(function* () {
   const host = yield* SourceControlHost.SourceControlHost;

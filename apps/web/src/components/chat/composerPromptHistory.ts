@@ -1,13 +1,13 @@
-import { resolveUserMessagePresentation } from "@hanzodev/client-runtime/user-message";
+import { resolveUserMessagePresentation } from "@hanzo/dev-client-runtime/user-message";
 import {
   EnvironmentContextRecord,
   type OrchestrationMessageContext,
   ThreadContextRecord,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   collectComposerContextReferences,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import { Schema } from "effect";
 import { PLAN_IMPLEMENTATION_PROMPT_PREFIX } from "../../proposedPlan";
 

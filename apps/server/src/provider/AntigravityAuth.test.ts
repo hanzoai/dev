@@ -6,7 +6,7 @@ import {
   ProviderInstanceId,
   ProviderSetupError,
   type ProviderAuthState,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -23,7 +23,7 @@ import {
   type AntigravityAuth,
   type AntigravityAuthRuntime,
 } from "./AntigravityAuth.ts";
-import type * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
 
 const instanceId = ProviderInstanceId.make("antigravity-auth-test");
 const owner = "hanzo-auth-session-owner";

@@ -1,5 +1,5 @@
 import { pruneLocalDeviceTools } from "./deviceToolMaintenance.ts";
-import { deviceToolInstallMessage } from "@hanzodev/contracts";
+import { deviceToolInstallMessage } from "@hanzo/dev-contracts";
 // The hub runs at origin root; Hanzo strips its prefix and the Device panel derives stream URLs from it.
 import {
   type DeviceHostSummary,
@@ -7,15 +7,15 @@ import {
   type DevicePlatformAvailability,
   LOCAL_DEVICE_HOST_ID,
   LOCAL_DEVICE_HOST_LABEL,
-} from "@hanzodev/contracts";
-import { waitForHttpReady } from "@hanzodev/shared/httpReadiness";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-contracts";
+import { waitForHttpReady } from "@hanzo/dev-shared/httpReadiness";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import {
   resolveNodeExecutable,
   type NodeRuntimeUnavailableError,
-} from "@hanzodev/shared/nodeRuntime";
-import * as NetService from "@hanzodev/shared/Net";
-import { isCommandAvailable } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-shared/nodeRuntime";
+import * as NetService from "@hanzo/dev-shared/Net";
+import { isCommandAvailable } from "@hanzo/dev-shared/shell";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -33,7 +33,7 @@ import { HttpClient } from "effect/http";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { writeFileStringAtomically } from "@hanzodev/shared/atomicWrite";
+import { writeFileStringAtomically } from "@hanzo/dev-shared/atomicWrite";
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import { releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";

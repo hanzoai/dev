@@ -3,8 +3,8 @@ import {
   type AssetResource,
   type ChatFileAttachment,
   type EnvironmentId,
-} from "@hanzodev/contracts";
-import { videoMimeType } from "@hanzodev/shared/video";
+} from "@hanzo/dev-contracts";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 
 import type { DraftComposerFileAttachment } from "./composerImages";
 import type { MediaActionsSource } from "./mediaActionsSource";

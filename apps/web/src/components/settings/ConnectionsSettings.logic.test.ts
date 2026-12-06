@@ -1,4 +1,4 @@
-import { type DesktopWslState, EnvironmentId } from "@hanzodev/contracts";
+import { type DesktopWslState, EnvironmentId } from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   applyWslEnableSelection,

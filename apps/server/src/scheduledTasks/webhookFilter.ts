@@ -1,4 +1,4 @@
-import type { ScheduledTaskWebhookFilter } from "@hanzodev/contracts";
+import type { ScheduledTaskWebhookFilter } from "@hanzo/dev-contracts";
 
 import { webhookExpressionResolver, type WebhookRequest } from "./webhookTemplate.ts";
 

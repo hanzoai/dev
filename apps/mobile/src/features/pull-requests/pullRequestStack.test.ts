@@ -1,5 +1,5 @@
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { ProjectId, type PullRequestStack, type ThreadPullRequestLink } from "@hanzodev/contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { ProjectId, type PullRequestStack, type ThreadPullRequestLink } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   pullRequestLayerParams,

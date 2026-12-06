@@ -1,4 +1,4 @@
-import type { PullRequestStack } from "@hanzodev/contracts";
+import type { PullRequestStack } from "@hanzo/dev-contracts";
 import { useMessages } from "gt-react";
 import { cn } from "~/lib/utils";
 import { resolvePullRequestState } from "./pullRequestPresentation";

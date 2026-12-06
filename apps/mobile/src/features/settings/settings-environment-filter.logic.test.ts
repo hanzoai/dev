@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { toggleSettingsEnvironment } from "./settings-environment-filter.logic";

@@ -5,27 +5,27 @@ import {
   getQuestionAnswerText,
   getQuestionTextPreview,
   hasQuestionAnswer,
-} from "@hanzodev/client-runtime/work-log/user-input";
+} from "@hanzo/dev-client-runtime/work-log/user-input";
 import {
   ORCHESTRATION_V2_WORKSPACE_PREPARATION_FAILURE_CODE,
   type EnvironmentId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import { Link } from "@tanstack/react-router";
-import { notificationChildThreadId } from "@hanzodev/client-runtime/state/thread-execution";
+import { notificationChildThreadId } from "@hanzo/dev-client-runtime/state/thread-execution";
 import {
   resolveViewedImageAsset,
   resolveWorkEntryToolPresentation,
   toolGroupAction,
   workEntryViewedImagePath,
-} from "@hanzodev/client-runtime/work-log/presentation";
-import { hanzoToolResultIndicatesFailure } from "@hanzodev/client-runtime/hanzoToolSummary";
+} from "@hanzo/dev-client-runtime/work-log/presentation";
+import { hanzoToolResultIndicatesFailure } from "@hanzo/dev-client-runtime/hanzoToolSummary";
 import {
   turnItemHasDetail,
   turnItemNeedsDetailFetch,
-} from "@hanzodev/client-runtime/work-log/item-detail";
-import { claudeSkillInvocation } from "@hanzodev/shared/toolActivity";
+} from "@hanzo/dev-client-runtime/work-log/item-detail";
+import { claudeSkillInvocation } from "@hanzo/dev-shared/toolActivity";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, use, useState, type KeyboardEvent } from "react";
 import {
@@ -699,7 +699,7 @@ function WorkEntryLogRow(props: WorkEntryRowProps) {
 function QuestionAnswerHistory({
   answer,
 }: {
-  answer: import("@hanzodev/contracts").UserInputAttachmentAnswerPayload;
+  answer: import("@hanzo/dev-contracts").UserInputAttachmentAnswerPayload;
 }) {
   const { activeThreadEnvironmentId } = use(TimelineRowCtx);
   const attachments = Object.values(answer.attachmentsByQuestionId).flat();

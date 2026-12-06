@@ -21,7 +21,7 @@ import {
   PreviewAutomationError,
   PreviewAutomationUnavailableError,
   ProviderInstanceId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as Config from "effect/Config";
@@ -40,16 +40,16 @@ import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
 import { taskPrompt } from "../../apps/server/src/mcp/delegatedTaskModes.ts";
 import * as McpInvocationContext from "../../apps/server/src/mcp/McpInvocationContext.ts";
 import { advertisedJsonSchema } from "../../apps/server/src/mcp/advertisedJsonSchema.ts";
-import * as Contracts from "@hanzodev/contracts";
+import * as Contracts from "@hanzo/dev-contracts";
 import {
   EnvironmentId,
   ORCHESTRATOR_MCP_RUNNING_TASK_NEXT,
   PullRequestState,
   ThreadId,
-} from "@hanzodev/contracts";
-import { projectComposerContextForProvider } from "@hanzodev/shared/composerContextReferences";
-import { THEME_GUIDE } from "@hanzodev/shared/themeCss";
-import { formatThreadLink } from "@hanzodev/shared/threadLinks";
+} from "@hanzo/dev-contracts";
+import { projectComposerContextForProvider } from "@hanzo/dev-shared/composerContextReferences";
+import { THEME_GUIDE } from "@hanzo/dev-shared/themeCss";
+import { formatThreadLink } from "@hanzo/dev-shared/threadLinks";
 import { buildCodexAdditionalContext } from "../../apps/server/src/provider/CodexDeveloperInstructions.ts";
 import { makeSideChatContext } from "../../apps/server/src/orchestration-v2/ContextHandoffService.ts";
 import { withInlineContext } from "../../apps/server/src/orchestration-v2/ContextHandoffDelivery.ts";

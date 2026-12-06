@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react";
 import { LayersIcon } from "lucide-react";
 

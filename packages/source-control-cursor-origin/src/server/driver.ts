@@ -7,7 +7,7 @@
 import {
   defineSourceControlDriver,
   withOwnServices,
-} from "@hanzodev/source-control-core/server/driver";
+} from "@hanzo/dev-source-control-core/server/driver";
 import * as Effect from "effect/Effect";
 
 import { definition } from "../shared/definition.ts";

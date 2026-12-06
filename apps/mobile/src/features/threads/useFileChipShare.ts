@@ -1,7 +1,7 @@
 import * as Dialog from "../../components/ui/Dialog";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import { resolveAssetUrl } from "@hanzodev/client-runtime/state/assets";
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import { resolveAssetUrl } from "@hanzo/dev-client-runtime/state/assets";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { useGT } from "gt-react-native";
 import { m } from "../../i18n/messages";

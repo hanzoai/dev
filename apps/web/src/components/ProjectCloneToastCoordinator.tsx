@@ -1,18 +1,18 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { useParams } from "@tanstack/react-router";
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   projectCloneDisplayName,
   type EnvironmentId,
   type ProjectCloneSnapshot,
   type ProjectId,
-} from "@hanzodev/contracts";
-import { projectCloneProgressSummary } from "@hanzodev/client-runtime/contract-labels";
+} from "@hanzo/dev-contracts";
+import { projectCloneProgressSummary } from "@hanzo/dev-client-runtime/contract-labels";
 import { useEffect, useRef } from "react";
 import { msg } from "gt-react";
 

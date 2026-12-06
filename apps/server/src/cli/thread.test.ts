@@ -1,9 +1,9 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import { AuthSessionId, ProjectId, RunId, ThreadId } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as NetService from "@hanzodev/shared/Net";
+import { AuthSessionId, ProjectId, RunId, ThreadId } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as NetService from "@hanzo/dev-shared/Net";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

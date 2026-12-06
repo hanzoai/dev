@@ -1,6 +1,6 @@
 import * as SecureStore from "expo-secure-store";
 import * as WebBrowser from "expo-web-browser";
-import type { CloudAccountSource } from "@hanzodev/client-runtime/relay";
+import type { CloudAccountSource } from "@hanzo/dev-client-runtime/relay";
 import {
   buildHanzoApiHeaders,
   buildHanzoIamAccountFromTokens,
@@ -32,7 +32,7 @@ import {
   serializeHanzoIamVaultJson,
   switchHanzoIamVaultOrg,
   upsertHanzoIamVaultAccount,
-} from "@hanzodev/shared/hanzoIamAuth";
+} from "@hanzo/dev-shared/hanzoIamAuth";
 import { useSyncExternalStore } from "react";
 
 WebBrowser.maybeCompleteAuthSession();

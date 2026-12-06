@@ -1,6 +1,6 @@
-import { presentThreadShell } from "@hanzodev/client-runtime/state/models";
-import { threadKey } from "@hanzodev/client-runtime/state/entities";
-import { isThreadWorking as isSidebarThreadWorking } from "@hanzodev/client-runtime/state/thread-inbox";
+import { presentThreadShell } from "@hanzo/dev-client-runtime/state/models";
+import { threadKey } from "@hanzo/dev-client-runtime/state/entities";
+import { isThreadWorking as isSidebarThreadWorking } from "@hanzo/dev-client-runtime/state/thread-inbox";
 import * as DateTime from "effect/DateTime";
 import { deriveActiveWorkStartedAt } from "../session-logic.ts";
 import { describe, expect, it } from "vite-plus/test";
@@ -39,14 +39,14 @@ import {
   resolveSidebarFolderDot,
   sidebarFolderExpansionKeys,
 } from "./Sidebar.logic";
-import { scopeThreadRef, scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import { scopeThreadRef, scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import {
   sortActiveThreadsByOrderKey,
   sortPinnedThreadsByOrderKey,
-} from "@hanzodev/client-runtime/state/thread-sort";
+} from "@hanzo/dev-client-runtime/state/thread-sort";
 import { resolveProjectExpanded } from "../uiStateStore";
-import { threadSearchMatchKey } from "@hanzodev/client-runtime/state/thread-search";
-import { EnvironmentId, ProjectId, ProviderInstanceId, RunId, ThreadId } from "@hanzodev/contracts";
+import { threadSearchMatchKey } from "@hanzo/dev-client-runtime/state/thread-search";
+import { EnvironmentId, ProjectId, ProviderInstanceId, RunId, ThreadId } from "@hanzo/dev-contracts";
 
 import {
   DEFAULT_INTERACTION_MODE,

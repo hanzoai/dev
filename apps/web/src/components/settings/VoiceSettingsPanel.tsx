@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import {
   cancelEnvironmentSpeechModelDownload,
@@ -10,9 +10,9 @@ import {
   selectEnvironmentSpeechModel,
   updateEnvironmentSpeechAcceleration,
   updateEnvironmentSpeechModelUnloadTimeout,
-} from "@hanzodev/client-runtime/voice-input";
-import type { PreparedConnection } from "@hanzodev/client-runtime/connection";
-import { openRouterIcon } from "@hanzodev/client-runtime/provider-clients";
+} from "@hanzo/dev-client-runtime/voice-input";
+import type { PreparedConnection } from "@hanzo/dev-client-runtime/connection";
+import { openRouterIcon } from "@hanzo/dev-client-runtime/provider-clients";
 import {
   AuthFilesystemReadScope,
   AuthSettingsWriteScope,
@@ -29,14 +29,14 @@ import {
   type SpeechCustomWords,
   type SpeechModelUnloadTimeout,
   type VoiceShortcutMode,
-} from "@hanzodev/contracts";
-import { createModelSelection, pickModelSelection } from "@hanzodev/shared/model";
-import { resolveSpeechPostProcessingModelSelection } from "@hanzodev/shared/serverSettings";
+} from "@hanzo/dev-contracts";
+import { createModelSelection, pickModelSelection } from "@hanzo/dev-shared/model";
+import { resolveSpeechPostProcessingModelSelection } from "@hanzo/dev-shared/serverSettings";
 import {
   cloudSpeechLanguages,
   recommendSpeechModels,
   type SpeechRecommendationRole,
-} from "@hanzodev/shared/speech";
+} from "@hanzo/dev-shared/speech";
 import {
   ArrowDownUpIcon,
   AudioLinesIcon,

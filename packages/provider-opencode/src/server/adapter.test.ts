@@ -6,7 +6,7 @@ import * as OpenCodeServerLedger from "./OpenCodeServerLedger.ts";
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import type { OpencodeClient, ToolPart } from "@opencode-ai/sdk/v2";
-import { toolOutputImages } from "@hanzodev/shared/toolOutput";
+import { toolOutputImages } from "@hanzo/dev-shared/toolOutput";
 import {
   CheckpointId,
   NodeId,
@@ -22,7 +22,7 @@ import {
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ProviderTurn,
   type ProviderOptionSelection,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { OpenCodeSettings } from "../settings.ts";
 import * as Effect from "effect/Effect";
 import * as Clock from "effect/Clock";
@@ -38,13 +38,13 @@ import * as Stream from "effect/Stream";
 import * as Scope from "effect/Scope";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import type * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import type * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
 
 import {
   advanceOpenCodePromptAdmission,
@@ -57,7 +57,7 @@ import {
   OPENCODE_PROVIDER,
   reconcileOpenCodePromptAdmissionStatus,
 } from "./adapter.ts";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 
 const encodeUnknownJson = Schema.encodeUnknownSync(Schema.fromJsonString(Schema.Unknown));
 const decodeOpenCodeSettings = Schema.decodeEffect(OpenCodeSettings);

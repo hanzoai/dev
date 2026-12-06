@@ -1,13 +1,13 @@
 import ChatMarkdown from "./ChatMarkdown";
-import { isSvgAttachment } from "@hanzodev/shared/image";
+import { isSvgAttachment } from "@hanzo/dev-shared/image";
 import { ReadOnlySourcePreview } from "./files/AttachmentFilePreview";
 import type {
   EnvironmentContextRecord,
   PreviewAnnotationPayload,
   ThreadContextRecord,
-} from "@hanzodev/contracts";
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
-import { videoMimeType } from "@hanzodev/shared/video";
+} from "@hanzo/dev-contracts";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import { MessageCircleIcon, MousePointerClickIcon } from "lucide-react";
 import { createContext, type ReactElement, type ReactNode, use } from "react";
 import { msg, T, useGT, useMessages } from "gt-react";

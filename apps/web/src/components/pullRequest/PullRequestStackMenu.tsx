@@ -4,8 +4,8 @@ import type {
   PullRequestRef,
   PullRequestStack,
   PullRequestMergeMethod,
-} from "@hanzodev/contracts";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-contracts";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { RefreshCwIcon, TriangleAlertIcon } from "lucide-react";
 import { msg, T, useGT, Var } from "gt-react";
 import { useState } from "react";

@@ -1,4 +1,4 @@
-import { RunId } from "@hanzodev/contracts";
+import { RunId } from "@hanzo/dev-contracts";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";
 

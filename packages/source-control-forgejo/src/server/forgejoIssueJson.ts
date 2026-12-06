@@ -7,8 +7,8 @@
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import type { IssueComment, IssueEvent, IssueState, IssueTemplate } from "@hanzodev/contracts";
-import type { TrackerIssueSummary } from "@hanzodev/source-control-core/server/IssueTracker";
+import type { IssueComment, IssueEvent, IssueState, IssueTemplate } from "@hanzo/dev-contracts";
+import type { TrackerIssueSummary } from "@hanzo/dev-source-control-core/server/IssueTracker";
 
 import {
   ForgejoComment,

@@ -44,34 +44,34 @@ import {
   type ThreadPullRequestKey,
   type VcsCreateWorktreeInput,
   type VcsCreateWorktreeResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   hasProjectSettingsOverrides,
   resolveProjectSettings,
-} from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-shared/projectSettings";
 import {
   mergeGitStatusParts,
   resolveAutoFeatureBranchName,
   sanitizeBranchFragment,
   sanitizeFeatureBranchName,
-} from "@hanzodev/shared/git";
-import { isSshRemoteUrl } from "@hanzodev/shared/sourceControl";
+} from "@hanzo/dev-shared/git";
+import { isSshRemoteUrl } from "@hanzo/dev-shared/sourceControl";
 import {
   type ChangeRequestTerminology,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@hanzodev/source-control-core/shared/definition";
+} from "@hanzo/dev-source-control-core/shared/definition";
 import {
   normalizeThreadPullRequestKey,
   threadPullRequestKeyOf,
 } from "../sourceControl/threadPullRequests.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 
-import { GitManagerError, GitPullRequestMaterializationError } from "@hanzodev/contracts";
+import { GitManagerError, GitPullRequestMaterializationError } from "@hanzo/dev-contracts";
 import {
   historicalMessage,
   renderHistory,
   selectHistory,
-} from "@hanzodev/provider-core/server/handoffBudget";
+} from "@hanzo/dev-provider-core/server/handoffBudget";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import {
   conventionalCommitsTextGenerationPolicy,
@@ -87,13 +87,13 @@ import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import { extractBranchNameFromRemoteRef } from "./remoteRefs.ts";
 import { detachStackFrame } from "./detachStackFrame.ts";
 import * as ServerSettings from "../serverSettings.ts";
-import type { GitManagerServiceError } from "@hanzodev/contracts";
+import type { GitManagerServiceError } from "@hanzo/dev-contracts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import { isNonRepositoryGitStderr } from "../vcs/GitVcsDriverCore.ts";
-import * as SourceControlProvider from "@hanzodev/source-control-core/server/SourceControlProvider";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlProvider from "@hanzo/dev-source-control-core/server/SourceControlProvider";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
-import type { ChangeRequest } from "@hanzodev/contracts";
+import type { ChangeRequest } from "@hanzo/dev-contracts";
 
 export interface GitActionProgressReporter {
   readonly publish: (event: GitActionProgressEvent) => Effect.Effect<void, never>;

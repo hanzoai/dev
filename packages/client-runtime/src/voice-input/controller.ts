@@ -1,6 +1,6 @@
 import { errorDisplayMessage } from "../errors/translatable.ts";
 import * as Schema from "effect/Schema";
-import { replaceTextRange } from "@hanzodev/shared/composerTrigger";
+import { replaceTextRange } from "@hanzo/dev-shared/composerTrigger";
 
 import {
   VoiceTranscriptionError,

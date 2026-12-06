@@ -4,7 +4,7 @@
  *   read  GET /v1/agents/chat/conversations/<id>  -> {id, messages: [{id, role, content}]}
  * A local copy (injected `ThreadStore`) keeps a thread across restarts when sync fails.
  */
-import { buildHanzoApiHeaders } from "@hanzodev/shared/hanzoIamAuth";
+import { buildHanzoApiHeaders } from "@hanzo/dev-shared/hanzoIamAuth";
 
 import {
   type CloudChatAuth,

@@ -1,4 +1,4 @@
-import { type UnifiedSettings, UsageLimitSourceId } from "@hanzodev/contracts";
+import { type UnifiedSettings, UsageLimitSourceId } from "@hanzo/dev-contracts";
 
 export function sourceIdFromUrl(
   url: string,

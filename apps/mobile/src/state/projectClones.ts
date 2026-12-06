@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { parseScopedProjectKey, scopedProjectKey } from "@hanzodev/client-runtime/environment";
-import type { EnvironmentId, ProjectCloneSnapshot, ScopedProjectRef } from "@hanzodev/contracts";
+import { parseScopedProjectKey, scopedProjectKey } from "@hanzo/dev-client-runtime/environment";
+import type { EnvironmentId, ProjectCloneSnapshot, ScopedProjectRef } from "@hanzo/dev-contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 
 import { serverEnvironment } from "./server";

@@ -6,13 +6,13 @@ import {
   workflowOpeningHeadline,
   type RuntimeSubagent,
   type WorkflowOpening,
-} from "@hanzodev/client-runtime/state/subagentRuntime";
+} from "@hanzo/dev-client-runtime/state/subagentRuntime";
 import type {
   EnvironmentId,
   ProviderDriverKind,
   ProviderInstanceId,
   ServerProvider,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { ChevronRightIcon, WorkflowIcon } from "lucide-react";
 import { useState } from "react";
 

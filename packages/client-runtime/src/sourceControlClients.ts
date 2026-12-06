@@ -1,12 +1,12 @@
-import { builtInSourceControlDefinitions } from "@hanzodev/source-control-definitions/registry";
+import { builtInSourceControlDefinitions } from "@hanzo/dev-source-control-definitions/registry";
 import {
   HostCredentialSettings,
   readSourceControlHostSettings,
   type SourceControlAppSignIn,
   type SourceControlDefinition,
-} from "@hanzodev/source-control-core/shared/definition";
-import type { ServerSettings, SourceControlAppAccessInput } from "@hanzodev/contracts";
-import { parseGitRemoteRepository } from "@hanzodev/shared/git";
+} from "@hanzo/dev-source-control-core/shared/definition";
+import type { ServerSettings, SourceControlAppAccessInput } from "@hanzo/dev-contracts";
+import { parseGitRemoteRepository } from "@hanzo/dev-shared/git";
 
 export {
   isMonochromeSourceControlIcon,
@@ -21,7 +21,7 @@ export {
   type SourceControlDefinition,
   type SourceControlHostCredentials,
   type SourceControlIcon,
-} from "@hanzodev/source-control-core/shared/definition";
+} from "@hanzo/dev-source-control-core/shared/definition";
 
 export const sourceControlClients = builtInSourceControlDefinitions;
 

@@ -35,17 +35,17 @@ import {
   type ThreadId,
   isRuntimeModeAbove,
   type TurnTokenUsage,
-} from "@hanzodev/contracts";
-import { AgentScope, AgentScopeThreadId } from "@hanzodev/shared/AgentScope";
-import { HTML_RENDER_TOOL_NAME } from "@hanzodev/shared/htmlRender";
-import { modelSelectionsEqual } from "@hanzodev/shared/model";
-import { type SelfInvocation, selfInvocationArgs } from "@hanzodev/shared/nodeRuntime";
-import { resolveHanzoMcpToolId } from "@hanzodev/shared/hanzoMcpToolPresentation";
+} from "@hanzo/dev-contracts";
+import { AgentScope, AgentScopeThreadId } from "@hanzo/dev-shared/AgentScope";
+import { HTML_RENDER_TOOL_NAME } from "@hanzo/dev-shared/htmlRender";
+import { modelSelectionsEqual } from "@hanzo/dev-shared/model";
+import { type SelfInvocation, selfInvocationArgs } from "@hanzo/dev-shared/nodeRuntime";
+import { resolveHanzoMcpToolId } from "@hanzo/dev-shared/hanzoMcpToolPresentation";
 import {
   compactDynamicToolOutput,
   htmlRenderFromToolItem,
   mcpToolResultOutput,
-} from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-shared/toolOutput";
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
@@ -71,12 +71,12 @@ import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpProtocol from "effect-acp/protocol";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import { formatReadToolLabel, formatSearchToolLabel } from "@hanzodev/shared/toolActivity";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
+import { formatReadToolLabel, formatSearchToolLabel } from "@hanzo/dev-shared/toolActivity";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
 import { makeAcpMcpOverAcpBridge, type AcpMcpOverAcpBridge } from "./mcpOverAcpBridge.ts";
-import { mcpToolPresentation } from "@hanzodev/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@hanzodev/provider-core/server/mcpSession";
+import { mcpToolPresentation } from "@hanzo/dev-provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@hanzo/dev-provider-core/server/mcpSession";
 import {
   applyAcpAgentTerminalUpdate,
   acpContentBlockDisplayText,
@@ -116,30 +116,30 @@ import * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
 import {
   hanzoAcpPromptWithInstructions,
   type HanzoAcpInstructionState,
-} from "@hanzodev/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import type * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+} from "@hanzo/dev-provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import type * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import {
   type BackgroundWork,
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@hanzodev/provider-core/server/notification";
+} from "@hanzo/dev-provider-core/server/notification";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@hanzodev/provider-core/server/failure";
-import { acpSelectionTransition } from "@hanzodev/provider-core/server/selectionTransition";
+} from "@hanzo/dev-provider-core/server/failure";
+import { acpSelectionTransition } from "@hanzo/dev-provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@hanzodev/provider-core/server/attachmentPrompt";
+} from "@hanzo/dev-provider-core/server/attachmentPrompt";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@hanzodev/provider-core/server/subagentProjection";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 
 export const ACP_PROTOCOL = "acp.ndjson-jsonrpc" as const;
 

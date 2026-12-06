@@ -1,4 +1,4 @@
-import { normalizeHost } from "@hanzodev/source-control-core/server/pullRequestUtils";
+import { normalizeHost } from "@hanzo/dev-source-control-core/server/pullRequestUtils";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -12,15 +12,15 @@ import * as PlatformError from "effect/PlatformError";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@hanzodev/source-control-core/shared/definition";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@hanzo/dev-source-control-core/shared/definition";
 import {
   requireSettingsSecretLiteral,
   type ServerSettings,
   type SettingsSecretUnresolvedError,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import * as GitHubClient from "../shared/definition.ts";
 
@@ -114,7 +114,7 @@ export class GitHubCredentials extends Context.Service<
     readonly fingerprint: (host: string, token: string) => Effect.Effect<string>;
     readonly invalidate: (host: string) => Effect.Effect<void>;
   }
->()("@hanzodev/source-control-github/server/GitHubCredentials") {}
+>()("@hanzo/dev-source-control-github/server/GitHubCredentials") {}
 
 const HOSTNAME =
   /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*(?::\d{1,5})?$/;

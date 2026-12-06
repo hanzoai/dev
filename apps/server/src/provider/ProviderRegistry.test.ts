@@ -39,14 +39,14 @@ import {
   type ServerProviderUpdateState,
   type ServerProviderVersionAdvisoryStatus,
   type ServerSettings as ContractServerSettings,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { WindowsShellEnvironment } from "@hanzodev/shared/shell";
-import { deepMerge } from "@hanzodev/shared/Struct";
-import { createModelCapabilities } from "@hanzodev/shared/model";
-import { applyServerSettingsPatch } from "@hanzodev/shared/serverSettings";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { WindowsShellEnvironment } from "@hanzo/dev-shared/shell";
+import { deepMerge } from "@hanzo/dev-shared/Struct";
+import { createModelCapabilities } from "@hanzo/dev-shared/model";
+import { applyServerSettingsPatch } from "@hanzo/dev-shared/serverSettings";
 
 import {
   checkCodexProviderStatus,
@@ -60,11 +60,11 @@ import * as AntigravityInstallation from "./AntigravityInstallation.ts";
 import * as ModelManifest from "./ModelManifest.ts";
 import { applyProviderCompatibility } from "./providerCompatibility.ts";
 import * as ResetCreditCoordinator from "./resetCreditCoordinator.ts";
-import * as ProviderLatestVersions from "@hanzodev/provider-core/server/ProviderLatestVersions";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as OpenCodeRuntime from "@hanzodev/provider-opencode/server/OpenCodeRuntime";
-import * as OpenCodeServerLedger from "@hanzodev/provider-opencode/server/OpenCodeServerLedger";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
+import * as ProviderLatestVersions from "@hanzo/dev-provider-core/server/ProviderLatestVersions";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as OpenCodeRuntime from "@hanzo/dev-provider-opencode/server/OpenCodeRuntime";
+import * as OpenCodeServerLedger from "@hanzo/dev-provider-opencode/server/OpenCodeServerLedger";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
 import * as ProviderInstallationGate from "./ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistryHydration from "./ProviderInstanceRegistryHydration.ts";
 import * as PortScanner from "../preview/PortScanner.ts";
@@ -76,17 +76,17 @@ import {
   resolveProviderStatusCachePath,
   writeProviderStatusCache,
 } from "./providerStatusCache.ts";
-import { COMPACT_SLASH_COMMAND } from "@hanzodev/provider-core/server/snapshotProbe";
+import { COMPACT_SLASH_COMMAND } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import type {
   ProviderInstance,
   ProviderWorkspaceSnapshot,
-} from "@hanzodev/provider-core/server/driver";
+} from "@hanzo/dev-provider-core/server/driver";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
 import * as ProviderInstanceRegistryMutator from "./ProviderInstanceRegistryMutator.ts";
 import * as ProviderRegistry from "./ProviderRegistry.ts";
-import { ProviderDriverError } from "@hanzodev/provider-core/server/errors";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@hanzodev/provider-core/server/maintenanceResolver";
+import { ProviderDriverError } from "@hanzo/dev-provider-core/server/errors";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@hanzo/dev-provider-core/server/maintenanceResolver";
 vi.mock("@anthropic-ai/claude-agent-sdk", { spy: true });
 
 const decodeServerProvider = Schema.decodeSync(ServerProvider);

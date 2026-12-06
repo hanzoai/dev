@@ -17,7 +17,7 @@ import {
   RunId,
   type RuntimeRequestId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -25,8 +25,8 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as SqlError from "effect/sql/SqlError";
 
-import { AgentScope } from "@hanzodev/shared/AgentScope";
-import { modelSelectionsEqual } from "@hanzodev/shared/model";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
+import { modelSelectionsEqual } from "@hanzo/dev-shared/model";
 import {
   ProviderTurnAnalytics,
   type ProviderTurnAnalyticsContext,
@@ -36,9 +36,9 @@ import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.
 import { UsageLimitResetFallback } from "../usage/UsageLimitSources.ts";
 import * as EventSink from "./EventSink.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import { makeProviderFailureTurnItem } from "@hanzodev/provider-core/server/failure";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import { makeProviderFailureTurnItem } from "@hanzo/dev-provider-core/server/failure";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import { stripUnservedToolOutputImageBytes } from "./toolOutputImageBytes.ts";
 import { boundFileChangeForStorage } from "./WireProjection.ts";

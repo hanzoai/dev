@@ -2,7 +2,7 @@ import {
   EnvironmentId,
   getProviderAttachmentLimitError,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { isFileAttachment, isImageAttachment } from "../../types";

@@ -3,7 +3,7 @@ import {
   ThreadId,
   type OrchestrationV2ThreadShell,
   type OrchestrationV2ServerCommand,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Deferred from "effect/Deferred";
 import * as Stream from "effect/Stream";
 import * as Effect from "effect/Effect";

@@ -25,7 +25,7 @@ import {
   localSnoozeTime,
   resolveCustomSnooze,
   type CustomSnoozeInput,
-} from "@hanzodev/client-runtime/state/thread-settled";
+} from "@hanzo/dev-client-runtime/state/thread-settled";
 import { requireNativeModule } from "expo";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useEffect, useState } from "react";

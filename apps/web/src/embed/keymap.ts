@@ -2,12 +2,12 @@
 // clauses) plus the host's window commands, resolved by Dev's resolver. A person's rebindings
 // are one list kept in this browser; a host resolves window-level keys here and leaves
 // in-thread commands to Dev's own scopes.
-import type { KeybindingCommand, KeybindingRule } from "@hanzodev/contracts";
+import type { KeybindingCommand, KeybindingRule } from "@hanzo/dev-contracts";
 import {
   compileResolvedKeybindingsConfig,
   DEFAULT_RESOLVED_KEYBINDINGS,
   mergeWithDefaultKeybindings,
-} from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-shared/keybindings";
 
 import {
   resolveShortcutCommand,

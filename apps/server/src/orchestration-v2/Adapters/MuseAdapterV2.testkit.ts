@@ -6,27 +6,27 @@ import {
   ProviderReplayEntry,
   type ProviderReplayEntry as ProviderReplayEntryType,
   type ProviderReplayTranscript,
-} from "@hanzodev/contracts";
-import { MuseSettings } from "@hanzodev/provider-muse/settings";
+} from "@hanzo/dev-contracts";
+import { MuseSettings } from "@hanzo/dev-provider-muse/settings";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
 import {
   museInitializeParams,
   museServeArgs,
   museWorkspaceRoot,
   type MuseSdkHost,
   type MuseSdkHostOptions,
-} from "@hanzodev/provider-muse/testing";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+} from "@hanzo/dev-provider-muse/testing";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
-import { materializeReplayTranscriptWorkspace } from "@hanzodev/provider-testing/replayTranscript";
-import { makeMuseAdapterV2 } from "@hanzodev/provider-muse/server";
+import { materializeReplayTranscriptWorkspace } from "@hanzo/dev-provider-testing/replayTranscript";
+import { makeMuseAdapterV2 } from "@hanzo/dev-provider-muse/server";
 
 export const MUSE_PROVIDER_KIND = "muse";
 export const MUSE_MSP_REPLAY_PROTOCOL = "muse.msp-jsonl";

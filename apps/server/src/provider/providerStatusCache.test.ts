@@ -4,8 +4,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import { createModelCapabilities } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { createModelCapabilities } from "@hanzo/dev-shared/model";
 import { assert, it } from "@effect/vitest";
 
 import { hydrateCachedProvider, isCachedProviderCorrelated } from "./providerStatusCache.ts";

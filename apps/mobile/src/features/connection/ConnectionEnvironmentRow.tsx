@@ -1,11 +1,11 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { ConnectionTraceId } from "./ConnectionTraceId";
 import { SymbolView } from "../../components/ui/AppSymbol";
-import { hasSavedBearerRoute, hostFreezeNotice } from "@hanzodev/client-runtime/connection";
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
-import { type EnvironmentId, resolveEnvironmentMachineKind } from "@hanzodev/contracts";
+import { hasSavedBearerRoute, hostFreezeNotice } from "@hanzo/dev-client-runtime/connection";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
+import { type EnvironmentId, resolveEnvironmentMachineKind } from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";

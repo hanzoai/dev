@@ -1,18 +1,18 @@
-import { scopedThreadKey, scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { PendingUserInputDraftAnswer } from "@hanzodev/client-runtime/state/pending-user-input";
+import { scopedThreadKey, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { PendingUserInputDraftAnswer } from "@hanzo/dev-client-runtime/state/pending-user-input";
 import {
   onThreadRequestsResolved,
   pruneResolvedUserInputDrafts,
   resolvedQuestionDraftKeys,
   userInputDraftKey,
-} from "@hanzodev/client-runtime/state/thread-requests";
+} from "@hanzo/dev-client-runtime/state/thread-requests";
 import type {
   EnvironmentId,
   RuntimeRequestId,
   ScopedThreadRef,
   ThreadContextRecord,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { create } from "zustand";
 import { DraftId, useComposerDraftStore } from "./composerDraftStore";
 import { releaseDraftAttachments } from "./lib/attachmentUploadQueue";

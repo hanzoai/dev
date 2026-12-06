@@ -1,4 +1,4 @@
-import { discoverEnvironments } from "@hanzodev/client-runtime/discovery";
+import { discoverEnvironments } from "@hanzo/dev-client-runtime/discovery";
 import { describe, expect, it } from "vite-plus/test";
 
 import { drawerCloud, drawerMacs, resolveMacTap } from "./drawer-macs.logic";

@@ -1,10 +1,10 @@
 import type {
   EnvironmentPresentation,
   PreparedConnection,
-} from "@hanzodev/client-runtime/connection";
-import { PrimaryConnectionTarget } from "@hanzodev/client-runtime/connection";
-import type { ServerConfig } from "@hanzodev/contracts";
-import { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import { PrimaryConnectionTarget } from "@hanzo/dev-client-runtime/connection";
+import type { ServerConfig } from "@hanzo/dev-contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
 import { Atom, AtomRegistry } from "effect/reactivity";

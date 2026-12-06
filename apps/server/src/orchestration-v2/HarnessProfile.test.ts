@@ -16,15 +16,15 @@ import {
   type ModelSelection,
   type OrchestrationV2AppThread,
   type RuntimeMode,
-} from "@hanzodev/contracts";
-import { resolveSelfInvocation } from "@hanzodev/shared/nodeRuntime";
-import * as AcpAdapter from "@hanzodev/provider-acp/server/adapter";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
-import { knownProviderFailureMessage } from "@hanzodev/provider-core/server/failure";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
+} from "@hanzo/dev-contracts";
+import { resolveSelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
+import * as AcpAdapter from "@hanzo/dev-provider-acp/server/adapter";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
+import { knownProviderFailureMessage } from "@hanzo/dev-provider-core/server/failure";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
 import type * as CodexClient from "effect-codex-app-server/client";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

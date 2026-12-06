@@ -1,6 +1,6 @@
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";

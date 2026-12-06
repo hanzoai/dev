@@ -1,4 +1,4 @@
-import type { OrchestrationV2ThreadProjection } from "@hanzodev/contracts";
+import type { OrchestrationV2ThreadProjection } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 
 import { EMPTY_THREAD_HISTORY_META, type ThreadHistoryMeta } from "./threadHistoryMerge.ts";

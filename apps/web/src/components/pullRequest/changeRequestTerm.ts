@@ -1,4 +1,4 @@
-import type { ChangeRequestTerminology } from "@hanzodev/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@hanzo/dev-client-runtime/source-control-clients";
 
 /** Selects the noun in translated sentences, so each language writes the whole sentence per host term. */
 export type ChangeRequestTermKind = "mr" | "cr" | "pr";

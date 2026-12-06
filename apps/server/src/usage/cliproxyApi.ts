@@ -4,8 +4,8 @@ import {
   type ProviderConsumeResetCreditResult,
   type UsageLimitSourceAccount,
   type UsageLimitSourceConfig,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Cause from "effect/Cause";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
@@ -19,7 +19,7 @@ import {
   GROK_USAGE_URL,
   GrokUsageResponse,
   grokUsageResponseToLimits,
-} from "@hanzodev/provider-grok/server";
+} from "@hanzo/dev-provider-grok/server";
 import { codexPlanLabel } from "../provider/CodexProvider.ts";
 import { codexRateLimitsToLimits } from "../provider/codexUsageLimits.ts";
 import { claudeUsageResponseToLimits } from "../provider/claudeUsageLimits.ts";
@@ -31,7 +31,7 @@ import {
 import {
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@hanzodev/provider-core/server/usageLimits";
+} from "@hanzo/dev-provider-core/server/usageLimits";
 
 /** A hub with its management key already read from wherever the setting keeps it. */
 export interface CliproxyHub {

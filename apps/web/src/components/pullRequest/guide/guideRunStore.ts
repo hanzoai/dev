@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestRef } from "@hanzodev/contracts";
+import type { EnvironmentId, PullRequestRef } from "@hanzo/dev-contracts";
 import { create } from "zustand";
 
 import type { PullRequestDetailTab } from "~/rightPanelStore";

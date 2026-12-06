@@ -1,4 +1,4 @@
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import {
   foldSearchQuery,
   PALETTE_SECONDARY_LIMIT,
@@ -10,7 +10,7 @@ import {
   type SearchRange,
   type SearchTermsMatch,
   type ThreadSearchSubject,
-} from "@hanzodev/shared/paletteSearch";
+} from "@hanzo/dev-shared/paletteSearch";
 
 export interface CommandPaletteItem {
   readonly key: string;

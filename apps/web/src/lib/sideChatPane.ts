@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { OrchestrationV2ThreadShell, ScopedThreadRef } from "@hanzodev/contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { OrchestrationV2ThreadShell, ScopedThreadRef } from "@hanzo/dev-contracts";
 
 import type { ToolCallDiffTarget } from "../diffPanelStore";
 import { useRightPanelStore } from "../rightPanelStore";

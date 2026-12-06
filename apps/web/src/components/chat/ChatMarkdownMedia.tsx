@@ -1,5 +1,5 @@
-import { mediaFileReference, mediaUrlReference } from "@hanzodev/client-runtime/media-reference";
-import type { AssetResource, EnvironmentId, SOURCE_CONTROL_MEDIA_ASSET } from "@hanzodev/contracts";
+import { mediaFileReference, mediaUrlReference } from "@hanzo/dev-client-runtime/media-reference";
+import type { AssetResource, EnvironmentId, SOURCE_CONTROL_MEDIA_ASSET } from "@hanzo/dev-contracts";
 import { msg, useGT, useMessages } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import {

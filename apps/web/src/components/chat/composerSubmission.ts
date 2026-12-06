@@ -1,5 +1,5 @@
-import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@hanzodev/contracts";
-import { expandAssistantCitationsForProvider } from "@hanzodev/shared/assistantCitations";
+import { PROVIDER_SEND_TURN_MAX_INPUT_CHARS } from "@hanzo/dev-contracts";
+import { expandAssistantCitationsForProvider } from "@hanzo/dev-shared/assistantCitations";
 import { msg } from "gt-react";
 
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";

@@ -2,8 +2,8 @@ import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { EnvironmentAuthInvalidError } from "@hanzodev/contracts";
-import { hashTelemetryId } from "@hanzodev/shared/telemetryId";
+import { EnvironmentAuthInvalidError } from "@hanzo/dev-contracts";
+import { hashTelemetryId } from "@hanzo/dev-shared/telemetryId";
 import {
   bootstrapRemoteBearerSession,
   exchangeRemoteDpopAccessToken,

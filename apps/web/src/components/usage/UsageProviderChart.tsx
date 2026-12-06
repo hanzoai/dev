@@ -1,16 +1,16 @@
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
-import type { UsageProviderKind } from "@hanzodev/contracts";
+import type { UsageProviderKind } from "@hanzo/dev-contracts";
 import { T, useGT, useLocale, useMessages } from "gt-react";
 import { useLayoutEffect, useRef, useState } from "react";
 
-import type { DailyTotals, HourlyTotals } from "@hanzodev/shared/usageMerge";
+import type { DailyTotals, HourlyTotals } from "@hanzo/dev-shared/usageMerge";
 import {
   formatDayShort,
   formatHourShort,
   formatTokens,
   formatUsd,
-} from "@hanzodev/shared/usageFormat";
-import { formatRelativeHourShort } from "@hanzodev/shared/usageFormatCopy";
+} from "@hanzo/dev-shared/usageFormat";
+import { formatRelativeHourShort } from "@hanzo/dev-shared/usageFormatCopy";
 import { cn } from "~/lib/utils";
 import { PROVIDER_ORDER, PROVIDER_PRESENTATION } from "./usageProviders";
 import { observeResize } from "~/lib/observeResize";

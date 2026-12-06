@@ -1,4 +1,4 @@
-import type { IssueAssigneeCandidate, IssueDetail, IssueLabelCandidate } from "@hanzodev/contracts";
+import type { IssueAssigneeCandidate, IssueDetail, IssueLabelCandidate } from "@hanzo/dev-contracts";
 
 import { selectionChanges, type SelectionDraft } from "./pullRequestSelection.ts";
 

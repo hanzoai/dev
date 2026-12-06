@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
-import { createDeviceEnvironmentAtoms } from "@hanzodev/client-runtime/state/device";
+import { createDeviceEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/device";
 import {
   type DeviceHubAccess,
   resolveDeviceHubAccess,
-} from "@hanzodev/client-runtime/state/deviceHubAccess";
+} from "@hanzo/dev-client-runtime/state/deviceHubAccess";
 import {
   createEnvironmentRpcQueryAtomFamily,
   runAtomCommand,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   type DeviceDetail,
   type DeviceServiceState,
   type EnvironmentId,
   WS_METHODS,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import { useMessages } from "gt-react";
 import * as Option from "effect/Option";

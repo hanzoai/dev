@@ -9,7 +9,7 @@ import * as SqlError from "effect/sql/SqlError";
 import {
   DEFAULT_MANAGED_TUNNEL_LIMIT,
   HANZOCHAT_PLAN_TUNNEL_LIMITS,
-} from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts/relay";
 
 import * as RelayDb from "../db.ts";
 import {
@@ -114,7 +114,7 @@ export class ManagedTunnelLimits extends Context.Service<
       readonly userId: string;
     }) => Effect.Effect<number | null, ManagedTunnelLimitPersistenceError>;
   }
->()("hanzodev-relay/environments/ManagedTunnelLimits") {}
+>()("hanzo-dev-relay/environments/ManagedTunnelLimits") {}
 
 const make = Effect.gen(function* () {
   const db = yield* RelayDb.RelayDb;

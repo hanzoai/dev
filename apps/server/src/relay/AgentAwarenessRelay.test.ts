@@ -14,8 +14,8 @@ import {
   RuntimeRequestId,
   ThreadId,
   TurnItemId,
-} from "@hanzodev/contracts";
-import { RelayAgentActivityState } from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts";
+import { RelayAgentActivityState } from "@hanzo/dev-contracts/relay";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

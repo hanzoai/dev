@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import type { EnvironmentId, ProjectEntry } from "@hanzodev/contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import type { EnvironmentId, ProjectEntry } from "@hanzo/dev-contracts";
 import { useAtomMount, useAtomSubscribe } from "@effect/atom-react";
-import { executeAtomQuery } from "@hanzodev/client-runtime/state/runtime";
+import { executeAtomQuery } from "@hanzo/dev-client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { msg } from "gt-react";
 import { useEffect, useRef, useState } from "react";

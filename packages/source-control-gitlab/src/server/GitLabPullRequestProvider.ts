@@ -1,5 +1,5 @@
-import { removeAgentCredits } from "@hanzodev/source-control-core/server/mergeMessage";
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { removeAgentCredits } from "@hanzo/dev-source-control-core/server/mergeMessage";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -10,7 +10,7 @@ import type {
   PullRequestReaction,
   PullRequestThreadComment,
   PullRequestViewerPermissions,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import * as GitLabPullRequestCli from "./GitLabPullRequestCli.ts";
 import type { GitLabDiffRefs, GitLabMergeRequestListState } from "./gitLabMergeRequestJson.ts";
@@ -20,7 +20,7 @@ import {
   type ProviderChangeRequestActivity,
   type ProviderChangeRequestDetail,
   type PullRequestProviderApi,
-} from "@hanzodev/source-control-core/server/PullRequestProvider";
+} from "@hanzo/dev-source-control-core/server/PullRequestProvider";
 import { definition } from "../shared/definition.ts";
 
 const CAPABILITIES: PullRequestCapabilities = {

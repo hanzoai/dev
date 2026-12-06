@@ -44,7 +44,7 @@ export class WriterRegistry extends Context.Service<
       PlatformError.PlatformError | Schema.SchemaError | ManagementError
     >;
   }
->()("@hanzodev/task-cache/WriterRegistry") {}
+>()("@hanzo/dev-task-cache/WriterRegistry") {}
 
 const make = Effect.gen(function* () {
   const fs = yield* FileSystem.FileSystem;

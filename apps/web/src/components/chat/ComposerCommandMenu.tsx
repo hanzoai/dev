@@ -1,9 +1,9 @@
-import { formatProviderSkillDisplayName } from "@hanzodev/shared/inlineSkills";
-import type { ComposerPathSearchTarget } from "@hanzodev/client-runtime/state/threads";
+import { formatProviderSkillDisplayName } from "@hanzo/dev-shared/inlineSkills";
+import type { ComposerPathSearchTarget } from "@hanzo/dev-client-runtime/state/threads";
 import {
   resolveProviderSkillSourceKind,
   type ProviderSkillSourceKind,
-} from "@hanzodev/client-runtime/providerSkills";
+} from "@hanzo/dev-client-runtime/providerSkills";
 import {
   type EnvironmentId,
   type EnvironmentMachineKind,
@@ -14,7 +14,7 @@ import {
   type ScopedThreadRef,
   type ServerProviderSkill,
   type ServerProviderSlashCommand,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   BlocksIcon,
   FolderIcon,

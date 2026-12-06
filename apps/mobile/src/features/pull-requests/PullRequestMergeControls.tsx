@@ -1,11 +1,11 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomRefresh, useAtomSet, useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import type { PullRequestDetail, PullRequestMergeMethod } from "@hanzodev/contracts";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+import type { PullRequestDetail, PullRequestMergeMethod } from "@hanzo/dev-contracts";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import { AsyncResult } from "effect/reactivity";
 import { useGT, useMessages } from "gt-react-native";
 import { useRef, useState } from "react";

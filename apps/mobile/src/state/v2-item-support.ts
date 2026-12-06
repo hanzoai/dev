@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   EMPTY_V2_ITEM_SUPPORT,
   resolveV2ItemSupport,
   v2ItemSupportEqual,
   type V2ItemSupport,
-} from "@hanzodev/client-runtime/state/item-support";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/item-support";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentThreadDetails } from "./threads";

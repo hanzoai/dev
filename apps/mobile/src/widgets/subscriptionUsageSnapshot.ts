@@ -1,4 +1,4 @@
-import { normalizeProviderAccentColor } from "@hanzodev/client-runtime/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@hanzo/dev-client-runtime/state/provider-instance-display";
 import {
   collectLimitAccounts,
   collectLimitPools,
@@ -6,7 +6,7 @@ import {
   type LimitAccount,
   type LimitPoolWindow,
   type LimitPresentations,
-} from "@hanzodev/shared/usageLimits";
+} from "@hanzo/dev-shared/usageLimits";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../i18n/messages";

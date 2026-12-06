@@ -1,4 +1,4 @@
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
@@ -12,7 +12,7 @@ import {
   resolveMacPortsOwner,
   resolveMiseProviderMaintenance,
   type ProviderMaintenanceCapabilitiesResolver,
-} from "@hanzodev/provider-core/server/maintenanceResolver";
+} from "@hanzo/dev-provider-core/server/maintenanceResolver";
 import { FX_DRIVER_KIND } from "./acpSupport.ts";
 
 /** The stable release `fx upgrade` and fx's setup script install. */

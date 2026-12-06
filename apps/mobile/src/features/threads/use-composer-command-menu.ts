@@ -1,5 +1,5 @@
-import { workspaceSlashCommands } from "@hanzodev/client-runtime/composer-commands";
-import { threadPullRequestKeyOf } from "@hanzodev/client-runtime/thread-pull-requests";
+import { workspaceSlashCommands } from "@hanzo/dev-client-runtime/composer-commands";
+import { threadPullRequestKeyOf } from "@hanzo/dev-client-runtime/thread-pull-requests";
 import * as Dialog from "../../components/ui/Dialog";
 import type {
   EnvironmentId,
@@ -7,22 +7,22 @@ import type {
   ServerProvider,
   ThreadId,
   ThreadPullRequestLink,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   type ComposerEnvironmentCandidate,
   matchComposerEnvironmentItems,
   matchComposerThreadItems,
-} from "@hanzodev/client-runtime/composerThreadItems";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/models";
+} from "@hanzo/dev-client-runtime/composerThreadItems";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/models";
 
 const EMPTY_THREAD_SHELLS: ReadonlyArray<EnvironmentThreadShell> = [];
 const EMPTY_ENVIRONMENTS: ReadonlyArray<ComposerEnvironmentCandidate> = [];
 const NO_LINKED_ENVIRONMENTS: ReadonlyMap<EnvironmentId, string> = new Map();
-import { COMPOSER_CONTEXT_MAX_RECORDS } from "@hanzodev/contracts";
+import { COMPOSER_CONTEXT_MAX_RECORDS } from "@hanzo/dev-contracts";
 import {
   formatComposerContextReference,
   threadContextRecord,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import { environmentComposerContext, pullRequestComposerContext } from "../../lib/composerContext";
 import { uuidv4 } from "../../lib/uuid";
 import {
@@ -30,18 +30,18 @@ import {
   setComposerDraftContext,
   useComposerDraftSelection,
 } from "../../state/use-composer-drafts";
-import { USAGE_LIMITS_COMMAND } from "@hanzodev/shared/usageLimits";
+import { USAGE_LIMITS_COMMAND } from "@hanzo/dev-shared/usageLimits";
 import {
   detectComposerTrigger,
   replaceTextRange,
   serializeComposerFileLink,
   type ComposerTrigger,
-} from "@hanzodev/shared/composerTrigger";
+} from "@hanzo/dev-shared/composerTrigger";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,
   scoreQueryMatch,
-} from "@hanzodev/shared/searchRanking";
+} from "@hanzo/dev-shared/searchRanking";
 import {
   dedupeProviderSkillsByName,
   getProviderSkillsForSlashMenu,
@@ -49,11 +49,11 @@ import {
   isProviderSkillUserInvocable,
   resolveProviderSkillsForCwd,
   resolveProviderSlashCommandsForCwd,
-} from "@hanzodev/client-runtime/providerSkills";
+} from "@hanzo/dev-client-runtime/providerSkills";
 import {
   formatComposerModelMention,
   rankComposerModelMentions,
-} from "@hanzodev/client-runtime/composer-model-mentions";
+} from "@hanzo/dev-client-runtime/composer-model-mentions";
 import { useAtomRefresh } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { msg, useGT, useMessages } from "gt-react-native";

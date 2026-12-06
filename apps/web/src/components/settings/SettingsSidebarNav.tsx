@@ -35,7 +35,7 @@ import {
   WrenchIcon,
   XIcon,
 } from "lucide-react";
-import { resolveEventKeys } from "@hanzodev/shared/keybindings";
+import { resolveEventKeys } from "@hanzo/dev-shared/keybindings";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import { decodeMsg, msg, T, useGT, useMessages } from "gt-react";
 

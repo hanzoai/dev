@@ -1,11 +1,11 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { describe, expect, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@hanzodev/contracts";
+import { ProviderInstanceId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 import { parseRateTable, priceUsage } from "../../usage/usagePricing.ts";
 import { ClaudeDriver } from "./ClaudeDriver.ts";

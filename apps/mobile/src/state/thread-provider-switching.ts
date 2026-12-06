@@ -1,6 +1,6 @@
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import { threadSupportsProviderHandoff } from "@hanzodev/client-runtime/state/thread-workflows";
-import type { ThreadStructure } from "@hanzodev/client-runtime/state/models";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import { threadSupportsProviderHandoff } from "@hanzo/dev-client-runtime/state/thread-workflows";
+import type { ThreadStructure } from "@hanzo/dev-client-runtime/state/models";
 
 type ThreadStartMarkers = Pick<
   EnvironmentThreadShell,

@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { collectComposerModelMentions } from "@hanzodev/client-runtime/composer-model-mentions";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { collectComposerModelMentions } from "@hanzo/dev-client-runtime/composer-model-mentions";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

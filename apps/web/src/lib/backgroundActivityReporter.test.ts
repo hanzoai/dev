@@ -1,5 +1,5 @@
-import { EnvironmentRegistry } from "@hanzodev/client-runtime/connection";
-import { EnvironmentId, WS_METHODS } from "@hanzodev/contracts";
+import { EnvironmentRegistry } from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentId, WS_METHODS } from "@hanzo/dev-contracts";
 import { afterEach, beforeEach, describe, expect, it } from "@effect/vitest";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";

@@ -6,7 +6,7 @@ import * as Stream from "effect/Stream";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { describe } from "vite-plus/test";
 
-import * as OpenCode2Client from "@hanzodev/provider-opencode/server/v2/OpenCode2Client";
+import * as OpenCode2Client from "@hanzo/dev-provider-opencode/server/v2/OpenCode2Client";
 
 const encodeJson = Schema.encodeSync(Schema.fromJsonString(Schema.Unknown));
 

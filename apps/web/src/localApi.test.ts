@@ -1,4 +1,4 @@
-import { type ConfirmDialogOptions, type ContextMenuItem } from "@hanzodev/contracts";
+import { type ConfirmDialogOptions, type ContextMenuItem } from "@hanzo/dev-contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const showContextMenuFallbackMock =

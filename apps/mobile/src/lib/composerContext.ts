@@ -1,18 +1,18 @@
 import {
   collectComposerModelMentions,
   type ComposerModelMentionOccurrence,
-} from "@hanzodev/client-runtime/composer-model-mentions";
-import { isProviderSkillUserInvocable } from "@hanzodev/client-runtime/providerSkills";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { filePreviewKind } from "@hanzodev/shared/filePreview";
-import { videoMimeType } from "@hanzodev/shared/video";
+} from "@hanzo/dev-client-runtime/composer-model-mentions";
+import { isProviderSkillUserInvocable } from "@hanzo/dev-client-runtime/providerSkills";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { filePreviewKind } from "@hanzo/dev-shared/filePreview";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
 import {
   assistantCitationLabel,
   collectAssistantCitations,
   expandAssistantCitationsForProvider,
-} from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-shared/assistantCitations";
 import {
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
   COMPOSER_CONTEXT_MAX_RECORDS,
@@ -25,7 +25,7 @@ import {
   type ServerProviderSkill,
   type EnvironmentContextRecord,
   type EnvironmentId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
@@ -34,12 +34,12 @@ import {
   isImageReferencesOnly,
   replaceComposerContextReferences,
   sanitizeComposerContextLabel,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   type ComposerInlineToken,
-} from "@hanzodev/shared/composerInlineTokens";
+} from "@hanzo/dev-shared/composerInlineTokens";
 
 const isMessageContext = Schema.is(OrchestrationMessageContext);
 const decodeMessageContext = Schema.decodeUnknownOption(OrchestrationMessageContext);

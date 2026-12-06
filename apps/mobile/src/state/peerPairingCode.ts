@@ -1,6 +1,6 @@
-import { createPeerPairingCodeCommand } from "@hanzodev/client-runtime/state/peerPairingCode";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import type { AuthMcpClientAccess, EnvironmentId } from "@hanzodev/contracts";
+import { createPeerPairingCodeCommand } from "@hanzo/dev-client-runtime/state/peerPairingCode";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import type { AuthMcpClientAccess, EnvironmentId } from "@hanzo/dev-contracts";
 import * as Result from "effect/Result";
 
 import { connectionAtomRuntime } from "../connection/runtime";

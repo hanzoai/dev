@@ -1,4 +1,4 @@
-import { SecretProviderId, SecretProviderKind } from "@hanzodev/contracts";
+import { SecretProviderId, SecretProviderKind } from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

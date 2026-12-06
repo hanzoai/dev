@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as KeyValueStore from "effect/persistence/KeyValueStore";
@@ -17,26 +17,26 @@ import type {
   ProjectId,
   PullRequestReviewCapabilities,
   PullRequestReviewerCapabilities,
-} from "@hanzodev/contracts";
-import { DEFAULT_SERVER_SETTINGS } from "@hanzodev/contracts/settings";
-import type { ServerSettings } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import { DEFAULT_SERVER_SETTINGS } from "@hanzo/dev-contracts/settings";
+import type { ServerSettings } from "@hanzo/dev-contracts";
 import * as ServerSettingsService from "../serverSettings.ts";
-import { PullRequestOperationError } from "@hanzodev/contracts";
+import { PullRequestOperationError } from "@hanzo/dev-contracts";
 
 import * as ProjectService from "../project/ProjectService.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as PullRequestFilesViewed from "../persistence/PullRequestFilesViewed.ts";
 import * as RepositoryIdentityResolver from "../project/RepositoryIdentityResolver.ts";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
-import type { SourceControlProvider } from "@hanzodev/source-control-core/server/SourceControlProvider";
-import { isSshRemoteUrl } from "@hanzodev/shared/sourceControl";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
-import { fakePullRequestProvider } from "@hanzodev/source-control-testing/fakeSourceControlDriver";
+import type { SourceControlProvider } from "@hanzo/dev-source-control-core/server/SourceControlProvider";
+import { isSshRemoteUrl } from "@hanzo/dev-shared/sourceControl";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
+import { fakePullRequestProvider } from "@hanzo/dev-source-control-testing/fakeSourceControlDriver";
 import {
   PullRequestProviderError,
   type ProviderChangeRequest,
   type PullRequestProviderApi,
-} from "@hanzodev/source-control-core/server/PullRequestProvider";
+} from "@hanzo/dev-source-control-core/server/PullRequestProvider";
 import * as PullRequestProviderRegistry from "./PullRequestProviderRegistry.ts";
 import * as PullRequestService from "./PullRequestService.ts";
 import * as PullRequestReadCache from "./PullRequestReadCache.ts";

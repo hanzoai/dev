@@ -7,15 +7,15 @@ import {
   removeCatalogValue,
   replaceCatalogValue,
   Persistence,
-} from "@hanzodev/client-runtime/platform";
-import { TokenStore } from "@hanzodev/client-runtime/authorization";
+} from "@hanzo/dev-client-runtime/platform";
+import { TokenStore } from "@hanzo/dev-client-runtime/authorization";
 import {
   ConnectionTransientError,
   CredentialStore,
   ProfileStore,
   PullRequestRoutingPermissions,
   makePullRequestRoutingPermissions,
-} from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/connection";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

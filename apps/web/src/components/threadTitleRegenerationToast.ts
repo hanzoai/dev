@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import type { ThreadTitleRegenerationOutcome } from "@hanzodev/contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import type { ThreadTitleRegenerationOutcome } from "@hanzo/dev-contracts";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

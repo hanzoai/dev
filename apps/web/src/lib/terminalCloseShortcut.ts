@@ -1,4 +1,4 @@
-import type { ResolvedKeybindingsConfig } from "@hanzodev/contracts";
+import type { ResolvedKeybindingsConfig } from "@hanzo/dev-contracts";
 
 import { isTerminalCloseShortcut, type ShortcutEventLike } from "../keybindings";
 

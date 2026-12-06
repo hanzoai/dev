@@ -1,8 +1,8 @@
-import { faviconUrlForOrigin } from "@hanzodev/shared/favicon";
+import { faviconUrlForOrigin } from "@hanzo/dev-shared/favicon";
 import { GlobeIcon } from "lucide-react";
 import { Children, memo, useState, type ReactNode } from "react";
 
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 
 import { cn } from "../../lib/utils";
 import { sourceControlIcon } from "../../sourceControlPresentation";

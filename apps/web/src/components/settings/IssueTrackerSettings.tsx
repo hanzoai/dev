@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { issueTrackerSummary } from "@hanzodev/client-runtime/state/issue-trackers";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { issueTrackerSummary } from "@hanzo/dev-client-runtime/state/issue-trackers";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { T, useGT, useMessages } from "gt-react";
 import { ChevronDownIcon, ExternalLinkIcon, XIcon } from "lucide-react";
 import { useState, type ElementType } from "react";
@@ -9,7 +9,7 @@ import type {
   IssueTrackerConnection,
   IssueTrackerConnectionList,
   ProjectId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { useEnvironmentQuery } from "../../state/query";
 import { issueTrackerEnvironment } from "../../state/issueTrackers";

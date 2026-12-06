@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@hanzodev/contracts";
+import { ProviderDriverKind } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveProviderInstanceAcpRegistryIconUrl } from "./ProviderInstanceIcon";

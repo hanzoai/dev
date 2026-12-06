@@ -1,4 +1,4 @@
-import type { ServerProviderSkill } from "@hanzodev/contracts";
+import type { ServerProviderSkill } from "@hanzo/dev-contracts";
 
 export type InlineSkill = Pick<ServerProviderSkill, "name" | "displayName">;
 

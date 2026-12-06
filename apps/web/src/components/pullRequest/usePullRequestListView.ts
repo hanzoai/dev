@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { parsePullRequestQuery } from "@hanzodev/client-runtime/pull-request-query";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { parsePullRequestQuery } from "@hanzo/dev-client-runtime/pull-request-query";
 import {
   type EnvironmentId,
   type ProjectId,
@@ -8,7 +8,7 @@ import {
   type PullRequestListFilters,
   type PullRequestListResult,
   type PullRequestListState,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useEffect, useState } from "react";
 
 import { useAllEnvironmentShellsBootstrapped, useProjects } from "~/state/entities";
@@ -40,7 +40,7 @@ import {
   pullRequestProjectQueries,
   type PullRequestHostAvailability,
 } from "./pullRequestProjectAssignment.logic";
-import { pullRequestFilterProjects } from "@hanzodev/client-runtime/pull-request-project-filter";
+import { pullRequestFilterProjects } from "@hanzo/dev-client-runtime/pull-request-project-filter";
 import { pullRequestListEntryId } from "./pullRequestListGroups.logic";
 
 export interface PullRequestsSearch extends PullRequestListPreferences {

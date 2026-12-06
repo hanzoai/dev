@@ -15,7 +15,7 @@ import {
   type ServerProviderUsageWindow,
   type UsageLimitSourceSnapshot,
   type UsageLimitSourceSnapshots,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import * as DateTime from "effect/DateTime";
 

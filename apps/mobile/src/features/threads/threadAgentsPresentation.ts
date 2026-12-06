@@ -3,20 +3,20 @@ import {
   resolveSubagentMetadata,
   subagentCardDetail,
   subagentDetailPreview,
-} from "@hanzodev/client-runtime/state/subagent-display";
+} from "@hanzo/dev-client-runtime/state/subagent-display";
 import {
   isActiveSubagentStatus,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
-} from "@hanzodev/client-runtime/state/subagentRuntime";
-import { REASONING_EFFORT_OPTION_IDS } from "@hanzodev/client-runtime/state/thread-execution";
+} from "@hanzo/dev-client-runtime/state/subagentRuntime";
+import { REASONING_EFFORT_OPTION_IDS } from "@hanzo/dev-client-runtime/state/thread-execution";
 import type {
   EnvironmentId,
   OrchestrationV2Subagent,
   ServerProvider,
   ThreadId,
-} from "@hanzodev/contracts";
-import { resolveSelectableModel } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { resolveSelectableModel } from "@hanzo/dev-shared/model";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

@@ -1,4 +1,4 @@
-import { isOrchestrationV2WorkActive, type OrchestrationV2Subagent } from "@hanzodev/contracts";
+import { isOrchestrationV2WorkActive, type OrchestrationV2Subagent } from "@hanzo/dev-contracts";
 
 export function deriveSubagentElapsedMs(
   agent: {

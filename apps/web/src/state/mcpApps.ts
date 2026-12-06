@@ -1,4 +1,4 @@
-import { createMcpAppEnvironmentAtoms } from "@hanzodev/client-runtime/state/mcp-apps";
+import { createMcpAppEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/mcp-apps";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

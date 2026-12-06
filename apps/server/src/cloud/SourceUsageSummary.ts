@@ -1,5 +1,5 @@
-import { type UsageSummary } from "@hanzodev/usage";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { type UsageSummary } from "@hanzo/dev-usage";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

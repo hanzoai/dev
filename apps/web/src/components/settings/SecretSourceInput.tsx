@@ -4,9 +4,9 @@ import {
   type SecretProviderConfig,
   type SecretProviderId,
   type SecretProviderKind,
-} from "@hanzodev/contracts";
-import { builtInSecretProviderDefinitions } from "@hanzodev/secret-provider-definitions/registry";
-import { invalidSecretReferenceText } from "@hanzodev/client-runtime/secret-request";
+} from "@hanzo/dev-contracts";
+import { builtInSecretProviderDefinitions } from "@hanzo/dev-secret-provider-definitions/registry";
+import { invalidSecretReferenceText } from "@hanzo/dev-client-runtime/secret-request";
 import { useAtomValue } from "@effect/atom-react";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

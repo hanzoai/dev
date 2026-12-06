@@ -3,7 +3,7 @@ import type {
   AuthClientPresentationMetadata,
   ClientOs,
   DesktopBridge,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 export interface BrowserIdentity {
   readonly userAgent: string;

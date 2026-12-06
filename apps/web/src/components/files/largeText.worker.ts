@@ -1,4 +1,4 @@
-import { csvPreviewDelimiter, parseDelimitedPreview } from "@hanzodev/shared/delimitedPreview";
+import { csvPreviewDelimiter, parseDelimitedPreview } from "@hanzo/dev-shared/delimitedPreview";
 import {
   LARGE_TEXT_MAX_BYTES,
   LARGE_TEXT_MAX_ROWS,

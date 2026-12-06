@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@hanzodev/contracts";
-import { refreshUsageLimits } from "@hanzodev/client-runtime/state/usage";
+import { EnvironmentId } from "@hanzo/dev-contracts";
+import { refreshUsageLimits } from "@hanzo/dev-client-runtime/state/usage";
 import * as Cause from "effect/Cause";
 import { AsyncResult, AtomRegistry } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";

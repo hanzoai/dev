@@ -10,7 +10,7 @@ import {
   formatLicenseBundles,
   thirdPartyLicenseEntryKey,
   type ThirdPartyLicenseEntry,
-} from "@hanzodev/shared/thirdPartyLicenses";
+} from "@hanzo/dev-shared/thirdPartyLicenses";
 import { useMemo, useState } from "react";
 import { Linking, Platform, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

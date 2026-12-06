@@ -1,6 +1,6 @@
-import type { ChatAttachment } from "@hanzodev/contracts";
+import type { ChatAttachment } from "@hanzo/dev-contracts";
 import { useGT, useMessages } from "gt-react";
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
 
 import { useTheme } from "~/hooks/useTheme";
 import { cn } from "~/lib/utils";

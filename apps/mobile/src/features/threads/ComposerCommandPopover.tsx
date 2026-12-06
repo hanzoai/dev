@@ -1,7 +1,7 @@
 import {
   resolveProviderSkillSourceKind,
   type ProviderSkillSourceKind,
-} from "@hanzodev/client-runtime/providerSkills";
+} from "@hanzo/dev-client-runtime/providerSkills";
 import type {
   EnvironmentId,
   EnvironmentMachineKind,
@@ -9,8 +9,8 @@ import type {
   ScopedThreadRef,
   ServerProviderSkill,
   ServerProviderSlashCommand,
-} from "@hanzodev/contracts";
-import type { ComposerTriggerKind } from "@hanzodev/shared/composerTrigger";
+} from "@hanzo/dev-contracts";
+import type { ComposerTriggerKind } from "@hanzo/dev-shared/composerTrigger";
 import { msg, useMessages } from "gt-react-native";
 import { memo } from "react";
 import { Pressable, ScrollView, StyleSheet, View, type ViewStyle } from "react-native";
@@ -20,7 +20,7 @@ import { AppText as Text } from "../../components/ui/AppText";
 import { ENVIRONMENT_MACHINE_SYMBOLS } from "../../components/EnvironmentMachineSymbol";
 import { GlassSurface } from "../../components/ui/GlassSurface";
 import { PierreEntryIcon } from "../../components/PierreEntryIcon";
-import { ensoModelGap, isEnsoModel } from "@hanzodev/client-runtime/enso-ring";
+import { ensoModelGap, isEnsoModel } from "@hanzo/dev-client-runtime/enso-ring";
 import { ProviderIcon } from "../../components/ProviderIcon";
 import type { MessageResolver } from "../../i18n/messages";
 import { cn } from "../../lib/cn";

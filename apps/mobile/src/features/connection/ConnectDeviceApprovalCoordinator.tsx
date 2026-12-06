@@ -3,7 +3,7 @@ import {
   AuthAccessWriteScope,
   type AuthPairingLink,
   type EnvironmentId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useEffect, useEffectEvent } from "react";
 
 import * as Dialog from "../../components/ui/Dialog";

@@ -1,5 +1,5 @@
 import { isDraftThreadRoute } from "./thread-route-state";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
@@ -13,13 +13,13 @@ import {
   type StaticScreenProps,
 } from "@react-navigation/native";
 import { SymbolView } from "../../components/ui/AppSymbol";
-import { pickableProjectGroups } from "@hanzodev/client-runtime/state/project-grouping";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
+import { pickableProjectGroups } from "@hanzo/dev-client-runtime/state/project-grouping";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Platform, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

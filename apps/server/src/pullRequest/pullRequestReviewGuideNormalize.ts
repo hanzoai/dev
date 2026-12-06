@@ -1,9 +1,9 @@
 import type {
   PullRequestReviewGuideExcerpt,
   PullRequestReviewGuideStop,
-} from "@hanzodev/contracts";
-import type { ReviewGuideGenerationResult } from "@hanzodev/provider-core/server/textGeneration";
-import { unquoteGitPatchPath } from "@hanzodev/shared/gitPatchPath";
+} from "@hanzo/dev-contracts";
+import type { ReviewGuideGenerationResult } from "@hanzo/dev-provider-core/server/textGeneration";
+import { unquoteGitPatchPath } from "@hanzo/dev-shared/gitPatchPath";
 
 const MAX_EXCERPT_LINES = 25;
 

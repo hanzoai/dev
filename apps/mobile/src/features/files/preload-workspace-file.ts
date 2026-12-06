@@ -1,11 +1,11 @@
-import { AuthFilesystemReadScope } from "@hanzodev/contracts";
+import { AuthFilesystemReadScope } from "@hanzo/dev-contracts";
 import { readEnvironmentScope } from "../../state/session";
-import { executeAtomQuery } from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { executeAtomQuery } from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import {
   isWorkspaceBrowserPreviewPath,
   isWorkspaceImagePreviewPath,
-} from "@hanzodev/shared/filePreview";
+} from "@hanzo/dev-shared/filePreview";
 
 import { appAtomRegistry } from "../../state/atom-registry";
 import { projectEnvironment } from "../../state/projects";

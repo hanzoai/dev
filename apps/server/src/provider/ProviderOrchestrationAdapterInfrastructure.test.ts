@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderDriverKind } from "@hanzodev/contracts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import { ProviderDriverKind } from "@hanzo/dev-contracts";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as SqlClient from "effect/sql/SqlClient";

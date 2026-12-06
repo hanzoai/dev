@@ -1,7 +1,7 @@
-import type { RelayManagedEndpointRuntimeConfig } from "@hanzodev/contracts/relay";
-import { RotatingFileSink, RotatingFileSinkError } from "@hanzodev/shared/logging";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as RelayClient from "@hanzodev/shared/relayClient";
+import type { RelayManagedEndpointRuntimeConfig } from "@hanzo/dev-contracts/relay";
+import { RotatingFileSink, RotatingFileSinkError } from "@hanzo/dev-shared/logging";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as RelayClient from "@hanzo/dev-shared/relayClient";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";

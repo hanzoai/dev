@@ -7,7 +7,7 @@ import {
   ThreadId,
   type AuthSessionState,
   type HarnessProfileStatus,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Config from "effect/Config";
 import * as DateTime from "effect/DateTime";
 import * as NetAddress from "effect/net/NetAddress";

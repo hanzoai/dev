@@ -3,9 +3,9 @@ import type {
   ServerConfig,
   ServerInstallation,
   ServerSelfUpdateCapability,
-} from "@hanzodev/contracts";
-import type { ServerUpdateState } from "@hanzodev/client-runtime/state/server";
-import { compareSemverVersions, parseSemver } from "@hanzodev/shared/semver";
+} from "@hanzo/dev-contracts";
+import type { ServerUpdateState } from "@hanzo/dev-client-runtime/state/server";
+import { compareSemverVersions, parseSemver } from "@hanzo/dev-shared/semver";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

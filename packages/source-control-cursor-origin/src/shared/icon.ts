@@ -1,4 +1,4 @@
-import type { SourceControlIcon } from "@hanzodev/source-control-core/shared/definition";
+import type { SourceControlIcon } from "@hanzo/dev-source-control-core/shared/definition";
 
 /** The Cursor mark, drawn in the text colour like GitHub's. */
 export const icon: SourceControlIcon = {

@@ -1,11 +1,11 @@
-import { threadContextRecord } from "@hanzodev/shared/composerContextReferences";
+import { threadContextRecord } from "@hanzo/dev-shared/composerContextReferences";
 import { useEffect } from "react";
 import {
   type ComposerContextRecord,
   ComposerContextId,
   EnvironmentId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render, stubGlobal } from "../../../test/render";

@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@hanzodev/contracts";
+import type { ProjectIconColor } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 export const PROJECT_ICON_COLORS: ReadonlyArray<{

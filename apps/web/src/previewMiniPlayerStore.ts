@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import type { DevicePlatform, ScopedThreadRef } from "@hanzodev/contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import type { DevicePlatform, ScopedThreadRef } from "@hanzo/dev-contracts";
 import { create } from "zustand";
 
 export interface PreviewMiniPlayerPosition {

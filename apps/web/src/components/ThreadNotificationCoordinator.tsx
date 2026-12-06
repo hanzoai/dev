@@ -4,13 +4,13 @@ import {
   type EnvironmentThreadShell,
   type PendingSubagentRequest,
   presentThreadShell,
-} from "@hanzodev/client-runtime/state/models";
-import { isShownUnderParent } from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-client-runtime/state/models";
+import { isShownUnderParent } from "@hanzo/dev-client-runtime/state/threads";
 import type { AnyRouter } from "@tanstack/react-router";
-import { parseThreadKey, threadKey } from "@hanzodev/client-runtime/state/entities";
-import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@hanzodev/contracts";
-import { monitorHoldsWakeCompletion } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
-import type { ClientSettings } from "@hanzodev/contracts/settings";
+import { parseThreadKey, threadKey } from "@hanzo/dev-client-runtime/state/entities";
+import type { EnvironmentId, OrchestrationV2ThreadShell, ThreadId } from "@hanzo/dev-contracts";
+import { monitorHoldsWakeCompletion } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
+import type { ClientSettings } from "@hanzo/dev-contracts/settings";
 import * as Option from "effect/Option";
 import type { AtomRegistry } from "effect/reactivity";
 import {

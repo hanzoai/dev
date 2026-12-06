@@ -1,12 +1,12 @@
 import { useAtomValue } from "@effect/atom-react";
 import type { StaticScreenProps } from "@react-navigation/native";
-import { issueTrackerSummary } from "@hanzodev/client-runtime/state/issue-trackers";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { issueTrackerSummary } from "@hanzo/dev-client-runtime/state/issue-trackers";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   AuthSettingsWriteScope,
   type EnvironmentId,
   type SourceControlProviderKind,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { T, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";

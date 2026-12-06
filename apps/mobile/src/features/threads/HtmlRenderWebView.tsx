@@ -1,6 +1,6 @@
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
 import { useNavigation } from "@react-navigation/native";
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import {
   htmlRenderFileName,
   htmlRenderFrameHeight,
@@ -8,7 +8,7 @@ import {
   htmlRenderThemeMessage,
   type HtmlRenderReference,
   type HtmlRenderTheme,
-} from "@hanzodev/shared/htmlRender";
+} from "@hanzo/dev-shared/htmlRender";
 import { T, useGT } from "gt-react-native";
 import { useEffect, useRef, useState } from "react";
 import { Platform, Pressable, View, type ColorValue } from "react-native";

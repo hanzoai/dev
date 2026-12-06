@@ -1,12 +1,12 @@
 import {
   parseGitRemoteHost,
   unknownRemoteProvider,
-} from "@hanzodev/source-control-core/shared/definition";
+} from "@hanzo/dev-source-control-core/shared/definition";
 import {
   probeSourceControlProvider,
   refineUnknownRemoteProvider,
-} from "@hanzodev/source-control-core/server/discovery";
-import { processOutput } from "@hanzodev/source-control-testing/TestSourceControlHost";
+} from "@hanzo/dev-source-control-core/server/discovery";
+import { processOutput } from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

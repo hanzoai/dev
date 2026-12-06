@@ -1,17 +1,17 @@
-import type { ArchivedSnapshotEntry } from "@hanzodev/client-runtime/state/threads";
+import type { ArchivedSnapshotEntry } from "@hanzo/dev-client-runtime/state/threads";
 import {
   scopeProject,
   scopeThreadShell,
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@hanzodev/client-runtime/state/shell";
-import { threadSearchSubject } from "@hanzodev/client-runtime/state/thread-search";
-import type { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/shell";
+import { threadSearchSubject } from "@hanzo/dev-client-runtime/state/thread-search";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import {
   foldSearchQuery,
   rankSearchItems,
   scoreThreadSearch,
-} from "@hanzodev/shared/paletteSearch";
+} from "@hanzo/dev-shared/paletteSearch";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 

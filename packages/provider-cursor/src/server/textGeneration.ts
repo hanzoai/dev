@@ -8,15 +8,15 @@ import {
   type ProviderSetupError,
   type ServerProviderModel,
   TextGenerationError,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { CursorSettings } from "../settings.ts";
 
-import * as TextGenerationOperations from "@hanzodev/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@hanzo/dev-provider-core/server/textGenerationOperations";
 import { cursorSdkModelSelection } from "./sdkModel.ts";
 import type { CursorAuth } from "./auth.ts";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import * as CursorSdk from "./CursorSdk.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 const CURSOR_TIMEOUT_MS = 180_000;
 

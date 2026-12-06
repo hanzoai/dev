@@ -2,11 +2,11 @@ import {
   downscalableImageMimeType,
   fitImageAttachmentSize,
   IMAGE_ATTACHMENT_MAX_EDGE,
-} from "@hanzodev/client-runtime/image-attachment-size";
+} from "@hanzo/dev-client-runtime/image-attachment-size";
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,
-} from "@hanzodev/shared/imageDimensions";
+} from "@hanzo/dev-shared/imageDimensions";
 import { msg } from "gt-react";
 
 import { m } from "../i18n/messages";

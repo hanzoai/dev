@@ -1,4 +1,4 @@
-import { ThreadId, type DesktopPreviewTabState } from "@hanzodev/contracts";
+import { ThreadId, type DesktopPreviewTabState } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { useBrowserSurfaceStore } from "~/browser/browserSurfaceStore";

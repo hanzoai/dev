@@ -1,4 +1,4 @@
-import { injectHtmlRenderBootstrap } from "@hanzodev/shared/htmlRender";
+import { injectHtmlRenderBootstrap } from "@hanzo/dev-shared/htmlRender";
 import { HtmlRenderDocument } from "../files/BrowserDocumentFrame";
 import { flushSync } from "react-dom";
 import { AudioPreview } from "../files/AudioPreview";
@@ -17,7 +17,7 @@ import {
   ScheduledTaskId,
   ThreadId,
   type OrchestrationV2Subagent,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import {
   createRef,
@@ -48,9 +48,9 @@ import type { Root } from "mdast";
 import { ViewedImagesTimelineRow } from "./TimelineWorkEntryRow";
 import { remarkThoughtPreview, THOUGHT_PREVIEW_MAX_LENGTH } from "./TimelineWorkEntryRow.logic";
 import { TimelineRowCtx } from "./timelineRowContext";
-import { parseMarkdownWithMath } from "@hanzodev/shared/markdownMath";
-import { searchableMessageSegments } from "@hanzodev/shared/threadFindText";
-import { countThreadSearchOccurrences } from "@hanzodev/shared/threadSearch";
+import { parseMarkdownWithMath } from "@hanzo/dev-shared/markdownMath";
+import { searchableMessageSegments } from "@hanzo/dev-shared/threadFindText";
+import { countThreadSearchOccurrences } from "@hanzo/dev-shared/threadSearch";
 import { collectThreadFindRanges } from "./threadFindHighlights";
 import { toastManager } from "../ui/toast";
 import type { CitedHistory } from "./citationProcedure";
@@ -59,8 +59,8 @@ import { rememberTimelinePosition } from "./timelineScrollAnchoring";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   decodeComposerContextFragment,
-} from "@hanzodev/shared/composerContextClipboard";
-import { collectComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextClipboard";
+import { collectComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
 
 const environmentQuery = vi.hoisted(() => ({
   error: "Pull request not found" as string | null,

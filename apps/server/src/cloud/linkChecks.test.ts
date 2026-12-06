@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import type { RelayLinkProofRequest } from "@hanzodev/contracts/relay";
+import type { RelayLinkProofRequest } from "@hanzo/dev-contracts/relay";
 
 import { linkProofScopes, parseManagedEndpointLocalOrigin } from "./linkChecks.ts";
 

@@ -1,4 +1,4 @@
-import { UNFINISHED_DRIVE_PATH } from "@hanzodev/shared/markdownWindowsPaths";
+import { UNFINISHED_DRIVE_PATH } from "@hanzo/dev-shared/markdownWindowsPaths";
 
 const SKIPPED_TAGS = new Set(["BUTTON", "INPUT", "SCRIPT", "STYLE", "TEMPLATE"]);
 const SKIPPED_CLASS_NAMES = ["select-none", "sr-only"];

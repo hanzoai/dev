@@ -12,12 +12,12 @@ import {
   connectionRoutes,
   isLearned,
   pendingRouteOrder,
-} from "@hanzodev/client-runtime/connection";
-import { type EnvironmentId, sessionGrantsScope } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import { type EnvironmentId, sessionGrantsScope } from "@hanzo/dev-contracts";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,
-} from "@hanzodev/shared/authScopeOptions";
+} from "@hanzo/dev-shared/authScopeOptions";
 import { AsyncResult } from "effect/reactivity";
 import * as Option from "effect/Option";
 import { useState } from "react";

@@ -1,7 +1,7 @@
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
-import { ServerProviderModel } from "@hanzodev/contracts";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
+import { ServerProviderModel } from "@hanzo/dev-contracts";
 import { MuseSettings } from "../settings.ts";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -25,7 +25,7 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ProviderProbeResult,
-} from "@hanzodev/provider-core/server/snapshotProbe";
+} from "@hanzo/dev-provider-core/server/snapshotProbe";
 
 const MUSE_PRESENTATION = {
   displayName: "Muse Code",

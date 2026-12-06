@@ -6,7 +6,7 @@ import {
   ProviderSessionId,
   ThreadId,
   type ProviderReplayTranscript,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -16,21 +16,21 @@ import * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as UrlParams from "effect/http/UrlParams";
 
-import * as OpenCode2Client from "@hanzodev/provider-opencode/server/v2/OpenCode2Client";
-import * as OpenCode2Server from "@hanzodev/provider-opencode/server/v2/OpenCode2Server";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
+import * as OpenCode2Client from "@hanzo/dev-provider-opencode/server/v2/OpenCode2Client";
+import * as OpenCode2Server from "@hanzo/dev-provider-opencode/server/v2/OpenCode2Server";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
 import { resolveAttachmentPath } from "../../attachmentStore.ts";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import type { ProviderReplayGate } from "@hanzodev/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@hanzo/dev-provider-testing/replayGate";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import { OPENCODE_PROVIDER } from "@hanzodev/provider-opencode/testing";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import { OPENCODE_PROVIDER } from "@hanzo/dev-provider-opencode/testing";
 import {
   OpenCodeReplayController,
   OpenCodeReplayTranscriptDecodeError,
 } from "./OpenCodeAdapterV2.testkit.ts";
-import * as OpenCode2Adapter from "@hanzodev/provider-opencode/server/v2/adapter";
+import * as OpenCode2Adapter from "@hanzo/dev-provider-opencode/server/v2/adapter";
 
 export const OPENCODE2_HTTP_PROTOCOL = "opencode2-http.sse" as const;
 const BASE_URL = "http://opencode2.replay";

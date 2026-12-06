@@ -3,8 +3,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProviderModel,
-} from "@hanzodev/contracts";
-import { createModelCapabilities } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { createModelCapabilities } from "@hanzo/dev-shared/model";
 import { GTProvider, initializeGT } from "gt-react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";

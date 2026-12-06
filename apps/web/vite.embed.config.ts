@@ -229,10 +229,15 @@ export default defineConfig({
     minify: true,
     cssMinify: true,
     sourcemap: false,
-    // `core` is the embedded Dev core; `keymap` is its own small entry so a host resolves window
-    // keys before loading the core. `packages/dev` assembles `dist/index.js` over `core` + `builder`.
+    // `core` is the embedded Dev core; `keymap` resolves window keys before loading core;
+    // `runtime` and `cloud-chat` are the unified cross-platform client runtime shared across all apps.
     lib: {
-      entry: { core: "src/embed/index.ts", keymap: "src/embed/keymap.ts" },
+      entry: {
+        core: "src/embed/index.ts",
+        keymap: "src/embed/keymap.ts",
+        runtime: "src/embed/unifiedRuntime.ts",
+        "cloud-chat": "src/embed/cloudChatEntry.ts",
+      },
       formats: ["es"],
       cssFileName: "index",
     },

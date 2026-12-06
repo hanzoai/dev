@@ -1,6 +1,6 @@
-import type { ScopedProjectRef } from "@hanzodev/contracts";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
-import { resolveNewThreadModelSelection } from "@hanzodev/shared/usageLimits";
+import type { ScopedProjectRef } from "@hanzo/dev-contracts";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
+import { resolveNewThreadModelSelection } from "@hanzo/dev-shared/usageLimits";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
 import { resolveProjectDefaultProviderModelSelection } from "../providerInstances";

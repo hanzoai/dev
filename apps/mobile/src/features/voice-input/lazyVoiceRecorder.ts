@@ -4,7 +4,7 @@ import { m } from "../../i18n/messages";
 import {
   throwIfVoiceTranscriptionAborted,
   type VoiceRecorder,
-} from "@hanzodev/client-runtime/voice-input";
+} from "@hanzo/dev-client-runtime/voice-input";
 
 type Subscription = { remove(): void };
 type RecordingDestination = "local" | "environment";

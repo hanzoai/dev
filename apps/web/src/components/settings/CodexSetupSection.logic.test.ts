@@ -1,4 +1,4 @@
-import type { ProviderAuthState, ProviderInstallState } from "@hanzodev/contracts";
+import type { ProviderAuthState, ProviderInstallState } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

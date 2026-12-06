@@ -6,8 +6,8 @@ import {
   ProjectId,
   ProviderInstanceId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { attachmentUploadError } from "@hanzodev/client-runtime/state/attachment-uploads";
+} from "@hanzo/dev-contracts";
+import { attachmentUploadError } from "@hanzo/dev-client-runtime/state/attachment-uploads";
 import * as Effect from "effect/Effect";
 import * as Cause from "effect/Cause";
 import { AsyncResult, type Atom } from "effect/reactivity";
@@ -48,8 +48,8 @@ const state = vi.hoisted(() => ({
   },
 }));
 vi.mock("react-native", () => ({ Alert: { alert: vi.fn() } }));
-vi.mock("@hanzodev/client-runtime/state/runtime", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@hanzodev/client-runtime/state/runtime")>()),
+vi.mock("@hanzo/dev-client-runtime/state/runtime", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@hanzo/dev-client-runtime/state/runtime")>()),
   runAtomCommand: (_registry: unknown, command: (input: unknown) => unknown, input: unknown) =>
     command(input),
 }));

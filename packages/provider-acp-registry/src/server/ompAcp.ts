@@ -1,5 +1,5 @@
-import { type OrchestrationV2UserInputQuestion, TrimmedNonEmptyString } from "@hanzodev/contracts";
-import type { AcpAdapterV2Flavor } from "@hanzodev/provider-acp/server/adapter";
+import { type OrchestrationV2UserInputQuestion, TrimmedNonEmptyString } from "@hanzo/dev-contracts";
+import type { AcpAdapterV2Flavor } from "@hanzo/dev-provider-acp/server/adapter";
 import * as Schema from "effect/Schema";
 
 const isForm = Schema.is(

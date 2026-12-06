@@ -1,6 +1,6 @@
 import { msg, useMessages } from "gt-react-native";
 import { Platform } from "react-native";
-import type { PullRequestDetail } from "@hanzodev/contracts";
+import type { PullRequestDetail } from "@hanzo/dev-contracts";
 import {
   pullRequestAgentActions,
   pullRequestAgentThread,

@@ -1,4 +1,4 @@
-import { EnvironmentId, type BrowserSource, type DesktopLinkStatus } from "@hanzodev/contracts";
+import { EnvironmentId, type BrowserSource, type DesktopLinkStatus } from "@hanzo/dev-contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 

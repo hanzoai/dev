@@ -1,4 +1,4 @@
-import { minuteTick } from "@hanzodev/client-runtime/clock";
+import { minuteTick } from "@hanzo/dev-client-runtime/clock";
 import { useSyncExternalStore } from "react";
 
 export function useNowMinute(): string {

@@ -1,5 +1,5 @@
-import { deadlineAfter } from "@hanzodev/client-runtime/clock";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { deadlineAfter } from "@hanzo/dev-client-runtime/clock";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./useDeadline";

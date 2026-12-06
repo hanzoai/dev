@@ -1,4 +1,4 @@
-import type { OrchestrationV2ThreadDetailSnapshot, ThreadId } from "@hanzodev/contracts";
+import type { OrchestrationV2ThreadDetailSnapshot, ThreadId } from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import type * as Effect from "effect/Effect";
 
@@ -27,4 +27,4 @@ export class ThreadSnapshotLoader extends Context.Service<
       threadId: ThreadId,
     ) => Effect.Effect<ThreadSnapshotLoadResult>;
   }
->()("@hanzodev/client-runtime/state/threadSnapshotHttp/ThreadSnapshotLoader") {}
+>()("@hanzo/dev-client-runtime/state/threadSnapshotHttp/ThreadSnapshotLoader") {}

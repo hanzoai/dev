@@ -17,7 +17,7 @@ import {
   type UsageReport,
   type UsageSettings,
   type UsageSummary,
-} from "@hanzodev/usage";
+} from "@hanzo/dev-usage";
 
 const STALE_MS = 60_000;
 

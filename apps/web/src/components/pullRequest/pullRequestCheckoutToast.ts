@@ -1,4 +1,4 @@
-import type { ChangeRequestTerminology } from "@hanzodev/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@hanzo/dev-client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
 import { m } from "~/i18n/messages";

@@ -5,9 +5,9 @@ import {
   type ChatGptReconnectProfile,
   type ChatGptTransferredProfile,
   type ProviderInstanceId,
-} from "@hanzodev/contracts";
-import { codexCallbackUrl } from "@hanzodev/shared/codexAuthHandoff";
-import { hashTelemetryId } from "@hanzodev/shared/telemetryId";
+} from "@hanzo/dev-contracts";
+import { codexCallbackUrl } from "@hanzo/dev-shared/codexAuthHandoff";
+import { hashTelemetryId } from "@hanzo/dev-shared/telemetryId";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as AnalyticsService from "../telemetry/AnalyticsService.ts";
@@ -26,8 +26,8 @@ import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import * as ProviderAuthFlow from "@hanzodev/provider-core/server/providerAuthFlow";
-import type { ProviderAuthFlowContext } from "@hanzodev/provider-core/server/providerAuthFlow";
+import * as ProviderAuthFlow from "@hanzo/dev-provider-core/server/providerAuthFlow";
+import type { ProviderAuthFlowContext } from "@hanzo/dev-provider-core/server/providerAuthFlow";
 import { HttpClient, HttpClientRequest } from "effect/http";
 import * as ProviderCredentialStore from "./ProviderCredentialStore.ts";
 import { withChatGptSessionLock } from "./CodexChatGptSessionLock.ts";

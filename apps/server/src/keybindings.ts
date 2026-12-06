@@ -9,7 +9,7 @@ import {
   type ServerRemoveKeybindingInput,
   type ServerUpsertKeybindingInput,
   ServerConfigIssue,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Array from "effect/Array";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
@@ -32,8 +32,8 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as Semaphore from "effect/Semaphore";
 import * as ServerConfig from "./config.ts";
-import { writeFileStringAtomically } from "@hanzodev/shared/atomicWrite";
-import { fromJsonStringPretty, fromLenientJson } from "@hanzodev/shared/schemaJson";
+import { writeFileStringAtomically } from "@hanzo/dev-shared/atomicWrite";
+import { fromJsonStringPretty, fromLenientJson } from "@hanzo/dev-shared/schemaJson";
 import {
   DEFAULT_KEYBINDINGS,
   mergeWithDefaultKeybindings,
@@ -41,7 +41,7 @@ import {
   compileResolvedKeybindingsConfig,
   parseKeybindingShortcut,
   parseKeybindingWhenExpression,
-} from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-shared/keybindings";
 
 export const ResolvedKeybindingFromConfig = KeybindingRule.pipe(
   Schema.decodeTo(

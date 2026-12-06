@@ -4,7 +4,7 @@ import {
   type OrchestrationV2ThreadShell,
   type PullRequestUnavailableError,
   type PullRequestWatchUntil,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";

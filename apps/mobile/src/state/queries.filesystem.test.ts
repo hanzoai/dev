@@ -1,4 +1,4 @@
-import { AuthFilesystemReadScope, EnvironmentId, type AuthSessionState } from "@hanzodev/contracts";
+import { AuthFilesystemReadScope, EnvironmentId, type AuthSessionState } from "@hanzo/dev-contracts";
 import { beforeEach, expect, it, vi } from "vite-plus/test";
 
 const state = vi.hoisted(() => ({

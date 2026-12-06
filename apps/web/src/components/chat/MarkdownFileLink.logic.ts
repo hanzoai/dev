@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { splitFilePathPosition } from "@hanzodev/shared/fileLinks";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { splitFilePathPosition } from "@hanzo/dev-shared/fileLinks";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";

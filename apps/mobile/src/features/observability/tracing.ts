@@ -1,6 +1,6 @@
 import Constants from "expo-constants";
-import { type ReleaseChannel, releaseResourceAttributes } from "@hanzodev/shared/releaseResource";
-import * as RelayTracing from "@hanzodev/shared/relayTracing";
+import { type ReleaseChannel, releaseResourceAttributes } from "@hanzo/dev-shared/releaseResource";
+import * as RelayTracing from "@hanzo/dev-shared/relayTracing";
 
 import { hasTracingPublicConfig, resolveCloudPublicConfig } from "../cloud/publicConfig";
 

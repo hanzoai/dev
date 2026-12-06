@@ -4,7 +4,7 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import { defaultUsageSettings } from "@hanzodev/usage";
+import { defaultUsageSettings } from "@hanzo/dev-usage";
 
 import { createUsageRuntime } from "./UsageRuntime.ts";
 

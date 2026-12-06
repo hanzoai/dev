@@ -4,8 +4,8 @@ import * as NodeCrypto from "node:crypto";
 
 import { vi } from "vite-plus/test";
 import { describe, expect, it } from "@effect/vitest";
-import { DpopProof } from "@hanzodev/client-runtime/relay";
-import { verifyDpopProof } from "@hanzodev/shared/dpop";
+import { DpopProof } from "@hanzo/dev-client-runtime/relay";
+import { verifyDpopProof } from "@hanzo/dev-shared/dpop";
 import * as Digest from "effect/crypto/Digest";
 import * as Effect from "effect/Effect";
 

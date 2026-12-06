@@ -1,11 +1,11 @@
-import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@hanzodev/contracts";
+import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@hanzo/dev-contracts";
 import {
   createMemoryHistory,
   createRootRoute,
   createRoute,
   createRouter,
 } from "@tanstack/react-router";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import { describe, expect, it } from "vite-plus/test";
 
 import { selectActiveRightPanelSurface, useRightPanelStore } from "../rightPanelStore";

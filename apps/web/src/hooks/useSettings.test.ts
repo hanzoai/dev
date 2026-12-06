@@ -1,5 +1,5 @@
-import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@hanzodev/contracts";
-import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@hanzodev/contracts/settings";
+import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@hanzo/dev-contracts";
+import { DEFAULT_CLIENT_SETTINGS, type ClientSettings } from "@hanzo/dev-contracts/settings";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const persistenceMocks = vi.hoisted(() => ({
@@ -21,7 +21,7 @@ import {
   persistClientSettingsUpdate,
   prepareModelPreferencesPatch,
 } from "./useSettings";
-import { applyServerSettingsPatch } from "@hanzodev/shared/serverSettings";
+import { applyServerSettingsPatch } from "@hanzo/dev-shared/serverSettings";
 
 beforeEach(() => {
   persistenceMocks.getClientSettings.mockReset().mockResolvedValue(null);

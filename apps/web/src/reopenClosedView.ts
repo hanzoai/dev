@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import type { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 
 import type { OpenPreviewMutation } from "./browser/openFileInPreview";
 import type { ClosedView, ClosedViewEntry } from "./closedViewStore";

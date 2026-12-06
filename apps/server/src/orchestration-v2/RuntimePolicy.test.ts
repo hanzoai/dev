@@ -8,14 +8,14 @@ import {
   type RuntimeMode,
   type ServerProvider,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
-import type { ProviderInstance } from "@hanzodev/provider-core/server/driver";
-import { acpPermissionDisposition } from "@hanzodev/provider-acp/server/clientPolicy";
+import type { ProviderInstance } from "@hanzo/dev-provider-core/server/driver";
+import { acpPermissionDisposition } from "@hanzo/dev-provider-acp/server/clientPolicy";
 import * as ServerSettings from "../serverSettings.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as ProjectStore from "./ProjectStore.ts";

@@ -1,9 +1,9 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { AssistantCitation, ResponseContextRecord } from "@hanzodev/contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { AssistantCitation, ResponseContextRecord } from "@hanzo/dev-contracts";
 import {
   assistantCitationLabel,
   serializeAssistantCitation,
-} from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-shared/assistantCitations";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { PencilIcon, QuoteIcon } from "lucide-react";

@@ -1,5 +1,5 @@
-import type { DeviceHubAccess } from "@hanzodev/client-runtime/device/hub-access";
-import type { DevicePlatform } from "@hanzodev/contracts";
+import type { DeviceHubAccess } from "@hanzo/dev-client-runtime/device/hub-access";
+import type { DevicePlatform } from "@hanzo/dev-contracts";
 import type { PlatformOSType } from "react-native";
 
 export interface DeviceStreamConfiguration {

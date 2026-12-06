@@ -1,6 +1,6 @@
 import { useAtomMount, useAtomSubscribe, useAtomValue } from "@effect/atom-react";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import { resolveFilesystemReadAccess } from "@hanzodev/client-runtime/state/filesystem";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import { resolveFilesystemReadAccess } from "@hanzo/dev-client-runtime/state/filesystem";
 import {
   assetUrlStateFromResult,
   blockedAssetUrlState,
@@ -8,11 +8,11 @@ import {
   createProjectFaviconUrlAtomFamily,
   EMPTY_ASSET_URL_ATOM,
   makeRevisionedAssetUrlFamily,
-} from "@hanzodev/client-runtime/state/assets";
-import { executeAtomQuery, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/assets";
+import { executeAtomQuery, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { msg, useMessages } from "gt-react-native";
 import { m } from "../i18n/messages";
-import type { AssetResource, EnvironmentId } from "@hanzodev/contracts";
+import type { AssetResource, EnvironmentId } from "@hanzo/dev-contracts";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

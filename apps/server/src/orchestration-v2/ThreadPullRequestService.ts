@@ -6,8 +6,8 @@ import {
   type PullRequestSummary,
   type ThreadId,
   type ThreadLinkedPullRequest,
-} from "@hanzodev/contracts";
-import { makeDrainableWorker } from "@hanzodev/shared/DrainableWorker";
+} from "@hanzo/dev-contracts";
+import { makeDrainableWorker } from "@hanzo/dev-shared/DrainableWorker";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";

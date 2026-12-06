@@ -1,5 +1,5 @@
-import { formatDiffCount } from "@hanzodev/client-runtime/diff-count";
-import type { PullRequestChangeBreakdown } from "@hanzodev/contracts";
+import { formatDiffCount } from "@hanzo/dev-client-runtime/diff-count";
+import type { PullRequestChangeBreakdown } from "@hanzo/dev-contracts";
 import { msg, useGT, useMessages } from "gt-react";
 
 const KIND_LABELS = {

@@ -1,6 +1,6 @@
 import { Toolbar } from "@base-ui/react/toolbar";
-import { type ProviderInstanceId } from "@hanzodev/contracts";
-import { isLocalEngineInstanceId } from "@hanzodev/shared/localAi";
+import { type ProviderInstanceId } from "@hanzo/dev-contracts";
+import { isLocalEngineInstanceId } from "@hanzo/dev-shared/localAi";
 import { Fragment, memo, useLayoutEffect, useRef, useState } from "react";
 import { msg, T, useMessages } from "gt-react";
 import { PlusIcon, StarIcon } from "lucide-react";

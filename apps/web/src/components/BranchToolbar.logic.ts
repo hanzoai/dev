@@ -4,16 +4,16 @@ import type {
   VcsRef,
   ProjectId,
   WorktreeSubmodules,
-} from "@hanzodev/contracts";
-import type { ThreadStructureRuntime } from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-contracts";
+import type { ThreadStructureRuntime } from "@hanzo/dev-client-runtime/state/shell";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
-import { sanitizeNewRefName } from "@hanzodev/shared/git";
-import { workspaceRelativeFilePath } from "@hanzodev/shared/path";
-import { toSortableTimestamp } from "@hanzodev/client-runtime/state/thread-sort";
+import { sanitizeNewRefName } from "@hanzo/dev-shared/git";
+import { workspaceRelativeFilePath } from "@hanzo/dev-shared/path";
+import { toSortableTimestamp } from "@hanzo/dev-client-runtime/state/thread-sort";
 import { m, type MessageResolver } from "../i18n/messages";
 import { deriveCanInterruptRunningThread } from "../session-logic";
-export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@hanzodev/shared/git";
+export { deriveLocalBranchNameFromRemoteRef, sanitizeNewRefName } from "@hanzo/dev-shared/git";
 
 export interface EnvironmentOption {
   environmentId: EnvironmentId;

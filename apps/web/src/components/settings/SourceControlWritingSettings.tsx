@@ -5,13 +5,13 @@ import {
   type ServerSettings,
   type SourceControlWritingStyleMode,
   textGeneratorForSelection,
-} from "@hanzodev/contracts";
-import { DEFAULT_UNIFIED_SETTINGS } from "@hanzodev/contracts/settings";
-import { createModelSelection, pickModelSelection } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@hanzo/dev-contracts/settings";
+import { createModelSelection, pickModelSelection } from "@hanzo/dev-shared/model";
 import {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@hanzodev/shared/serverSettings";
+} from "@hanzo/dev-shared/serverSettings";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

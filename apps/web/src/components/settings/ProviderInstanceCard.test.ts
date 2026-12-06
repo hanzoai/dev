@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { SecretProviderId, type ServerProviderModel } from "@hanzodev/contracts";
+import { SecretProviderId, type ServerProviderModel } from "@hanzo/dev-contracts";
 
 import {
   deriveProviderModelsForDisplay,

@@ -1,4 +1,4 @@
-import { PreviewAutomationEvaluateInput } from "@hanzodev/contracts";
+import { PreviewAutomationEvaluateInput } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import {
   chromium,

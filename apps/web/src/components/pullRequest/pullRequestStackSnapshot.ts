@@ -1,4 +1,4 @@
-import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@hanzodev/contracts";
+import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

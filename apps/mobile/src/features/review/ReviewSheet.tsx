@@ -1,7 +1,7 @@
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import { formatDiffCount } from "@hanzodev/client-runtime/diff-count";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import { formatDiffCount } from "@hanzo/dev-client-runtime/diff-count";
 import { LegendList } from "@legendapp/list/react-native";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { AppBar } from "../../components/ui/AppBar";

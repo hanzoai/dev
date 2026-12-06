@@ -6,7 +6,7 @@ import {
   EnvironmentId,
   SOURCE_CONTROL_MEDIA_ASSET,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 const harness = vi.hoisted(() => ({
   refreshAssetUrl:

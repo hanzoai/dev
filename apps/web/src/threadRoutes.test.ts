@@ -5,9 +5,9 @@ import {
   createRouter,
 } from "@tanstack/react-router";
 import { describe, expect, it } from "vite-plus/test";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { EMPTY_ENVIRONMENT_THREAD_STATE } from "@hanzodev/client-runtime/state/threads";
-import { ThreadId } from "@hanzodev/contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { EMPTY_ENVIRONMENT_THREAD_STATE } from "@hanzo/dev-client-runtime/state/threads";
+import { ThreadId } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import { makeThreadProjectionFixture } from "./test-fixtures";

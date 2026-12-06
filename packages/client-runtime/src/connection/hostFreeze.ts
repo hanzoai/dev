@@ -1,4 +1,4 @@
-import type { ServerEventLoopStall } from "@hanzodev/contracts";
+import type { ServerEventLoopStall } from "@hanzo/dev-contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

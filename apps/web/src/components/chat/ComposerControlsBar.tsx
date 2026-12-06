@@ -18,8 +18,8 @@ import {
   type ProviderInstanceId,
   type RuntimeMode,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import type { EffortDisplay } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts";
+import type { EffortDisplay } from "@hanzo/dev-contracts/settings";
 import { cn } from "~/lib/utils";
 import { resolveComposerTraitsInput } from "./composerProviderState";
 import { useApplyThreadModelPick } from "./useApplyThreadModelPick";

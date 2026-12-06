@@ -5,10 +5,10 @@ import {
   ThreadId,
   type DiscoveredLocalServer,
   type PreviewStopLocalServerInput,
-} from "@hanzodev/contracts";
-import { signalProcessGroup } from "@hanzodev/provider-core/server/processGroup";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { isLoopbackHost, LSOF_LOCAL_HOST_TOKENS } from "@hanzodev/shared/preview";
+} from "@hanzo/dev-contracts";
+import { signalProcessGroup } from "@hanzo/dev-provider-core/server/processGroup";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { isLoopbackHost, LSOF_LOCAL_HOST_TOKENS } from "@hanzo/dev-shared/preview";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

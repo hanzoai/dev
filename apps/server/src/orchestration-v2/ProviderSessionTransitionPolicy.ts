@@ -5,11 +5,11 @@ import {
   type ProviderDriverKind,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@hanzodev/contracts";
-import { modelSelectionsEqual } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { modelSelectionsEqual } from "@hanzo/dev-shared/model";
 
-import type { ProviderContinuationIdentity } from "@hanzodev/provider-core/server/driver";
-import type { ProviderSelectionTransitionPlan } from "@hanzodev/provider-core/server/selectionTransition";
+import type { ProviderContinuationIdentity } from "@hanzo/dev-provider-core/server/driver";
+import type { ProviderSelectionTransitionPlan } from "@hanzo/dev-provider-core/server/selectionTransition";
 
 export type ProviderSessionTransition =
   | { readonly type: "reuse" }

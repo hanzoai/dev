@@ -1,4 +1,4 @@
-import type { EnvironmentId, RuntimeMode } from "@hanzodev/contracts";
+import type { EnvironmentId, RuntimeMode } from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 

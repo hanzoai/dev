@@ -1,4 +1,4 @@
-import type { UsageSettings, UsageSummary } from "@hanzodev/usage/schema";
+import type { UsageSettings, UsageSummary } from "@hanzo/dev-usage/schema";
 
 import { readDesktopPrimaryBearerToken } from "../environments/primary/desktopAuth";
 import { resolvePrimaryEnvironmentHttpUrl } from "../environments/primary/target";

@@ -8,16 +8,16 @@ import {
   type ServerLifecycleWelcomePayload,
   type ServerProvider,
   type ServerSettings,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   AVAILABLE_CONNECTION_STATE,
   presentConnectionState,
   type EnvironmentPresentation,
-} from "@hanzodev/client-runtime/connection";
-import { createServerEnvironmentAtoms } from "@hanzodev/client-runtime/state/server";
-import { createOutdatedServerUpdateCommand } from "@hanzodev/client-runtime/state/outdatedServerUpdate";
-import { createEnvironmentServerConfigsAtom } from "@hanzodev/client-runtime/state/shell";
-import { mergeWithDefaultKeybindings } from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-client-runtime/connection";
+import { createServerEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/server";
+import { createOutdatedServerUpdateCommand } from "@hanzo/dev-client-runtime/state/outdatedServerUpdate";
+import { createEnvironmentServerConfigsAtom } from "@hanzo/dev-client-runtime/state/shell";
+import { mergeWithDefaultKeybindings } from "@hanzo/dev-shared/keybindings";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 

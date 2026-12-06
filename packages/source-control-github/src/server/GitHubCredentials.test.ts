@@ -6,10 +6,10 @@ import * as Redacted from "effect/Redacted";
 import { HttpClient } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
 
-import { DEFAULT_SERVER_SETTINGS, SecretProviderId, SecretProviderKind } from "@hanzodev/contracts";
-import type * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import { applyServerSettingsPatch } from "@hanzodev/shared/serverSettings";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+import { DEFAULT_SERVER_SETTINGS, SecretProviderId, SecretProviderKind } from "@hanzo/dev-contracts";
+import type * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import { applyServerSettingsPatch } from "@hanzo/dev-shared/serverSettings";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 import * as GitHubCredentials from "./GitHubCredentials.ts";
 
 const TOKEN_VARIABLES = [

@@ -4,8 +4,8 @@ import {
   type VcsListRefsResult,
   type VcsStatusResult,
   WS_METHODS,
-} from "@hanzodev/contracts";
-import { applyGitStatusStreamEvent } from "@hanzodev/shared/git";
+} from "@hanzo/dev-contracts";
+import { applyGitStatusStreamEvent } from "@hanzo/dev-shared/git";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

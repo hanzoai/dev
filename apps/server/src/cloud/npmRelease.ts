@@ -2,9 +2,9 @@ import {
   ServerNpmReleaseError,
   ServerNpmReleaseInput,
   type ServerNpmRelease,
-} from "@hanzodev/contracts";
-import { npmReleaseDatabaseMigration } from "@hanzodev/shared/cliRelease";
-import { resolveCommandPath } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-contracts";
+import { npmReleaseDatabaseMigration } from "@hanzo/dev-shared/cliRelease";
+import { resolveCommandPath } from "@hanzo/dev-shared/shell";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";

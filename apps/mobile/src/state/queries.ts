@@ -1,16 +1,16 @@
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "@hanzodev/client-runtime/thread-pull-requests";
+} from "@hanzo/dev-client-runtime/thread-pull-requests";
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
-} from "@hanzodev/shared/composerPullRequestMatches";
-import { resolveFilesystemReadAccess } from "@hanzodev/client-runtime/state/filesystem";
+} from "@hanzo/dev-shared/composerPullRequestMatches";
+import { resolveFilesystemReadAccess } from "@hanzo/dev-client-runtime/state/filesystem";
 import { environmentSession } from "./session";
 import { useEnvironmentPresentation } from "./presentation";
-import type { VcsRefTarget } from "@hanzodev/client-runtime/state/vcs";
+import type { VcsRefTarget } from "@hanzo/dev-client-runtime/state/vcs";
 import type {
   EnvironmentId,
   OrchestrationV2ProjectedTurnItem,
@@ -18,7 +18,7 @@ import type {
   ThreadPullRequestLink,
   VcsListRefsResult,
   VcsRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   createThreadSearchResultsAtomFamily,
   makeThreadSearchKey,
@@ -27,12 +27,12 @@ import {
   type SettledThreadSearch,
   type ThreadSearchResultsState,
   type ThreadSearchScope,
-} from "@hanzodev/client-runtime/state/thread-search";
-import { THREAD_SEARCH_QUERY_MAX_LENGTH } from "@hanzodev/contracts";
-import { messageSearchTokens } from "@hanzodev/shared/paletteSearch";
+} from "@hanzo/dev-client-runtime/state/thread-search";
+import { THREAD_SEARCH_QUERY_MAX_LENGTH } from "@hanzo/dev-contracts";
+import { messageSearchTokens } from "@hanzo/dev-shared/paletteSearch";
 import { useAtomValue } from "@effect/atom-react";
 import * as Cause from "effect/Cause";
-import { turnItemDetailRevision } from "@hanzodev/client-runtime/work-log/item-detail";
+import { turnItemDetailRevision } from "@hanzo/dev-client-runtime/work-log/item-detail";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useEffect, useMemo, useState } from "react";

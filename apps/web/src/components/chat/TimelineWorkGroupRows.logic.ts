@@ -1,6 +1,6 @@
-import { toServerClock } from "@hanzodev/client-runtime/clock";
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { formatDuration } from "@hanzodev/shared/orchestrationTimingCopy";
+import { toServerClock } from "@hanzo/dev-client-runtime/clock";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTimingCopy";
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
 

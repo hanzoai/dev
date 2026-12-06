@@ -9,18 +9,18 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   COMPOSER_CONTEXT_MAX_RECORDS,
   type EnvironmentId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   decodeComposerContextClipboardHtml,
   decodeComposerContextFragment,
   encodeComposerContextFragment,
-} from "@hanzodev/shared/composerContextClipboard";
+} from "@hanzo/dev-shared/composerContextClipboard";
 import {
   threadContextsOutsideEnvironment,
   threadLinkContextReferences,
-} from "@hanzodev/shared/composerContextReferences";
-import { executeAtomQuery, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import { resolveAssetUrl } from "@hanzodev/client-runtime/state/assets";
+} from "@hanzo/dev-shared/composerContextReferences";
+import { executeAtomQuery, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import { resolveAssetUrl } from "@hanzo/dev-client-runtime/state/assets";
 import * as Option from "effect/Option";
 import { appAtomRegistry } from "../state/atom-registry";
 import { assetEnvironment } from "../state/assets";

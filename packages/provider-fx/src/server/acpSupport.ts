@@ -4,9 +4,9 @@ import {
   type ProviderOptionDescriptor,
   ProviderDriverKind,
   type RuntimeMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { FxSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@hanzodev/shared/model";
+import { getModelSelectionStringOptionValue } from "@hanzo/dev-shared/model";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -16,13 +16,13 @@ import type * as Scope from "effect/Scope";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
-import { collectSessionConfigOptionValues } from "@hanzodev/provider-acp/server/runtimeModel";
+import * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
+import { collectSessionConfigOptionValues } from "@hanzo/dev-provider-acp/server/runtimeModel";
 import {
   acpPermissionDisposition,
   type AcpPermissionDisposition,
-} from "@hanzodev/provider-acp/server/clientPolicy";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-provider-acp/server/clientPolicy";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 
 export const FX_DRIVER_KIND = ProviderDriverKind.make("fx");
 /** Hanzo's slug for "Default": the model `fx status` reports, never an fx model id. */

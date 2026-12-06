@@ -1,5 +1,5 @@
-import { StoredOrchestrationShellSnapshot } from "@hanzodev/client-runtime/platform";
-import { deferPullRequests, detachPullRequests } from "@hanzodev/client-runtime/state/shell";
+import { StoredOrchestrationShellSnapshot } from "@hanzo/dev-client-runtime/platform";
+import { deferPullRequests, detachPullRequests } from "@hanzo/dev-client-runtime/state/shell";
 import * as Effect from "effect/Effect";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";

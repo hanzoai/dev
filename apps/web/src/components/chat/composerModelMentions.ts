@@ -1,5 +1,5 @@
-import { rankComposerModelMentions } from "@hanzodev/client-runtime/composer-model-mentions";
-import type { ProviderInstanceId } from "@hanzodev/contracts";
+import { rankComposerModelMentions } from "@hanzo/dev-client-runtime/composer-model-mentions";
+import type { ProviderInstanceId } from "@hanzo/dev-contracts";
 
 import { isProviderInstancePickerReady, type ProviderInstanceEntry } from "../../providerInstances";
 import type { ComposerCommandItem } from "./ComposerCommandMenu";

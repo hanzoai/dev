@@ -7,8 +7,8 @@ import {
   type SecretRequestAnswerInput,
   type ServerConfig,
   type ServerSettings,
-} from "@hanzodev/contracts";
-import { builtInSecretProviderDefinitions } from "@hanzodev/secret-provider-definitions/registry";
+} from "@hanzo/dev-contracts";
+import { builtInSecretProviderDefinitions } from "@hanzo/dev-secret-provider-definitions/registry";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { mFallback, msg } from "gt-i18n";

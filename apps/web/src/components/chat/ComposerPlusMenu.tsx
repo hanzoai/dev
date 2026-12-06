@@ -2,8 +2,8 @@ import {
   plusEntries,
   type PlusEntry,
   type PlusEntryId,
-} from "@hanzodev/client-runtime/composer-plus";
-import type { EnvironmentId, ScopedThreadRef } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/composer-plus";
+import type { EnvironmentId, ScopedThreadRef } from "@hanzo/dev-contracts";
 import { useGT, useMessages } from "gt-react";
 import {
   AppWindowIcon,

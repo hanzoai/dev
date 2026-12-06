@@ -2,8 +2,8 @@ import {
   RelayAuthInvalidError,
   RelayEnvironmentConnectNotAuthorizedError,
   RelayEnvironmentEndpointTimedOutError,
-} from "@hanzodev/contracts/relay";
-import { EnvironmentAuthInvalidError } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts/relay";
+import { EnvironmentAuthInvalidError } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 
 import {

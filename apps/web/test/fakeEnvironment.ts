@@ -35,15 +35,15 @@ import {
   type OrchestrationV2TurnItem,
   type TerminalMetadataStreamEvent,
   type ResolvedKeybindingsConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type {
   ConnectionAttemptError,
   ConnectionCatalogEntry,
   EnvironmentConnectionLease,
   RouteCheck,
-} from "@hanzodev/client-runtime/connection";
-import type { WsRpcProtocolClient } from "@hanzodev/client-runtime/rpc";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-client-runtime/connection";
+import type { WsRpcProtocolClient } from "@hanzo/dev-client-runtime/rpc";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzo/dev-shared/keybindings";
 import { APP_VERSION } from "~/branding";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

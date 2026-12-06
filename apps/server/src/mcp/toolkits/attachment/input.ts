@@ -1,4 +1,4 @@
-import { ChatFileAttachment, ChatImageAttachment } from "@hanzodev/contracts";
+import { ChatFileAttachment, ChatImageAttachment } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import * as Struct from "effect/Struct";
 

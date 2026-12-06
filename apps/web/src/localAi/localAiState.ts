@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-import { parseLocalEngines, trimBaseUrl, type LocalEngine } from "@hanzodev/shared/localAi";
+import { parseLocalEngines, trimBaseUrl, type LocalEngine } from "@hanzo/dev-shared/localAi";
 
 import { trackHanzoEvent } from "../analytics/hanzoWebAnalytics";
 

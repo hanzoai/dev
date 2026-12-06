@@ -2,10 +2,10 @@ import {
   createPreviewFramePainter,
   createPreviewStreamClient,
   type PreviewStreamClient,
-} from "@hanzodev/client-runtime/preview/server-browser-stream";
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import { previewPdfAssetUrl } from "@hanzodev/shared/preview";
+} from "@hanzo/dev-client-runtime/preview/server-browser-stream";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import { previewPdfAssetUrl } from "@hanzo/dev-shared/preview";
 import { useSyncExternalStore } from "react";
 
 import { readPreviewStreamAccess } from "~/state/previewStream";

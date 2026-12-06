@@ -1,24 +1,24 @@
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { useParams } from "@tanstack/react-router";
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
 import {
   getAddProjectInitialQuery,
   getCloneDestinationPath,
   getCloneDirectoryPath,
-} from "@hanzodev/client-runtime/operations/projects";
-import { resolvePastedPath } from "@hanzodev/shared/path";
+} from "@hanzo/dev-client-runtime/operations/projects";
+import { resolvePastedPath } from "@hanzo/dev-shared/path";
 import {
   type EnvironmentId,
   type ProjectIgnoredFile,
   type ScopedProjectRef,
   resolveEnvironmentMachineKind,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   type CloneProtocol,
   cloneUrlForProtocol,
   cloneUrlProtocol,
-} from "@hanzodev/shared/cloneUrl";
+} from "@hanzo/dev-shared/cloneUrl";
 import { ArrowRightIcon } from "lucide-react";
 import { useId, useState } from "react";
 import { T, useGT, Var } from "gt-react";

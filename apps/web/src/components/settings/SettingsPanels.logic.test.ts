@@ -1,4 +1,4 @@
-import { DEFAULT_UNIFIED_SETTINGS } from "@hanzodev/contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@hanzo/dev-contracts";
 import * as Duration from "effect/Duration";
 import { describe, expect, it } from "vite-plus/test";
 import {

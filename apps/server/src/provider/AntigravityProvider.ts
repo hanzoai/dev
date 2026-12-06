@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
   ProviderDriverKind,
@@ -8,8 +8,8 @@ import {
   type ServerProviderModel,
   type ServerProviderSlashCommand,
   type ServerProviderUsageLimits,
-} from "@hanzodev/contracts";
-import { createModelCapabilities } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { createModelCapabilities } from "@hanzo/dev-shared/model";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -23,19 +23,19 @@ import * as SubscriptionRef from "effect/SubscriptionRef";
 import type * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import type * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
-import { acpProviderOptionDescriptors } from "@hanzodev/provider-acp/server/sessionConfig";
-import { makeManagedServerProvider } from "@hanzodev/provider-core/server/managedProvider";
+import type * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
+import { acpProviderOptionDescriptors } from "@hanzo/dev-provider-acp/server/sessionConfig";
+import { makeManagedServerProvider } from "@hanzo/dev-provider-core/server/managedProvider";
 import {
   makeManualOnlyProviderMaintenanceCapabilities,
   type ProviderMaintenanceCapabilities,
-} from "@hanzodev/provider-core/server/maintenanceResolver";
+} from "@hanzo/dev-provider-core/server/maintenanceResolver";
 import {
   buildServerProvider,
   isCommandMissingCause,
   type ServerProviderDraft,
-} from "@hanzodev/provider-core/server/snapshotProbe";
-import { resolveUsageLimitsAfterProbe } from "@hanzodev/provider-core/server/usageLimits";
+} from "@hanzo/dev-provider-core/server/snapshotProbe";
+import { resolveUsageLimitsAfterProbe } from "@hanzo/dev-provider-core/server/usageLimits";
 
 import { antigravityThinkingConfig } from "./acp/AntigravityAcpSupport.ts";
 

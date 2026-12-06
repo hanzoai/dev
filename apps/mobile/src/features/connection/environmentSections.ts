@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
-import type { RelayClientEnvironmentRecord } from "@hanzodev/contracts/relay";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import type { RelayClientEnvironmentRecord } from "@hanzo/dev-contracts/relay";
 import type { ConnectedEnvironmentSummary } from "../../state/remote-runtime-types";
 
 export interface EnvironmentSectionsInput {

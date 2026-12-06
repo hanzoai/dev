@@ -2,9 +2,9 @@ import { LegendList, type LegendListRef } from "@legendapp/list/react-native";
 import { SheetHeader } from "../../components/ui/SheetHeader";
 import { appAtomRegistry } from "../../state/atom-registry";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import { effectiveSnoozed } from "@hanzodev/client-runtime/state/thread-settled";
-import { sortInboxThreadsByReturn } from "@hanzodev/client-runtime/state/thread-inbox";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import { effectiveSnoozed } from "@hanzo/dev-client-runtime/state/thread-settled";
+import { sortInboxThreadsByReturn } from "@hanzo/dev-client-runtime/state/thread-inbox";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Modal, Pressable, useWindowDimensions, View } from "react-native";
@@ -20,7 +20,7 @@ import { deriveThreadArrangementSizing } from "../../lib/layout";
 import { environmentServerConfigsAtom } from "../../state/server";
 import { threadListEnvironmentsAtom } from "../../state/presentation";
 import { steadyNavigationThreadShellsAtom, steadyShellsHoldingAtom } from "../../state/threads";
-import { sortSettledThreads } from "@hanzodev/client-runtime/state/thread-sort";
+import { sortSettledThreads } from "@hanzo/dev-client-runtime/state/thread-sort";
 import { useOlderSettledShelf, useOlderSettledShelfGrowth } from "../../state/olderSettledShelf";
 import {
   pendingThreadOrderAtom,

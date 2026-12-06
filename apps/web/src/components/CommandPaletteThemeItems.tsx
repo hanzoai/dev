@@ -1,4 +1,4 @@
-import { BUILT_IN_THEMES } from "@hanzodev/shared/themePalettes";
+import { BUILT_IN_THEMES } from "@hanzo/dev-shared/themePalettes";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { MonitorIcon, MoonIcon, PaletteIcon, SunIcon } from "lucide-react";
 

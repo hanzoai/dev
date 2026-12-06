@@ -8,8 +8,8 @@ import type {
   PullRequestMergeability,
   PullRequestReviewDecision,
   PullRequestState,
-} from "@hanzodev/contracts";
-import { formatDiffCount } from "@hanzodev/client-runtime/diff-count";
+} from "@hanzo/dev-contracts";
+import { formatDiffCount } from "@hanzo/dev-client-runtime/diff-count";
 import {
   CircleCheckIcon,
   CircleDashedIcon,

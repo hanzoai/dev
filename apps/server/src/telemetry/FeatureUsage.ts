@@ -1,4 +1,4 @@
-import { type OrchestrationV2Command, WS_METHODS } from "@hanzodev/contracts";
+import { type OrchestrationV2Command, WS_METHODS } from "@hanzo/dev-contracts";
 
 export interface FeatureUsage {
   readonly feature: string;

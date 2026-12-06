@@ -1,4 +1,4 @@
-import { themeCssValueFetches } from "@hanzodev/shared/themeCss";
+import { themeCssValueFetches } from "@hanzo/dev-shared/themeCss";
 
 // Theme CSS comes from imported files and from agents, so it must not fetch: a
 // url() on an attribute selector can send what is on screen to another host.

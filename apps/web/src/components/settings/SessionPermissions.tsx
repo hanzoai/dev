@@ -1,8 +1,8 @@
-import { type EnvironmentId, sessionGrantsScope } from "@hanzodev/contracts";
+import { type EnvironmentId, sessionGrantsScope } from "@hanzo/dev-contracts";
 import {
   AUTH_SCOPE_OPTIONS,
   sessionPermissionsUnavailableMessage,
-} from "@hanzodev/shared/authScopeOptions";
+} from "@hanzo/dev-shared/authScopeOptions";
 import { T, useGT, useMessages } from "gt-react";
 import { useEnvironmentSessionState } from "~/state/session";
 

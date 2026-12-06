@@ -15,8 +15,8 @@ import {
   type IssueTrackerConnectInput,
   type IssueTrackerConnection,
   type IssueTrackerConnectionList,
-} from "@hanzodev/contracts";
-import type { StandaloneIssueTrackerApi } from "@hanzodev/source-control-core/server/IssueTracker";
+} from "@hanzo/dev-contracts";
+import type { StandaloneIssueTrackerApi } from "@hanzo/dev-source-control-core/server/IssueTracker";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";

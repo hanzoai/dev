@@ -1,5 +1,5 @@
-import { isClearComposerCommand, parseSideChatCommand } from "@hanzodev/shared/composerTrigger";
-import { isUsageLimitsCommand } from "@hanzodev/shared/usageLimits";
+import { isClearComposerCommand, parseSideChatCommand } from "@hanzo/dev-shared/composerTrigger";
+import { isUsageLimitsCommand } from "@hanzo/dev-shared/usageLimits";
 
 import { parseCodexFeedbackCommand } from "./threadFeedback.ts";
 

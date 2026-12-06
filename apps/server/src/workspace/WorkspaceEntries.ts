@@ -22,12 +22,12 @@ import type {
   ProjectSearchContentsResult,
   ProjectSearchEntriesInput,
   ProjectSearchEntriesResult,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { isExplicitRelativePath, isWindowsAbsolutePath } from "@hanzodev/shared/path";
-import { normalizeSearchQuery } from "@hanzodev/shared/searchRanking";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { isExplicitRelativePath, isWindowsAbsolutePath } from "@hanzo/dev-shared/path";
+import { normalizeSearchQuery } from "@hanzo/dev-shared/searchRanking";
 
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import * as WorkspacePaths from "./WorkspacePaths.ts";
 import * as WorkspaceSearchIndex from "./WorkspaceSearchIndex.ts";

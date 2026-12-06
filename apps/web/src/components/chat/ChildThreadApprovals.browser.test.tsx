@@ -1,5 +1,5 @@
-import type { ChildThreadApproval } from "@hanzodev/client-runtime/state/thread-requests";
-import { EnvironmentId, RuntimeRequestId, ThreadId } from "@hanzodev/contracts";
+import type { ChildThreadApproval } from "@hanzo/dev-client-runtime/state/thread-requests";
+import { EnvironmentId, RuntimeRequestId, ThreadId } from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";

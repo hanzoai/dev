@@ -1,10 +1,10 @@
-import type { ModelSelection } from "@hanzodev/contracts";
+import type { ModelSelection } from "@hanzo/dev-contracts";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
   resolvePromptInjectedEffort,
-} from "@hanzodev/shared/model";
+} from "@hanzo/dev-shared/model";
 
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,

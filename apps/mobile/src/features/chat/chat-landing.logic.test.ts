@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { cloudChatServerConfig } from "@hanzodev/client-runtime/cloud-chat";
+import { cloudChatServerConfig } from "@hanzo/dev-client-runtime/cloud-chat";
 
 import { buildModelOptions, groupByProvider } from "../../lib/modelOptions";
 import { isIncompleteStarterPrompt, landsInChat, markLocalOptions } from "./chat-landing.logic";

@@ -1,5 +1,5 @@
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/models";
-import type { EnvironmentConnectionSummary } from "@hanzodev/client-runtime/state/presentation";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/models";
+import type { EnvironmentConnectionSummary } from "@hanzo/dev-client-runtime/state/presentation";
 
 export type PullRequestEnvironmentTarget = {
   readonly environmentId: string;

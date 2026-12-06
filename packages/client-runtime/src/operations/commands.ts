@@ -1,6 +1,6 @@
 import { msg } from "gt-i18n";
 import { translatableMessage } from "../errors/translatable.ts";
-import { remapComposerContextAttachments } from "@hanzodev/shared/composerContextReferences";
+import { remapComposerContextAttachments } from "@hanzo/dev-shared/composerContextReferences";
 import {
   type ThreadLinkedPullRequest,
   CommandId,
@@ -29,9 +29,9 @@ import {
   type ThreadEnvMode,
   type UploadChatAttachment,
   type GuestMessageId,
-} from "@hanzodev/contracts";
-import { derivePendingBackgroundWork } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
-import { visibleThreadPullRequests } from "@hanzodev/shared/threadPullRequests";
+} from "@hanzo/dev-contracts";
+import { derivePendingBackgroundWork } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
+import { visibleThreadPullRequests } from "@hanzo/dev-shared/threadPullRequests";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
@@ -146,7 +146,7 @@ export interface SetThreadProjectInput extends ThreadCommandInput {
 }
 
 export interface UpdateThreadMetadataInput extends ThreadCommandInput {
-  readonly limitRecovery?: import("@hanzodev/contracts").OrchestrationV2LimitRecoveryUpdate | null;
+  readonly limitRecovery?: import("@hanzo/dev-contracts").OrchestrationV2LimitRecoveryUpdate | null;
   readonly title?: string;
   readonly modelSelection?: ModelSelection;
   readonly branch?: string | null;
@@ -192,9 +192,9 @@ export interface StartThreadTurnInput extends ThreadCommandInput {
     readonly role: "user";
     readonly text: string;
     readonly attachments: ReadonlyArray<ChatAttachment | UploadChatAttachment>;
-    readonly context?: import("@hanzodev/contracts").OrchestrationMessageContext;
-    readonly systemContext?: import("@hanzodev/contracts").OrchestrationV2SystemContext;
-    readonly idleCompaction?: import("@hanzodev/contracts").OrchestrationV2IdleCompaction;
+    readonly context?: import("@hanzo/dev-contracts").OrchestrationMessageContext;
+    readonly systemContext?: import("@hanzo/dev-contracts").OrchestrationV2SystemContext;
+    readonly idleCompaction?: import("@hanzo/dev-contracts").OrchestrationV2IdleCompaction;
   };
   readonly modelSelection?: ModelSelection;
   readonly titleSeed?: string;
@@ -224,7 +224,7 @@ export interface RespondToThreadApprovalInput extends ThreadCommandInput {
 export interface RespondToThreadUserInputInput extends ThreadCommandInput {
   readonly requestId: RuntimeRequestId;
   readonly answers: ProviderUserInputAnswers;
-  readonly attachmentsByQuestionId?: import("@hanzodev/contracts").UserInputAttachments;
+  readonly attachmentsByQuestionId?: import("@hanzo/dev-contracts").UserInputAttachments;
 }
 
 export interface DismissThreadUserInputInput extends ThreadCommandInput {
@@ -286,7 +286,7 @@ export interface EditQueuedRunInput extends ThreadCommandInput {
   readonly edit?: {
     readonly messageId: MessageId;
     readonly attachments: ReadonlyArray<ChatAttachment | UploadChatAttachment>;
-    readonly context?: import("@hanzodev/contracts").OrchestrationMessageContext;
+    readonly context?: import("@hanzo/dev-contracts").OrchestrationMessageContext;
   };
 }
 

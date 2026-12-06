@@ -28,12 +28,12 @@ import {
   RelayProtectedError,
   type RelayProtectedError as RelayProtectedErrorType,
   RelayUnregisterDeviceEndpoint,
-} from "@hanzodev/contracts/relay";
-import { encodeOAuthScope, oauthScopeSetEquals } from "@hanzodev/shared/oauthScope";
-import { decodeRelayJwt } from "@hanzodev/shared/relayJwt";
-import { withRelayClientTracing } from "@hanzodev/shared/relayTracing";
-import { DEFAULT_HANZO_API_BASE_URL, hanzoSourceZapUrl } from "@hanzodev/shared/hanzoIamAuth";
-import { normalizeSecureRelayUrl } from "@hanzodev/shared/relayUrl";
+} from "@hanzo/dev-contracts/relay";
+import { encodeOAuthScope, oauthScopeSetEquals } from "@hanzo/dev-shared/oauthScope";
+import { decodeRelayJwt } from "@hanzo/dev-shared/relayJwt";
+import { withRelayClientTracing } from "@hanzo/dev-shared/relayTracing";
+import { DEFAULT_HANZO_API_BASE_URL, hanzoSourceZapUrl } from "@hanzo/dev-shared/hanzoIamAuth";
+import { normalizeSecureRelayUrl } from "@hanzo/dev-shared/relayUrl";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Context from "effect/Context";
@@ -347,7 +347,7 @@ export class ManagedRelayDpopSigner extends Context.Service<
       input: ManagedRelayDpopProofInput,
     ) => Effect.Effect<string, ManagedRelayDpopProofCreationError>;
   }
->()("@hanzodev/client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
+>()("@hanzo/dev-client-runtime/relay/managedRelay/ManagedRelayDpopSigner") {}
 
 export const MANAGED_RELAY_REQUEST_TIMEOUT_MS = 10_000;
 
@@ -438,7 +438,7 @@ export class ManagedRelayClient extends Context.Service<
     }) => Effect.Effect<RelayAgentActivitySnapshotResponse, ManagedRelayClientError>;
     readonly resetTokenCache: Effect.Effect<void>;
   }
->()("@hanzodev/client-runtime/relay/managedRelay/ManagedRelayClient") {}
+>()("@hanzo/dev-client-runtime/relay/managedRelay/ManagedRelayClient") {}
 
 const isRelayProtectedError = Schema.is(RelayProtectedError);
 

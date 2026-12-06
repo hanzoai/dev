@@ -1,6 +1,6 @@
-import { DEFAULT_HOSTED_APP_URL } from "@hanzodev/shared/connectAuth";
+import { DEFAULT_HOSTED_APP_URL } from "@hanzo/dev-shared/connectAuth";
 
-import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@hanzodev/shared/remote";
+import { getPairingTokenFromUrl, setPairingTokenOnUrl } from "@hanzo/dev-shared/remote";
 
 export interface HostedPairingRequest {
   readonly host: string;

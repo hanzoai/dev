@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolveFilesystemReadAccess } from "@hanzodev/client-runtime/state/filesystem";
+import { resolveFilesystemReadAccess } from "@hanzo/dev-client-runtime/state/filesystem";
 import { Atom } from "effect/reactivity";
 import { msg, useMessages } from "gt-react-native";
 
-import { deriveThreadCheckpointSummaries } from "@hanzodev/client-runtime/state/thread-checkpoints";
-import type { EnvironmentId, ReviewDiffPreviewSource, ThreadId } from "@hanzodev/contracts";
+import { deriveThreadCheckpointSummaries } from "@hanzo/dev-client-runtime/state/thread-checkpoints";
+import type { EnvironmentId, ReviewDiffPreviewSource, ThreadId } from "@hanzo/dev-contracts";
 
 import { useCheckpointDiff } from "../../state/queries";
 import { useEnvironmentQuery } from "../../state/query";

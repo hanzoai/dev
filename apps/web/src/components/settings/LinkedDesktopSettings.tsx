@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   API_KEY_PROVIDERS,
   type Desktop,
@@ -14,7 +14,7 @@ import {
   type DesktopProviderState,
   type ProviderAccount,
   type ProviderRouteClass,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

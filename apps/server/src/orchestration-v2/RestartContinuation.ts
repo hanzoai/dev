@@ -1,5 +1,5 @@
-import { runRanAfter } from "@hanzodev/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+import { runRanAfter } from "@hanzo/dev-shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import {
   CommandId,
   isOrchestrationV2WorkActive,
@@ -8,7 +8,7 @@ import {
   type OrchestrationV2Run,
   type RunId,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import type {

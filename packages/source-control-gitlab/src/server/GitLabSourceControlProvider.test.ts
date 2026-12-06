@@ -1,7 +1,7 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
-import { normalizeGitRemoteUrl } from "@hanzodev/shared/git";
-import { refineUnknownRemoteProvider } from "@hanzodev/source-control-core/server/discovery";
-import { processOutput } from "@hanzodev/source-control-testing/TestSourceControlHost";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
+import { normalizeGitRemoteUrl } from "@hanzo/dev-shared/git";
+import { refineUnknownRemoteProvider } from "@hanzo/dev-source-control-core/server/discovery";
+import { processOutput } from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,7 +9,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import { ChildProcessSpawner } from "effect/process";
 
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 import * as GitLabCli from "./GitLabCli.ts";
 import { parseGitLabAuthStatusHosts } from "./gitLabAuthStatus.ts";
 import * as GitLabSourceControlProvider from "./GitLabSourceControlProvider.ts";

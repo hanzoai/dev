@@ -23,11 +23,11 @@ import {
   type RuntimeRequestId,
   type ServerProviderModel,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { MuseSettings } from "../settings.ts";
-import { AgentScope } from "@hanzodev/shared/AgentScope";
-import { getModelSelectionStringOptionValue } from "@hanzodev/shared/model";
-import { formatDuration } from "@hanzodev/shared/orchestrationTiming";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
+import { getModelSelectionStringOptionValue } from "@hanzo/dev-shared/model";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTiming";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -39,10 +39,10 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import * as McpProviderSession from "@hanzodev/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import * as McpProviderSession from "@hanzo/dev-provider-core/server/mcpSession";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
 import { museModelCapabilities, resolveMuseReasoningEffort } from "./modelCatalog.ts";
 import {
   MuseApproval,
@@ -78,29 +78,29 @@ import {
   type createMuseSdkHost,
   type MuseSdkHost,
 } from "./sdk.ts";
-import type * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
-import type { ManagedServerProvider } from "@hanzodev/provider-core/server/snapshot";
+import type * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
+import type { ManagedServerProvider } from "@hanzo/dev-provider-core/server/snapshot";
 import {
   providerMessageTextWithAttachmentPaths,
   isProviderNativeImageAttachment,
-} from "@hanzodev/provider-core/server/attachmentPrompt";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-provider-core/server/attachmentPrompt";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import {
   backgroundWorkNotification,
   type BackgroundWorkReport,
-} from "@hanzodev/provider-core/server/notification";
-import type * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+} from "@hanzo/dev-provider-core/server/notification";
+import type * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@hanzodev/provider-core/server/failure";
+} from "@hanzo/dev-provider-core/server/failure";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@hanzodev/provider-core/server/subagentProjection";
-import { turnScopedSelectionTransition } from "@hanzodev/provider-core/server/selectionTransition";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
+import { turnScopedSelectionTransition } from "@hanzo/dev-provider-core/server/selectionTransition";
 import { museItemStatus, museToolPresentation } from "./itemPresentation.ts";
 
 const MUSE_PROVIDER = ProviderDriverKind.make("muse");

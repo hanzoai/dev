@@ -1,7 +1,7 @@
 import type {
   OrchestrationV2SearchThreadInput,
   OrchestrationV2SearchThreadResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type {
   ActiveThreadListEntry,
   ProjectionRecordField,
@@ -42,10 +42,10 @@ import {
   type ScheduledTaskId,
   ThreadId,
   type TurnItemId,
-} from "@hanzodev/contracts";
-import { delegatedTaskProgress } from "@hanzodev/provider-core/server/subagentProjection";
-import { threadTranscriptHeader } from "@hanzodev/shared/threadTranscript";
-import { AgentScope } from "@hanzodev/shared/AgentScope";
+} from "@hanzo/dev-contracts";
+import { delegatedTaskProgress } from "@hanzo/dev-provider-core/server/subagentProjection";
+import { threadTranscriptHeader } from "@hanzo/dev-shared/threadTranscript";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

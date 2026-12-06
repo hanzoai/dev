@@ -1,4 +1,4 @@
-import type { DiscoveredLocalServer } from "@hanzodev/contracts";
+import type { DiscoveredLocalServer } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { mergeServers } from "./useDiscoveredLocalServers";

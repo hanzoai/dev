@@ -147,7 +147,7 @@ jobs:
           cache: true
           run-install: |
             args:
-              - --filter=@hanzodev/mobile...
+              - --filter=@hanzo/dev-mobile...
 
       - name: Expose pnpm
         if: steps.expo-token.outputs.present == 'true'

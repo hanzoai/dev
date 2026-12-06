@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId } from "@hanzodev/contracts";
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
+import { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../test/render";

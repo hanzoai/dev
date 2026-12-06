@@ -1,6 +1,6 @@
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";
-import type { ChangeRequestTerminology } from "@hanzodev/client-runtime/source-control-clients";
-import type { PullRequestActor } from "@hanzodev/contracts";
+import type { ChangeRequestTerminology } from "@hanzo/dev-client-runtime/source-control-clients";
+import type { PullRequestActor } from "@hanzo/dev-contracts";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
 import { Image } from "expo-image";
 import { useGT } from "gt-react-native";

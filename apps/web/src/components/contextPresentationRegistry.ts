@@ -1,4 +1,4 @@
-import { COMPOSER_CONTEXT_KINDS, type KnownComposerContextKind } from "@hanzodev/contracts";
+import { COMPOSER_CONTEXT_KINDS, type KnownComposerContextKind } from "@hanzo/dev-contracts";
 
 export interface ContextPresentationCapability {
   details: "none" | "tooltip" | "popover";

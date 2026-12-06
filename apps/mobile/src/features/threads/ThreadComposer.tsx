@@ -2,12 +2,12 @@ import { Button } from "../../components/ui/Button";
 import * as Dialog from "../../components/ui/Dialog";
 import type { ComposerTextPaste } from "../../native/HanzoComposerEditor.types";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import { useAtomValue } from "@effect/atom-react";
-import { clampFileAttachmentUploadBytes } from "@hanzodev/client-runtime/state/attachments";
-import { pastedTextDisposition, replaceTextSelection } from "@hanzodev/client-runtime/text-paste";
+import { clampFileAttachmentUploadBytes } from "@hanzo/dev-client-runtime/state/attachments";
+import { pastedTextDisposition, replaceTextSelection } from "@hanzo/dev-client-runtime/text-paste";
 import {
   AuthOrchestrationOperateScope,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -18,12 +18,12 @@ import {
   type ModelSelection,
   type ServerConfig as HanzoServerConfig,
   type UsageLimitsReport,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   collectProviderUsageLimits,
   hasProviderUsageLimits,
   isUsageLimitsCommand,
-} from "@hanzodev/shared/usageLimits";
+} from "@hanzo/dev-shared/usageLimits";
 import { StackActions, useFocusEffect, useNavigation } from "@react-navigation/native";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import type { ReactNode } from "react";
@@ -55,7 +55,7 @@ import { useProject, useVisibleThreadShells } from "../../state/entities";
 import { useMentionableEnvironments } from "../../state/environments";
 import { useLinkedEnvironments } from "../../state/peerLinks";
 import { useEnvironmentScopeDenied } from "../../state/session";
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
 
 import { AppText as Text } from "../../components/ui/AppText";
 import { CLOUD_ENVIRONMENT } from "../chat/cloud-environment";
@@ -82,7 +82,7 @@ import {
   ComposerInlineControl,
   ComposerToolbarRow,
 } from "../../components/ComposerToolbar";
-import { formatTokens } from "@hanzodev/shared/usageFormat";
+import { formatTokens } from "@hanzo/dev-shared/usageFormat";
 import { ComposerModelControl } from "../../components/ComposerModelControl";
 import {
   captureComposerPhoto,
@@ -101,7 +101,7 @@ import { Menu } from "../../components/ui/Menu";
 import {
   composerRunsDraftLocally,
   type ActiveTurnComposerAction,
-} from "@hanzodev/client-runtime/state/composer-dispatch";
+} from "@hanzo/dev-client-runtime/state/composer-dispatch";
 import type { FollowUpBehavior } from "../../lib/followUpBehavior";
 import {
   resolveComposerSendPresentation,
@@ -112,8 +112,8 @@ import { ComposerCommandPopover } from "./ComposerCommandPopover";
 import { ComposerPopoverAnchor } from "./ComposerPopoverAnchor";
 import { ComposerQueuedEditAttachments } from "./ComposerQueuedEdit";
 import { useComposerCommandMenu } from "./use-composer-command-menu";
-import type { ComposerEnvironmentCandidate } from "@hanzodev/client-runtime/composerThreadItems";
-import { offersLinkedEnvironments } from "@hanzodev/client-runtime/link-request";
+import type { ComposerEnvironmentCandidate } from "@hanzo/dev-client-runtime/composerThreadItems";
+import { offersLinkedEnvironments } from "@hanzo/dev-client-runtime/link-request";
 import {
   ComposerDictationCancelAction,
   ComposerDictationDraftContent,

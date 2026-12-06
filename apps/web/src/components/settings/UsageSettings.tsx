@@ -1,7 +1,7 @@
-import { accountName } from "@hanzodev/usage/account";
-import { CATALOG, DEFAULT_ENABLED, LIVE_PROVIDERS, providerById } from "@hanzodev/usage/catalog";
-import { countdown } from "@hanzodev/usage/notify";
-import type { ProviderSnapshot, StatusIndicator, UsageWindow } from "@hanzodev/usage/schema";
+import { accountName } from "@hanzo/dev-usage/account";
+import { CATALOG, DEFAULT_ENABLED, LIVE_PROVIDERS, providerById } from "@hanzo/dev-usage/catalog";
+import { countdown } from "@hanzo/dev-usage/notify";
+import type { ProviderSnapshot, StatusIndicator, UsageWindow } from "@hanzo/dev-usage/schema";
 import { Link } from "@tanstack/react-router";
 import { useGT } from "gt-react";
 import { useSyncExternalStore } from "react";

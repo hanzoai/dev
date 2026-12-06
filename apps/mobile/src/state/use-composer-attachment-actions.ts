@@ -1,11 +1,11 @@
 import * as Dialog from "../components/ui/Dialog";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { msg } from "gt-react-native";
 import { useRef } from "react";
 import { m } from "../i18n/messages";
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS, type ServerConfig } from "@hanzodev/contracts";
-import { clampFileAttachmentUploadBytes } from "@hanzodev/client-runtime/state/attachments";
-import { nextPastedTextFileName } from "@hanzodev/client-runtime/text-paste";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS, type ServerConfig } from "@hanzo/dev-contracts";
+import { clampFileAttachmentUploadBytes } from "@hanzo/dev-client-runtime/state/attachments";
+import { nextPastedTextFileName } from "@hanzo/dev-client-runtime/text-paste";
 import type { ComposerTextPaste } from "../components/ComposerEditor";
 import {
   convertPastedImagesToAttachments,

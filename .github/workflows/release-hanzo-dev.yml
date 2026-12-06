@@ -96,14 +96,14 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=hanzo... --filter=@hanzodev/web... --filter=@hanzodev/scripts...
+          install-args: --filter=hanzo... --filter=@hanzo/dev-web... --filter=@hanzo/dev-scripts...
 
       - name: Align package versions to the release version
         run: node scripts/update-release-package-versions.ts "${{ steps.version.outputs.version }}"
 
       # apps/server/dist: the server bundle and the web client it serves.
       - name: Build JS bundle
-        run: vp run --filter @hanzodev/web --filter hanzo build
+        run: vp run --filter @hanzo/dev-web --filter hanzo build
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master

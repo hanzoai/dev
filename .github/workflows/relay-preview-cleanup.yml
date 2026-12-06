@@ -71,11 +71,11 @@ jobs:
           cache: true
           run-install: |
             args:
-              - --filter=hanzodev-relay...
+              - --filter=hanzo-dev-relay...
 
       # Destroy also runs the preview tunnel sweep, which is part of the stack.
       - name: Destroy preview stage
-        run: vp run --filter hanzodev-relay destroy --stage "$STAGE" --yes --no-input
+        run: vp run --filter hanzo-dev-relay destroy --stage "$STAGE" --yes --no-input
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           PLANETSCALE_API_TOKEN_ID: ${{ secrets.PLANETSCALE_API_TOKEN_ID }}
@@ -181,11 +181,11 @@ jobs:
           cache: true
           run-install: |
             args:
-              - --filter=hanzodev-relay...
+              - --filter=hanzo-dev-relay...
 
       - name: Destroy preview stage
         if: steps.eligible.outputs.eligible == 'yes'
-        run: vp run --filter hanzodev-relay destroy --stage "$STAGE" --yes --no-input
+        run: vp run --filter hanzo-dev-relay destroy --stage "$STAGE" --yes --no-input
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           PLANETSCALE_API_TOKEN_ID: ${{ secrets.PLANETSCALE_API_TOKEN_ID }}

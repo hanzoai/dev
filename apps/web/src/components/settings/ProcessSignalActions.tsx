@@ -1,4 +1,4 @@
-import type { ServerProcessSignal } from "@hanzodev/contracts";
+import type { ServerProcessSignal } from "@hanzo/dev-contracts";
 import { T, useGT, Var } from "gt-react";
 
 import { InlineButton } from "../ui/button";

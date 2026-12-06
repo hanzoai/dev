@@ -1,6 +1,6 @@
-import { type EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
-import type { MarkedText } from "@hanzodev/client-runtime/errors";
-import { EnvironmentId, ThreadId, type ServerConfig } from "@hanzodev/contracts";
+import { type EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
+import type { MarkedText } from "@hanzo/dev-client-runtime/errors";
+import { EnvironmentId, ThreadId, type ServerConfig } from "@hanzo/dev-contracts";
 
 export interface EnvironmentRuntimeState {
   readonly connectionState: EnvironmentConnectionPhase;

@@ -1,7 +1,7 @@
 // @effect-diagnostics globalDate:off - The tracker runs in an atom subscription, outside an Effect runtime.
-import { parseThreadKey, threadKey } from "@hanzodev/client-runtime/state/entities";
-import type { EnvironmentThread } from "@hanzodev/client-runtime/state/shell";
-import type { ScopedThreadRef } from "@hanzodev/contracts";
+import { parseThreadKey, threadKey } from "@hanzo/dev-client-runtime/state/entities";
+import type { EnvironmentThread } from "@hanzo/dev-client-runtime/state/shell";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 import * as Haptics from "expo-haptics";
 

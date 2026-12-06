@@ -1,4 +1,4 @@
-import { EnvironmentId, ProviderInstanceId } from "@hanzodev/contracts";
+import { EnvironmentId, ProviderInstanceId } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { providerAuthReturnUrl } from "./providerAuthReturnUrl.ts";
 

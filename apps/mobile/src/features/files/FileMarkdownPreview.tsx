@@ -1,8 +1,8 @@
-import { settlePromise } from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import { settlePromise } from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { resolveMobileMarkdownMediaSource } from "../../lib/markdownMediaSource";
-import { getBrowseDirectoryPath } from "@hanzodev/client-runtime/state/projects";
-import { maskMarkdownFrontmatter } from "@hanzodev/shared/markdownFrontmatter";
+import { getBrowseDirectoryPath } from "@hanzo/dev-client-runtime/state/projects";
+import { maskMarkdownFrontmatter } from "@hanzo/dev-shared/markdownFrontmatter";
 import { useGT } from "gt-react-native";
 import { useState } from "react";
 import { StackActions, useNavigation } from "@react-navigation/native";

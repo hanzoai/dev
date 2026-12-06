@@ -2,17 +2,17 @@ import {
   backgroundWorkHoldsCompletion,
   isPullRequestWatchTask,
   turnItemUpdateCanEndBackgroundWork,
-} from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
-import { visibleThreadPullRequests } from "@hanzodev/shared/threadPullRequests";
+} from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
+import { visibleThreadPullRequests } from "@hanzo/dev-shared/threadPullRequests";
 import {
   CommandId,
   isOrchestrationV2WorkActive,
   type ThreadId,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ThreadShell,
-} from "@hanzodev/contracts";
-import { makeDrainableWorker } from "@hanzodev/shared/DrainableWorker";
+} from "@hanzo/dev-contracts";
+import { makeDrainableWorker } from "@hanzo/dev-shared/DrainableWorker";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -270,7 +270,7 @@ export class ThreadSettlementServiceV2 extends Context.Service<
   }
 >()("hanzo/orchestration-v2/ThreadSettlementService/ThreadSettlementServiceV2") {}
 
-function autoSettlementConfigured(settings: import("@hanzodev/contracts").ServerSettings): boolean {
+function autoSettlementConfigured(settings: import("@hanzo/dev-contracts").ServerSettings): boolean {
   if (settings.sidebarAutoSettleOnMerge || settings.sidebarAutoSettleAfterDays !== null) {
     return true;
   }
@@ -283,7 +283,7 @@ function autoSettlementConfigured(settings: import("@hanzodev/contracts").Server
 
 /** @internal Exported for tests. */
 export function autoSettlementSettingsKey(
-  settings: import("@hanzodev/contracts").ServerSettings,
+  settings: import("@hanzo/dev-contracts").ServerSettings,
 ): string {
   return JSON.stringify([
     settings.sidebarAutoSettleOnMerge,

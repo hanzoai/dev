@@ -3,9 +3,9 @@ import {
   linkableMachines,
   linkedEnvironmentNames,
   offersLinkedEnvironments,
-} from "@hanzodev/client-runtime/link-request";
-import { createPeerLinkEnvironmentAtoms } from "@hanzodev/client-runtime/state/peerLinks";
-import { AuthAccessReadScope, type EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/link-request";
+import { createPeerLinkEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/peerLinks";
+import { AuthAccessReadScope, type EnvironmentId } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 import { useEffect, useEffectEvent } from "react";
 

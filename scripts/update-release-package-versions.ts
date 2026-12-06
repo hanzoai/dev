@@ -10,7 +10,7 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import { Argument, Command, Flag } from "effect/cli";
-import { fromJsonStringPretty } from "@hanzodev/shared/schemaJson";
+import { fromJsonStringPretty } from "@hanzo/dev-shared/schemaJson";
 
 import { releasePackageFiles } from "./lib/tagged-source-version.ts";
 

@@ -41,8 +41,8 @@ import type {
   PullRequestUpdateMethod,
   PullRequestViewerPermissions,
   SourceControlProviderKind,
-} from "@hanzodev/contracts";
-import { SourceControlProviderKind as SourceControlProviderKindSchema } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import { SourceControlProviderKind as SourceControlProviderKindSchema } from "@hanzo/dev-contracts";
 
 export class PullRequestProviderError extends Schema.TaggedError<PullRequestProviderError>()(
   "PullRequestProviderError",

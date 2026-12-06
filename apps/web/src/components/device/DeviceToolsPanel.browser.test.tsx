@@ -1,4 +1,4 @@
-import type { DeviceSummary } from "@hanzodev/contracts";
+import type { DeviceSummary } from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

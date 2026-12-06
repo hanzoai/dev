@@ -2,11 +2,11 @@ import {
   AuthTerminalOperateScope,
   AuthTerminalReadScope,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import { isAtomCommandInterrupted } from "@hanzodev/client-runtime/state/runtime";
-import { projectScriptCwd, projectScriptRuntimeEnv } from "@hanzodev/shared/projectScripts";
-import { nextTerminalId } from "@hanzodev/shared/terminalLabels";
+} from "@hanzo/dev-contracts";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import { isAtomCommandInterrupted } from "@hanzo/dev-client-runtime/state/runtime";
+import { projectScriptCwd, projectScriptRuntimeEnv } from "@hanzo/dev-shared/projectScripts";
+import { nextTerminalId } from "@hanzo/dev-shared/terminalLabels";
 import { useComposerDraftStore } from "../../composerDraftStore";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { randomUUID } from "~/lib/utils";

@@ -1,4 +1,4 @@
-import { isTestChangedFile } from "@hanzodev/shared/changedFileKind";
+import { isTestChangedFile } from "@hanzo/dev-shared/changedFileKind";
 import type { ReviewParsedDiff } from "../review/reviewModel";
 
 export function filterPullRequestTestFiles(

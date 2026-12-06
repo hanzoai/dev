@@ -6,8 +6,8 @@ import {
   ProviderInstanceId,
   RunId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { isThreadWorking } from "@hanzodev/client-runtime/state/thread-inbox";
+} from "@hanzo/dev-contracts";
+import { isThreadWorking } from "@hanzo/dev-client-runtime/state/thread-inbox";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

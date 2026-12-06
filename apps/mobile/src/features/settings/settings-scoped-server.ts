@@ -7,11 +7,11 @@ import {
   type ProjectScopedServerSettingKey,
   type ServerSettings,
   type ServerSettingsPatch,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
-} from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-shared/projectSettings";
 
 import { msg } from "gt-react-native";
 

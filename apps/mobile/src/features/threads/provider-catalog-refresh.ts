@@ -1,10 +1,10 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { msg } from "gt-react-native";
 
 import { m } from "../../i18n/messages";

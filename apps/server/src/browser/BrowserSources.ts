@@ -3,8 +3,8 @@ import {
   type BrowserSourceBrowser,
   BrowserSourceError,
   BrowserSourceProvider,
-} from "@hanzodev/contracts";
-import { ProviderSnapshot, type UsageSummary } from "@hanzodev/usage";
+} from "@hanzo/dev-contracts";
+import { ProviderSnapshot, type UsageSummary } from "@hanzo/dev-usage";
 import { ZapTransport, type ZapBrowserEntry } from "@hanzo/browser";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

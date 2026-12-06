@@ -1,4 +1,4 @@
-import { ClientSettingsSchema, type ClientSettings } from "@hanzodev/contracts";
+import { ClientSettingsSchema, type ClientSettings } from "@hanzo/dev-contracts";
 
 import { getLocalStorageItem, setLocalStorageItem } from "./hooks/useLocalStorage";
 

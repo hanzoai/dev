@@ -1,8 +1,8 @@
 import {
   splitPullRequestBody,
   type PullRequestBodySegment,
-} from "@hanzodev/client-runtime/pull-request-markdown";
-import { markdownTaskMarkerOffset } from "@hanzodev/shared/markdownTaskList";
+} from "@hanzo/dev-client-runtime/pull-request-markdown";
+import { markdownTaskMarkerOffset } from "@hanzo/dev-shared/markdownTaskList";
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import { useProject } from "../../state/entities";
@@ -12,16 +12,16 @@ import {
   PullRequestMediaContext,
   usePullRequestMediaUrl,
 } from "./PullRequestMedia";
-import { videoMimeType } from "@hanzodev/shared/video";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import { createContext, useContext, useMemo, useState } from "react";
 import {
   changeRequestReferenceAutolinker,
   resolveChangeRequestMediaUrl,
-} from "@hanzodev/client-runtime/pull-request-markdown";
+} from "@hanzo/dev-client-runtime/pull-request-markdown";
 import {
   sourceControlClients,
   type ReferenceAutolink,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 import { linkReferenceAutolinks } from "./pullRequestAutolinks";
 
 import { useOpenPullRequest } from "../../native/useOpenPullRequest";

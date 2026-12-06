@@ -1,13 +1,13 @@
-import { isLocalEditorFileUrl } from "@hanzodev/contracts";
-import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@hanzodev/shared/path";
+import { isLocalEditorFileUrl } from "@hanzo/dev-contracts";
+import { fileBasename, isAbsolutePath, workspaceRelativeFilePath } from "@hanzo/dev-shared/path";
 import {
   inlineCodeFilePathCandidate,
   isRelativeFilePath,
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
   resolveMarkdownFileLinkTarget,
-} from "@hanzodev/shared/markdownLinks";
-import { parseFileUrlHref, splitFilePathPosition } from "@hanzodev/shared/fileLinks";
+} from "@hanzo/dev-shared/markdownLinks";
+import { parseFileUrlHref, splitFilePathPosition } from "@hanzo/dev-shared/fileLinks";
 
 import { formatWorkspaceRelativePath } from "./filePathDisplay";
 import { isTerminalLinkActivation } from "./terminal-links";

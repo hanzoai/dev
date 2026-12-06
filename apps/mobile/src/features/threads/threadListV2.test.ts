@@ -1,9 +1,9 @@
-import { threadSearchMatchKey } from "@hanzodev/client-runtime/state/thread-search";
-import { createInboxReturnTracker } from "@hanzodev/client-runtime/state/thread-inbox";
-import { presentThreadShell } from "@hanzodev/client-runtime/state/models";
+import { threadSearchMatchKey } from "@hanzo/dev-client-runtime/state/thread-search";
+import { createInboxReturnTracker } from "@hanzo/dev-client-runtime/state/thread-inbox";
+import { presentThreadShell } from "@hanzo/dev-client-runtime/state/models";
 import * as DateTime from "effect/DateTime";
 import * as Schema from "effect/Schema";
-import { planPinnedReorder } from "@hanzodev/client-runtime/state/thread-sort";
+import { planPinnedReorder } from "@hanzo/dev-client-runtime/state/thread-sort";
 import {
   createPendingThreadOrder,
   createThreadMovePlanner,
@@ -13,8 +13,8 @@ import {
   type PendingThreadOrder,
   type ThreadMoveAvailability,
 } from "./threadOrder";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import { canSnooze, resolveSnoozePresets } from "@hanzodev/client-runtime/state/thread-settled";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import { canSnooze, resolveSnoozePresets } from "@hanzo/dev-client-runtime/state/thread-settled";
 import {
   CommandId,
   EnvironmentId,
@@ -25,7 +25,7 @@ import {
   RunId,
   RuntimeRequestId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { MenuAction } from "@react-native-menu/menu";
 import { describe, expect, it, vi } from "vite-plus/test";
 

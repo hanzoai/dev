@@ -1,5 +1,5 @@
-import { mediaKindFromPath } from "@hanzodev/shared/mediaPreview";
-import { mediaUrlReference } from "@hanzodev/client-runtime/media-reference";
+import { mediaKindFromPath } from "@hanzo/dev-shared/mediaPreview";
+import { mediaUrlReference } from "@hanzo/dev-client-runtime/media-reference";
 import type { ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";

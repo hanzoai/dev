@@ -1,4 +1,4 @@
-import { CommandId, type RunId } from "@hanzodev/contracts";
+import { CommandId, type RunId } from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

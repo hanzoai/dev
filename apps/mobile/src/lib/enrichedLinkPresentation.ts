@@ -1,4 +1,4 @@
-import type { ComposerContextRecord, EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import type { ComposerContextRecord, EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import {
   composerChipSizeSuffix,
   contextChipIcon,
@@ -7,7 +7,7 @@ import {
   type ContextChipIconRef,
   UNAVAILABLE_CONTEXT_CHIP_PRESENTATION,
 } from "./composerChipPresentation";
-import { formatComposerModelMention } from "@hanzodev/client-runtime/composer-model-mentions";
+import { formatComposerModelMention } from "@hanzo/dev-client-runtime/composer-model-mentions";
 import type {
   SelectableMarkdownModel,
   SelectableMarkdownSkill,
@@ -15,9 +15,9 @@ import type {
 import {
   formatComposerContextHref,
   parseComposerContextHref,
-} from "@hanzodev/shared/composerContextReferences";
-import { hasThreadLinks, parseThreadLinkHref } from "@hanzodev/shared/threadLinks";
-import { EXTENSIONLESS_FILE_NAMES } from "@hanzodev/shared/markdownLinks";
+} from "@hanzo/dev-shared/composerContextReferences";
+import { hasThreadLinks, parseThreadLinkHref } from "@hanzo/dev-shared/threadLinks";
+import { EXTENSIONLESS_FILE_NAMES } from "@hanzo/dev-shared/markdownLinks";
 
 export function enrichedContextLinkPresentation(
   href: string,

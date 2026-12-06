@@ -1,5 +1,5 @@
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
-import type { AssetUrlState as SharedAssetUrlState } from "@hanzodev/client-runtime/state/assets";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
+import type { AssetUrlState as SharedAssetUrlState } from "@hanzo/dev-client-runtime/state/assets";
 
 export type AssetUrlFailureReason = "disconnected" | "failed" | "missing-file-access";
 

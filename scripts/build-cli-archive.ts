@@ -15,9 +15,9 @@ import * as Stream from "effect/Stream";
 import { Command, Flag } from "effect/cli";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { fromYaml } from "@hanzodev/shared/schemaYaml";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { fromYaml } from "@hanzo/dev-shared/schemaYaml";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import rootPackageJson from "../package.json" with { type: "json" };
 import serverPackageJson from "../apps/server/package.json" with { type: "json" };
 

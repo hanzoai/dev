@@ -5,8 +5,8 @@ import {
   type KeybindingShortcut,
   type SnapShotModifier,
   type SnapShotShortcut,
-} from "@hanzodev/contracts";
-import { parseKeybindingShortcut } from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-contracts";
+import { parseKeybindingShortcut } from "@hanzo/dev-shared/keybindings";
 
 import { formatShortcutKeyLabel, formatShortcutLabel, shortcutConflictKey } from "../keybindings";
 import { isMacPlatform, isWindowsPlatform } from "./utils";

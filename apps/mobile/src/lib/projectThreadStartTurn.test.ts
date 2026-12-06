@@ -1,4 +1,4 @@
-import { ProjectId, ProviderInstanceId } from "@hanzodev/contracts";
+import { ProjectId, ProviderInstanceId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { serializeComposerMessageForServer } from "./composerContext";

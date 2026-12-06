@@ -1,6 +1,6 @@
-import { ComposerContextId } from "@hanzodev/contracts";
-import { formatAssistantCitationHref } from "@hanzodev/shared/assistantCitations";
-import { formatComposerContextReference } from "@hanzodev/shared/composerContextReferences";
+import { ComposerContextId } from "@hanzo/dev-contracts";
+import { formatAssistantCitationHref } from "@hanzo/dev-shared/assistantCitations";
+import { formatComposerContextReference } from "@hanzo/dev-shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveThreadQueueRowControls } from "./threadQueueControlPresentation";

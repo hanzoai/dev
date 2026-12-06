@@ -1,4 +1,4 @@
-import { secondTick } from "@hanzodev/client-runtime/clock";
+import { secondTick } from "@hanzo/dev-client-runtime/clock";
 
 /**
  * Ref callback that writes `format(Date.now())` into a node and, while `live`,

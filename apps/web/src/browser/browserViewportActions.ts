@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { runAtomCommand, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import type { PreviewViewportSetting, ScopedThreadRef } from "@hanzodev/contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { runAtomCommand, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import type { PreviewViewportSetting, ScopedThreadRef } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

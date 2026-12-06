@@ -17,8 +17,8 @@ import {
   makeStoredShellSnapshotEncoder,
   makeStoredThreadSnapshotEncoder,
   makeThreadCacheWriteOrder,
-} from "@hanzodev/client-runtime/platform";
-import { TokenStore } from "@hanzodev/client-runtime/authorization";
+} from "@hanzo/dev-client-runtime/platform";
+import { TokenStore } from "@hanzo/dev-client-runtime/authorization";
 import { msg } from "gt-react";
 import {
   ConnectionTransientError,
@@ -29,9 +29,9 @@ import {
   StoredPullRequestRoutingPermission,
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
-} from "@hanzodev/client-runtime/connection";
-import { EnvironmentQueryStore } from "@hanzodev/client-runtime/state/query-persistence";
-import { EnvironmentId, ServerConfig, ThreadId, VcsListRefsResult } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentQueryStore } from "@hanzo/dev-client-runtime/state/query-persistence";
+import { EnvironmentId, ServerConfig, ThreadId, VcsListRefsResult } from "@hanzo/dev-contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

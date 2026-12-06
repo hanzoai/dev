@@ -1,8 +1,8 @@
 import {
   DESKTOP_PREVIEW_RECORDING_CAPTURE_TRIGGER,
   PreviewCaptureFailure,
-} from "@hanzodev/contracts";
-import type { DesktopPreviewRecordingArtifact, ScopedThreadRef } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import type { DesktopPreviewRecordingArtifact, ScopedThreadRef } from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";

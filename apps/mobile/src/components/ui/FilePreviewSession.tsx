@@ -1,4 +1,4 @@
-import { AssetWorkspaceAssetNotFoundError } from "@hanzodev/contracts";
+import { AssetWorkspaceAssetNotFoundError } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { msg, useGT } from "gt-react-native";
 import * as Dialog from "./Dialog";

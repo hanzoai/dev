@@ -2,8 +2,8 @@ import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2Subagent,
   OrchestrationV2ThreadProjection,
-} from "@hanzodev/contracts";
-import { isOrchestrationV2TurnItemVisible } from "@hanzodev/shared/orchestrationV2Timeline";
+} from "@hanzo/dev-contracts";
+import { isOrchestrationV2TurnItemVisible } from "@hanzo/dev-shared/orchestrationV2Timeline";
 
 export type ThreadHistoryMeta = {
   readonly historyCursor: string | null;

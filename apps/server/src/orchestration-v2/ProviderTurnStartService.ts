@@ -1,6 +1,6 @@
-import { modelSelectionsEqual } from "@hanzodev/shared/model";
-import { projectComposerContextForProvider } from "@hanzodev/shared/composerContextReferences";
-import { expandAssistantCitationsForProvider } from "@hanzodev/shared/assistantCitations";
+import { modelSelectionsEqual } from "@hanzo/dev-shared/model";
+import { projectComposerContextForProvider } from "@hanzo/dev-shared/composerContextReferences";
+import { expandAssistantCitationsForProvider } from "@hanzo/dev-shared/assistantCitations";
 import {
   CommandId,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
@@ -19,7 +19,7 @@ import {
   RunAttemptId,
   NodeId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -56,10 +56,10 @@ import {
   contextUsageForHandoff,
   historicalMessage,
   latestNativeContextUsage,
-} from "@hanzodev/provider-core/server/handoffBudget";
+} from "@hanzo/dev-provider-core/server/handoffBudget";
 import { deliverContextHandoffs, withInlineContext } from "./ContextHandoffDelivery.ts";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import { unsentManualContinuationSource } from "./manualContinuation.ts";
 import * as ProviderSessionManager from "./ProviderSessionManager.ts";
@@ -67,7 +67,7 @@ import {
   ContextHandoffBackgroundWorkError,
   knownProviderFailureMessage,
   makeProviderFailure,
-} from "@hanzodev/provider-core/server/failure";
+} from "@hanzo/dev-provider-core/server/failure";
 import * as RunExecutionService from "./RunExecutionService.ts";
 import * as RuntimePolicy from "./RuntimePolicy.ts";
 import * as TurnItemPositionStore from "./TurnItemPositionStore.ts";

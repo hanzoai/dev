@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { useComposerMenuState } from "../chat/useComposerMenuState";
 import { m as resolveMessage } from "../../i18n/messages";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
-import { AuthOrchestrationOperateScope } from "@hanzodev/contracts";
+import { AuthOrchestrationOperateScope } from "@hanzo/dev-contracts";
 import { useEnvironmentsWithScope } from "../../state/session";
-import { mapAtomCommandResult, settlePromise } from "@hanzodev/client-runtime/state/runtime";
-import { scopeProjectRef, scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { planProjectRemoval } from "@hanzodev/client-runtime/state/projects";
-import { type EnvironmentId, type SidebarProjectGroupingMode } from "@hanzodev/contracts";
+import { mapAtomCommandResult, settlePromise } from "@hanzo/dev-client-runtime/state/runtime";
+import { scopeProjectRef, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { planProjectRemoval } from "@hanzo/dev-client-runtime/state/projects";
+import { type EnvironmentId, type SidebarProjectGroupingMode } from "@hanzo/dev-contracts";
 import {
   checkProjectAccess,
   reportProjectFailure,
@@ -23,7 +23,7 @@ import { useComposerDraftStore } from "../../composerDraftStore";
 import { releaseProjectDraftUploads } from "../../lib/composerDraftUploads";
 import { persistClientSettingsUpdate, useClientSettings } from "../../hooks/useSettings";
 import { readLocalApi } from "../../localApi";
-import { derivePhysicalProjectKey } from "@hanzodev/client-runtime/state/project-grouping";
+import { derivePhysicalProjectKey } from "@hanzo/dev-client-runtime/state/project-grouping";
 import {
   PROJECT_GROUPING_MODE_LABELS,
   withProjectGroupingOverride,

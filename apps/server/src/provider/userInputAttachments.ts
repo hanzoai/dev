@@ -1,4 +1,4 @@
-import type { ProviderUserInputAnswers, UserInputAttachments } from "@hanzodev/contracts";
+import type { ProviderUserInputAnswers, UserInputAttachments } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

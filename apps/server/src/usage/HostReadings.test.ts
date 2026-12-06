@@ -4,7 +4,7 @@ import {
   type ServerProvider,
   type ServerSettings,
   type UsageBucket,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { catalogId, collectUsageEnvFromSettings, costDays, snapshotOf } from "./HostReadings.ts";
 

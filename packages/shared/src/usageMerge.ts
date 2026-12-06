@@ -7,7 +7,7 @@ import {
   type UsageSourceFingerprint,
   type UsageSummary,
   type UsageTokenTotals,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 export interface EnvironmentUsage {
   readonly environmentId: EnvironmentId;

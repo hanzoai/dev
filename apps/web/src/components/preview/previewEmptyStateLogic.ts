@@ -1,4 +1,4 @@
-import type { ProjectScript } from "@hanzodev/contracts";
+import type { ProjectScript } from "@hanzo/dev-contracts";
 
 export function getConfiguredPreviewUrls(
   scripts: ReadonlyArray<ProjectScript> | undefined,

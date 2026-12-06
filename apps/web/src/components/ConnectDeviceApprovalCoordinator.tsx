@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { useNavigate } from "@tanstack/react-router";
 import {
   type AtomCommandResult,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import { AuthAccessWriteScope, type EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { AuthAccessWriteScope, type EnvironmentId } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import { useEffect, useRef, useState } from "react";
 import { msg } from "gt-react";

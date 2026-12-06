@@ -8,13 +8,13 @@ import type {
   ScopedProjectRef,
   ServerConfig,
   ServerProvider,
-} from "@hanzodev/contracts";
-import { scopeProjectRef, scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { resolveProviderInstanceDisplayName as agentName } from "@hanzodev/client-runtime/state/provider-instance-display";
+} from "@hanzo/dev-contracts";
+import { scopeProjectRef, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { resolveProviderInstanceDisplayName as agentName } from "@hanzo/dev-client-runtime/state/provider-instance-display";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   AgentSessionSource,
   AuthProvidersManageScope,
@@ -26,7 +26,7 @@ import {
   isManagedDriverAllowed,
   ProviderDriverKind,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { Link, useBlocker } from "@tanstack/react-router";
 import * as Schema from "effect/Schema";
 import {

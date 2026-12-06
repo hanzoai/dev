@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId } from "@hanzodev/contracts";
-import { savedViewNameError } from "@hanzodev/client-runtime/saved-views";
+import { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
+import { savedViewNameError } from "@hanzo/dev-client-runtime/saved-views";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

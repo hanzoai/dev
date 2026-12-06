@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { PluginId, PluginOperationError } from "@hanzodev/contracts";
+import { PluginId, PluginOperationError } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 

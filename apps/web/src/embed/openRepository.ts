@@ -1,11 +1,11 @@
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
 import {
   getAddProjectInitialQuery,
   getCloneDestinationPath,
   getCloneDirectoryPath,
   normalizePastedCloneUrl,
-} from "@hanzodev/client-runtime/operations/projects";
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/operations/projects";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
 
 import { createNewThreadHandler } from "../hooks/useHandleNewThread";
 import { waitForClone } from "../lib/addProjectToMachine";

@@ -1,4 +1,4 @@
-import { ProviderInstanceId } from "@hanzodev/contracts";
+import { ProviderInstanceId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 import {
   modelPickerLegacySectionKey,

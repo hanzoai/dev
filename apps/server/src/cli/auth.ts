@@ -1,4 +1,4 @@
-import { AuthSessionId, AuthStandardClientScopes } from "@hanzodev/contracts";
+import { AuthSessionId, AuthStandardClientScopes } from "@hanzo/dev-contracts";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

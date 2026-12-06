@@ -1,4 +1,4 @@
-import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@hanzodev/contracts";
+import type { ModelSelection, OrchestrationV2ProviderCapabilities } from "@hanzo/dev-contracts";
 
 export interface ProviderSelectionTransitionInput {
   readonly current: ModelSelection;

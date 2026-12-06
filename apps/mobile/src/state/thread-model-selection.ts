@@ -1,11 +1,11 @@
-import { runAtomCommand, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { runAtomCommand, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   AuthOrchestrationOperateScope,
   type EnvironmentId,
   type ModelSelection,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { scopedThreadKey } from "../lib/scopedEntities";
 import * as Dialog from "../components/ui/Dialog";

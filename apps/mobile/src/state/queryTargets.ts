@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 
 export interface CheckpointDiffTarget {
   readonly environmentId: EnvironmentId | null;

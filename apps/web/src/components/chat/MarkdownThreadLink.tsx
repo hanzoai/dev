@@ -1,12 +1,12 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { useGT, useMessages } from "gt-react";
 import {
   formatHostedThreadLink,
   guessThreadLinkRef,
   threadLinkCandidates,
   type ThreadLink,
-} from "@hanzodev/shared/threadLinks";
-import { unknownThreadLinkLabel } from "@hanzodev/shared/threadLinksCopy";
+} from "@hanzo/dev-shared/threadLinks";
+import { unknownThreadLinkLabel } from "@hanzo/dev-shared/threadLinksCopy";
 
 import { configuredHostedAppUrl } from "../../hostedPairing";
 import { useThreadRefs, useThreadShell } from "../../state/entities";

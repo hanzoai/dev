@@ -1,4 +1,4 @@
-import { cutLineNoteStart } from "@hanzodev/shared/diffCutLines";
+import { cutLineNoteStart } from "@hanzo/dev-shared/diffCutLines";
 
 const HIGHLIGHT_NAME = "hanzo-cut-line-note";
 

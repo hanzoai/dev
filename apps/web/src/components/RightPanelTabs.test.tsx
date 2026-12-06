@@ -1,4 +1,4 @@
-import { EnvironmentId, type ThreadPullRequestLink } from "@hanzodev/contracts";
+import { EnvironmentId, type ThreadPullRequestLink } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

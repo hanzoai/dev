@@ -1,6 +1,6 @@
 // @effect-diagnostics globalTimers:off globalDate:off - Render clocks for React hooks, outside an Effect runtime.
 
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 
 /**
  * A `useSyncExternalStore`-shaped clock. Snapshots stay cached between

@@ -3,20 +3,20 @@ import * as NodeCrypto from "node:crypto";
 export type {
   ProviderMaintenanceCapabilities,
   ProviderMaintenanceCommandAction,
-} from "@hanzodev/provider-core/server/maintenance";
+} from "@hanzo/dev-provider-core/server/maintenance";
 import type {
   ProviderMaintenanceCapabilities,
   ProviderMaintenanceCommandAction,
-} from "@hanzodev/provider-core/server/maintenance";
+} from "@hanzo/dev-provider-core/server/maintenance";
 import {
   ProviderDriverKind,
   type ServerProvider,
   type ServerProviderVersionAdvisory,
-} from "@hanzodev/contracts";
-import { compareSemverVersions, satisfiesSemverRange } from "@hanzodev/shared/semver";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { causeErrorTag } from "@hanzodev/shared/observability";
-import { resolveCommandPath, resolveSpawnCommand } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-contracts";
+import { compareSemverVersions, satisfiesSemverRange } from "@hanzo/dev-shared/semver";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { causeErrorTag } from "@hanzo/dev-shared/observability";
+import { resolveCommandPath, resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import * as Cache from "effect/Cache";
 import * as Config from "effect/Config";
 import * as DateTime from "effect/DateTime";

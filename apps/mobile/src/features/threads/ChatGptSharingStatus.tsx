@@ -1,6 +1,6 @@
 import * as Dialog from "../../components/ui/Dialog";
-import type { ServerProvider } from "@hanzodev/contracts";
-import { CHATGPT_USAGE_URL, usesChatGptSharing } from "@hanzodev/shared/usageLimits";
+import type { ServerProvider } from "@hanzo/dev-contracts";
+import { CHATGPT_USAGE_URL, usesChatGptSharing } from "@hanzo/dev-shared/usageLimits";
 import { T, useGT } from "gt-react-native";
 import { Linking, Pressable, View } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";

@@ -1,4 +1,4 @@
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import { pipe } from "effect/Function";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -30,15 +30,15 @@ import type {
   ProviderOptionDescriptor,
   ServerProviderModel,
   ServerProviderSkill,
-} from "@hanzodev/contracts";
-import { PREFERRED_DEFAULT_CODEX_MODELS, ServerSettingsError } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import { PREFERRED_DEFAULT_CODEX_MODELS, ServerSettingsError } from "@hanzo/dev-contracts";
 
 import {
   codexModelFamily,
   createModelCapabilities,
   formatCodexModelName,
-} from "@hanzodev/shared/model";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-shared/model";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import { codexAppServerArgs, isHanzoDevBinary, resolveCodexLaunchArgs } from "./codexLaunchArgs.ts";
 import {
   buildServerProvider,
@@ -48,16 +48,16 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ServerProviderDraft,
-} from "@hanzodev/provider-core/server/snapshotProbe";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import { makeUnavailableUsageLimits } from "@hanzodev/provider-core/server/usageLimits";
+} from "@hanzo/dev-provider-core/server/snapshotProbe";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import { makeUnavailableUsageLimits } from "@hanzo/dev-provider-core/server/usageLimits";
 import {
   codexRateLimitsFailureMessage,
   codexRateLimitsToLimits,
   type CodexRateLimitSnapshot,
   type CodexResetCreditsSummary,
 } from "./codexUsageLimits.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import packageJson from "../../package.json" with { type: "json" };
 const isCodexAppServerSpawnError = Schema.is(CodexErrors.CodexAppServerSpawnError);
 

@@ -2,13 +2,13 @@ import {
   isNetworkPath,
   isWindowsAbsolutePath,
   workspaceRelativeFilePath,
-} from "@hanzodev/shared/path";
+} from "@hanzo/dev-shared/path";
 
 import {
   markdownDestinationHostPath,
   normalizeMarkdownLinkDestination,
   splitMarkdownLinkSearchAndHash,
-} from "@hanzodev/shared/markdownLinks";
+} from "@hanzo/dev-shared/markdownLinks";
 
 const DIRECT_IMAGE_SOURCE_PATTERN = /^(?:https?:|data:|blob:|\/\/)/i;
 const URI_SCHEME_PATTERN = /^[A-Za-z][A-Za-z0-9+.-]*:/;

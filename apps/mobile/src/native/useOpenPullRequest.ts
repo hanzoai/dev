@@ -2,13 +2,13 @@ import { useNavigation, useRoute, StackActions } from "@react-navigation/native"
 import {
   isStandaloneIssueLink,
   resolveIssueLinkTarget,
-} from "@hanzodev/client-runtime/issue-links";
+} from "@hanzo/dev-client-runtime/issue-links";
 import {
   nativePullRequestDestination,
   pullRequestCandidateForIssueLink,
 } from "../lib/pullRequestNavigation";
-import { isAtomCommandInterrupted } from "@hanzodev/client-runtime/state/runtime";
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import { isAtomCommandInterrupted } from "@hanzo/dev-client-runtime/state/runtime";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { useProjects, useThreadShell } from "../state/entities";
 import { tryOpenExternalUrl } from "../lib/openExternalUrl";
 import { appAtomRegistry } from "../state/atom-registry";

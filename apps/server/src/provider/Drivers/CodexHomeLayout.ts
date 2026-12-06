@@ -1,12 +1,12 @@
-import { ProviderDriverKind, type CodexSettings } from "@hanzodev/contracts";
+import { ProviderDriverKind, type CodexSettings } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as PlatformError from "effect/PlatformError";
 
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 export interface CodexHomeLayout {
   readonly mode: "direct" | "authOverlay";

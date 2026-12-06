@@ -4,7 +4,7 @@
  * account, and answer the rewrite. The draft is never changed here; the caller shows both and
  * keeps the original for Undo.
  */
-import { buildHanzoApiHeaders } from "@hanzodev/shared/hanzoIamAuth";
+import { buildHanzoApiHeaders } from "@hanzo/dev-shared/hanzoIamAuth";
 
 import {
   CloudChatError,

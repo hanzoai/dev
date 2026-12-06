@@ -1,18 +1,18 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlInstallHintText } from "@hanzodev/client-runtime/contract-labels";
-import { isSourceControlProviderOffered } from "@hanzodev/client-runtime/operations/projects";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { sourceControlInstallHintText } from "@hanzo/dev-client-runtime/contract-labels";
+import { isSourceControlProviderOffered } from "@hanzo/dev-client-runtime/operations/projects";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   readHostCredentialSettings,
   sourceControlClients,
   type SourceControlDefinition,
   type SourceControlHostCredentials,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 import type {
   EnvironmentId,
   SettingsSecretValue,
   SourceControlProviderDiscoveryItem,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { useNavigation } from "@react-navigation/native";

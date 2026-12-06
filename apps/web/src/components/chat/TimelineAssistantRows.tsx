@@ -1,7 +1,7 @@
-import { shouldPreserveAssistantLineBreaks } from "@hanzodev/shared/markdownPipeline";
-import { MessageId, type RunId, type TurnItemId } from "@hanzodev/contracts";
-import { canForkProjectedAssistantItem } from "@hanzodev/client-runtime/state/thread-workflows";
-import { agentWorkingDirectories } from "@hanzodev/client-runtime/workspace-basename-lookup";
+import { shouldPreserveAssistantLineBreaks } from "@hanzo/dev-shared/markdownPipeline";
+import { MessageId, type RunId, type TurnItemId } from "@hanzo/dev-contracts";
+import { canForkProjectedAssistantItem } from "@hanzo/dev-client-runtime/state/thread-workflows";
+import { agentWorkingDirectories } from "@hanzo/dev-client-runtime/workspace-basename-lookup";
 import { T, useGT, useMessages } from "gt-react";
 import { memo, use, useState } from "react";
 import { type ChatMessage, type TurnDiffSummary } from "../../types";
@@ -13,7 +13,7 @@ import { Button } from "../ui/button";
 import { ProposedPlanCard } from "./ProposedPlanCard";
 import { HtmlRenderFrame } from "./HtmlRenderFrame";
 import { McpAppFrame } from "./McpAppFrame";
-import { checkpointFileTotals } from "@hanzodev/client-runtime/state/thread-checkpoints";
+import { checkpointFileTotals } from "@hanzo/dev-client-runtime/state/thread-checkpoints";
 import { ChangedFilesCard } from "./ChangedFilesTree";
 import { useFileContextMenuHandler } from "../../fileContextMenu";
 import {

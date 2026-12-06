@@ -12,8 +12,8 @@ import * as Stream from "effect/Stream";
 import { Command, Flag } from "effect/cli";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import * as NetService from "@hanzodev/shared/Net";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as NetService from "@hanzo/dev-shared/Net";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import { smokePackagedServer } from "./lib/packaged-server-smoke.ts";
 import { windowsSystemTar } from "./lib/windows-tar.ts";
 import { FetchHttpClient } from "effect/http";

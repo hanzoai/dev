@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import type { AuthConnectDevice, EnvironmentId } from "@hanzodev/contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import type { AuthConnectDevice, EnvironmentId } from "@hanzo/dev-contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";

@@ -1,4 +1,4 @@
-import { requireSettingsSecretLiteral, SourceControlProviderKind } from "@hanzodev/contracts";
+import { requireSettingsSecretLiteral, SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -19,11 +19,11 @@ import {
   type ChangeRequest,
   type SourceControlProviderDiscoveryItem,
   type SourceControlRepositoryCloneUrls,
-} from "@hanzodev/contracts";
-import { normalizeGitRemoteUrl } from "@hanzodev/shared/git";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { decodeJsonResult } from "@hanzodev/shared/schemaJson";
-import { isSshRemoteUrl } from "@hanzodev/shared/sourceControl";
+} from "@hanzo/dev-contracts";
+import { normalizeGitRemoteUrl } from "@hanzo/dev-shared/git";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { decodeJsonResult } from "@hanzo/dev-shared/schemaJson";
+import { isSshRemoteUrl } from "@hanzo/dev-shared/sourceControl";
 
 import { GH_PROCESS_CONCURRENCY } from "./GitHubCredentials.ts";
 import * as GitHubAppSignIn from "./GitHubAppSignIn.ts";
@@ -43,14 +43,14 @@ import {
   resolveGitHubRepository,
   type GitHubRepositoryLocator,
 } from "./gitHubRepositoryResolution.ts";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 import {
   effectiveGitHubAccount,
   findAuthenticatedGitHubAccount,
   parseGitHubAuthStatus,
   type GitHubAuthStatusAccount,
 } from "./gitHubAuthStatus.ts";
-import * as SourceControlProvider from "@hanzodev/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@hanzo/dev-source-control-core/server/SourceControlProvider";
 import {
   combinedAuthOutput,
   firstSafeAuthLine,
@@ -59,13 +59,13 @@ import {
   type SourceControlAuthProbeInput,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@hanzodev/source-control-core/server/discovery";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
+} from "@hanzo/dev-source-control-core/server/discovery";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
 import {
   parseGitRemoteHost,
   readSourceControlHostSettings,
   unknownRemoteProvider,
-} from "@hanzodev/source-control-core/shared/definition";
+} from "@hanzo/dev-source-control-core/shared/definition";
 
 import * as GitHubClient from "../shared/definition.ts";
 import {

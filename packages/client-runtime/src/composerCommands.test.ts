@@ -1,4 +1,4 @@
-import type { Plugin } from "@hanzodev/contracts";
+import type { Plugin } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { pluginAction, pluginSections, workspaceSlashCommands } from "./composerCommands.ts";

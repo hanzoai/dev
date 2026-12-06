@@ -2,15 +2,15 @@ import type {
   StorageCleanupReport,
   StorageCleanupSettings,
   WorktreeCleanupRules,
-} from "@hanzodev/contracts";
-import { resolvePastedPath } from "@hanzodev/shared/path";
-import { resolveWorktreeCleanup } from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-contracts";
+import { resolvePastedPath } from "@hanzo/dev-shared/path";
+import { resolveWorktreeCleanup } from "@hanzo/dev-shared/projectSettings";
 import { useRef, useState } from "react";
 import { useAtomValue } from "@effect/atom-react";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { formatBytes } from "../../lib/formatBytes";
 import { environmentAtomList, environmentIdsKey } from "../../state/environmentAtomList";
 import { serverEnvironment } from "../../state/server";

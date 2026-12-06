@@ -1,7 +1,7 @@
-import type { EnvironmentPresentation, NetworkStatus } from "@hanzodev/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@hanzodev/client-runtime/state/connections";
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { createEnvironmentSummaryAtoms } from "@hanzodev/client-runtime/state/presentation";
+import type { EnvironmentPresentation, NetworkStatus } from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentCatalogState } from "@hanzo/dev-client-runtime/state/connections";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { createEnvironmentSummaryAtoms } from "@hanzo/dev-client-runtime/state/presentation";
 import { Atom } from "effect/reactivity";
 
 import { projectWorkspaceConnectionState } from "./workspaceModel";

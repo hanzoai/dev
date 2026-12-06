@@ -1,8 +1,8 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { usePullRequestConnected } from "./usePullRequestConnected";
 import { RegistryContext, useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import type { PullRequestDetail } from "@hanzodev/contracts";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import type { PullRequestDetail } from "@hanzo/dev-contracts";
 import { msg } from "gt-react-native";
 import { use, useState } from "react";
 import {

@@ -1,8 +1,8 @@
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { BookmarkIcon, FileIcon, FileTextIcon } from "lucide-react";
 import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
-import { assistantCitationsToPlainText } from "@hanzodev/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
+import { assistantCitationsToPlainText } from "@hanzo/dev-shared/assistantCitations";
+import { replaceComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
 
 import { RelativeTime } from "../RelativeTime";
 import { m, type MessageResolver } from "~/i18n/messages";

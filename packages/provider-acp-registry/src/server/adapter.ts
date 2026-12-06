@@ -20,11 +20,11 @@ import {
   makeCopilotSubagentRouting,
 } from "./copilotAcp.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
-import { defaultInstanceIdForDriver, ProviderDriverKind } from "@hanzodev/contracts";
-import { readCustomModelEntries } from "@hanzodev/shared/model";
+import { defaultInstanceIdForDriver, ProviderDriverKind } from "@hanzo/dev-contracts";
+import { readCustomModelEntries } from "@hanzo/dev-shared/model";
 import { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@hanzodev/shared/nodeRuntime";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -37,9 +37,9 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
 import {
   normalizeAcpRegistryCommands,
   normalizeAcpRegistryLiveConfiguration,
@@ -47,24 +47,24 @@ import {
 } from "./probe.ts";
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import * as AcpRegistryRuntimeCoordinator from "./AcpRegistryRuntimeCoordinator.ts";
-import * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
-import { makeAcpNativeLoggerFactory } from "@hanzodev/provider-acp/server/nativeLogging";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import { makeProviderFailure } from "@hanzodev/provider-core/server/failure";
+import * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
+import { makeAcpNativeLoggerFactory } from "@hanzo/dev-provider-acp/server/nativeLogging";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import { makeProviderFailure } from "@hanzo/dev-provider-core/server/failure";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@hanzodev/provider-core/server/adapterDriver";
+} from "@hanzo/dev-provider-core/server/adapterDriver";
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
   type AcpAdapterV2ExtensionContext,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
-} from "@hanzodev/provider-acp/server/adapter";
+} from "@hanzo/dev-provider-acp/server/adapter";
 
 export const ACP_REGISTRY_PROVIDER = ProviderDriverKind.make("acpRegistry");
 export const ACP_REGISTRY_DEFAULT_INSTANCE_ID = defaultInstanceIdForDriver(ACP_REGISTRY_PROVIDER);

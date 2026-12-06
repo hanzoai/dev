@@ -1,4 +1,4 @@
-import { CommandId, EnvironmentId, MessageId, ProjectId, ThreadId } from "@hanzodev/contracts";
+import { CommandId, EnvironmentId, MessageId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 const harness = vi.hoisted(() => ({

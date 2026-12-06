@@ -1,4 +1,4 @@
-import type { HostResourcesSnapshot } from "@hanzodev/contracts";
+import type { HostResourcesSnapshot } from "@hanzo/dev-contracts";
 
 /** Callers supply only connected machines hosting the project and selected provider. */
 export function chooseLoadBalancedEnvironment(

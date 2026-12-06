@@ -3,8 +3,8 @@ import {
   cloudChatAcceptsInput,
   cloudChatSelection,
   type CloudChatAttachment,
-} from "@hanzodev/client-runtime/cloud-chat";
-import { MessageId, ProjectId, ThreadId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/cloud-chat";
+import { MessageId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
 import * as Clipboard from "expo-clipboard";
 import { useGT } from "gt-react-native";
 import { useEffect, useEffectEvent } from "react";

@@ -1,4 +1,4 @@
-import { createBrowserSourceAtoms } from "@hanzodev/client-runtime/state/browserSources";
+import { createBrowserSourceAtoms } from "@hanzo/dev-client-runtime/state/browserSources";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

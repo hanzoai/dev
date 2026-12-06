@@ -6,9 +6,9 @@ import type {
   RelayAgentActivityPublishProofPayload,
   RelayAgentActivityPublishRequest,
   RelayAgentActivityState,
-} from "@hanzodev/contracts/relay";
-import { RELAY_ACTIVITY_PUBLISH_TYP } from "@hanzodev/shared/relayJwt";
-import { stableStringify } from "@hanzodev/shared/relaySigning";
+} from "@hanzo/dev-contracts/relay";
+import { RELAY_ACTIVITY_PUBLISH_TYP } from "@hanzo/dev-shared/relayJwt";
+import { stableStringify } from "@hanzo/dev-shared/relaySigning";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

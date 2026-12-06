@@ -5,8 +5,8 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 export class WorkspaceRootNotExistsError extends Schema.TaggedError<WorkspaceRootNotExistsError>()(
   "WorkspaceRootNotExistsError",

@@ -1,17 +1,17 @@
-import type { ClaudeSettings } from "@hanzodev/contracts";
+import type { ClaudeSettings } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
 import {
   parseTimestampMs,
   tokenCount,
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@hanzodev/provider-core/server/usage";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-provider-core/server/usage";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 // Claude Code uses this model for local placeholders that never reached the API.
 export const CLAUDE_SYNTHETIC_MODEL = "<synthetic>";

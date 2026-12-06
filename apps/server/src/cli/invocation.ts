@@ -4,9 +4,9 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import type { ServerInstallation } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveCommandPath } from "@hanzodev/shared/shell";
+import type { ServerInstallation } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveCommandPath } from "@hanzo/dev-shared/shell";
 
 import packageJson from "../../package.json" with { type: "json" };
 import {

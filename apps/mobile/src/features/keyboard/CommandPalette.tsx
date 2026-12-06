@@ -8,9 +8,9 @@ import {
   threadSearchSubject,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@hanzodev/client-runtime/state/thread-search";
-import { isShownUnderParent } from "@hanzodev/client-runtime/state/threads";
-import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/thread-search";
+import { isShownUnderParent } from "@hanzo/dev-client-runtime/state/threads";
+import { THREAD_JUMP_KEYBINDING_COMMANDS } from "@hanzo/dev-contracts";
 import {
   foldSearchQuery,
   PALETTE_MESSAGE_LIMIT,
@@ -18,8 +18,8 @@ import {
   splitSearchText,
   pickedQuery,
   threadRecentUse,
-} from "@hanzodev/shared/paletteSearch";
-import { searchMatchHintLabel } from "@hanzodev/shared/paletteSearchCopy";
+} from "@hanzo/dev-shared/paletteSearch";
+import { searchMatchHintLabel } from "@hanzo/dev-shared/paletteSearchCopy";
 import { T, useGT, useMessages } from "gt-react-native";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {

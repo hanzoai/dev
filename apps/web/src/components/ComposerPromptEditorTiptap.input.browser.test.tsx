@@ -12,12 +12,12 @@ import {
   type ComposerContextRecord,
   EnvironmentId,
   type ServerProviderSkill,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
-} from "@hanzodev/shared/composerContextClipboard";
-import { formatComposerContextReference } from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextClipboard";
+import { formatComposerContextReference } from "@hanzo/dev-shared/composerContextReferences";
 import type { Editor } from "@tiptap/core";
 import { redoDepth, undoDepth } from "@tiptap/pm/history";
 import { NodeSelection } from "@tiptap/pm/state";
@@ -39,7 +39,7 @@ import {
 vi.mock(import("../state/server"), async (original) => {
   const { Atom } = await import("effect/reactivity");
   const { compileResolvedKeybindingsConfig, DEFAULT_KEYBINDINGS } =
-    await import("@hanzodev/shared/keybindings");
+    await import("@hanzo/dev-shared/keybindings");
   return {
     ...(await original()),
     primaryServerKeybindingsAtom: Atom.make(

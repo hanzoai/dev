@@ -1,4 +1,4 @@
-import { type TimestampFormat } from "@hanzodev/contracts/settings";
+import { type TimestampFormat } from "@hanzo/dev-contracts/settings";
 import { msg } from "gt-react";
 
 import { DEFAULT_LOCALE } from "./i18n/locales";

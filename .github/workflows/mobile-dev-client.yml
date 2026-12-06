@@ -162,7 +162,7 @@ jobs:
         uses: ./.github/actions/setup-ci-deps
         with:
           task-cache-read-token: ${{ secrets.HANZO_TASK_CACHE_READ_TOKEN }}
-          install-args: --filter=@hanzodev/mobile... --filter=@hanzodev/scripts...
+          install-args: --filter=@hanzo/dev-mobile... --filter=@hanzo/dev-scripts...
 
       - name: Setup Java
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
@@ -277,7 +277,7 @@ jobs:
         uses: ./.github/actions/setup-ci-deps
         with:
           task-cache-read-token: ${{ secrets.HANZO_TASK_CACHE_READ_TOKEN }}
-          install-args: --filter=@hanzodev/mobile... --filter=@hanzodev/scripts...
+          install-args: --filter=@hanzo/dev-mobile... --filter=@hanzo/dev-scripts...
 
       # Only this login can write to the cache; pull requests never get it.
       - id: login

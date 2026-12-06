@@ -1,9 +1,9 @@
 import {
   type AddProjectRemoteSource,
   type NewProjectPublishTarget,
-} from "@hanzodev/client-runtime/operations/projects";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import type { SourceControlProviderKind } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/operations/projects";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import type { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import { FolderGit2Icon, LinkIcon } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { T, useGT } from "gt-react";

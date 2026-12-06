@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useGT, useMessages } from "gt-react-native";
 import { StackActions, useNavigation } from "@react-navigation/native";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@hanzodev/client-runtime/state/provider-instance-display";
-import { summarizeSubagentStatuses } from "@hanzodev/client-runtime/state/subagent-display";
-import { isActiveSubagentStatus } from "@hanzodev/client-runtime/state/subagentRuntime";
+} from "@hanzo/dev-client-runtime/state/provider-instance-display";
+import { summarizeSubagentStatuses } from "@hanzo/dev-client-runtime/state/subagent-display";
+import { isActiveSubagentStatus } from "@hanzo/dev-client-runtime/state/subagentRuntime";
 import type {
   EnvironmentId,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
   ServerConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { Pressable, View, type ColorValue } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";

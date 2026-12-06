@@ -1,6 +1,6 @@
-import { resolveDefaultBranchActionDialogCopy } from "@hanzodev/client-runtime/state/vcs";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { resolveAutoFeatureBranchName } from "@hanzodev/shared/git";
+import { resolveDefaultBranchActionDialogCopy } from "@hanzo/dev-client-runtime/state/vcs";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { resolveAutoFeatureBranchName } from "@hanzo/dev-shared/git";
 import * as Arr from "effect/Array";
 import * as Result from "effect/Result";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";

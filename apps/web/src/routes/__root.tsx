@@ -1,5 +1,5 @@
-import { type ServerLifecycleWelcomePayload } from "@hanzodev/contracts";
-import { scopedProjectKey, scopeProjectRef } from "@hanzodev/client-runtime/environment";
+import { type ServerLifecycleWelcomePayload } from "@hanzo/dev-contracts";
+import { scopedProjectKey, scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
 import {
   Outlet,
   Link,
@@ -54,7 +54,7 @@ import {
   deriveLogicalProjectKeyFromSettings,
   derivePhysicalProjectKeyFromPath,
   selectProjectGroupingSettings,
-} from "@hanzodev/client-runtime/state/project-grouping";
+} from "@hanzo/dev-client-runtime/state/project-grouping";
 import { useUiStateStore } from "../uiStateStore";
 import { configureClientTracing } from "../observability/clientTracing";
 import { resolveInitialServerAuthGateState } from "../environments/primary";

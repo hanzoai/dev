@@ -4,8 +4,8 @@ import {
   type ProviderDriverKind,
   type ServerProvider,
   type ServerProviderCompatibilityAdvisory,
-} from "@hanzodev/contracts";
-import { satisfiesSemverRange } from "@hanzodev/shared/semver";
+} from "@hanzo/dev-contracts";
+import { satisfiesSemverRange } from "@hanzo/dev-shared/semver";
 import * as Schema from "effect/Schema";
 import packageJson from "../../package.json" with { type: "json" };
 

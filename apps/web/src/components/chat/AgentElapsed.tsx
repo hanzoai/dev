@@ -1,6 +1,6 @@
-import type { RuntimeSubagent } from "@hanzodev/client-runtime/state/subagentRuntime";
-import { isOrchestrationV2WorkActive } from "@hanzodev/contracts";
-import { deriveSubagentElapsedMs } from "@hanzodev/shared/orchestrationTiming";
+import type { RuntimeSubagent } from "@hanzo/dev-client-runtime/state/subagentRuntime";
+import { isOrchestrationV2WorkActive } from "@hanzo/dev-contracts";
+import { deriveSubagentElapsedMs } from "@hanzo/dev-shared/orchestrationTiming";
 import { msg, useMessages } from "gt-react";
 import type { MessageResolver } from "~/i18n/messages";
 import { tickTextContent } from "~/lib/tickTextContent";

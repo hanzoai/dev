@@ -1,6 +1,6 @@
-import { formatFilePathPosition, resolvePathLinkTarget } from "@hanzodev/shared/fileLinks";
+import { formatFilePathPosition, resolvePathLinkTarget } from "@hanzo/dev-shared/fileLinks";
 
-import { workspaceRelativeFilePath } from "@hanzodev/shared/path";
+import { workspaceRelativeFilePath } from "@hanzo/dev-shared/path";
 import type { MarkdownFileLinkMeta } from "./markdown-links";
 
 interface MarkdownFileHostPath {

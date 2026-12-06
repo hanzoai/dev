@@ -1,5 +1,5 @@
-import type { StoredThread, ThreadStore } from "@hanzodev/client-runtime/cloud-chat";
-import { MAX_STORED_THREADS } from "@hanzodev/client-runtime/cloud-chat";
+import type { StoredThread, ThreadStore } from "@hanzo/dev-client-runtime/cloud-chat";
+import { MAX_STORED_THREADS } from "@hanzo/dev-client-runtime/cloud-chat";
 import type { SQLiteDatabase } from "expo-sqlite";
 
 let opening: Promise<SQLiteDatabase> | null = null;

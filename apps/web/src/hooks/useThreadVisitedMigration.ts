@@ -1,6 +1,6 @@
-import { scopeThreadRef, scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
+import { scopeThreadRef, scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
 import type { AtomRegistry } from "effect/reactivity";
 
 import { environmentThreadShells, threadEnvironment } from "../state/threads";

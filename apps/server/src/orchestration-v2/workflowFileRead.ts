@@ -3,9 +3,9 @@ import * as NodeFS from "node:fs";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
-import { OrchestrationWorkflowFileError } from "@hanzodev/contracts";
+import { OrchestrationWorkflowFileError } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 export interface WorkflowFileIdentity {
   readonly dev: number;

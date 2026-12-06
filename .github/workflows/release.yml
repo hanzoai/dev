@@ -306,7 +306,7 @@ jobs:
           toolchain: stable
 
       - name: Test
-        run: vp run --parallel --concurrency-limit 4 --filter '!hanzo' --filter '!@hanzodev/monorepo' --filter '!@hanzodev/web' test
+        run: vp run --parallel --concurrency-limit 4 --filter '!hanzo' --filter '!@hanzo/dev-monorepo' --filter '!@hanzo/dev-web' test
 
   # Web browser tests time out when they share a runner with the other package
   # suites: Chromium gets too little CPU and diff workers miss their 10s start budget.
@@ -359,13 +359,13 @@ jobs:
           fi
 
       - name: Test
-        run: vp run --filter @hanzodev/web test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: vp run --filter @hanzo/dev-web test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
 
       # Browser tests run source modules; this boots the production chunk graph.
       - name: Boot the built web client
         if: matrix.shard == 1
         run: |
-          vp run --filter @hanzodev/web build
+          vp run --filter @hanzo/dev-web build
           node apps/web/scripts/verify-built-boot.ts
 
   # Server test files run one at a time, so more small runners beat fewer big ones.
@@ -396,7 +396,7 @@ jobs:
 
       # No Rust/Tauri setup here: `hanzo` (apps/server) has no Tauri dependency
       # and none of its tests touch the desktop shell. Only the non-server `test`
-      # job, which covers @hanzodev/desktop, needs the Rust toolchain.
+      # job, which covers @hanzo/dev-desktop, needs the Rust toolchain.
       - name: Install Chromium for server browser integration tests
         run: node apps/server/node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
 
@@ -439,7 +439,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=hanzodev-relay...
+          install-args: --filter=hanzo-dev-relay...
 
       # The deployed stack's outputs, read from Alchemy's state store without
       # planning or applying. Select the backend explicitly to avoid loading
@@ -551,7 +551,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=hanzo... --filter=@hanzodev/web... --filter=@hanzodev/desktop... --filter=@hanzodev/scripts...
+          install-args: --filter=hanzo... --filter=@hanzo/dev-web... --filter=@hanzo/dev-desktop... --filter=@hanzo/dev-scripts...
         env:
           pnpm_config_cache_dir: ${{ runner.temp }}/pnpm-metadata
 
@@ -572,12 +572,12 @@ jobs:
       - name: Align package versions to release version
         run: node scripts/update-release-package-versions.ts "${{ needs.preflight.outputs.version }}"
 
-      # Runs hanzo#build and @hanzodev/web#build so apps/server/dist holds the
+      # Runs hanzo#build and @hanzo/dev-web#build so apps/server/dist holds the
       # server bundle plus the web client and apps/web/dist holds the Tauri frontendDist.
       - name: Build JS bundle
         env:
           HANZO_DEV_TELEMETRY_CHANNEL: ${{ github.repository == 'hanzoai/dev' && needs.preflight.outputs.release_channel || 'dev' }}
-        run: vp run --filter @hanzodev/web --filter hanzo build
+        run: vp run --filter @hanzo/dev-web --filter hanzo build
 
       # Two paths under apps/ so the artifact root is apps/; consumers download
       # into `apps` to restore both at their original locations.
@@ -787,7 +787,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=@hanzodev/scripts...
+          install-args: --filter=@hanzo/dev-scripts...
 
       # Overlaps the artifact downloads. The wait below ends it before any
       # workspace script runs, so the Play key lives only in this process.
@@ -1196,7 +1196,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=@hanzodev/scripts... --filter=@hanzodev/oxlint-plugin-hanzo...
+          install-args: --filter=@hanzo/dev-scripts... --filter=@hanzo/dev-oxlint-plugin-hanzo...
 
       - id: update_versions
         name: Update version strings
@@ -1266,7 +1266,7 @@ jobs:
       - name: Setup dependencies
         uses: ./.github/actions/setup-ci-deps
         with:
-          install-args: --filter=@hanzodev/scripts...
+          install-args: --filter=@hanzo/dev-scripts...
 
       - name: Read published release notes
         if: needs.preflight.outputs.is_prerelease == 'true'

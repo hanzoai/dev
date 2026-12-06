@@ -1,11 +1,11 @@
-import { type RuntimeRequestId, type ScopedThreadRef } from "@hanzodev/contracts";
+import { type RuntimeRequestId, type ScopedThreadRef } from "@hanzo/dev-contracts";
 import { markdownProseDirection, textDirection } from "~/textDirection";
 import { useGT } from "gt-react";
 import { memo, use, useEffect, useEffectEvent, useRef, useState } from "react";
 import { BackgroundThreadContext } from "./backgroundThread";
 import { useStableCallback } from "~/hooks/useStableCallback";
 import { type PendingUserInput } from "../../session-logic";
-import type { PendingUserInputDraftAnswer } from "@hanzodev/client-runtime/state/pending-user-input";
+import type { PendingUserInputDraftAnswer } from "@hanzo/dev-client-runtime/state/pending-user-input";
 import { derivePendingUserInputProgress } from "../../pendingUserInput";
 import { CheckboxMark } from "../ui/checkbox";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "../ui/collapsible";

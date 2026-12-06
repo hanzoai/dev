@@ -1,4 +1,4 @@
-import type { RelayManagedEndpoint, RelayManagedEndpointOrigin } from "@hanzodev/contracts/relay";
+import type { RelayManagedEndpoint, RelayManagedEndpointOrigin } from "@hanzo/dev-contracts/relay";
 import { and, eq, exists, inArray, isNull, sql } from "drizzle-orm";
 import { QueryBuilder } from "drizzle-orm/pg-core";
 import * as Context from "effect/Context";
@@ -174,7 +174,7 @@ export class ManagedEndpointAllocations extends Context.Service<
       input: RemoveClaimedManagedEndpointAllocationInput,
     ) => Effect.Effect<boolean, ManagedEndpointAllocationPersistenceError>;
   }
->()("hanzodev-relay/environments/ManagedEndpointAllocations") {}
+>()("hanzo-dev-relay/environments/ManagedEndpointAllocations") {}
 
 const allocationSelection = {
   userId: relayManagedEndpointAllocations.userId,

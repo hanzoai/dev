@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@hanzodev/contracts";
-import { threadContextRecord } from "@hanzodev/shared/composerContextReferences";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
+import { threadContextRecord } from "@hanzo/dev-shared/composerContextReferences";
 
 export type ThreadContextDropRef = ScopedThreadRef & { readonly title?: string };
 

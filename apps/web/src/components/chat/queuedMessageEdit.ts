@@ -1,5 +1,5 @@
-import { resolveQueuedEditExit } from "@hanzodev/client-runtime/queued-run-edit";
-import type { ChatAttachment } from "@hanzodev/contracts";
+import { resolveQueuedEditExit } from "@hanzo/dev-client-runtime/queued-run-edit";
+import type { ChatAttachment } from "@hanzo/dev-contracts";
 import {
   composerDraftHasUserContent,
   useComposerDraftStore,

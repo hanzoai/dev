@@ -1,6 +1,6 @@
 import appCss from "../index.css?inline";
-import { threadKey } from "@hanzodev/client-runtime/state/entities";
-import { EnvironmentId, ProjectId, ThreadId } from "@hanzodev/contracts";
+import { threadKey } from "@hanzo/dev-client-runtime/state/entities";
+import { EnvironmentId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -22,8 +22,8 @@ const entities = vi.hoisted(() => ({
 vi.mock("../state/server", async (original) => {
   const actual = await original<typeof import("../state/server")>();
   const { Atom } = await import("effect/reactivity");
-  const { compileResolvedKeybindingsConfig } = await import("@hanzodev/shared/keybindings");
-  const { THREAD_JUMP_KEYBINDING_COMMANDS } = await import("@hanzodev/contracts");
+  const { compileResolvedKeybindingsConfig } = await import("@hanzo/dev-shared/keybindings");
+  const { THREAD_JUMP_KEYBINDING_COMMANDS } = await import("@hanzo/dev-contracts");
   // The default jump bindings are desktop-only; these hold in the browser too.
   const jumpBindings = compileResolvedKeybindingsConfig(
     THREAD_JUMP_KEYBINDING_COMMANDS.map((command, index) => ({

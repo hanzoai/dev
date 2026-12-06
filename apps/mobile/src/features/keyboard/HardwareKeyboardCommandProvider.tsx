@@ -1,7 +1,7 @@
 import { StackActions, useNavigation } from "@react-navigation/native";
 import { msg, useMessages } from "gt-react-native";
 import { Platform } from "react-native";
-import { resolveThreadReferenceCopyTarget } from "@hanzodev/client-runtime/thread-reference";
+import { resolveThreadReferenceCopyTarget } from "@hanzo/dev-client-runtime/thread-reference";
 import {
   createContext,
   use,

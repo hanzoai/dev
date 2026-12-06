@@ -1,4 +1,4 @@
-import { formatFilePathForClipboard } from "@hanzodev/client-runtime/media-actions";
+import { formatFilePathForClipboard } from "@hanzo/dev-client-runtime/media-actions";
 import { useGT } from "gt-react";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { useRef } from "react";

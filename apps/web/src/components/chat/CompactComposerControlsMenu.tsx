@@ -1,4 +1,4 @@
-import type { RuntimeMode } from "@hanzodev/contracts";
+import type { RuntimeMode } from "@hanzo/dev-contracts";
 import { useGT } from "gt-react";
 import { memo, useRef } from "react";
 import { EllipsisIcon } from "lucide-react";

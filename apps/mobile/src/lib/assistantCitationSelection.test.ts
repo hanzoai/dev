@@ -4,8 +4,8 @@ import {
   findAssistantCitationText,
   serializeAssistantCitation,
   expandAssistantCitationsForProvider,
-} from "@hanzodev/shared/assistantCitations";
-import { EnvironmentId, ThreadId, MessageId } from "@hanzodev/contracts";
+} from "@hanzo/dev-shared/assistantCitations";
+import { EnvironmentId, ThreadId, MessageId } from "@hanzo/dev-contracts";
 
 it("offers distinct source choices within a block and maps recursive folds without merging occurrences", () => {
   const paragraph = `${"x".repeat(40)}**quote**${"x".repeat(40)}`;

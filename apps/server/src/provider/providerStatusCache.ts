@@ -2,14 +2,14 @@ import {
   type ProviderInstanceId,
   type ServerProvider,
   ServerProvider as ServerProviderSchema,
-} from "@hanzodev/contracts";
-import { causeErrorTag } from "@hanzodev/shared/observability";
+} from "@hanzo/dev-contracts";
+import { causeErrorTag } from "@hanzo/dev-shared/observability";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { writeFileStringAtomically } from "@hanzodev/shared/atomicWrite";
+import { writeFileStringAtomically } from "@hanzo/dev-shared/atomicWrite";
 
 const decodeProviderStatusCache = Schema.decodeUnknownEffect(
   Schema.fromJsonString(ServerProviderSchema),

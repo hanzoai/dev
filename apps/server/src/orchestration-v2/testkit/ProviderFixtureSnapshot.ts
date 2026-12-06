@@ -1,5 +1,5 @@
 // @effect-diagnostics nodeBuiltinImport:off - the fixture files are read synchronously beside the replay.
-import { OrchestrationV2DomainEvent } from "@hanzodev/contracts";
+import { OrchestrationV2DomainEvent } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";

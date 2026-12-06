@@ -29,9 +29,9 @@ import {
   type OrchestrationV2StoredEvent,
   type OrchestrationV2ThreadProjection,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import { checkpointWorkspace } from "@hanzodev/provider-testing/replayWorkspace";
-import { formatThreadLink, hostedThreadLink } from "@hanzodev/shared/threadLinks";
+} from "@hanzo/dev-contracts";
+import { checkpointWorkspace } from "@hanzo/dev-provider-testing/replayWorkspace";
+import { formatThreadLink, hostedThreadLink } from "@hanzo/dev-shared/threadLinks";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
@@ -78,7 +78,7 @@ import { idleThreadProjection, liveThreadShell } from "./McpToolAccess.testkit.t
 import * as OrchestratorMcpService from "./OrchestratorMcpService.ts";
 import { resolveRuntimeMode } from "./delegatedTaskModes.ts";
 import type { ProjectionRecordFilter } from "../orchestration-v2/ProjectionStore.ts";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 
 const decodeTarget = Schema.decodeUnknownEffect(OrchestratorMcpTarget);
 

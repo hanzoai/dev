@@ -4,9 +4,9 @@ import type {
   OrchestrationV2ThreadShell,
   OrchestrationProjectShell,
   ServerProvider,
-} from "@hanzodev/contracts";
-import { formatModelSlugName, resolveSelectableModel } from "@hanzodev/shared/model";
-import { fileBasename } from "@hanzodev/shared/path";
+} from "@hanzo/dev-contracts";
+import { formatModelSlugName, resolveSelectableModel } from "@hanzo/dev-shared/model";
+import { fileBasename } from "@hanzo/dev-shared/path";
 import { resolveModelShortName } from "../providerClients.ts";
 import { isTerminalSubagentStatus } from "./subagentRuntime.ts";
 import { mFallback, msg } from "gt-i18n";

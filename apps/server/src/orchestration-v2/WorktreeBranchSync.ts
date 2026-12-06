@@ -1,6 +1,6 @@
-import { CommandId } from "@hanzodev/contracts";
-import { randomUuidV4 } from "@hanzodev/provider-core/server/randomUuid";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
+import { CommandId } from "@hanzo/dev-contracts";
+import { randomUuidV4 } from "@hanzo/dev-provider-core/server/randomUuid";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";

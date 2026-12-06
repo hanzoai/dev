@@ -1,4 +1,4 @@
-import { IssueTrackerKind } from "@hanzodev/contracts";
+import { IssueTrackerKind } from "@hanzo/dev-contracts";
 
 export const LINEAR_KIND = IssueTrackerKind.make("linear");
 export const LINEAR_HOST = "linear.app";

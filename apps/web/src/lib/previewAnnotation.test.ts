@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@hanzodev/contracts";
+import type { PreviewAnnotationPayload } from "@hanzo/dev-contracts";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { capturePreviewAnnotationScreenshot } from "./previewAnnotation";

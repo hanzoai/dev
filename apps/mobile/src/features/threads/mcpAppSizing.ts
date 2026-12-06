@@ -1,4 +1,4 @@
-import { clampMcpAppHeight } from "@hanzodev/shared/mcpApp";
+import { clampMcpAppHeight } from "@hanzo/dev-shared/mcpApp";
 
 export const MCP_APP_INLINE_MAX_HEIGHT = 420;
 

@@ -7,9 +7,9 @@ import {
   issueFilterScopes,
   issueTrackerKey,
   type HeldIssuePage,
-} from "@hanzodev/client-runtime/issue-list";
-import { issueTrackerDetailText } from "@hanzodev/client-runtime/state/issue-trackers";
-import { issueEntryKey } from "@hanzodev/client-runtime/state/issues";
+} from "@hanzo/dev-client-runtime/issue-list";
+import { issueTrackerDetailText } from "@hanzo/dev-client-runtime/state/issue-trackers";
+import { issueEntryKey } from "@hanzo/dev-client-runtime/state/issues";
 import type {
   EnvironmentId,
   IssueInvolvement,
@@ -19,7 +19,7 @@ import type {
   IssueTrackerKind,
   IssueTrackerSummary,
   ProjectId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import {
   ArrowDownUpIcon,
@@ -91,7 +91,7 @@ import {
   type RightPanelSurface,
 } from "~/rightPanelStore";
 import { useAtomCommand } from "~/state/use-atom-command";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { useProjects } from "~/state/entities";
 import { useEnvironments, useIssuesSupported } from "~/state/environments";
 import { issueEnvironment, useIssueList, type IssueListTarget } from "~/state/issues";

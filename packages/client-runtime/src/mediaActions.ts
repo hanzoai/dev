@@ -1,4 +1,4 @@
-import { isWindowsAbsolutePath } from "@hanzodev/shared/path";
+import { isWindowsAbsolutePath } from "@hanzo/dev-shared/path";
 
 // The file host can use a different path style from the client.
 export function formatFilePathForClipboard(path: string, hostPath = path): string {

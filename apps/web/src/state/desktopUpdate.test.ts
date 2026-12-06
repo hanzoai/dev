@@ -1,4 +1,4 @@
-import type { DesktopUpdateState } from "@hanzodev/contracts";
+import type { DesktopUpdateState } from "@hanzo/dev-contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { AtomRegistry } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";

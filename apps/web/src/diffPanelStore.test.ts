@@ -1,6 +1,6 @@
-import { EnvironmentId, ThreadId, TurnItemId } from "@hanzodev/contracts";
+import { EnvironmentId, ThreadId, TurnItemId } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

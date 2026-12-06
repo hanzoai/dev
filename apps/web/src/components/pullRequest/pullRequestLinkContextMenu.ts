@@ -1,8 +1,8 @@
-import type { ContextMenuItem } from "@hanzodev/contracts";
+import type { ContextMenuItem } from "@hanzo/dev-contracts";
 import {
   type SourceControlDefinition,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 
 import { msg } from "gt-react";
 

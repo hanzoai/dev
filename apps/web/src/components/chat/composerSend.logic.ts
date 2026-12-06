@@ -1,4 +1,4 @@
-import type { EnvironmentId, ThreadContextRecord } from "@hanzodev/contracts";
+import type { EnvironmentId, ThreadContextRecord } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { collectInlineContextIds } from "../../lib/composerContextReferences";

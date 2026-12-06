@@ -1,7 +1,7 @@
-import type { ThreadStructureVisibleTurnItem } from "@hanzodev/client-runtime/state/shell";
-import { turnItemDetailRevision } from "@hanzodev/client-runtime/work-log/item-detail";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import type { RunId, ScopedThreadRef, ThreadId, TurnItemId } from "@hanzodev/contracts";
+import type { ThreadStructureVisibleTurnItem } from "@hanzo/dev-client-runtime/state/shell";
+import { turnItemDetailRevision } from "@hanzo/dev-client-runtime/work-log/item-detail";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import type { RunId, ScopedThreadRef, ThreadId, TurnItemId } from "@hanzo/dev-contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

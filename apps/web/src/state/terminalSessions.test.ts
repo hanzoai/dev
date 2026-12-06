@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, ThreadId, type TerminalSummary } from "@hanzodev/contracts";
-import { selectRunningSubprocessTerminalIds } from "@hanzodev/client-runtime/state/terminal";
+import { EnvironmentId, ThreadId, type TerminalSummary } from "@hanzo/dev-contracts";
+import { selectRunningSubprocessTerminalIds } from "@hanzo/dev-client-runtime/state/terminal";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import { AsyncResult, AtomRegistry } from "effect/reactivity";

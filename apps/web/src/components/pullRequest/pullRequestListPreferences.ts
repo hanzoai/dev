@@ -6,7 +6,7 @@ import {
   PullRequestInvolvement,
   PullRequestListFilters,
   PullRequestListState,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 export const PullRequestListSort = Schema.Literals([
   "ready",

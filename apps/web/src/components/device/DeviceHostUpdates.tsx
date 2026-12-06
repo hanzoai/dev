@@ -1,4 +1,4 @@
-import type { DeviceServiceState, EnvironmentId } from "@hanzodev/contracts";
+import type { DeviceServiceState, EnvironmentId } from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 import { Button } from "~/components/ui/button";

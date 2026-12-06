@@ -2,8 +2,8 @@ import {
   ConnectionCatalogDocument,
   type ConnectionCatalogDocument as ConnectionCatalogDocumentType,
   EMPTY_CONNECTION_CATALOG_DOCUMENT,
-} from "@hanzodev/client-runtime/platform";
-import { ConnectionTransientError } from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/platform";
+import { ConnectionTransientError } from "@hanzo/dev-client-runtime/connection";
 import * as Effect from "effect/Effect";
 import { msg } from "gt-react-native";
 import * as Option from "effect/Option";

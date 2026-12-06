@@ -24,9 +24,9 @@ import {
   injectMcpAppCookieBootstrap,
   injectMcpAppThemeBootstrap,
   MCP_APP_MAX_HTML_BYTES,
-} from "@hanzodev/shared/mcpApp";
-import { ORCHESTRATION_PROTOCOL_HEADER } from "@hanzodev/contracts";
-import { FILE_PREVIEW_SCROLL_SCRIPT } from "@hanzodev/shared/htmlRender";
+} from "@hanzo/dev-shared/mcpApp";
+import { ORCHESTRATION_PROTOCOL_HEADER } from "@hanzo/dev-contracts";
+import { FILE_PREVIEW_SCROLL_SCRIPT } from "@hanzo/dev-shared/htmlRender";
 
 import * as ServerConfig from "./config.ts";
 

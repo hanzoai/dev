@@ -1,14 +1,14 @@
-import { formatProviderSkillDisplayName } from "@hanzodev/shared/inlineSkills";
-import type { ServerProviderSkill } from "@hanzodev/contracts";
+import { formatProviderSkillDisplayName } from "@hanzo/dev-shared/inlineSkills";
+import type { ServerProviderSkill } from "@hanzo/dev-contracts";
 import {
   dedupeProviderSkillsByName,
   isProviderSkillUserInvocable,
-} from "@hanzodev/client-runtime/providerSkills";
+} from "@hanzo/dev-client-runtime/providerSkills";
 import {
   insertRankedSearchResult,
   normalizeSearchQuery,
   scoreQueryMatch,
-} from "@hanzodev/shared/searchRanking";
+} from "@hanzo/dev-shared/searchRanking";
 
 export function scoreProviderSkill(skill: ServerProviderSkill, query: string): number | null {
   const normalizedName = skill.name.toLowerCase();

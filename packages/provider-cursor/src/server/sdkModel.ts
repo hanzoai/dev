@@ -1,6 +1,6 @@
 import type { ModelSelection as CursorSdkModelSelection, ModelParameterValue } from "@cursor/sdk";
-import type { ModelSelection, ServerProviderModel } from "@hanzodev/contracts";
-import { getProviderOptionCurrentValue } from "@hanzodev/shared/model";
+import type { ModelSelection, ServerProviderModel } from "@hanzo/dev-contracts";
+import { getProviderOptionCurrentValue } from "@hanzo/dev-shared/model";
 
 const CURSOR_SDK_PARAMETER_TO_PROVIDER_OPTION: Readonly<Record<string, string>> = {
   context: "contextWindow",

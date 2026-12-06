@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
-import type { SourceControlDefinition } from "@hanzodev/client-runtime/source-control-clients";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import type { SourceControlDefinition } from "@hanzo/dev-client-runtime/source-control-clients";
 import * as Equal from "effect/Equal";
 import { T } from "gt-react";
 import { useState } from "react";

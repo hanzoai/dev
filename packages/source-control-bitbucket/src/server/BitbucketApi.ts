@@ -18,11 +18,11 @@ import {
   type SourceControlProviderInfo,
   type SourceControlRepositoryCloneUrls,
   type SourceControlRepositoryVisibility,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
-import { sanitizeBranchFragment } from "@hanzodev/shared/git";
-import { isSshRemoteUrl } from "@hanzodev/shared/sourceControl";
-import { recognizeRemoteWith } from "@hanzodev/source-control-core/shared/definition";
+import { sanitizeBranchFragment } from "@hanzo/dev-shared/git";
+import { isSshRemoteUrl } from "@hanzo/dev-shared/sourceControl";
+import { recognizeRemoteWith } from "@hanzo/dev-source-control-core/shared/definition";
 import { definition } from "../shared/definition.ts";
 
 import {
@@ -31,13 +31,13 @@ import {
   normalizeBitbucketPullRequestRecord,
   type NormalizedBitbucketPullRequestRecord,
 } from "./bitbucketPullRequests.ts";
-import { collectUint8StreamText } from "@hanzodev/provider-core/server/collectStreamText";
-import * as SourceControlProvider from "@hanzodev/source-control-core/server/SourceControlProvider";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@hanzodev/source-control-core/shared/definition";
+import { collectUint8StreamText } from "@hanzo/dev-provider-core/server/collectStreamText";
+import * as SourceControlProvider from "@hanzo/dev-source-control-core/server/SourceControlProvider";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@hanzo/dev-source-control-core/shared/definition";
 
 import * as BitbucketClient from "../shared/definition.ts";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 
 const DEFAULT_API_BASE_URL = "https://api.bitbucket.org/2.0";
 const DEFAULT_MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
@@ -393,7 +393,7 @@ export class BitbucketApi extends Context.Service<
       readonly force?: boolean;
     }) => Effect.Effect<void, BitbucketApiError>;
   }
->()("@hanzodev/source-control-bitbucket/server/BitbucketApi") {}
+>()("@hanzo/dev-source-control-bitbucket/server/BitbucketApi") {}
 
 function nonEmpty(value: string | undefined): Option.Option<string> {
   const trimmed = value?.trim();

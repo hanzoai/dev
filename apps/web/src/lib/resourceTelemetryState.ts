@@ -1,10 +1,10 @@
-import { AuthDiagnosticsReadScope } from "@hanzodev/contracts";
-import { AuthEnvironmentMaintainScope } from "@hanzodev/contracts";
+import { AuthDiagnosticsReadScope } from "@hanzo/dev-contracts";
+import { AuthEnvironmentMaintainScope } from "@hanzo/dev-contracts";
 import type {
   EnvironmentId,
   ResourceTelemetryHistoryInput,
   ResourceTelemetrySnapshot,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { msg, useMessages } from "gt-react";
 

@@ -1,5 +1,5 @@
-import type { PullRequestActivity, PullRequestDetail } from "@hanzodev/contracts";
-import type { ReviewGuideGenerationInput } from "@hanzodev/provider-core/server/textGeneration";
+import type { PullRequestActivity, PullRequestDetail } from "@hanzo/dev-contracts";
+import type { ReviewGuideGenerationInput } from "@hanzo/dev-provider-core/server/textGeneration";
 
 const SETTLED_REMARK_CHARS = 200;
 

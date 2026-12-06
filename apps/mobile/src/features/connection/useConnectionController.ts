@@ -2,13 +2,13 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
-} from "@hanzodev/client-runtime/connection";
-import type { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import type {
   RelayClientEnvironmentRecord,
   RelayEnvironmentStatusResponse,
-} from "@hanzodev/contracts/relay";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+} from "@hanzo/dev-contracts/relay";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useMessages } from "gt-react-native";
 import * as Option from "effect/Option";
 import { useMemo } from "react";

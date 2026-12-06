@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { ComposerContextId, EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import type { ComposerContextId, EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import {
   enrichedLinkVariantPattern,
   buildEnrichedModelReferences,

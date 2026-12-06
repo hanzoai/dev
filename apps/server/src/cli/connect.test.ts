@@ -3,9 +3,9 @@ import * as NodeHttp from "node:http";
 
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as NetService from "@hanzodev/shared/Net";
-import * as RelayClient from "@hanzodev/shared/relayClient";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as NetService from "@hanzo/dev-shared/Net";
+import * as RelayClient from "@hanzo/dev-shared/relayClient";
 import { assert, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Console from "effect/Console";

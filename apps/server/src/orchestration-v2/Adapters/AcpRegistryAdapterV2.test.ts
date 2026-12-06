@@ -12,9 +12,9 @@ import {
   ProviderInstanceId,
   ProviderSessionId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { pendingBackgroundTurnItems } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
-import { resolveSelfInvocation, selfInvocationArgs } from "@hanzodev/shared/nodeRuntime";
+} from "@hanzo/dev-contracts";
+import { pendingBackgroundTurnItems } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
+import { resolveSelfInvocation, selfInvocationArgs } from "@hanzo/dev-shared/nodeRuntime";
 import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as DateTime from "effect/DateTime";
@@ -32,37 +32,37 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import { makeProviderFailure } from "@hanzodev/provider-core/server/failure";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
+import { makeProviderFailure } from "@hanzo/dev-provider-core/server/failure";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
 import {
   makeProviderReplayGate,
   type ProviderReplayGate,
-} from "@hanzodev/provider-testing/replayGate";
-import type { ProviderContinuationRequest } from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+} from "@hanzo/dev-provider-testing/replayGate";
+import type { ProviderContinuationRequest } from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import * as ServerSettings from "../../serverSettings.ts";
-import type { AcpRegistryLiveConfiguration } from "@hanzodev/provider-acp-registry/testing";
-import * as AcpRegistrySupport from "@hanzodev/provider-acp-registry/server/AcpRegistrySupport";
-import * as AcpRegistryRuntimeCoordinator from "@hanzodev/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import { ACP_SESSION_MODE_OPTION_ID } from "@hanzodev/provider-acp/server/sessionConfig";
-import * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
-import { hanzoAcpPromptWithInstructions } from "@hanzodev/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import type { AcpRegistryLiveConfiguration } from "@hanzo/dev-provider-acp-registry/testing";
+import * as AcpRegistrySupport from "@hanzo/dev-provider-acp-registry/server/AcpRegistrySupport";
+import * as AcpRegistryRuntimeCoordinator from "@hanzo/dev-provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import { ACP_SESSION_MODE_OPTION_ID } from "@hanzo/dev-provider-acp/server/sessionConfig";
+import * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
+import { hanzoAcpPromptWithInstructions } from "@hanzo/dev-provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import {
   decodeAcpReplayTranscript,
   makeAcpReplayCompletenessAssertion,
   makeAcpReplayRuntime,
   makeTurnInput,
 } from "./AcpAdapterV2.testkit.ts";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import { AcpRegistryAdapterV2Driver } from "@hanzodev/provider-acp-registry/server";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import { AcpRegistryAdapterV2Driver } from "@hanzo/dev-provider-acp-registry/server";
 import {
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapterV2,
   acpRegistryPromptFailure,
   acpRegistryProbeResult,
-} from "@hanzodev/provider-acp-registry/testing";
+} from "@hanzo/dev-provider-acp-registry/testing";
 
 const decodeAcpRegistryAdapterSettings = Schema.decodeUnknownEffect(
   AcpRegistryAdapterV2Driver.configSchema,

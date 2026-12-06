@@ -1,6 +1,6 @@
-import { normalizeGitRemoteUrl } from "@hanzodev/shared/git";
-import { isSshRemoteUrl } from "@hanzodev/shared/sourceControl";
-import { parseGitRemoteHost } from "@hanzodev/source-control-core/shared/definition";
+import { normalizeGitRemoteUrl } from "@hanzo/dev-shared/git";
+import { isSshRemoteUrl } from "@hanzo/dev-shared/sourceControl";
+import { parseGitRemoteHost } from "@hanzo/dev-source-control-core/shared/definition";
 import { definition } from "../shared/definition.ts";
 import { isGitHubHost } from "./GitHubCredentials.ts";
 

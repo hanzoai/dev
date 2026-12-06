@@ -1,6 +1,6 @@
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
-import { mobileSourceMapKey, type MobilePlatform } from "@hanzodev/shared/mobileSourceMaps";
+import { mobileSourceMapKey, type MobilePlatform } from "@hanzo/dev-shared/mobileSourceMaps";
 import { AwsClient } from "aws4fetch";
 
 export interface SourceMapUpload {

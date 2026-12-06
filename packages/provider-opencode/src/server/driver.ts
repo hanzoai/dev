@@ -1,9 +1,9 @@
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import {
   ProviderDriverKind,
   settingsSecretLiteral,
   type ServerProviderModel,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { OpenCodeSettings } from "../settings.ts";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -21,17 +21,17 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as OpenCode2TextGeneration from "./v2/textGeneration.ts";
 import { makeOpenCodeTextGeneration } from "./textGeneration.ts";
-import * as ProviderLatestVersions from "@hanzodev/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import { AgentScope } from "@hanzodev/shared/AgentScope";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
+import * as ProviderLatestVersions from "@hanzo/dev-provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
 import * as OpenCodeAdapterV2 from "./adapter.ts";
 import * as OpenCode2AdapterV2 from "./v2/adapter.ts";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import type { ProviderTextGeneration } from "@hanzodev/provider-core/server/textGeneration";
-import { ProviderDriverError } from "@hanzodev/provider-core/server/errors";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import type { ProviderTextGeneration } from "@hanzo/dev-provider-core/server/textGeneration";
+import { ProviderDriverError } from "@hanzo/dev-provider-core/server/errors";
 import { openCodeUsageReader, type OpenCodeUsageReaderEnv } from "./usage.ts";
 import { readOpenCodeGoUsageLimits } from "./usageLimits.ts";
 import { usageFailureMessage } from "./v2/usageLimits.ts";
@@ -49,7 +49,7 @@ import {
   openCodeProviderModels,
   readSettledOpenCode2Catalog,
 } from "./status.ts";
-import { makeManagedServerProvider } from "@hanzodev/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@hanzo/dev-provider-core/server/managedProvider";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import {
   makeOpenCodeRuntimeProbe,
@@ -65,10 +65,10 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@hanzodev/provider-core/server/driver";
-import { withInstanceIdentity } from "@hanzodev/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import { providerProbeEnvironment } from "@hanzodev/provider-core/server/snapshotProbe";
+} from "@hanzo/dev-provider-core/server/driver";
+import { withInstanceIdentity } from "@hanzo/dev-provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import { providerProbeEnvironment } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeCachedProviderMaintenanceResolution,
@@ -76,12 +76,12 @@ import {
   makePackageManagedProviderMaintenanceResolver,
   normalizeCommandPath,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@hanzodev/provider-core/server/maintenanceResolver";
+} from "@hanzo/dev-provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@hanzodev/provider-core/server/snapshotSettings";
+} from "@hanzo/dev-provider-core/server/snapshotSettings";
 const decodeOpenCodeSettings = Schema.decodeSync(OpenCodeSettings);
 
 const DRIVER_KIND = ProviderDriverKind.make("opencode");

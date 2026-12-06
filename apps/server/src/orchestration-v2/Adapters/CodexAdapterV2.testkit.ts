@@ -5,7 +5,7 @@ import {
   defaultInstanceIdForDriver,
   type ProviderDriverKind,
   type ProviderReplayTranscript,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as CodexClient from "effect-codex-app-server/client";
 import type * as CodexError from "effect-codex-app-server/errors";
 import * as CodexReplay from "effect-codex-app-server/replay";
@@ -15,16 +15,16 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import * as ServerConfig from "../../config.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import { ProviderAdapterDriverCreateError } from "@hanzodev/provider-core/server/adapterDriver";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import { ProviderAdapterDriverCreateError } from "@hanzo/dev-provider-core/server/adapterDriver";
 import * as PortScanner from "../../preview/PortScanner.ts";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import {
   makeReplayServerConfig,
   type OrchestratorV2ProviderReplayHarness,
 } from "../testkit/ProviderReplayHarness.ts";
-import type { ProviderReplayGate } from "@hanzodev/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@hanzo/dev-provider-testing/replayGate";
 import * as CodexAdapterV2 from "./CodexAdapterV2.ts";
 
 const DEFAULT_CODEX_SETTINGS = Schema.decodeSync(CodexSettings)({});

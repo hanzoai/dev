@@ -1,4 +1,4 @@
-import type { ServerProvider } from "@hanzodev/contracts";
+import type { ServerProvider } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { reuseProvidersIgnoringCheckedAt } from "./serverProviders.logic";

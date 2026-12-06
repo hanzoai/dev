@@ -1,15 +1,15 @@
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { cloudSpeechDisclosure } from "@hanzodev/shared/speechCopy";
-import type { PreparedConnection } from "@hanzodev/client-runtime/connection";
+import { cloudSpeechDisclosure } from "@hanzo/dev-shared/speechCopy";
+import type { PreparedConnection } from "@hanzo/dev-client-runtime/connection";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@hanzodev/client-runtime/secret-request";
+} from "@hanzo/dev-client-runtime/secret-request";
 import {
   getCloudSpeechKeys,
   getCloudSpeechModels,
   setCloudSpeechKey,
-} from "@hanzodev/client-runtime/voice-input";
+} from "@hanzo/dev-client-runtime/voice-input";
 import {
   AuthOrchestrationOperateScope,
   AuthSettingsWriteScope,
@@ -23,7 +23,7 @@ import {
   type SecretProviderId,
   type SettingsSecretValue,
   type VoiceTranscriptionDestination,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

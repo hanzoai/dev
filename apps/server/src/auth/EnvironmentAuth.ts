@@ -24,9 +24,9 @@ import {
   DpopFailureReason,
   type DpopFailureReason as DpopFailureReasonType,
   mcpClientScopes,
-} from "@hanzodev/contracts";
-import { isLocalLoopbackHost } from "@hanzodev/shared/hostClassification";
-import { encodeOAuthScope } from "@hanzodev/shared/oauthScope";
+} from "@hanzo/dev-contracts";
+import { isLocalLoopbackHost } from "@hanzo/dev-shared/hostClassification";
+import { encodeOAuthScope } from "@hanzo/dev-shared/oauthScope";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";

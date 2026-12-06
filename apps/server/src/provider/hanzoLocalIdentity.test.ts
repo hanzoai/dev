@@ -1,6 +1,6 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@hanzodev/contracts";
-import { DEFAULT_ENABLED_DEFAULT_INSTANCES } from "@hanzodev/contracts/settings";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { ProviderDriverKind, ProviderInstanceId } from "@hanzo/dev-contracts";
+import { DEFAULT_ENABLED_DEFAULT_INSTANCES } from "@hanzo/dev-contracts/settings";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";
 import * as Effect from "effect/Effect";

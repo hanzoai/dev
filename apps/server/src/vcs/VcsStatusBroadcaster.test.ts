@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import { assert, it, describe } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Deferred from "effect/Deferred";
@@ -24,15 +24,15 @@ import type {
   VcsStatusRemoteResult,
   VcsStatusResult,
   VcsStatusStreamEvent,
-} from "@hanzodev/contracts";
-import { GitCommandError, GitManagerError } from "@hanzodev/contracts";
-import { applyGitStatusStreamEvent } from "@hanzodev/shared/git";
+} from "@hanzo/dev-contracts";
+import { GitCommandError, GitManagerError } from "@hanzo/dev-contracts";
+import { applyGitStatusStreamEvent } from "@hanzo/dev-shared/git";
 
 import * as VcsAutomaticFetchInterval from "./VcsAutomaticFetchInterval.ts";
 import * as VcsStatusBroadcaster from "./VcsStatusBroadcaster.ts";
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as GitWorkflowService from "../git/GitWorkflowService.ts";
-import { symlinksSupported } from "@hanzodev/shared/testing/symlinks";
+import { symlinksSupported } from "@hanzo/dev-shared/testing/symlinks";
 
 const TEST_EPOCH = DateTime.makeUnsafe("1970-01-01T00:00:00.000Z");
 

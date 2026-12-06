@@ -3,7 +3,7 @@ import {
   ClientCapabilities,
   PlatformConnectionSource,
   Persistence,
-} from "@hanzodev/client-runtime/platform";
+} from "@hanzo/dev-client-runtime/platform";
 import {
   BearerConnectionCredential,
   BearerConnectionProfile,
@@ -19,14 +19,14 @@ import {
   PrimaryConnectionTarget,
   sshTargetKey,
   Wakeups,
-} from "@hanzodev/client-runtime/connection";
-import { bootstrapRemoteBearerSession } from "@hanzodev/client-runtime/authorization";
-import { fetchRemoteEnvironmentDescriptor } from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-client-runtime/connection";
+import { bootstrapRemoteBearerSession } from "@hanzo/dev-client-runtime/authorization";
+import { fetchRemoteEnvironmentDescriptor } from "@hanzo/dev-client-runtime/environment";
 import {
   managedRelayAccountChanges,
   managedRelaySessionAtom,
-} from "@hanzodev/client-runtime/relay";
-import { EnvironmentRpcRequestObserver } from "@hanzodev/client-runtime/rpc";
+} from "@hanzo/dev-client-runtime/relay";
+import { EnvironmentRpcRequestObserver } from "@hanzo/dev-client-runtime/rpc";
 import {
   AuthStandardClientScopes,
   type DesktopBridge,
@@ -35,7 +35,7 @@ import {
   type DesktopSshEnvironmentTarget,
   type EnvironmentId,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

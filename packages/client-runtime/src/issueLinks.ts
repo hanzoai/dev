@@ -1,9 +1,9 @@
-import type { IssueRef, IssueTrackerConnectionList } from "@hanzodev/contracts";
+import type { IssueRef, IssueTrackerConnectionList } from "@hanzo/dev-contracts";
 import {
   LINEAR_HOST,
   LINEAR_KIND,
   parseLinearIssueUrl,
-} from "@hanzodev/issue-tracker-linear/shared/issueUrl";
+} from "@hanzo/dev-issue-tracker-linear/shared/issueUrl";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 import type { EnvironmentProject } from "./state/shell.ts";

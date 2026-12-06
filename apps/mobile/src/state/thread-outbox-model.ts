@@ -1,12 +1,12 @@
-import { isTransportConnectionErrorMessage } from "@hanzodev/client-runtime/errors";
+import { isTransportConnectionErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@hanzodev/client-runtime/state/attachments";
-import type { EnvironmentShellStatus } from "@hanzodev/client-runtime/state/shell";
-import type { ThreadFamilyRead } from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-client-runtime/state/attachments";
+import type { EnvironmentShellStatus } from "@hanzo/dev-client-runtime/state/shell";
+import type { ThreadFamilyRead } from "@hanzo/dev-client-runtime/state/threads";
 import {
   CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
@@ -25,12 +25,12 @@ import {
   type RuntimeMode as RuntimeModeType,
   type ServerProvider,
   type ServerProviderModel,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 
 import { DraftComposerAttachmentSchema } from "../lib/composer-image-schema";
 import { withImplicitFastModeSelection } from "../lib/providerOptions";
-import type { ComposerDispatchMode } from "@hanzodev/client-runtime/state/composer-dispatch";
+import type { ComposerDispatchMode } from "@hanzo/dev-client-runtime/state/composer-dispatch";
 import type { DraftComposerAttachment } from "../lib/composerImages";
 import { scopedThreadKey } from "../lib/scopedEntities";
 

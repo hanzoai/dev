@@ -1,10 +1,10 @@
-import { Connection } from "@hanzodev/client-runtime/connection";
-import { ShellSnapshotLoader } from "@hanzodev/client-runtime/state/shell";
+import { Connection } from "@hanzo/dev-client-runtime/connection";
+import { ShellSnapshotLoader } from "@hanzo/dev-client-runtime/state/shell";
 import {
   BoundedThreadSnapshotLoader,
   ThreadHistoryController,
-} from "@hanzodev/client-runtime/state/threads";
-import { PullRequestDiffLoader } from "@hanzodev/client-runtime/state/pull-requests";
+} from "@hanzo/dev-client-runtime/state/threads";
+import { PullRequestDiffLoader } from "@hanzo/dev-client-runtime/state/pull-requests";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import { Atom } from "effect/reactivity";

@@ -1,18 +1,18 @@
-import { scopedThreadKey, scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
 import {
   claimThreadOpen,
   nextShownOrder,
   type EnvironmentThreadSearchMatch,
   type ShownOrder,
-} from "@hanzodev/client-runtime/state/thread-search";
+} from "@hanzo/dev-client-runtime/state/thread-search";
 import {
   foldSearchQuery,
   PALETTE_MESSAGE_LIMIT,
   pickedQuery,
   rankMessageMatches,
-} from "@hanzodev/shared/paletteSearch";
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+} from "@hanzo/dev-shared/paletteSearch";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate } from "@tanstack/react-router";
 import { MessageSquareIcon } from "lucide-react";

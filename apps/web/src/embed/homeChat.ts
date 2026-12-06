@@ -10,7 +10,7 @@ import {
   type Persona,
   type PersonaRecord,
   type ThreadSummary,
-} from "@hanzodev/client-runtime/cloud-chat";
+} from "@hanzo/dev-client-runtime/cloud-chat";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { DraftId } from "../composerDraftStore";

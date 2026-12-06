@@ -1,4 +1,4 @@
-import { ExecutionEnvironmentDescriptor } from "@hanzodev/contracts";
+import { ExecutionEnvironmentDescriptor } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 
 import { environmentEndpointUrl } from "./endpoint.ts";

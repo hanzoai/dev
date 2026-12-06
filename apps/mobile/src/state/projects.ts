@@ -1,5 +1,5 @@
-import { createEnvironmentProjectAtoms } from "@hanzodev/client-runtime/state/projects";
-import { createProjectEnvironmentAtoms } from "@hanzodev/client-runtime/state/projects";
+import { createEnvironmentProjectAtoms } from "@hanzo/dev-client-runtime/state/projects";
+import { createProjectEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/projects";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";

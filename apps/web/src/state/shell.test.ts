@@ -2,13 +2,13 @@ import {
   AVAILABLE_CONNECTION_STATE,
   BearerConnectionTarget,
   PrimaryConnectionTarget,
-} from "@hanzodev/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@hanzodev/client-runtime/state/connections";
+} from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentCatalogState } from "@hanzo/dev-client-runtime/state/connections";
 import {
   EMPTY_SHELL_STATE,
   type EnvironmentShellState,
-} from "@hanzodev/client-runtime/state/shell";
-import { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/shell";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";

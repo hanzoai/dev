@@ -1,4 +1,4 @@
-import * as ThreadUndo from "@hanzodev/client-runtime/state/thread-undo";
+import * as ThreadUndo from "@hanzo/dev-client-runtime/state/thread-undo";
 import { useSyncExternalStore } from "react";
 
 type UndoNotice = {

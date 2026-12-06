@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, PreviewRuntime, PreviewSessionSnapshot } from "@hanzodev/contracts";
+import type { EnvironmentId, PreviewRuntime, PreviewSessionSnapshot } from "@hanzo/dev-contracts";
 
 import { isElectron, isTauri } from "~/env";
 import { isPreviewSupportedInRuntime } from "~/previewStateStore";

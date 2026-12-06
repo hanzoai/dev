@@ -1,5 +1,5 @@
-import { createReviewEnvironmentAtoms } from "@hanzodev/client-runtime/state/review";
-import type { EnvironmentId, ReviewDiffPreviewSource } from "@hanzodev/contracts";
+import { createReviewEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/review";
+import type { EnvironmentId, ReviewDiffPreviewSource } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import { Atom } from "effect/reactivity";
 

@@ -10,17 +10,17 @@ import {
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   RelayOkResponse,
   type RelayEnvironmentLinkResponse as RelayEnvironmentLinkResponseType,
   type RelayManagedEndpointProviderKind,
-} from "@hanzodev/contracts/relay";
-import { EnvironmentSupervisor } from "@hanzodev/client-runtime/connection";
-import { findErrorTraceId } from "@hanzodev/client-runtime/errors";
-import { ManagedRelay, relayRequestFailureDetail } from "@hanzodev/client-runtime/relay";
+} from "@hanzo/dev-contracts/relay";
+import { EnvironmentSupervisor } from "@hanzo/dev-client-runtime/connection";
+import { findErrorTraceId } from "@hanzo/dev-client-runtime/errors";
+import { ManagedRelay, relayRequestFailureDetail } from "@hanzo/dev-client-runtime/relay";
 
-import { executeConnectedEnvironmentHttpRequest } from "@hanzodev/client-runtime/state/environmentHttpAuth";
+import { executeConnectedEnvironmentHttpRequest } from "@hanzo/dev-client-runtime/state/environmentHttpAuth";
 import { msg } from "gt-react-native";
 
 import { m } from "../../i18n/messages";

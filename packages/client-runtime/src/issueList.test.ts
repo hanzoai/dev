@@ -5,7 +5,7 @@ import type {
   IssueTrackerKind,
   IssueTrackerSummary,
   ProjectId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { EnvironmentProject } from "./state/models.ts";
 import { describe, expect, it } from "vite-plus/test";
 

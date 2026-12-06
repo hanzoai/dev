@@ -3,7 +3,7 @@ import {
   ProviderInstanceId,
   type ManagedPolicySummary,
   type ServerSettings,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { planClaudeAccountSave } from "./claude-accounts";

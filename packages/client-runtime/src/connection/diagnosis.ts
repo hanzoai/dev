@@ -1,8 +1,8 @@
 import {
   hanzoConnectTroubleshootingUrl,
   type HanzoConnectTroubleshootingSection,
-} from "@hanzodev/contracts";
-import type { RelayEnvironmentStatusResponse } from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts";
+import type { RelayEnvironmentStatusResponse } from "@hanzo/dev-contracts/relay";
 import * as DateTime from "effect/DateTime";
 
 import type {

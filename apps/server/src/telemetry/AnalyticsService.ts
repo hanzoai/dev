@@ -1,6 +1,6 @@
 // Hanzo ingest retains events and forwards to PostHog; UUIDs deduplicate retries there.
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import type { ClientOs } from "@hanzodev/contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import type { ClientOs } from "@hanzo/dev-contracts";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";

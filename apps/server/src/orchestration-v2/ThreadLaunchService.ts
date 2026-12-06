@@ -1,7 +1,7 @@
 import * as WorktreeSetupTracker from "../project/WorktreeSetupTracker.ts";
 import * as ProjectCloneTracker from "../project/ProjectCloneTracker.ts";
 import * as TerminalManager from "../terminal/Manager.ts";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import {
   CommandId,
   type ChatAttachment,
@@ -22,7 +22,7 @@ import {
   type ScheduledTaskId,
   TextGenerationError,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -43,7 +43,7 @@ import {
   flattenTemporaryWorktreeBranchName,
   formatGeneratedBranchName,
   isTemporaryWorktreeBranch,
-} from "@hanzodev/shared/git";
+} from "@hanzo/dev-shared/git";
 
 import * as CheckpointStore from "../checkpointing/CheckpointStore.ts";
 import * as GitWorkflow from "../git/GitWorkflowService.ts";
@@ -56,10 +56,10 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as TextGeneration from "../textGeneration/TextGeneration.ts";
 import * as CommandReceiptStore from "./CommandReceiptStore.ts";
 import * as EventSink from "./EventSink.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import type * as Orchestrator from "./Orchestrator.ts";
-import { makeProviderFailure } from "@hanzodev/provider-core/server/failure";
-import { randomUuidV4 } from "@hanzodev/provider-core/server/randomUuid";
+import { makeProviderFailure } from "@hanzo/dev-provider-core/server/failure";
+import { randomUuidV4 } from "@hanzo/dev-provider-core/server/randomUuid";
 import { DispatchModeLimit } from "./DispatchModeLimit.ts";
 import * as ThreadManagement from "./ThreadManagementService.ts";
 
@@ -86,8 +86,8 @@ export interface ThreadLaunchInitialMessage {
   readonly senderThreadId?: ThreadId;
   readonly text: string;
   readonly attachments: ReadonlyArray<ChatAttachment>;
-  readonly context?: import("@hanzodev/contracts").OrchestrationMessageContext | undefined;
-  readonly systemContext?: import("@hanzodev/contracts").OrchestrationV2SystemContext | undefined;
+  readonly context?: import("@hanzo/dev-contracts").OrchestrationMessageContext | undefined;
+  readonly systemContext?: import("@hanzo/dev-contracts").OrchestrationV2SystemContext | undefined;
 }
 
 export interface ThreadLaunchInput {

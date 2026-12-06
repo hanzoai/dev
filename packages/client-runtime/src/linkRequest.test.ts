@@ -1,5 +1,5 @@
-import { EnvironmentId, type ServerConfig, ThreadId, TurnItemId } from "@hanzodev/contracts";
-import type { RelayEnvironmentStatusResponse } from "@hanzodev/contracts/relay";
+import { EnvironmentId, type ServerConfig, ThreadId, TurnItemId } from "@hanzo/dev-contracts";
+import type { RelayEnvironmentStatusResponse } from "@hanzo/dev-contracts/relay";
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
 

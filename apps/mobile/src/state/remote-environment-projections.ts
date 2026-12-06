@@ -1,9 +1,9 @@
 import type {
   EnvironmentPresentation,
   PreparedConnection,
-} from "@hanzodev/client-runtime/connection";
-import { connectionCatalogDisplayUrl } from "@hanzodev/client-runtime/connection";
-import type { EnvironmentId, ServerConfig } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import { connectionCatalogDisplayUrl } from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentId, ServerConfig } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

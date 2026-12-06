@@ -1,4 +1,4 @@
-import type { RelayManagedEndpointRuntimeConfig } from "@hanzodev/contracts/relay";
+import type { RelayManagedEndpointRuntimeConfig } from "@hanzo/dev-contracts/relay";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";

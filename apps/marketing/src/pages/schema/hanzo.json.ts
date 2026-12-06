@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 
-import { buildHanzoProjectFileJsonSchema } from "@hanzodev/shared/hanzoProjectFile";
+import { buildHanzoProjectFileJsonSchema } from "@hanzo/dev-shared/hanzoProjectFile";
 
 export const GET: APIRoute = () =>
   new Response(`${JSON.stringify(buildHanzoProjectFileJsonSchema(), null, 2)}\n`, {

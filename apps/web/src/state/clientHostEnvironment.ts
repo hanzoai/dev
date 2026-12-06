@@ -1,5 +1,5 @@
-import type { ConnectionTarget } from "@hanzodev/client-runtime/connection";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { ConnectionTarget } from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 import { isLoopbackHostname } from "../environments/primary/target";
 import { environmentPresentations } from "./presentation";

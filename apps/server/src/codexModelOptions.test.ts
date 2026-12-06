@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
 
-import { ProviderInstanceId } from "@hanzodev/contracts";
-import { createModelSelection } from "@hanzodev/shared/model";
+import { ProviderInstanceId } from "@hanzo/dev-contracts";
+import { createModelSelection } from "@hanzo/dev-shared/model";
 
 import { getCodexServiceTierOptionValue } from "./codexModelOptions.ts";
 

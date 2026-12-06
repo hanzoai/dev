@@ -6,10 +6,10 @@ import {
   AuthMcpAuthorizationRequest,
   isRuntimeModeAbove,
   parseMcpApprovalCode,
-} from "@hanzodev/contracts";
-import { managedRuntimeModeCeilingMessage } from "@hanzodev/client-runtime/contract-labels";
+} from "@hanzo/dev-contracts";
+import { managedRuntimeModeCeilingMessage } from "@hanzo/dev-client-runtime/contract-labels";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
-import { isLoopbackHost } from "@hanzodev/shared/preview";
+import { isLoopbackHost } from "@hanzo/dev-shared/preview";
 import { EyeIcon, type LucideIcon } from "lucide-react";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

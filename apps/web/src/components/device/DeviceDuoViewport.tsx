@@ -1,14 +1,14 @@
 import { useGT } from "gt-react";
 import { useEffect, useRef } from "react";
-import type { DuoViewer } from "@hanzodev/client-runtime/device/duo-viewer";
-import type { DeviceModelSource } from "@hanzodev/client-runtime/device/model";
-import type { createPhoneInteraction } from "@hanzodev/client-runtime/device/phone-interaction";
-import { createCanvasFrameSink } from "@hanzodev/client-runtime/device/frame";
-import type { DeviceScreenSize, DeviceStreamClient } from "@hanzodev/client-runtime/device/stream";
-import { createDuoPinch } from "@hanzodev/client-runtime/device/duo-control";
+import type { DuoViewer } from "@hanzo/dev-client-runtime/device/duo-viewer";
+import type { DeviceModelSource } from "@hanzo/dev-client-runtime/device/model";
+import type { createPhoneInteraction } from "@hanzo/dev-client-runtime/device/phone-interaction";
+import { createCanvasFrameSink } from "@hanzo/dev-client-runtime/device/frame";
+import type { DeviceScreenSize, DeviceStreamClient } from "@hanzo/dev-client-runtime/device/stream";
+import { createDuoPinch } from "@hanzo/dev-client-runtime/device/duo-control";
 import { mountDeviceViewer } from "./mountDeviceViewer";
 
-const loadDuoViewer = () => import("@hanzodev/client-runtime/device/duo-viewer");
+const loadDuoViewer = () => import("@hanzo/dev-client-runtime/device/duo-viewer");
 
 export function DeviceDuoViewport(props: {
   readonly model: DeviceModelSource;

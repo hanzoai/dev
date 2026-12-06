@@ -1,5 +1,5 @@
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import type { ThreadContextRecord, ProjectId } from "@hanzodev/contracts";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import type { ThreadContextRecord, ProjectId } from "@hanzo/dev-contracts";
 import { Link } from "@tanstack/react-router";
 import { MessagesSquareIcon } from "lucide-react";
 import { useGT } from "gt-react";

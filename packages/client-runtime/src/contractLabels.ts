@@ -1,5 +1,5 @@
 /**
- * Translatable copies of the English labels in `@hanzodev/contracts` helpers. Same ids, same
+ * Translatable copies of the English labels in `@hanzo/dev-contracts` helpers. Same ids, same
  * English; apps call these instead of the contracts helpers so the text follows the UI language.
  */
 import {
@@ -13,8 +13,8 @@ import {
   type RuntimeMode,
   type WorktreeSetupStageId,
   worktreeSetupStageLabel as contractsWorktreeSetupStageLabel,
-} from "@hanzodev/contracts";
-import type { IdleCompactionMode } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts";
+import type { IdleCompactionMode } from "@hanzo/dev-contracts/settings";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

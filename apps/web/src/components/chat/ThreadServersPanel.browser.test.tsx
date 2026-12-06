@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId, type DiscoveredLocalServer } from "@hanzodev/contracts";
+import { EnvironmentId, ThreadId, type DiscoveredLocalServer } from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 

@@ -1,4 +1,4 @@
-import { ManagedRelay, relayRequestFailureDetail } from "@hanzodev/client-runtime/relay";
+import { ManagedRelay, relayRequestFailureDetail } from "@hanzo/dev-client-runtime/relay";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

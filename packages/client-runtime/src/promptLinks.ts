@@ -8,10 +8,10 @@ import {
   type ThreadLinkedPullRequest,
   type ThreadId,
   type ThreadPullRequestLink,
-} from "@hanzodev/contracts";
-import { resolveSelectableModel, type SelectableModelOption } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { resolveSelectableModel, type SelectableModelOption } from "@hanzo/dev-shared/model";
 import type { AsyncResult } from "effect/reactivity";
-import type { PromptLinkPullRequest, PromptLinkRepository } from "@hanzodev/shared/promptLinks";
+import type { PromptLinkPullRequest, PromptLinkRepository } from "@hanzo/dev-shared/promptLinks";
 import {
   threadPullRequestKeyOf,
   threadPullRequestsOf,

@@ -6,7 +6,7 @@ import {
   type RuntimeMode,
   ServerSettings,
   withIdleCompaction,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 

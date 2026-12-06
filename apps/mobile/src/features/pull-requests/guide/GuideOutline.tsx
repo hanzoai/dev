@@ -1,6 +1,6 @@
 import { Button } from "../../../components/ui/Button";
-import type { PullRequestReviewGuide } from "@hanzodev/contracts";
-import { stopFilePaths } from "@hanzodev/client-runtime/review-guide-tour";
+import type { PullRequestReviewGuide } from "@hanzo/dev-contracts";
+import { stopFilePaths } from "@hanzo/dev-client-runtime/review-guide-tour";
 import { useGT } from "gt-react-native";
 import { Pressable, View } from "react-native";
 import { AppText as Text } from "../../../components/ui/AppText";

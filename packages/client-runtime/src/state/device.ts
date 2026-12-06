@@ -1,4 +1,4 @@
-import { type DeviceToolVersions, WS_METHODS } from "@hanzodev/contracts";
+import { type DeviceToolVersions, WS_METHODS } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";

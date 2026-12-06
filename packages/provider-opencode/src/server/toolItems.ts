@@ -1,12 +1,12 @@
-import type { OrchestrationV2TurnItem } from "@hanzodev/contracts";
-import { HTML_RENDER_TOOL_NAME } from "@hanzodev/shared/htmlRender";
-import { resolveHanzoMcpToolId } from "@hanzodev/shared/hanzoMcpToolPresentation";
-import { formatReadToolLabel, formatSearchToolLabel } from "@hanzodev/shared/toolActivity";
+import type { OrchestrationV2TurnItem } from "@hanzo/dev-contracts";
+import { HTML_RENDER_TOOL_NAME } from "@hanzo/dev-shared/htmlRender";
+import { resolveHanzoMcpToolId } from "@hanzo/dev-shared/hanzoMcpToolPresentation";
+import { formatReadToolLabel, formatSearchToolLabel } from "@hanzo/dev-shared/toolActivity";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   readToolOutputImage,
   type ToolOutputImage,
-} from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-shared/toolOutput";
 
 export function openCodeToolOutput(
   output: string | undefined,

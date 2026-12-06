@@ -11,8 +11,8 @@ import * as Schema from "effect/Schema";
 import { Command, Flag } from "effect/cli";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { fromJsonStringPretty } from "@hanzodev/shared/schemaJson";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { fromJsonStringPretty } from "@hanzo/dev-shared/schemaJson";
 import serverPackageJson from "../apps/server/package.json" with { type: "json" };
 
 import { windowsSystemTar } from "./lib/windows-tar.ts";

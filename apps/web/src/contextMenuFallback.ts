@@ -1,4 +1,4 @@
-import type { ContextMenuItem } from "@hanzodev/contracts";
+import type { ContextMenuItem } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 import { m } from "./i18n/messages";

@@ -1,23 +1,23 @@
 import {
   AcpRegistryDriver,
   type AcpRegistryDriverEnv,
-} from "@hanzodev/provider-acp-registry/server";
+} from "@hanzo/dev-provider-acp-registry/server";
 import { AntigravityDriver, type AntigravityDriverEnv } from "./Drivers/AntigravityDriver.ts";
 import { ClaudeDriver, type ClaudeDriverEnv } from "./Drivers/ClaudeDriver.ts";
 import { CodexDriver, type CodexDriverEnv } from "./Drivers/CodexDriver.ts";
 import { HanzoDriver, type HanzoDriverEnv } from "./Drivers/HanzoDriver.ts";
 import { HanzoGenDriver, type HanzoGenDriverEnv } from "./Drivers/HanzoGenDriver.ts";
-import { CursorDriver, type CursorDriverEnv } from "@hanzodev/provider-cursor/server";
-import { FxDriver, type FxDriverEnv } from "@hanzodev/provider-fx/server";
-import { GrokDriver, type GrokDriverEnv } from "@hanzodev/provider-grok/server";
-import { OpenCodeDriver, type OpenCodeDriverEnv } from "@hanzodev/provider-opencode/server";
-import { MuseDriver, type MuseDriverEnv } from "@hanzodev/provider-muse/server";
-import { PiDriver, type PiDriverEnv } from "@hanzodev/provider-pi/server";
+import { CursorDriver, type CursorDriverEnv } from "@hanzo/dev-provider-cursor/server";
+import { FxDriver, type FxDriverEnv } from "@hanzo/dev-provider-fx/server";
+import { GrokDriver, type GrokDriverEnv } from "@hanzo/dev-provider-grok/server";
+import { OpenCodeDriver, type OpenCodeDriverEnv } from "@hanzo/dev-provider-opencode/server";
+import { MuseDriver, type MuseDriverEnv } from "@hanzo/dev-provider-muse/server";
+import { PiDriver, type PiDriverEnv } from "@hanzo/dev-provider-pi/server";
 import type {
   AnyProviderDriver,
   ProviderUsageReaderEnv,
-} from "@hanzodev/provider-core/server/driver";
-import { KiroDriver, type KiroDriverEnv } from "@hanzodev/provider-kiro/server";
+} from "@hanzo/dev-provider-core/server/driver";
+import { KiroDriver, type KiroDriverEnv } from "@hanzo/dev-provider-kiro/server";
 
 export type BuiltInDriversEnv =
   | AcpRegistryDriverEnv

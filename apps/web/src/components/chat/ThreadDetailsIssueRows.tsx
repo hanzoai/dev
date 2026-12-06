@@ -1,4 +1,4 @@
-import { threadIssueKeyOf, type ScopedThreadRef, type ThreadIssueLink } from "@hanzodev/contracts";
+import { threadIssueKeyOf, type ScopedThreadRef, type ThreadIssueLink } from "@hanzo/dev-contracts";
 import { useGT } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 import type { MouseEvent } from "react";

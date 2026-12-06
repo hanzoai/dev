@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ORCHESTRATION_PROTOCOL_VERSION } from "@hanzodev/contracts";
+import { ORCHESTRATION_PROTOCOL_VERSION } from "@hanzo/dev-contracts";
 import { expect, it } from "@effect/vitest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Deferred from "effect/Deferred";
@@ -8,9 +8,9 @@ import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 
-import { DEFAULT_SIGNAL_EXPORT } from "@hanzodev/shared/observability";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as OtelEnvironment from "@hanzodev/shared/otelEnvironment";
+import { DEFAULT_SIGNAL_EXPORT } from "@hanzo/dev-shared/observability";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as OtelEnvironment from "@hanzo/dev-shared/otelEnvironment";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import {

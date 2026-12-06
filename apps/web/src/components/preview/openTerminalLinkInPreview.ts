@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@hanzodev/contracts";
-import { isAtomCommandInterrupted } from "@hanzodev/client-runtime/state/runtime";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
+import { isAtomCommandInterrupted } from "@hanzo/dev-client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 
 import { resolveBrowserDefaults } from "~/browser/browserDefaults";

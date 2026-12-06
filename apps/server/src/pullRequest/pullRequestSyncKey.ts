@@ -1,4 +1,4 @@
-import type { PullRequestRef, RepositoryIdentity, ThreadPullRequestKey } from "@hanzodev/contracts";
+import type { PullRequestRef, RepositoryIdentity, ThreadPullRequestKey } from "@hanzo/dev-contracts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { normalizeThreadPullRequestKey } from "../sourceControl/threadPullRequests.ts";
 

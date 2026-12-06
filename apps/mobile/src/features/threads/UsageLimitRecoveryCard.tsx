@@ -1,15 +1,15 @@
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { AsyncResult } from "effect/reactivity";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import { limitRecoveryOwnsSnooze } from "@hanzodev/client-runtime/state/thread-execution";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import { limitRecoveryOwnsSnooze } from "@hanzo/dev-client-runtime/state/thread-execution";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_USAGE_URL,
   CHATGPT_WORKSPACE_ADMIN_REQUEST,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@hanzodev/shared/usageLimits";
+} from "@hanzo/dev-shared/usageLimits";
 import * as Clipboard from "expo-clipboard";
 import { T, useGT } from "gt-react-native";
 import { m } from "../../i18n/messages";

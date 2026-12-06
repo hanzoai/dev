@@ -1,4 +1,4 @@
-import { ApprovalRequestId, EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import { ApprovalRequestId, EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 import { vi } from "vite-plus/test";
 import {

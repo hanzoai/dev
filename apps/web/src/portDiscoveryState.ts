@@ -4,8 +4,8 @@ import {
   type DiscoveredLocalServer,
   type EnvironmentId,
   type ThreadId,
-} from "@hanzodev/contracts";
-import { isLoopbackHost } from "@hanzodev/shared/preview";
+} from "@hanzo/dev-contracts";
+import { isLoopbackHost } from "@hanzo/dev-shared/preview";
 
 import { previewEnvironment } from "./state/preview";
 import { useEnvironmentQuery } from "./state/query";

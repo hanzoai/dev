@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { providerClients } from "@hanzodev/client-runtime/provider-clients";
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
+import { providerClients } from "@hanzo/dev-client-runtime/provider-clients";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   type EnvironmentId,
   type ModelSelection,
@@ -13,7 +13,7 @@ import {
   type TextGeneratorConfig,
   type TextGeneratorKind,
   type TextGeneratorModel,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import { msg, useMessages } from "gt-react";
 import * as Option from "effect/Option";

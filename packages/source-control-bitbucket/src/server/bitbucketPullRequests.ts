@@ -1,8 +1,8 @@
-import { trimOptionalString } from "@hanzodev/source-control-core/server/pullRequestUtils";
+import { trimOptionalString } from "@hanzo/dev-source-control-core/server/pullRequestUtils";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { PositiveInt, TrimmedNonEmptyString } from "@hanzodev/contracts";
+import { PositiveInt, TrimmedNonEmptyString } from "@hanzo/dev-contracts";
 
 export interface NormalizedBitbucketPullRequestRecord {
   readonly number: number;

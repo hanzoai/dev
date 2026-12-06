@@ -2,7 +2,7 @@ import { Button } from "../../components/ui/Button";
 import {
   codexFeedbackNotice,
   type CodexFeedbackSubmission,
-} from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-client-runtime/state/threads";
 import { useGT, useMessages } from "gt-react-native";
 import { Pressable, View } from "react-native";
 

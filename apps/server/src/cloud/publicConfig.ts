@@ -2,16 +2,16 @@ import {
   connectLoopbackRedirectUri,
   CONNECT_OAUTH_SCOPES,
   DEFAULT_HOSTED_APP_URL,
-} from "@hanzodev/shared/connectAuth";
+} from "@hanzo/dev-shared/connectAuth";
 import {
   DEFAULT_HANZO_API_BASE_URL,
   DEFAULT_HANZO_LOGIN_URL,
   DEFAULT_HANZO_IAM_CLIENT_ID,
   DEFAULT_HANZO_IAM_ISSUER,
-} from "@hanzodev/shared/hanzoIamAuth";
+} from "@hanzo/dev-shared/hanzoIamAuth";
 import { discoverIamEndpoints } from "./iamDiscovery.ts";
-import { isRelayTracingEnabled } from "@hanzodev/shared/otelEnvironment";
-import { normalizeSecureRelayUrl } from "@hanzodev/shared/relayUrl";
+import { isRelayTracingEnabled } from "@hanzo/dev-shared/otelEnvironment";
+import { normalizeSecureRelayUrl } from "@hanzo/dev-shared/relayUrl";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

@@ -2,9 +2,9 @@ import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
 import { SettingsIcon } from "lucide-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";
-import { type BackgroundActivityProfile } from "@hanzodev/contracts";
-import { DEFAULT_UNIFIED_SETTINGS } from "@hanzodev/contracts/settings";
-import { resolveServerBackgroundActivitySettings } from "@hanzodev/shared/backgroundActivitySettings";
+import { type BackgroundActivityProfile } from "@hanzo/dev-contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@hanzo/dev-contracts/settings";
+import { resolveServerBackgroundActivitySettings } from "@hanzo/dev-shared/backgroundActivitySettings";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
 import {

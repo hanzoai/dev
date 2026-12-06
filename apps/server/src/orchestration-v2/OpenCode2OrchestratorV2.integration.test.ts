@@ -12,7 +12,7 @@ import {
   type ProviderReplayEntry,
   type RuntimeMode,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
@@ -20,13 +20,13 @@ import {
   OPENCODE2_HTTP_PROTOCOL,
   OpenCode2OrchestratorReplayHarness,
 } from "./Adapters/OpenCode2AdapterV2.testkit.ts";
-import { OPENCODE_PROVIDER } from "@hanzodev/provider-opencode/testing";
+import { OPENCODE_PROVIDER } from "@hanzo/dev-provider-opencode/testing";
 import { provideDeterministicTestRuntime } from "./testkit/DeterministicRuntime.ts";
 import type { OrchestratorV2ScenarioStep } from "./testkit/OrchestratorScenario.ts";
 import { runOrchestratorV2ProviderReplayScenario } from "./testkit/ProviderReplayHarness.ts";
-import { checkpointWorkspace } from "@hanzodev/provider-testing/replayWorkspace";
-import { readProviderReplayTranscript } from "@hanzodev/provider-testing/replayTranscript";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import { checkpointWorkspace } from "@hanzo/dev-provider-testing/replayWorkspace";
+import { readProviderReplayTranscript } from "@hanzo/dev-provider-testing/replayTranscript";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 
 const SESSION = "ses_f148ca2deffeJcwCnRQtb0YFNX";
 

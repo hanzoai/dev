@@ -1,4 +1,4 @@
-import { normalizeSearchQuery, scoreQueryMatch } from "@hanzodev/shared/searchRanking";
+import { normalizeSearchQuery, scoreQueryMatch } from "@hanzo/dev-shared/searchRanking";
 
 export type ModelPickerSearchableModel = {
   driverKind: string;

@@ -9,13 +9,13 @@ import type {
   OrchestrationV2RunAttempt,
   OrchestrationV2Subagent,
   OrchestrationV2TurnItem,
-} from "@hanzodev/contracts";
-import { subagentHoldsCompletion } from "@hanzodev/provider-core/server/subagentProjection";
-import { backgroundWorkHoldsCompletion } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
+} from "@hanzo/dev-contracts";
+import { subagentHoldsCompletion } from "@hanzo/dev-provider-core/server/subagentProjection";
+import { backgroundWorkHoldsCompletion } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
 import {
   latestRootProviderFailure,
   runRanAfter,
-} from "@hanzodev/shared/orchestrationV2ThreadError";
+} from "@hanzo/dev-shared/orchestrationV2ThreadError";
 
 type Work = OrchestrationV2RestartCancelledBackgroundWork;
 type Attempt = Pick<OrchestrationV2RunAttempt, "id" | "runId">;

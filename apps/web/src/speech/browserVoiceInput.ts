@@ -1,4 +1,4 @@
-import { cloudSpeechLanguages, effectiveSpeechLanguage } from "@hanzodev/shared/speech";
+import { cloudSpeechLanguages, effectiveSpeechLanguage } from "@hanzo/dev-shared/speech";
 import {
   requireCloudSpeechKey,
   transcribeCloudPcm,
@@ -10,10 +10,10 @@ import {
   type VoiceInputErrorCode,
   VoiceTranscriptionError,
   type VoiceTranscriptionOptions,
-} from "@hanzodev/client-runtime/voice-input";
-import type { PreparedConnection } from "@hanzodev/client-runtime/connection";
-import type { SpeechTranscriptionOptions, SpeechStreamText } from "@hanzodev/contracts";
-import type { CloudSpeechModelId, CloudSpeechProvider } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/voice-input";
+import type { PreparedConnection } from "@hanzo/dev-client-runtime/connection";
+import type { SpeechTranscriptionOptions, SpeechStreamText } from "@hanzo/dev-contracts";
+import type { CloudSpeechModelId, CloudSpeechProvider } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 
 import { createBrowserPcmCapture } from "./browserPcmCapture";

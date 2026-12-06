@@ -3,11 +3,11 @@ import {
   SecretProviderKind,
   SecretProviderLabel,
   type SecretProviderConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   OnePasswordSecretProviderConfig,
   type OnePasswordAccount,
-} from "@hanzodev/secret-provider-onepassword/shared/definition";
+} from "@hanzo/dev-secret-provider-onepassword/shared/definition";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";

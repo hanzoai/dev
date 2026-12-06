@@ -1,4 +1,4 @@
-import { createProviderWorkspaceSnapshotRefreshAtomFamily } from "@hanzodev/client-runtime/providerSkills";
+import { createProviderWorkspaceSnapshotRefreshAtomFamily } from "@hanzo/dev-client-runtime/providerSkills";
 
 import { serverEnvironment } from "./server";
 

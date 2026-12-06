@@ -1,5 +1,5 @@
-import type { HarnessProfile } from "@hanzodev/contracts";
-import { tokenizeCliArgs } from "@hanzodev/shared/cliArgs";
+import type { HarnessProfile } from "@hanzo/dev-contracts";
+import { tokenizeCliArgs } from "@hanzo/dev-shared/cliArgs";
 
 const HANZO_DEV_CODEX_LAUNCH_ARGS_ENV = "HANZO_DEV_CODEX_LAUNCH_ARGS";
 

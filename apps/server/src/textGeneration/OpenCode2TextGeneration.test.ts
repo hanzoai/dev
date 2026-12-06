@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as NodeURL from "node:url";
-import { ChatAttachmentId, ChatImageAttachment, ProviderInstanceId } from "@hanzodev/contracts";
+import { ChatAttachmentId, ChatImageAttachment, ProviderInstanceId } from "@hanzo/dev-contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,11 +9,11 @@ import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import { TestClock } from "effect/testing";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
 import * as OpenCode2AdapterV2Testkit from "../orchestration-v2/Adapters/OpenCode2AdapterV2.testkit.ts";
-import * as OpenCode2Server from "@hanzodev/provider-opencode/server/v2/OpenCode2Server";
-import * as OpenCode2TextGeneration from "@hanzodev/provider-opencode/server/v2/textGeneration";
+import * as OpenCode2Server from "@hanzo/dev-provider-opencode/server/v2/OpenCode2Server";
+import * as OpenCode2TextGeneration from "@hanzo/dev-provider-opencode/server/v2/textGeneration";
 import { OPENCODE2_TITLE_GENERATION } from "./OpenCode2TextGeneration.fixture.ts";
 
 const layer = TestProviderHost.layer().pipe(Layer.provideMerge(NodeServices.layer));

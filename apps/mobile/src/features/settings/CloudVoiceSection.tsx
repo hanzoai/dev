@@ -1,11 +1,11 @@
 import { T, useGT, useMessages } from "gt-react-native";
 import { useAtomRefresh, useAtomValue } from "@effect/atom-react";
-import { cloudSpeechDisclosure } from "@hanzodev/shared/speechCopy";
-import { setCloudSpeechKey } from "@hanzodev/client-runtime/voice-input";
+import { cloudSpeechDisclosure } from "@hanzo/dev-shared/speechCopy";
+import { setCloudSpeechKey } from "@hanzo/dev-client-runtime/voice-input";
 import {
   configuredSecretSources,
   secretRequestReference,
-} from "@hanzodev/client-runtime/secret-request";
+} from "@hanzo/dev-client-runtime/secret-request";
 import {
   AuthSettingsWriteScope,
   CLOUD_SPEECH_LABELS,
@@ -18,7 +18,7 @@ import {
   type SecretProviderId,
   type SettingsSecretValue,
   type VoiceTranscriptionDestination,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import Constants from "expo-constants";
 import { AsyncResult } from "effect/reactivity";

@@ -1,4 +1,4 @@
-import { MessageId, RunId } from "@hanzodev/contracts";
+import { MessageId, RunId } from "@hanzo/dev-contracts";
 import { type ComponentProps } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 

@@ -1,7 +1,7 @@
 import type {
   PullRequestReviewerCandidate,
   PullRequestReviewerCandidateList,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 // Loaded rows retain the request state updated by mutations.
 export function mergeReviewerCandidates(

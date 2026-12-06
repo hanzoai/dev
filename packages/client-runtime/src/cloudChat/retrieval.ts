@@ -5,7 +5,7 @@
  * citing file > section > paragraph. The block format is the one hanzo.app's Chat wrote, so a
  * conversation started there reads the same here (`said` takes the block back off for drawing).
  */
-import { buildHanzoApiHeaders } from "@hanzodev/shared/hanzoIamAuth";
+import { buildHanzoApiHeaders } from "@hanzo/dev-shared/hanzoIamAuth";
 
 import {
   CloudChatError,

@@ -11,8 +11,8 @@ import {
   type Plugin,
   type PluginId,
   type PluginListResult,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Effect from "effect/Effect";
 
 import * as AntigravityPlugins from "./AntigravityPlugins.ts";

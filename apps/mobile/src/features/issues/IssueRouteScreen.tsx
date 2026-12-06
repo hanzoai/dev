@@ -1,9 +1,9 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { issueEventSentence } from "@hanzodev/client-runtime/issue-presentation";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { createIssueCommentPager } from "@hanzodev/client-runtime/state/issues";
-import { visibleLinkedThreads } from "@hanzodev/client-runtime/state/threads";
+import { issueEventSentence } from "@hanzo/dev-client-runtime/issue-presentation";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { createIssueCommentPager } from "@hanzo/dev-client-runtime/state/issues";
+import { visibleLinkedThreads } from "@hanzo/dev-client-runtime/state/threads";
 import type {
   IssueComment,
   IssueEvent,
@@ -11,7 +11,7 @@ import type {
   IssueReaction,
   IssueState,
   IssueSummary,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import { useContext, useState } from "react";

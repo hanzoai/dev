@@ -1,4 +1,4 @@
-import { EnvironmentId, WS_METHODS } from "@hanzodev/contracts";
+import { EnvironmentId, WS_METHODS } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 

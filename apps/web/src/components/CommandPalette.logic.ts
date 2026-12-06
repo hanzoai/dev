@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   foldSearchQuery,
   PALETTE_SECONDARY_LIMIT,
@@ -9,8 +9,8 @@ import {
   type SearchMatchHint,
   type SearchRange,
   type ThreadSearchSubject,
-} from "@hanzodev/shared/paletteSearch";
-import { threadSearchSubject } from "@hanzodev/client-runtime/state/thread-search";
+} from "@hanzo/dev-shared/paletteSearch";
+import { threadSearchSubject } from "@hanzo/dev-client-runtime/state/thread-search";
 import type { CommandPaletteLinkedThreads } from "../commandPaletteBus";
 import {
   addProjectRemoteSourceLabel,
@@ -18,7 +18,7 @@ import {
   buildAddProjectRemoteSourceReadiness,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@hanzodev/client-runtime/operations/projects";
+} from "@hanzo/dev-client-runtime/operations/projects";
 import {
   type ScopedThreadRef,
   type EnvironmentId,
@@ -29,9 +29,9 @@ import {
   type SourceControlDiscoveryResult,
   type SourceControlRepositoryInfo,
   THREAD_JUMP_KEYBINDING_COMMANDS,
-} from "@hanzodev/contracts";
-import { filterFilesystemBrowseEntries } from "@hanzodev/client-runtime/state/filesystem";
-import { isShownUnderParent } from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-contracts";
+import { filterFilesystemBrowseEntries } from "@hanzo/dev-client-runtime/state/filesystem";
+import { isShownUnderParent } from "@hanzo/dev-client-runtime/state/threads";
 import { type ReactNode } from "react";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";

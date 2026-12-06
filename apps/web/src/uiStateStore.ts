@@ -1,8 +1,8 @@
 import { Debouncer } from "@tanstack/react-pacer";
-import { PullRequestMergeMethod } from "@hanzodev/contracts";
+import { PullRequestMergeMethod } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
-import { normalizeProjectPathForComparison } from "@hanzodev/client-runtime/state/projects";
+import { normalizeProjectPathForComparison } from "@hanzo/dev-client-runtime/state/projects";
 
 export const PERSISTED_STATE_KEY = "hanzodev:ui-state:v1";
 const THREAD_CHANGED_FILES_EXPANSION_VERSION = 2;

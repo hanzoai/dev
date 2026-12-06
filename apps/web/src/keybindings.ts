@@ -8,7 +8,7 @@ import {
   THREAD_JUMP_KEYBINDING_COMMANDS,
   type ModelPickerJumpKeybindingCommand,
   type ThreadJumpKeybindingCommand,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   isMacPlatform,
   matchesKeybindingShortcut,
@@ -17,13 +17,13 @@ import {
   resolveEventKeys,
   type ShortcutEventLike as SharedShortcutEventLike,
   type ShortcutModifierStateLike,
-} from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-shared/keybindings";
 import { isElectron } from "./env";
 import { isEditableFocused } from "./lib/editableFocus";
 import { projectScriptIdFromCommand } from "./projectScripts";
 
-export type { ShortcutModifierStateLike } from "@hanzodev/shared/keybindings";
-export { shortcutKeyFromEvent } from "@hanzodev/shared/keybindings";
+export type { ShortcutModifierStateLike } from "@hanzo/dev-shared/keybindings";
+export { shortcutKeyFromEvent } from "@hanzo/dev-shared/keybindings";
 
 export interface ShortcutEventLike extends SharedShortcutEventLike {
   target?: EventTarget | null;

@@ -1,4 +1,4 @@
-import { ProjectId, SourceControlProviderKind } from "@hanzodev/contracts";
+import { ProjectId, SourceControlProviderKind } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { appSignInTargetForRemote, sourceControlClients } from "./sourceControlClients.ts";

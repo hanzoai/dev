@@ -1,4 +1,4 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@hanzodev/contracts";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@hanzo/dev-contracts";
 import { T, useLocale, Var } from "gt-react";
 
 import { languageLabel } from "./SpeechLanguageSelect";

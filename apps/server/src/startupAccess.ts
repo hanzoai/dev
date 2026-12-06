@@ -8,10 +8,10 @@ import {
   isPrivateNetworkHost,
   isSharedAddressSpaceHost,
   isWildcardHost,
-} from "@hanzodev/shared/hostClassification";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { QrCode } from "@hanzodev/shared/qrCode";
-import { buildPairingAppLink } from "@hanzodev/shared/remote";
+} from "@hanzo/dev-shared/hostClassification";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { QrCode } from "@hanzo/dev-shared/qrCode";
+import { buildPairingAppLink } from "@hanzo/dev-shared/remote";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import { HttpServer } from "effect/http";

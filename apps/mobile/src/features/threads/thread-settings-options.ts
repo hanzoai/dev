@@ -1,5 +1,5 @@
-import { managedRuntimeModeDenial } from "@hanzodev/client-runtime/contract-labels";
-import type { ManagedPolicySummary, RuntimeMode } from "@hanzodev/contracts";
+import { managedRuntimeModeDenial } from "@hanzo/dev-client-runtime/contract-labels";
+import type { ManagedPolicySummary, RuntimeMode } from "@hanzo/dev-contracts";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -84,4 +84,4 @@ export function compatibleRuntimeModeForChoices(
     : (choices[0]?.mode ?? runtimeMode);
 }
 
-export { selectableProviderOptionChoices as selectableChoices } from "@hanzodev/client-runtime/model-traits";
+export { selectableProviderOptionChoices as selectableChoices } from "@hanzo/dev-client-runtime/model-traits";

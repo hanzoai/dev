@@ -1,5 +1,5 @@
-import type { DeviceHubAccess } from "@hanzodev/client-runtime/state/deviceHubAccess";
-import { withDeviceHubQuery } from "@hanzodev/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
+import { withDeviceHubQuery } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 

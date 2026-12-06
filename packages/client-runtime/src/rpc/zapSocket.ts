@@ -3,7 +3,7 @@ import {
   splitMessages,
   ZAP_CALL_ID_BASE,
   ZAP_FRAME_METHOD,
-} from "@hanzodev/shared/zapFrames";
+} from "@hanzo/dev-shared/zapFrames";
 import { buildRequest, parseResponse, Status } from "@zap-proto/zap";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

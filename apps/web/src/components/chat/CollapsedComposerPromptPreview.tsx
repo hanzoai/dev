@@ -1,8 +1,8 @@
-import { isProviderSkillUserInvocable } from "@hanzodev/client-runtime/providerSkills";
-import type { ServerProviderSkill } from "@hanzodev/contracts";
-import { assistantCitationLabel } from "@hanzodev/shared/assistantCitations";
-import { formatProviderSkillDisplayName } from "@hanzodev/shared/inlineSkills";
-import { fileBasename } from "@hanzodev/shared/path";
+import { isProviderSkillUserInvocable } from "@hanzo/dev-client-runtime/providerSkills";
+import type { ServerProviderSkill } from "@hanzo/dev-contracts";
+import { assistantCitationLabel } from "@hanzo/dev-shared/assistantCitations";
+import { formatProviderSkillDisplayName } from "@hanzo/dev-shared/inlineSkills";
+import { fileBasename } from "@hanzo/dev-shared/path";
 import {
   CircleDashedIcon,
   ImageIcon,

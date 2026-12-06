@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, OrchestrationV2Subagent } from "@hanzodev/contracts";
+import type { EnvironmentId, OrchestrationV2Subagent } from "@hanzo/dev-contracts";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";

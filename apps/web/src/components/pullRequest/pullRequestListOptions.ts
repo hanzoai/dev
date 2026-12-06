@@ -1,4 +1,4 @@
-import type { PullRequestInvolvement, PullRequestListState } from "@hanzodev/contracts";
+import type { PullRequestInvolvement, PullRequestListState } from "@hanzo/dev-contracts";
 import {
   CalendarArrowDownIcon,
   CalendarArrowUpIcon,

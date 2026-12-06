@@ -1,10 +1,10 @@
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   findProjectByPath,
   inferProjectTitleFromPath,
-} from "@hanzodev/client-runtime/state/projects";
+} from "@hanzo/dev-client-runtime/state/projects";
 import { useAtomValue } from "@effect/atom-react";
-import type { DesktopAppActivationRequest } from "@hanzodev/contracts";
+import type { DesktopAppActivationRequest } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 import { handleDesktopAppActivationRequest } from "../desktopAppActivation";

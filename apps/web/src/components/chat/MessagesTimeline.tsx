@@ -1,6 +1,6 @@
 import type { A2UIActionEvent } from "@hanzo/ui/a2ui";
 import { T, useGT, useMessages, Var } from "gt-react";
-import { threadErrorText } from "@hanzodev/client-runtime/state/threads";
+import { threadErrorText } from "@hanzo/dev-client-runtime/state/threads";
 import { threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
 import type { ToolCallDiffTarget } from "../../diffPanelStore";
@@ -10,7 +10,7 @@ import { MarkdownFindContext } from "./markdownFindContext";
 import { useChatCanvas } from "./ChatCanvasContext";
 import { WorkLogBlock } from "./WorkLog";
 import { TimelinePendingApprovalRow } from "./TimelinePendingApprovalRow";
-import type { WorktreeSetupSnapshot } from "@hanzodev/contracts";
+import type { WorktreeSetupSnapshot } from "@hanzo/dev-contracts";
 import { deriveTimelineMinimapItems } from "./timelineMinimapItems";
 import {
   type AssistantCitation,
@@ -21,10 +21,10 @@ import {
   type ServerProviderSkill,
   type RunId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { parseScopedThreadKey } from "@hanzodev/client-runtime/environment";
-import { resolveWorkGroupScrollAnchor } from "@hanzodev/client-runtime/work-log/scroll-anchor";
-import type { WorkflowOpening } from "@hanzodev/client-runtime/state/subagentRuntime";
+} from "@hanzo/dev-contracts";
+import { parseScopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import { resolveWorkGroupScrollAnchor } from "@hanzo/dev-client-runtime/work-log/scroll-anchor";
+import type { WorkflowOpening } from "@hanzo/dev-client-runtime/state/subagentRuntime";
 import { observeResize } from "~/lib/observeResize";
 import { useStableCallback } from "~/hooks/useStableCallback";
 
@@ -34,7 +34,7 @@ const EMPTY_RESPONDING_REQUEST_IDS: TimelineRowSharedState["respondingRequestIds
 
 const NOOP_OPEN_ATTACHMENT = (_attachment: ChatFileAttachment) => {};
 
-import { resolveChatListAnchoredEndSpace } from "@hanzodev/shared/chatList";
+import { resolveChatListAnchoredEndSpace } from "@hanzo/dev-shared/chatList";
 import { observeVisibleAnimation } from "../../lib/visibleAnimation";
 import {
   memo,
@@ -54,7 +54,7 @@ import {
   type MaintainScrollAtEndOptions,
 } from "@legendapp/list/react";
 import { type PendingApproval, type TimelineEntry } from "../../session-logic";
-import type { CodexArtifactTemplate } from "@hanzodev/shared/codexArtifactTemplates";
+import type { CodexArtifactTemplate } from "@hanzo/dev-shared/codexArtifactTemplates";
 import { type ChatFileAttachment, type TurnDiffSummary } from "../../types";
 import {
   ArrowRightIcon,
@@ -78,7 +78,7 @@ import { AssistantSelectionToolbar } from "./AssistantSelectionToolbar";
 import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection";
 import { type AssistantCitationRequest } from "./AssistantCitationSource";
 import { useAssistantCitationTarget } from "./useAssistantCitationTarget";
-import { worktreeSetupAgentStarted } from "@hanzodev/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@hanzo/dev-client-runtime/worktree-setup";
 import { resolveCitationPhase, type CitedHistory } from "./citationProcedure";
 import {
   resolveTimelineIsAtEnd,
@@ -100,7 +100,7 @@ import { WorktreeSetupCard } from "./WorktreeSetupCard";
 import { useOpenPrLink } from "~/lib/openPullRequestLink";
 import { useMediaQuery } from "~/hooks/useMediaQuery";
 import { cn } from "~/lib/utils";
-import { type TimestampFormat } from "@hanzodev/contracts/settings";
+import { type TimestampFormat } from "@hanzo/dev-contracts/settings";
 import { type HandoffTimelineRun } from "./V2LifecycleRow";
 import { TimelineSystemDivider } from "./TimelineSystemDivider";
 

@@ -1,9 +1,9 @@
-import type { TurnItemId } from "@hanzodev/contracts";
+import type { TurnItemId } from "@hanzo/dev-contracts";
 import {
   appendTerminalOutput,
   EMPTY_TERMINAL_OUTPUT,
   type TerminalOutputState,
-} from "@hanzodev/shared/terminalOutput";
+} from "@hanzo/dev-shared/terminalOutput";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

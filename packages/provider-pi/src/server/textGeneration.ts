@@ -4,15 +4,15 @@ import * as Queue from "effect/Queue";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { TextGenerationError } from "@hanzodev/contracts";
-import { getModelSelectionStringOptionValue } from "@hanzodev/shared/model";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
-import { parseGenericCliVersion } from "@hanzodev/provider-core/server/snapshotProbe";
+import { TextGenerationError } from "@hanzo/dev-contracts";
+import { getModelSelectionStringOptionValue } from "@hanzo/dev-shared/model";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
+import { parseGenericCliVersion } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import type { PiSettings } from "../settings.ts";
 
 import { makePiRpcConnection, piRecordField, piRecordString, resolvePiModelSlug } from "./rpc.ts";
 import { buildPiRpcLaunch, resolvePiLaunchArgs } from "./mcpInjection.ts";
-import * as TextGenerationOperations from "@hanzodev/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@hanzo/dev-provider-core/server/textGenerationOperations";
 import { isPiThinkingLevel } from "./modelCapabilities.ts";
 import { MINIMUM_PI_VERSION, runPiVersionCommand } from "./status.ts";
 

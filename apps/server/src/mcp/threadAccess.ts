@@ -12,13 +12,13 @@ import {
   type RuntimeMode,
   ThreadId,
   type OrchestrationV2ThreadShell,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   hasThreadLinks,
   parseThreadLinkHref,
   threadLinkCandidates,
   threadLinkRefs,
-} from "@hanzodev/shared/threadLinks";
+} from "@hanzo/dev-shared/threadLinks";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 

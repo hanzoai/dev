@@ -12,9 +12,9 @@ import type {
   PullRequestLabel,
   PullRequestListState,
   PullRequestMergeMethod,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
-import { sortChecks } from "@hanzodev/source-control-core/server/pullRequestChecks";
+import { sortChecks } from "@hanzo/dev-source-control-core/server/pullRequestChecks";
 
 import * as AzureDevOpsCli from "./AzureDevOpsCli.ts";
 import { blobContent, readBlobZip } from "./azureDevOpsBlobZip.ts";
@@ -34,7 +34,7 @@ import {
   type AzureDevOpsPullRequest,
   type AzureDevOpsRepositoryLocation,
 } from "./azureDevOpsPullRequestJson.ts";
-import type { ProviderListCursor } from "@hanzodev/source-control-core/server/PullRequestProvider";
+import type { ProviderListCursor } from "@hanzo/dev-source-control-core/server/PullRequestProvider";
 
 export class AzureDevOpsPullRequestReadError extends Schema.TaggedError<AzureDevOpsPullRequestReadError>()(
   "AzureDevOpsPullRequestReadError",
@@ -250,7 +250,7 @@ export class AzureDevOpsPullRequestCli extends Context.Service<
       readonly requested: boolean;
     }) => Effect.Effect<void, AzureDevOpsPullRequestCliError>;
   }
->()("@hanzodev/source-control-azure-devops/server/AzureDevOpsPullRequestCli") {}
+>()("@hanzo/dev-source-control-azure-devops/server/AzureDevOpsPullRequestCli") {}
 
 function statusArgs(state: PullRequestListState): ReadonlyArray<string> {
   switch (state) {

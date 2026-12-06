@@ -1,24 +1,24 @@
 import type { OpencodeClient } from "@opencode-ai/sdk/v2";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderReplayEntry, type ProviderReplayTranscript } from "@hanzodev/contracts";
+import { ProviderReplayEntry, type ProviderReplayTranscript } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Duration from "effect/Duration";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
-import { OpenCodeAdapterV2Driver } from "@hanzodev/provider-opencode/server";
-import * as OpenCodeRuntime from "@hanzodev/provider-opencode/server/OpenCodeRuntime";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import { ProviderAdapterDriverCreateError } from "@hanzodev/provider-core/server/adapterDriver";
+import { OpenCodeAdapterV2Driver } from "@hanzo/dev-provider-opencode/server";
+import * as OpenCodeRuntime from "@hanzo/dev-provider-opencode/server/OpenCodeRuntime";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import { ProviderAdapterDriverCreateError } from "@hanzo/dev-provider-core/server/adapterDriver";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import { type OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
 import {
   OPENCODE_DEFAULT_INSTANCE_ID,
   OPENCODE_PROVIDER,
   OPENCODE_SDK_PROTOCOL,
-} from "@hanzodev/provider-opencode/testing";
+} from "@hanzo/dev-provider-opencode/testing";
 
 const OPENCODE_SDK_REPLAY_PROTOCOL = OPENCODE_SDK_PROTOCOL;
 

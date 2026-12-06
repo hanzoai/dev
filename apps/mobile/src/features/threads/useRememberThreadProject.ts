@@ -1,7 +1,7 @@
 import { useAtomSet } from "@effect/atom-react";
 import { useFocusEffect } from "@react-navigation/native";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import { AsyncResult } from "effect/reactivity";
 import { useCallback } from "react";
 

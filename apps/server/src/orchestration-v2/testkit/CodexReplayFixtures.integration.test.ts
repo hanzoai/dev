@@ -2,12 +2,12 @@ import { assert, describe, it } from "@effect/vitest";
 import * as Tracer from "effect/Tracer";
 import * as Effect from "effect/Effect";
 
-import { materializeReplayTranscriptWorkspace } from "@hanzodev/provider-testing/replayTranscript";
+import { materializeReplayTranscriptWorkspace } from "@hanzo/dev-provider-testing/replayTranscript";
 import {
   HANZO_DRIVER_KIND,
   HANZO_GEN_DRIVER_KIND,
   defaultInstanceIdForDriver,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   CodexOrchestratorReplayHarness,
   makeCodexOrchestratorReplayHarness,

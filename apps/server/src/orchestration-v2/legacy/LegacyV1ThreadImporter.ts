@@ -20,9 +20,9 @@ import {
   ThreadLinkedPullRequest,
   ThreadPullRequestLink,
   TurnItemId,
-} from "@hanzodev/contracts";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+} from "@hanzo/dev-contracts";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -33,7 +33,7 @@ import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 
 import * as EventSink from "../EventSink.ts";
-import { randomUuidV4 } from "@hanzodev/provider-core/server/randomUuid";
+import { randomUuidV4 } from "@hanzo/dev-provider-core/server/randomUuid";
 
 const IMPORT_EVENT_PREFIX = "migration:v1";
 const TRANSCRIPT_EVENT_BATCH_SIZE = 100;

@@ -1,7 +1,7 @@
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";
-import type { BrowserImportFailureReason, BrowserImportSource } from "@hanzodev/contracts";
+import type { BrowserImportFailureReason, BrowserImportSource } from "@hanzo/dev-contracts";
 
 export interface WizardTargetProfile {
   readonly id: string;

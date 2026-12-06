@@ -1,4 +1,4 @@
-import type { MessageId } from "@hanzodev/contracts";
+import type { MessageId } from "@hanzo/dev-contracts";
 
 // A palette message result opens its thread at that message. The thread
 // screen reads the request while it shows that thread, and finishes it once

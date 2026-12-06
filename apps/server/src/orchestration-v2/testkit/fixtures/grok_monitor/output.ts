@@ -1,6 +1,6 @@
 import { assert } from "@effect/vitest";
-import type { ProviderReplayTranscript } from "@hanzodev/contracts";
-import { derivePendingBackgroundWork } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
+import type { ProviderReplayTranscript } from "@hanzo/dev-contracts";
+import { derivePendingBackgroundWork } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import { cancelledTurnItemWork } from "../../../RestartBackgroundNote.ts";

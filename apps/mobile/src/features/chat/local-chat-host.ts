@@ -1,6 +1,6 @@
-import { createLocalChatHost, type LocalChatHost } from "@hanzodev/client-runtime/cloud-chat";
-import type { DiscoveryFetch } from "@hanzodev/client-runtime/discovery";
-import { AuthOrchestrationOperateScope, type EnvironmentId } from "@hanzodev/contracts";
+import { createLocalChatHost, type LocalChatHost } from "@hanzo/dev-client-runtime/cloud-chat";
+import type { DiscoveryFetch } from "@hanzo/dev-client-runtime/discovery";
+import { AuthOrchestrationOperateScope, type EnvironmentId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 import { fetch as expoFetch } from "expo/fetch";

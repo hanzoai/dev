@@ -1,8 +1,8 @@
-import { tokenizeCliArgs } from "@hanzodev/shared/cliArgs";
+import { tokenizeCliArgs } from "@hanzo/dev-shared/cliArgs";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 
-import type { McpProviderSessionConfig } from "@hanzodev/provider-core/server/mcpSession";
+import type { McpProviderSessionConfig } from "@hanzo/dev-provider-core/server/mcpSession";
 import {
   PI_HANZO_MCP_EXTENSION_FILENAME,
   PI_HANZO_MCP_EXTENSION_SOURCE,

@@ -38,15 +38,15 @@ import {
   ClaudeSettings,
   CodexSettings,
   ProviderInstanceId,
-} from "@hanzodev/contracts";
-import { makeKeyedCoalescingWorker } from "@hanzodev/shared/KeyedCoalescingWorker";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
-import { AgentScope } from "@hanzodev/shared/AgentScope";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { SpawnExecutableResolution, mergePathEntries } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-contracts";
+import { makeKeyedCoalescingWorker } from "@hanzo/dev-shared/KeyedCoalescingWorker";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { SpawnExecutableResolution, mergePathEntries } from "@hanzo/dev-shared/shell";
 
-import { acpRegistryManagedBinaryDirectories } from "@hanzodev/provider-acp-registry/server";
-import { getTerminalLabel } from "@hanzodev/shared/terminalLabels";
+import { acpRegistryManagedBinaryDirectories } from "@hanzo/dev-provider-acp-registry/server";
+import { getTerminalLabel } from "@hanzo/dev-shared/terminalLabels";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Context from "effect/Context";
@@ -68,18 +68,18 @@ import * as SynchronizedRef from "effect/SynchronizedRef";
 
 import packageJson from "../../package.json" with { type: "json" };
 import * as ServerConfig from "../config.ts";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
 import { resolveCodexHomeLayout } from "../provider/Drivers/CodexHomeLayout.ts";
 import { makeClaudeEnvironment } from "../provider/Drivers/ClaudeHome.ts";
 import type { deriveProviderInstanceConfigMap } from "../provider/ProviderInstanceRegistryHydration.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import { increment, terminalSessionsTotal } from "../observability/Metrics.ts";
-import { expandHomeVariable } from "@hanzodev/provider-core/server/pathExpansion";
+import { expandHomeVariable } from "@hanzo/dev-provider-core/server/pathExpansion";
 import * as ProcessRunner from "../processRunner.ts";
 import * as PortScanner from "../preview/PortScanner.ts";
 import * as NativeTelemetryClient from "../resourceTelemetry/NativeTelemetryClient.ts";
 import { terminalOutputStream } from "./OutputProtocol.ts";
-import * as PtyAdapter from "@hanzodev/shared/PtyAdapter";
+import * as PtyAdapter from "@hanzo/dev-shared/PtyAdapter";
 
 export {
   TerminalCwdError,

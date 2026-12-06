@@ -2,8 +2,8 @@ import * as Effect from "effect/Effect";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { parse as parseYaml } from "yaml";
-import { IssueTrackerKind, TrimmedNonEmptyString, type IssueTemplate } from "@hanzodev/contracts";
-import { IssueTrackerError } from "@hanzodev/source-control-core/server/IssueTracker";
+import { IssueTrackerKind, TrimmedNonEmptyString, type IssueTemplate } from "@hanzo/dev-contracts";
+import { IssueTrackerError } from "@hanzo/dev-source-control-core/server/IssueTracker";
 
 import type * as Issues from "./issues.graphql.ts";
 import { toIssueTemplates } from "./gitHubIssueJson.ts";

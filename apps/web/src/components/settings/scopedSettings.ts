@@ -1,4 +1,4 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   ClientSettingsSchema,
   type ClientSettingsPatch,
@@ -14,15 +14,15 @@ import {
   ServerSettings,
   type HanzoProjectFile,
   type ServerSettingsPatch,
-} from "@hanzodev/contracts";
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-contracts";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
 import {
   clearProjectSettingsOverrides,
   resolveProjectSettings,
   resolveWorktreeCleanup,
   type ProjectSettingSource,
-} from "@hanzodev/shared/projectSettings";
-import { applyServerSettingsPatch } from "@hanzodev/shared/serverSettings";
+} from "@hanzo/dev-shared/projectSettings";
+import { applyServerSettingsPatch } from "@hanzo/dev-shared/serverSettings";
 import * as Equal from "effect/Equal";
 import * as Cause from "effect/Cause";
 import { Atom } from "effect/reactivity";

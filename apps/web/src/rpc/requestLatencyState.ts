@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@hanzodev/contracts";
+import { WS_METHODS } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 
 import { appAtomRegistry } from "./atomRegistry";

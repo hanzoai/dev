@@ -1,4 +1,4 @@
-import type { AssetResource, EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import type { AssetResource, EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { useMemo } from "react";
 
 import { useAssetUrlState, useRefreshAssetUrl } from "../../state/assets";

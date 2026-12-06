@@ -1,15 +1,15 @@
-import type { ProviderDriverKind, ThreadId } from "@hanzodev/contracts";
-import { causeErrorTag } from "@hanzodev/shared/observability";
+import type { ProviderDriverKind, ThreadId } from "@hanzo/dev-contracts";
+import { causeErrorTag } from "@hanzo/dev-shared/observability";
 import * as Cause from "effect/Cause";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
-import type * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
+import type * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@hanzodev/provider-core/server/nativeProtocolLogging";
+} from "@hanzo/dev-provider-core/server/nativeProtocolLogging";
 import type * as AcpSessionRuntime from "./AcpSessionRuntime.ts";
 
 function formatRequestLogPayload(event: AcpSessionRuntime.AcpSessionRequestLogEvent) {

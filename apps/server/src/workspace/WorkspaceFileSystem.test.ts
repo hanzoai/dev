@@ -19,8 +19,8 @@ import * as KnownWorkspaces from "./KnownWorkspaces.ts";
 import * as WorkspaceEntries from "./WorkspaceEntries.ts";
 import * as WorkspaceFileSystem from "./WorkspaceFileSystem.ts";
 import * as WorkspacePaths from "./WorkspacePaths.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { symlinksSupported } from "@hanzodev/shared/testing/symlinks";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { symlinksSupported } from "@hanzo/dev-shared/testing/symlinks";
 import { vi } from "vite-plus/test";
 
 vi.mock("node:fs/promises", async (importOriginal) => {

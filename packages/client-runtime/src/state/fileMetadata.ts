@@ -6,8 +6,8 @@ import {
   type ScopedThreadRef,
   type ThreadId,
   WS_METHODS,
-} from "@hanzodev/contracts";
-import { normalizeProjectPathForComparison, resolveWorkspaceFilePath } from "@hanzodev/shared/path";
+} from "@hanzo/dev-contracts";
+import { normalizeProjectPathForComparison, resolveWorkspaceFilePath } from "@hanzo/dev-shared/path";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

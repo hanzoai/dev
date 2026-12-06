@@ -1,9 +1,9 @@
-import { formatFilePathForClipboard } from "@hanzodev/client-runtime/media-actions";
-import { fileBasename } from "@hanzodev/shared/path";
-import type { ThreadId } from "@hanzodev/contracts";
+import { formatFilePathForClipboard } from "@hanzo/dev-client-runtime/media-actions";
+import { fileBasename } from "@hanzo/dev-shared/path";
+import type { ThreadId } from "@hanzo/dev-contracts";
 import { resolveMarkdownLinkPresentation } from "../../lib/markdownLinks";
 import type { MarkdownFileContextMenu } from "../../native/SelectableMarkdownText.types";
-import { hostPreviewMimeTypeFromExtension } from "@hanzodev/shared/filePreview";
+import { hostPreviewMimeTypeFromExtension } from "@hanzo/dev-shared/filePreview";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

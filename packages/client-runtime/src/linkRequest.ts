@@ -8,8 +8,8 @@ import {
   type PeerLinkSummary,
   resolveEnvironmentMachineKind,
   type ServerConfig,
-} from "@hanzodev/contracts";
-import { isLocalLoopbackHost } from "@hanzodev/shared/hostClassification";
+} from "@hanzo/dev-contracts";
+import { isLocalLoopbackHost } from "@hanzo/dev-shared/hostClassification";
 import * as Option from "effect/Option";
 
 import type { EnvironmentPresentation } from "./connection/presentation.ts";

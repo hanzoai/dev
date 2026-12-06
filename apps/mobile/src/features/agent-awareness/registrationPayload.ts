@@ -1,4 +1,4 @@
-import type { RelayDeviceRegistrationRequest } from "@hanzodev/contracts/relay";
+import type { RelayDeviceRegistrationRequest } from "@hanzo/dev-contracts/relay";
 
 import type { Preferences } from "../../persistence/mobile-preferences";
 import { supportsAgentAwarenessPush } from "./capabilities";

@@ -3,8 +3,8 @@ import {
   HanzoSettings,
   type CodexSettings,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -12,8 +12,8 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
 import type * as CodexUsageHistory from "../../usage/CodexUsageHistory.ts";
-import type { ProviderDriver, ProviderInstance } from "@hanzodev/provider-core/server/driver";
-import type { ProviderUsageReader } from "@hanzodev/provider-core/server/usage";
+import type { ProviderDriver, ProviderInstance } from "@hanzo/dev-provider-core/server/driver";
+import type { ProviderUsageReader } from "@hanzo/dev-provider-core/server/usage";
 import { createCodexProviderInstance, type CodexDriverEnv } from "./CodexDriver.ts";
 import { codexUsageReader } from "./codexUsage.ts";
 import {

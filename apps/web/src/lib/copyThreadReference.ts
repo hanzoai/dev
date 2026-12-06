@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import type { ThreadReferenceCopyTarget } from "@hanzodev/client-runtime/thread-reference";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import type { ThreadReferenceCopyTarget } from "@hanzo/dev-client-runtime/thread-reference";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
-} from "@hanzodev/shared/composerContextClipboard";
+} from "@hanzo/dev-shared/composerContextClipboard";
 import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "../components/ui/toast";

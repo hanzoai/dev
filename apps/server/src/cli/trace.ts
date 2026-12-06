@@ -1,4 +1,4 @@
-import { PositiveInt } from "@hanzodev/contracts";
+import { PositiveInt } from "@hanzo/dev-contracts";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";

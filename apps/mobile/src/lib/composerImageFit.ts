@@ -1,12 +1,12 @@
-import { PROVIDER_SEND_TURN_MAX_IMAGE_BYTES } from "@hanzodev/contracts";
+import { PROVIDER_SEND_TURN_MAX_IMAGE_BYTES } from "@hanzo/dev-contracts";
 import {
   downscalableImageMimeType,
   fitImageAttachmentSize,
-} from "@hanzodev/client-runtime/image-attachment-size";
+} from "@hanzo/dev-client-runtime/image-attachment-size";
 import {
   IMAGE_DIMENSIONS_HEADER_BYTES,
   readImageDimensions,
-} from "@hanzodev/shared/imageDimensions";
+} from "@hanzo/dev-shared/imageDimensions";
 import { estimateBase64ByteSize } from "./base64";
 
 const PHOTO_JPEG_QUALITY = 0.85;

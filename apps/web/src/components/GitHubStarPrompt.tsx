@@ -1,5 +1,5 @@
-import { type EnvironmentId, SourceControlProviderKind } from "@hanzodev/contracts";
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
+import { type EnvironmentId, SourceControlProviderKind } from "@hanzo/dev-contracts";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";
 import { StarIcon } from "lucide-react";

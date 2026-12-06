@@ -9,7 +9,7 @@ import type {
   SourceControlProviderDiscoveryItem,
   VcsDriverKind,
   VcsDiscoveryItem,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useSettingsScope } from "./SettingsScopeContext";
 import { ProjectDefaultsSettings } from "./ProjectDefaultsSettings";
 import { useLiveRefresh } from "../../hooks/useLiveRefresh";
@@ -51,9 +51,9 @@ import {
 } from "./settingsLayout";
 import { useSearchableSetting, sourceControlHostSettingsSearchId } from "./settingsSearch";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
-import { sourceControlInstallHintText } from "@hanzodev/client-runtime/contract-labels";
-import { isSourceControlProviderOffered } from "@hanzodev/client-runtime/operations/projects";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlInstallHintText } from "@hanzo/dev-client-runtime/contract-labels";
+import { isSourceControlProviderOffered } from "@hanzo/dev-client-runtime/operations/projects";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { sourceControlIcon } from "~/sourceControlPresentation";
 
 const EMPTY_DISCOVERY_RESULT: SourceControlDiscoveryResult = {

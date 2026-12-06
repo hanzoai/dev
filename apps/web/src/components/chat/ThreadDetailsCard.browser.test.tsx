@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@hanzodev/contracts";
+import { EnvironmentId, ThreadId, type ScopedThreadRef } from "@hanzo/dev-contracts";
 import { expect, it } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 import { act, render } from "../../../test/render";

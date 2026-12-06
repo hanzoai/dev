@@ -4,7 +4,7 @@ import * as NodeHttp from "node:http";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import type { InteractionUpdate } from "@cursor/sdk";
-import { toolOutputImages } from "@hanzodev/shared/toolOutput";
+import { toolOutputImages } from "@hanzo/dev-shared/toolOutput";
 import {
   CheckpointId,
   EnvironmentId,
@@ -17,15 +17,15 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as ChildProcess from "effect/process/ChildProcess";
-import { spawnAndCollect } from "@hanzodev/provider-core/server/snapshotProbe";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { spawnAndCollect } from "@hanzo/dev-provider-core/server/snapshotProbe";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -33,12 +33,12 @@ import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
 import { vi } from "vite-plus/test";
 
-import { symlinksSupported } from "@hanzodev/shared/testing/symlinks";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import { makeProviderFailure } from "@hanzodev/provider-core/server/failure";
+import { symlinksSupported } from "@hanzo/dev-shared/testing/symlinks";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import { makeProviderFailure } from "@hanzo/dev-provider-core/server/failure";
 import {
   cursorMcpServers,
   cursorRuntimeAgentPolicy,

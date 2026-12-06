@@ -1,26 +1,26 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import type { ModelSelection, ProjectId, ProviderInstanceId } from "@hanzodev/contracts";
+import type { ModelSelection, ProjectId, ProviderInstanceId } from "@hanzo/dev-contracts";
 import {
   isProviderAvailable,
   isProviderTextGenerationCapable,
   resolveProjectProviderInstanceEnabled,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
-import { exhaustedUsageWindow } from "@hanzodev/shared/usageLimits";
-import { fallbackTextGenerationModelSelection } from "@hanzodev/shared/serverSettings";
+import { exhaustedUsageWindow } from "@hanzo/dev-shared/usageLimits";
+import { fallbackTextGenerationModelSelection } from "@hanzo/dev-shared/serverSettings";
 import * as ServerSettings from "../serverSettings.ts";
-import type { ProviderTextGeneration } from "@hanzodev/provider-core/server/textGeneration";
-import { TextGenerationError } from "@hanzodev/contracts";
+import type { ProviderTextGeneration } from "@hanzo/dev-provider-core/server/textGeneration";
+import { TextGenerationError } from "@hanzo/dev-contracts";
 
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import type { ProviderInstance } from "@hanzodev/provider-core/server/driver";
+import type { ProviderInstance } from "@hanzo/dev-provider-core/server/driver";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as ThreadTitleLinks from "./ThreadTitleLinks.ts";
 import * as TextGenerators from "./TextGenerators.ts";
-import * as TextGenerationOperations from "@hanzodev/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@hanzo/dev-provider-core/server/textGenerationOperations";
 
 export type {
   BranchNameGenerationInput,
@@ -35,7 +35,7 @@ export type {
   ThreadTitleGenerationResult,
   TranscriptionPostProcessingInput,
   TranscriptionPostProcessingResult,
-} from "@hanzodev/provider-core/server/textGeneration";
+} from "@hanzo/dev-provider-core/server/textGeneration";
 
 export class TextGeneration extends Context.Service<TextGeneration, ProviderTextGeneration>()(
   "hanzo/textGeneration/TextGeneration",

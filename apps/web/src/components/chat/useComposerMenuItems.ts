@@ -2,11 +2,11 @@ import { useGT, useMessages } from "gt-react";
 import {
   legacyThreadPullRequestKey,
   threadPullRequestKeyOf,
-} from "@hanzodev/client-runtime/thread-pull-requests";
+} from "@hanzo/dev-client-runtime/thread-pull-requests";
 import {
   matchComposerEnvironmentItems,
   matchComposerThreadItems,
-} from "@hanzodev/client-runtime/composerThreadItems";
+} from "@hanzo/dev-client-runtime/composerThreadItems";
 import { useAtomValue } from "@effect/atom-react";
 import { useState } from "react";
 import type {
@@ -18,14 +18,14 @@ import type {
   ServerProvider,
   ThreadId,
   ThreadPullRequestLink,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   composerPullRequestsFromLinks,
   filterComposerPullRequestMatches,
   withLinkedComposerPullRequestsFirst,
-} from "@hanzodev/shared/composerPullRequestMatches";
-import { workspaceSlashCommands } from "@hanzodev/client-runtime/composer-commands";
-import { formatProviderSkillDisplayName } from "@hanzodev/shared/inlineSkills";
+} from "@hanzo/dev-shared/composerPullRequestMatches";
+import { workspaceSlashCommands } from "@hanzo/dev-client-runtime/composer-commands";
+import { formatProviderSkillDisplayName } from "@hanzo/dev-shared/inlineSkills";
 
 import type { ComposerTrigger } from "../../composer-logic";
 import type { DraftId } from "../../composerDraftStore";
@@ -33,7 +33,7 @@ import { basenameOfPath } from "../../pierre-icons";
 import {
   getProviderSkillsForSlashMenu,
   getProviderSlashCommandsForSlashMenu,
-} from "@hanzodev/client-runtime/providerSkills";
+} from "@hanzo/dev-client-runtime/providerSkills";
 import { searchProviderSkills } from "../../providerSkillSearch";
 import { useVisibleThreadShells } from "~/state/entities";
 import { useEnvironmentIdentities, useEnvironmentMachines } from "~/state/environments";

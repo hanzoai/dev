@@ -13,7 +13,7 @@ import {
   type OrchestrationV2ThreadShellSnapshot,
   ProjectId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -22,7 +22,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import {
   messageSearchTokens,
   foldSearchQuery,
@@ -31,8 +31,8 @@ import {
   messageMatcher,
   scoreThreadSearch,
   type ThreadSearchSubject,
-} from "@hanzodev/shared/paletteSearch";
-import { threadSearchPullRequests } from "@hanzodev/shared/threadPullRequests";
+} from "@hanzo/dev-shared/paletteSearch";
+import { threadSearchPullRequests } from "@hanzo/dev-shared/threadPullRequests";
 import {
   foldedMessageSearchText,
   indexedMessageCondition,

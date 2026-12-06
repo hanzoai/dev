@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   formatFilePathForClipboard,
   type MediaActionId,
-} from "@hanzodev/client-runtime/media-actions";
+} from "@hanzo/dev-client-runtime/media-actions";
 import {
   mediaReferenceFileName,
   type MediaReference,
-} from "@hanzodev/client-runtime/media-reference";
-import { resolveAssetUrl } from "@hanzodev/client-runtime/state/assets";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/media-reference";
+import { resolveAssetUrl } from "@hanzo/dev-client-runtime/state/assets";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   AuthFilesystemReadScope,
   type AssetResource,
@@ -16,7 +16,7 @@ import {
   type EnvironmentId,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useRef, useState, type ReactElement } from "react";

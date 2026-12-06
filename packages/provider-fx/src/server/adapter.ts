@@ -1,6 +1,6 @@
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@hanzodev/shared/nodeRuntime";
-import { type OrchestrationV2ProviderCapabilities } from "@hanzodev/contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
+import { type OrchestrationV2ProviderCapabilities } from "@hanzo/dev-contracts";
 import { FxSettings } from "../settings.ts";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -12,9 +12,9 @@ import type * as Scope from "effect/Scope";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpErrors from "effect-acp/errors";
 
-import type * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import type * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import { makeAcpNativeLoggerFactory } from "@hanzodev/provider-acp/server/nativeLogging";
+import type * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import type * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import { makeAcpNativeLoggerFactory } from "@hanzo/dev-provider-acp/server/nativeLogging";
 import {
   applyFxEffortDefault,
   applyFxModelSelection,
@@ -28,23 +28,23 @@ import {
   makeFxAcpRuntime,
   withFxSessionMode,
 } from "./acpSupport.ts";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import type * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
-import type * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import type * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
+import type * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@hanzodev/provider-core/server/adapterDriver";
+} from "@hanzo/dev-provider-core/server/adapterDriver";
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
   type AcpAdapterV2SubagentUpdate,
-} from "@hanzodev/provider-acp/server/adapter";
-import type { AcpToolCallState } from "@hanzodev/provider-acp/server/runtimeModel";
+} from "@hanzo/dev-provider-acp/server/adapter";
+import type { AcpToolCallState } from "@hanzo/dev-provider-acp/server/runtimeModel";
 
 export { FX_DRIVER_KIND } from "./acpSupport.ts";
 

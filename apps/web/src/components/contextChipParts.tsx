@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestContextMetadata } from "@hanzodev/contracts";
+import type { EnvironmentId, PullRequestContextMetadata } from "@hanzo/dev-contracts";
 import { useGT } from "gt-react";
 import { CircleDashedIcon, FilmIcon, ImageIcon } from "lucide-react";
 import {

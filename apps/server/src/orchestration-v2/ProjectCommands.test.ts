@@ -1,5 +1,5 @@
 import { assert, describe, it } from "@effect/vitest";
-import { CommandId, EventId, ProjectId, type ProjectScript } from "@hanzodev/contracts";
+import { CommandId, EventId, ProjectId, type ProjectScript } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 

@@ -102,8 +102,8 @@ A maintainer with access to the existing Alchemy state and deployment credential
 3. From the repository root, inspect the deployment plan, then deploy the same stage:
 
    ```sh
-   vp run --filter hanzodev-relay deploy --stage dev_ryan_android --env-file .env.android-dev --dry-run
-   vp run --filter hanzodev-relay deploy --stage dev_ryan_android --env-file .env.android-dev
+   vp run --filter hanzo-dev-relay deploy --stage dev_ryan_android --env-file .env.android-dev --dry-run
+   vp run --filter hanzo-dev-relay deploy --stage dev_ryan_android --env-file .env.android-dev
    ```
 
 4. Give the tester the deployed relay URL. The deploy wrapper also writes the relay URL and public tracing configuration into that checkout's root `.env`. Rebuild the private APK with this `HANZO_DEV_RELAY_URL`, the existing Firebase Android file, and OTA updates disabled.

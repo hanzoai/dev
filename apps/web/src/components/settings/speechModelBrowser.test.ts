@@ -1,6 +1,6 @@
-import type { EnvironmentSpeechModel } from "@hanzodev/contracts";
+import type { EnvironmentSpeechModel } from "@hanzo/dev-contracts";
 import { expect, it } from "vite-plus/test";
-import { recommendSpeechModels } from "@hanzodev/shared/speech";
+import { recommendSpeechModels } from "@hanzo/dev-shared/speech";
 
 import { filterSpeechModels } from "./speechModelBrowser";
 

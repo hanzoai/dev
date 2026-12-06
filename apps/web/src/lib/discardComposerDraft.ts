@@ -12,7 +12,7 @@ import {
 } from "../composerDraftStore";
 import { showThreadUndoNotice } from "../hooks/showThreadUndoNotice";
 import { m } from "../i18n/messages";
-import * as ThreadUndo from "@hanzodev/client-runtime/state/thread-undo";
+import * as ThreadUndo from "@hanzo/dev-client-runtime/state/thread-undo";
 import { releaseDraftAttachments } from "./attachmentUploadQueue";
 
 export function discardComposerDraft(target: ComposerThreadTarget): void {

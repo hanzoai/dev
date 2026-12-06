@@ -1,6 +1,6 @@
-import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@hanzodev/contracts";
-import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@hanzodev/contracts/settings";
-import { createModelSelection } from "@hanzodev/shared/model";
+import { ProviderDriverKind, ProviderInstanceId, type ServerProvider } from "@hanzo/dev-contracts";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@hanzo/dev-contracts/settings";
+import { createModelSelection } from "@hanzo/dev-shared/model";
 import { describe, expect, it } from "vite-plus/test";
 
 import { providerInstanceEntriesFor } from "../../providerInstances";

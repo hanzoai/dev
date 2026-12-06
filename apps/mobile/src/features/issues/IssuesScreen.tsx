@@ -8,16 +8,16 @@ import {
   issueOrder,
   type EnvironmentIssueEntry,
   type HeldIssuePage,
-} from "@hanzodev/client-runtime/issue-list";
-import { issueTrackerDetailText } from "@hanzodev/client-runtime/state/issue-trackers";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/issue-list";
+import { issueTrackerDetailText } from "@hanzo/dev-client-runtime/state/issue-trackers";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   EnvironmentId,
   IssueInvolvement,
   IssueListInput,
   IssueListSort,
   IssueListState,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { use, useRef, useState, type ReactNode } from "react";

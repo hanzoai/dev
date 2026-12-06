@@ -4,8 +4,8 @@
  * `/v1/models`, and `/v1/agents/chat/conversations`, which records turns without running a
  * completion. Thread sync is best effort: a failure degrades to a local thread, never a blocked send.
  */
-import { buildHanzoApiHeaders } from "@hanzodev/shared/hanzoIamAuth";
-import { isEnsoFreeModel } from "@hanzodev/shared/model";
+import { buildHanzoApiHeaders } from "@hanzo/dev-shared/hanzoIamAuth";
+import { isEnsoFreeModel } from "@hanzo/dev-shared/model";
 
 import { createCloudSession, type DiscoveryFetch } from "../discovery/environments.ts";
 import { writesReplies } from "../replyModels.ts";

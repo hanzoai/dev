@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
-import { ANOTHER_ADDRESS, linkRequestFailureMessage } from "@hanzodev/client-runtime/link-request";
+import { ANOTHER_ADDRESS, linkRequestFailureMessage } from "@hanzo/dev-client-runtime/link-request";
 import {
   AuthAccessWriteScope,
   type AuthMcpClientAccess,
   type EnvironmentId,
   type PeerLinkSummary,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import { peerLinkHealth } from "@hanzodev/client-runtime/state/peerLinks";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { peerLinkHealth } from "@hanzo/dev-client-runtime/state/peerLinks";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";

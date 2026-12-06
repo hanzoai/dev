@@ -2,9 +2,9 @@ import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@hanzodev/client-runtime/environment";
-import type { ScopedThreadRef } from "@hanzodev/contracts";
-import type { ClientSettings } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-client-runtime/environment";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
+import type { ClientSettings } from "@hanzo/dev-contracts/settings";
 import {
   createBrowserHistory,
   createHashHistory,

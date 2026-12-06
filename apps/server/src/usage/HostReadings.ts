@@ -6,15 +6,15 @@ import {
   type ServerProvider,
   type ServerSettings,
   type UsageBucket,
-} from "@hanzodev/contracts";
-import * as SecretResolverCore from "@hanzodev/secret-provider-core/server/SecretResolver";
+} from "@hanzo/dev-contracts";
+import * as SecretResolverCore from "@hanzo/dev-secret-provider-core/server/SecretResolver";
 import {
   USAGE_ENV_KEYS,
   type CostDay,
   type HostReadings,
   type ProviderSnapshot,
   type UsageWindow,
-} from "@hanzodev/usage";
+} from "@hanzo/dev-usage";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

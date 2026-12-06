@@ -1,6 +1,6 @@
-import type { AssetResource, ProjectReadFileError, ScopedThreadRef } from "@hanzodev/contracts";
-import { mediaFileReference } from "@hanzodev/client-runtime/media-reference";
-import { isHostPath, workspaceRelativeFilePath } from "@hanzodev/shared/path";
+import type { AssetResource, ProjectReadFileError, ScopedThreadRef } from "@hanzo/dev-contracts";
+import { mediaFileReference } from "@hanzo/dev-client-runtime/media-reference";
+import { isHostPath, workspaceRelativeFilePath } from "@hanzo/dev-shared/path";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

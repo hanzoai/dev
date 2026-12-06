@@ -2,15 +2,15 @@ import type {
   ProviderApprovalOption,
   ProviderUserInputAnswers,
   UserInputQuestion,
-} from "@hanzodev/contracts";
-import { isWorkspaceImagePreviewPath } from "@hanzodev/shared/filePreview";
+} from "@hanzo/dev-contracts";
+import { isWorkspaceImagePreviewPath } from "@hanzo/dev-shared/filePreview";
 import * as Option from "effect/Option";
 import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as AcpWireSchema from "effect-acp/schema-v1";
 
-import type { AcpToolCallState } from "@hanzodev/provider-acp/server/runtimeModel";
+import type { AcpToolCallState } from "@hanzo/dev-provider-acp/server/runtimeModel";
 
 import {
   ANTIGRAVITY_EDIT_DIFF_OMITTED,

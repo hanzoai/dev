@@ -1,4 +1,4 @@
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
 
 export interface FileSaveCoordinatorOptions<A, E> {
   readonly debounceMs: number;

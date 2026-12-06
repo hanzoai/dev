@@ -1,4 +1,4 @@
-import type { OrchestrationV2Run, WorktreeSetupSnapshot } from "@hanzodev/contracts";
+import type { OrchestrationV2Run, WorktreeSetupSnapshot } from "@hanzo/dev-contracts";
 
 export function resolveVisibleWorktreeSetup(input: {
   live: WorktreeSetupSnapshot | null;

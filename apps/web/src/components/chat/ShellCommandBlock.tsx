@@ -1,7 +1,7 @@
 import {
   commandHighlightLanguage,
   withVisibleControlCharacters,
-} from "@hanzodev/client-runtime/work-log/command-label";
+} from "@hanzo/dev-client-runtime/work-log/command-label";
 import { Suspense, use } from "react";
 
 import { useRenderedAppearance } from "../../hooks/useTheme";
@@ -11,10 +11,10 @@ import { HighlightedTokens } from "./HighlightedTokens";
 const WORD_CLASS_NAME = "[overflow-wrap:anywhere]";
 
 let embeddedScriptsModule:
-  | Promise<typeof import("@hanzodev/client-runtime/work-log/embedded-scripts")>
+  | Promise<typeof import("@hanzo/dev-client-runtime/work-log/embedded-scripts")>
   | undefined;
 function loadEmbeddedScripts() {
-  embeddedScriptsModule ??= import("@hanzodev/client-runtime/work-log/embedded-scripts");
+  embeddedScriptsModule ??= import("@hanzo/dev-client-runtime/work-log/embedded-scripts");
   return embeddedScriptsModule;
 }
 

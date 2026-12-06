@@ -2,18 +2,18 @@ import {
   EMPTY_SHELL_STATE,
   type EnvironmentShellState,
   type EnvironmentShellSummary,
-} from "@hanzodev/client-runtime/state/shell";
-import type { MarkedText } from "@hanzodev/client-runtime/errors";
-import type { EnvironmentId, ServerConfig } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/shell";
+import type { MarkedText } from "@hanzo/dev-client-runtime/errors";
+import type { EnvironmentId, ServerConfig } from "@hanzo/dev-contracts";
 
 import {
   type EnvironmentConnectionPhase,
   type NetworkStatus,
-} from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/connection";
 
-import type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@hanzodev/client-runtime/state/presentation";
+import type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@hanzo/dev-client-runtime/state/presentation";
 
-export type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@hanzodev/client-runtime/state/presentation";
+export type { EnvironmentConnectionSummary as WorkspaceEnvironment } from "@hanzo/dev-client-runtime/state/presentation";
 
 export interface WorkspaceConnectionState {
   readonly isLoadingConnections: boolean;

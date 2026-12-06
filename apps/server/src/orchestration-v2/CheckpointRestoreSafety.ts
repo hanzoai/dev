@@ -1,4 +1,4 @@
-import type { OrchestrationV2AppThread, OrchestrationV2CheckpointScope } from "@hanzodev/contracts";
+import type { OrchestrationV2AppThread, OrchestrationV2CheckpointScope } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";

@@ -1,5 +1,5 @@
-import type { UsageProviderKind } from "@hanzodev/contracts";
-import type { DailyTotals } from "@hanzodev/shared/usageMerge";
+import type { UsageProviderKind } from "@hanzo/dev-contracts";
+import type { DailyTotals } from "@hanzo/dev-shared/usageMerge";
 
 import { PROVIDER_ORDER } from "./usageProviders";
 

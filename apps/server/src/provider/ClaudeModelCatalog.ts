@@ -5,7 +5,7 @@ import {
   ProviderDriverKind,
   type ServerProviderModel,
   type ServerProviderUpdateRequiredModel,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { ModelInfo as ClaudeModelInfo } from "@anthropic-ai/claude-agent-sdk";
 import * as Option from "effect/Option";
 import {
@@ -13,8 +13,8 @@ import {
   getProviderOptionCurrentValue,
   getProviderOptionDescriptors,
   readCustomModelEntries,
-} from "@hanzodev/shared/model";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
+} from "@hanzo/dev-shared/model";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
 
 import {
   type ClaudeCodeCompatibility,
@@ -22,7 +22,7 @@ import {
   decodeClaudeModelAdapter,
   decodeClaudeProfileAdapter,
 } from "./ClaudeModelManifest.ts";
-import * as ModelCatalog from "@hanzodev/provider-core/server/ModelCatalog";
+import * as ModelCatalog from "@hanzo/dev-provider-core/server/ModelCatalog";
 import { BUNDLED_MODEL_MANIFEST, resolveProviderCatalog } from "./ModelManifest.ts";
 
 const CLAUDE = ProviderDriverKind.make("claudeAgent");

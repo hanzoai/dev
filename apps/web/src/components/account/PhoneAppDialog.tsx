@@ -1,4 +1,4 @@
-import { MOBILE_APP_DOWNLOADS } from "@hanzodev/shared/mobileApp";
+import { MOBILE_APP_DOWNLOADS } from "@hanzo/dev-shared/mobileApp";
 import { T } from "gt-react";
 
 import { QRCodeSvg } from "../ui/qr-code";

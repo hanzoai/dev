@@ -1,5 +1,5 @@
-import type { EnvironmentId, PullRequestRef } from "@hanzodev/contracts";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import type { EnvironmentId, PullRequestRef } from "@hanzo/dev-contracts";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { useAtomValue } from "@effect/atom-react";
 import { msg } from "gt-react";
 import { useState } from "react";

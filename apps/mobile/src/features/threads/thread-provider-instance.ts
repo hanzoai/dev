@@ -1,12 +1,12 @@
 import { useMemo } from "react";
 
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@hanzodev/client-runtime/state/provider-instance-display";
-import type { EnvironmentId, ProviderDriverKind } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/provider-instance-display";
+import type { EnvironmentId, ProviderDriverKind } from "@hanzo/dev-contracts";
 
 import type { ThreadListProvider } from "../../state/thread-list-environments";
 export interface ThreadRowProviderInstance {

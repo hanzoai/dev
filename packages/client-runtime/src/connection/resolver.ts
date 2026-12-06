@@ -3,8 +3,8 @@ import { translatableDetail } from "../errors/translatable.ts";
 import type {
   AuthClientPresentationMetadata,
   ExecutionEnvironmentDescriptor,
-} from "@hanzodev/contracts";
-import { withRelayClientTracing } from "@hanzodev/shared/relayTracing";
+} from "@hanzo/dev-contracts";
+import { withRelayClientTracing } from "@hanzo/dev-shared/relayTracing";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -71,7 +71,7 @@ export class ConnectionResolver extends Context.Service<
       ConnectionAttemptError
     >;
   }
->()("@hanzodev/client-runtime/connection/resolver/ConnectionResolver") {}
+>()("@hanzo/dev-client-runtime/connection/resolver/ConnectionResolver") {}
 
 const isBearerProfile = Schema.is(BearerConnectionProfile);
 const isSshProfile = Schema.is(SshConnectionProfile);

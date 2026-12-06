@@ -6,8 +6,8 @@ import {
   type CloudChatModel,
   type CloudChatQueuedTurn,
   type LocalChatModel,
-} from "@hanzodev/client-runtime/cloud-chat";
-import { type ComposerDispatchMode } from "@hanzodev/client-runtime/state/composer-dispatch";
+} from "@hanzo/dev-client-runtime/cloud-chat";
+import { type ComposerDispatchMode } from "@hanzo/dev-client-runtime/state/composer-dispatch";
 import {
   EnvironmentId,
   ProjectId,
@@ -15,10 +15,10 @@ import {
   type ModelSelection,
   type ProviderInstanceId,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { replaceComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { replaceComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzo/dev-shared/keybindings";
 import { useAtomValue } from "@effect/atom-react";
 import { msg, useGT, useMessages } from "gt-react";
 import { XIcon } from "lucide-react";

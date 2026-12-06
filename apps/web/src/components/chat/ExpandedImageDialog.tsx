@@ -31,8 +31,8 @@ import { Atom } from "effect/reactivity";
 import { appAtomRegistry } from "~/rpc/atomRegistry";
 import { expandedImageKey } from "./ExpandedImagePreview";
 import { registerThreadOverlay } from "./threadOverlayRetention";
-import { mediaReferenceFileName } from "@hanzodev/client-runtime/media-reference";
-import { mediaMimeType, mediaMimeTypeFromExtension } from "@hanzodev/shared/mediaPreview";
+import { mediaReferenceFileName } from "@hanzo/dev-client-runtime/media-reference";
+import { mediaMimeType, mediaMimeTypeFromExtension } from "@hanzo/dev-shared/mediaPreview";
 
 interface ExpandedImageDialogProps {
   preview: ExpandedImagePreview;

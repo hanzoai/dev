@@ -1,4 +1,4 @@
-import { AuthMcpClientAccess } from "@hanzodev/contracts";
+import { AuthMcpClientAccess } from "@hanzo/dev-contracts";
 import { T, useMessages } from "gt-react";
 import { useId } from "react";
 

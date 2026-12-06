@@ -3,7 +3,7 @@ import {
   ProjectId,
   ProviderInstanceId,
   type ServerSettings,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

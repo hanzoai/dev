@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { heldPullRequestListEntriesAtom } from "@hanzodev/client-runtime/state/pull-requests";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { heldPullRequestListEntriesAtom } from "@hanzo/dev-client-runtime/state/pull-requests";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { applyPullRequestDraftFilterChange } from "@hanzodev/client-runtime/pull-request-query";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { applyPullRequestDraftFilterChange } from "@hanzo/dev-client-runtime/pull-request-query";
 import { Spinner } from "~/components/ui/spinner";
 import type { PullRequestSpeedActionResult } from "~/components/pullRequest/PullRequestSpeedActions";
 import { usePullRequestCloseBatch } from "~/components/pullRequest/usePullRequestActions";
 import { SidebarPointerSensor } from "~/components/Sidebar.pointer";
 import { resolveSidebarSweepKeys } from "~/components/Sidebar.logic";
-import { sortProjectsByGroupOrder } from "@hanzodev/client-runtime/state/project-grouping";
-import { resolveEnvironmentMachineKind } from "@hanzodev/contracts";
+import { sortProjectsByGroupOrder } from "@hanzo/dev-client-runtime/state/project-grouping";
+import { resolveEnvironmentMachineKind } from "@hanzo/dev-contracts";
 import type {
   EnvironmentId,
   ProjectId,
@@ -20,7 +20,7 @@ import type {
   PullRequestListResult,
   PullRequestListState,
   PullRequestSummary,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowDownUpIcon, LayersIcon, Plug2Icon } from "lucide-react";

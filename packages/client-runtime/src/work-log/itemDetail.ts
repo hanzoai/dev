@@ -1,11 +1,11 @@
-import type { AssetResource, OrchestrationV2TurnItem } from "@hanzodev/contracts";
-import { commandItemOutput } from "@hanzodev/shared/commandOutput";
-import { MCP_APP_OUTPUT_KEY } from "@hanzodev/shared/mcpApp";
+import type { AssetResource, OrchestrationV2TurnItem } from "@hanzo/dev-contracts";
+import { commandItemOutput } from "@hanzo/dev-shared/commandOutput";
+import { MCP_APP_OUTPUT_KEY } from "@hanzo/dev-shared/mcpApp";
 import {
   mcpToolResultOutput,
   toolOutputImageBlocks,
   toolOutputImages,
-} from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 
 const MAX_TEXT_BLOCK_DEPTH = 4;

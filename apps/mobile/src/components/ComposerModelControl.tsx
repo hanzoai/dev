@@ -1,12 +1,12 @@
-import type { ModelSelection, ProviderDriverKind } from "@hanzodev/contracts";
+import type { ModelSelection, ProviderDriverKind } from "@hanzo/dev-contracts";
 import { useGT, useMessages } from "gt-react-native";
-import { ensoModelGap, ensoRingDot, isEnsoModel } from "@hanzodev/client-runtime/enso-ring";
+import { ensoModelGap, ensoRingDot, isEnsoModel } from "@hanzo/dev-client-runtime/enso-ring";
 import {
   buildTraitsTriggerDisplay,
   getDescriptorStringValue,
   getPromptControlledTraits,
   isReasoningControl,
-} from "@hanzodev/client-runtime/model-traits";
+} from "@hanzo/dev-client-runtime/model-traits";
 import type { ModelOption } from "../lib/modelOptions";
 import { resolveProviderOptionDescriptors } from "../lib/providerOptions";
 import { AppText as Text } from "./ui/AppText";

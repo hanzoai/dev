@@ -7,19 +7,19 @@ import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import { type ClaudeSettings, TextGenerationError } from "@hanzodev/contracts";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import { type ClaudeSettings, TextGenerationError } from "@hanzo/dev-contracts";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 
-import * as TextGenerationOperations from "@hanzodev/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@hanzo/dev-provider-core/server/textGenerationOperations";
 import {
   normalizeCliError,
   toJsonSchemaObject,
-} from "@hanzodev/provider-core/server/textGenerationUtils";
+} from "@hanzo/dev-provider-core/server/textGenerationUtils";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
   getProviderOptionDescriptors,
-} from "@hanzodev/shared/model";
+} from "@hanzo/dev-shared/model";
 import {
   BUNDLED_CLAUDE_MODEL_CATALOG,
   type ClaudeModelCatalog,

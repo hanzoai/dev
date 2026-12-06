@@ -1,7 +1,7 @@
 import { msg } from "gt-i18n";
 import { detailFromError, translatableDetail } from "../errors/translatable.ts";
-import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@hanzodev/contracts";
-import { resolveRemotePairingTarget } from "@hanzodev/shared/remote";
+import type { DesktopSshEnvironmentTarget, EnvironmentId } from "@hanzo/dev-contracts";
+import { resolveRemotePairingTarget } from "@hanzo/dev-shared/remote";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -84,7 +84,7 @@ export class ConnectionOnboarding extends Context.Service<
       input: BearerConnectionUpdateInput,
     ) => Effect.Effect<void, ConnectionAttemptError | Persistence.ConnectionPersistenceError>;
   }
->()("@hanzodev/client-runtime/connection/onboarding/ConnectionOnboarding") {}
+>()("@hanzo/dev-client-runtime/connection/onboarding/ConnectionOnboarding") {}
 
 const resolvePairingTarget = Effect.fn("clientRuntime.connection.onboarding.resolvePairingTarget")(
   function* (input: PairingConnectionInput) {

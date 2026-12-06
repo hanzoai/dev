@@ -1,4 +1,4 @@
-import { NodeId, RunId } from "@hanzodev/contracts";
+import { NodeId, RunId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

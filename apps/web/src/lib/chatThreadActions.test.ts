@@ -1,4 +1,4 @@
-import { ProviderInstanceId, type ModelSelection } from "@hanzodev/contracts";
+import { ProviderInstanceId, type ModelSelection } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { resolveNewThreadModelSelectionOverride } from "./chatThreadActions";
 

@@ -1,4 +1,4 @@
-import type { PullRequestUpdateMethod } from "@hanzodev/contracts";
+import type { PullRequestUpdateMethod } from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import type { ReactNode } from "react";

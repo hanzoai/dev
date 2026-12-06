@@ -13,7 +13,7 @@ import {
   type DevicePlatformAvailability,
   type SettingsSecretValue,
   type SimlockDeviceHostConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
@@ -26,11 +26,11 @@ import * as Random from "effect/Random";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { HttpClient, HttpClientError, HttpClientRequest, HttpClientResponse } from "effect/http";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { truncate } from "@hanzodev/shared/String";
-import type { NodeRuntimeUnavailableError } from "@hanzodev/shared/nodeRuntime";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { truncate } from "@hanzo/dev-shared/String";
+import type { NodeRuntimeUnavailableError } from "@hanzo/dev-shared/nodeRuntime";
 
-import * as SecretResolver from "@hanzodev/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@hanzo/dev-secret-provider-core/server/SecretResolver";
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";

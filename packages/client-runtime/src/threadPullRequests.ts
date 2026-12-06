@@ -1,18 +1,18 @@
-import { makeThreadPullRequests } from "@hanzodev/source-control-core/shared/threadPullRequests";
+import { makeThreadPullRequests } from "@hanzo/dev-source-control-core/shared/threadPullRequests";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 
 export {
   threadPullRequestSearchTerms,
   visibleThreadPullRequests,
-} from "@hanzodev/shared/threadPullRequests";
+} from "@hanzo/dev-shared/threadPullRequests";
 export {
   pullRequestListLines,
   type PullRequestListLine,
   type ThreadCurrentPullRequest,
   type ThreadPullRequestBadge,
   type ThreadPullRequestChain,
-} from "@hanzodev/source-control-core/shared/threadPullRequests";
+} from "@hanzo/dev-source-control-core/shared/threadPullRequests";
 
 export const {
   normalizeThreadPullRequestKey,

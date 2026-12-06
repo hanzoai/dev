@@ -3,8 +3,8 @@ import {
   AuthRelayReadScope,
   type EnvironmentCloudLinkStateResult,
   type EnvironmentId,
-} from "@hanzodev/contracts";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+} from "@hanzo/dev-contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import * as Cause from "effect/Cause";
 import { useGT, useMessages } from "gt-react";
 import { AsyncResult, Atom } from "effect/reactivity";

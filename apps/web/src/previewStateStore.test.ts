@@ -1,10 +1,10 @@
-import { scopedThreadKey, scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   type EnvironmentId,
   type PreviewEvent,
   type PreviewSessionSnapshot,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

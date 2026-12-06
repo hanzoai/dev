@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@hanzodev/contracts";
-import { isPrivateNetworkHost, isPublicFaviconHost } from "@hanzodev/shared/hostClassification";
+import { EnvironmentId } from "@hanzo/dev-contracts";
+import { isPrivateNetworkHost, isPublicFaviconHost } from "@hanzo/dev-shared/hostClassification";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const readPreparedConnection = vi.fn();

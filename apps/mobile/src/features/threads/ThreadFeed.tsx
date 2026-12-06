@@ -1,15 +1,15 @@
 import { msg, T, useGT, useLocale, useMessages } from "gt-react-native";
 import { m } from "../../i18n/messages";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import { toServerClock } from "@hanzodev/client-runtime/clock";
-import { formatDuration } from "@hanzodev/shared/orchestrationTimingCopy";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import { toServerClock } from "@hanzo/dev-client-runtime/clock";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTimingCopy";
 import { Sheet } from "../../components/ui/Sheet";
 import { ListActionRow } from "../../components/ui/ListActionRow";
 import { ListSection } from "../../components/ui/ListSection";
 import { collectMobileAssistantTextSelectors } from "../../lib/assistantCitationSelection";
 import { Button } from "../../components/ui/Button";
 import * as Dialog from "../../components/ui/Dialog";
-import { ASSISTANT_CITATION_MAX_TEXT_LENGTH, type AssistantCitation } from "@hanzodev/contracts";
+import { ASSISTANT_CITATION_MAX_TEXT_LENGTH, type AssistantCitation } from "@hanzo/dev-contracts";
 import { useOpenPullRequest } from "../../native/useOpenPullRequest";
 import { useWorkspaceSettledContentWidth } from "../layout/workspace-content-width";
 import { useVisibleSecondClock } from "./use-visible-second-clock";
@@ -28,7 +28,7 @@ import {
   enrichedSkillInstructionsPath,
   enrichedSkillReference,
 } from "../../lib/enrichedLinkPresentation";
-import { formatProviderSkillDisplayName } from "@hanzodev/shared/inlineSkills";
+import { formatProviderSkillDisplayName } from "@hanzo/dev-shared/inlineSkills";
 import {
   ThreadContextDivider,
   ThreadStatusLine,
@@ -55,17 +55,17 @@ import {
 import * as Haptics from "expo-haptics";
 import { KeyboardAwareLegendList } from "@legendapp/list/keyboard";
 import { useViewabilityAmount, type LegendListRef } from "@legendapp/list/react-native";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { HandoffEndpoints } from "@hanzodev/client-runtime/handoff";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { HandoffEndpoints } from "@hanzo/dev-client-runtime/handoff";
 import {
   IDLE_COMPACTING_LABELS,
   resolveUserMessageFileCards,
   resolveUserMessagePresentation,
-} from "@hanzodev/client-runtime/user-message";
-import { canForkProjectedAssistantItem } from "@hanzodev/client-runtime/state/thread-workflows";
-import type { ThreadCheckpointSummary } from "@hanzodev/client-runtime/state/thread-checkpoints";
-import { formatDiffCount } from "@hanzodev/client-runtime/diff-count";
-import type { WorkflowOpening } from "@hanzodev/client-runtime/state/subagentRuntime";
+} from "@hanzo/dev-client-runtime/user-message";
+import { canForkProjectedAssistantItem } from "@hanzo/dev-client-runtime/state/thread-workflows";
+import type { ThreadCheckpointSummary } from "@hanzo/dev-client-runtime/state/thread-checkpoints";
+import { formatDiffCount } from "@hanzo/dev-client-runtime/diff-count";
+import type { WorkflowOpening } from "@hanzo/dev-client-runtime/state/subagentRuntime";
 import {
   AuthFilesystemReadScope,
   idleCompactionOf,
@@ -81,49 +81,49 @@ import {
   type RunId,
   type ScheduledTaskId,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
-import type { ToolCallVisibility } from "@hanzodev/contracts/settings";
-import { encodeComposerContextFragment } from "@hanzodev/shared/composerContextClipboard";
-import { hostedThreadLink, parseThreadLinkHref } from "@hanzodev/shared/threadLinks";
-import { PROMPT_LINK_MAX_PROMPT_LENGTH } from "@hanzodev/shared/promptLinks";
+} from "@hanzo/dev-contracts";
+import type { ToolCallVisibility } from "@hanzo/dev-contracts/settings";
+import { encodeComposerContextFragment } from "@hanzo/dev-shared/composerContextClipboard";
+import { hostedThreadLink, parseThreadLinkHref } from "@hanzo/dev-shared/threadLinks";
+import { PROMPT_LINK_MAX_PROMPT_LENGTH } from "@hanzo/dev-shared/promptLinks";
 import {
   parseComposerContextHref,
   collectComposerContextReferences,
   replaceComposerContextReferences,
   formatComposerContextReference,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import { ComposerContextSheet } from "../../components/ComposerContextSheet";
 import { writeComposerContextClipboard } from "../../lib/composerContextClipboard";
-import type { CodexArtifactTemplate } from "@hanzodev/shared/codexArtifactTemplates";
-import { codexArtifactTemplatePresentationLabel } from "@hanzodev/shared/codexArtifactTemplatesCopy";
-import { resolveAssetUrl } from "@hanzodev/client-runtime/state/assets";
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
+import type { CodexArtifactTemplate } from "@hanzo/dev-shared/codexArtifactTemplates";
+import { codexArtifactTemplatePresentationLabel } from "@hanzo/dev-shared/codexArtifactTemplatesCopy";
+import { resolveAssetUrl } from "@hanzo/dev-client-runtime/state/assets";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
 import {
   executeAtomQuery,
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@hanzodev/client-runtime/markdown-images";
+} from "@hanzo/dev-client-runtime/markdown-images";
 import {
   contextCompactionTokenCounts,
   resolveViewedImageAsset,
-} from "@hanzodev/client-runtime/work-log/presentation";
+} from "@hanzo/dev-client-runtime/work-log/presentation";
 import {
   renderCodexInlineDirectivesAsMarkdown,
   splitCodexArtifactTemplateMarkdown,
-} from "@hanzodev/shared/codexMarkdownDirectives";
+} from "@hanzo/dev-shared/codexMarkdownDirectives";
 import {
   CHAT_LIST_ANCHOR_OFFSET,
   resolveChatListAnchoredEndSpace,
-} from "@hanzodev/shared/chatList";
-import { imageMimeType } from "@hanzodev/shared/image";
-import { videoMimeType } from "@hanzodev/shared/video";
+} from "@hanzo/dev-shared/chatList";
+import { imageMimeType } from "@hanzo/dev-shared/image";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import { SymbolView, type AppSymbolName } from "../../components/ui/AppSymbol";
-import { textDirection } from "@hanzodev/shared/textDirection";
+import { textDirection } from "@hanzo/dev-shared/textDirection";
 import { useFocusEffect, useIsFocused, useNavigation } from "@react-navigation/native";
 import { useNativeWorkspaceColumnsSupported } from "../../native/NativeWorkspaceColumns";
 import { useDeviceType } from "../../native/native-layout-metrics";
@@ -273,7 +273,7 @@ import {
 } from "./pending-thread-feed";
 import type { QueuedThreadMessage } from "../../state/thread-outbox-model";
 import { resolveThreadFeedFixedItemSize } from "./thread-feed-item-size";
-import { htmlRenderFrameHeight } from "@hanzodev/shared/htmlRender";
+import { htmlRenderFrameHeight } from "@hanzo/dev-shared/htmlRender";
 import { htmlRenderRowHeight, ThreadHtmlRender } from "./HtmlRenderWebView";
 import { ThreadMcpApp } from "./McpAppWebView";
 import { assetEnvironment, useAssetUrl, useRefreshAssetUrl } from "../../state/assets";
@@ -288,7 +288,7 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@hanzodev/client-runtime/workspace-basename-lookup";
+} from "@hanzo/dev-client-runtime/workspace-basename-lookup";
 import {
   resolveThreadLink,
   useLiveThreadLinkLabels,

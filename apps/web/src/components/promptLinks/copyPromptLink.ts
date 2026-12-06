@@ -1,17 +1,17 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import { isAttachmentOnlyBootstrapPrompt } from "@hanzodev/shared/composerContextReferences";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import { isAttachmentOnlyBootstrapPrompt } from "@hanzo/dev-shared/composerContextReferences";
 import {
   type ModelSelection,
   repositoryGroupingKeyOf,
   type ServerProvider,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   buildNewThreadLink,
   parsePromptLinkRepository,
   PROMPT_LINK_MAX_PROMPT_LENGTH,
   type PromptLinkRepository,
-} from "@hanzodev/shared/promptLinks";
+} from "@hanzo/dev-shared/promptLinks";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";

@@ -1,13 +1,13 @@
-import { createCanvasFrameSink } from "@hanzodev/client-runtime/device/frame";
-import type { DuoControlState } from "@hanzodev/client-runtime/device/duo-control";
+import { createCanvasFrameSink } from "@hanzo/dev-client-runtime/device/frame";
+import type { DuoControlState } from "@hanzo/dev-client-runtime/device/duo-control";
 import {
   createDeviceStreamClient,
   type DeviceScreenSize,
   type DeviceStreamClient,
   type DeviceStreamStatus,
-} from "@hanzodev/client-runtime/device/stream";
-import type { DeviceHubAccess } from "@hanzodev/client-runtime/state/deviceHubAccess";
-import type { DevicePlatform, EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/device/stream";
+import type { DeviceHubAccess } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
+import type { DevicePlatform, EnvironmentId } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 
 import { m } from "~/i18n/messages";

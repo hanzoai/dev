@@ -1,4 +1,4 @@
-import type { ThreadSummary } from "@hanzodev/client-runtime/cloud-chat";
+import type { ThreadSummary } from "@hanzo/dev-client-runtime/cloud-chat";
 import { describe, expect, it } from "vite-plus/test";
 
 import { orderThreads, refOfThread, threadFor } from "./chatOrder";

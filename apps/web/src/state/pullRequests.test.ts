@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import {
   EnvironmentId,
   ProjectId,
@@ -8,7 +8,7 @@ import {
   PullRequestOperationError,
   type PullRequestListResult,
   type PullRequestSummary,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -23,9 +23,9 @@ vi.mock("@effect/atom-react", async (importOriginal) => {
     useAtomValue: (atom: Atom.Atom<unknown>) => registry.get(atom),
   };
 });
-vi.mock("@hanzodev/client-runtime/state/pull-requests", async (importOriginal) => {
+vi.mock("@hanzo/dev-client-runtime/state/pull-requests", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("@hanzodev/client-runtime/state/pull-requests")>();
+    await importOriginal<typeof import("@hanzo/dev-client-runtime/state/pull-requests")>();
   return {
     ...actual,
     createPullRequestEnvironmentAtoms: (

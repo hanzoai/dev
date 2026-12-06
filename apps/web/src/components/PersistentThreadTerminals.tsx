@@ -4,10 +4,10 @@ import {
   type ResolvedKeybindingsConfig,
   type ScopedThreadRef,
   type ThreadId,
-} from "@hanzodev/contracts";
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import { projectScriptCwd, projectScriptRuntimeEnv } from "@hanzodev/shared/projectScripts";
-import { resolveTerminalSessionLabel } from "@hanzodev/shared/terminalLabelsCopy";
+} from "@hanzo/dev-contracts";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import { projectScriptCwd, projectScriptRuntimeEnv } from "@hanzo/dev-shared/projectScripts";
+import { resolveTerminalSessionLabel } from "@hanzo/dev-shared/terminalLabelsCopy";
 import { useMessages } from "gt-react";
 import { memo, useEffect } from "react";
 import { useComposerDraftStore } from "../composerDraftStore";

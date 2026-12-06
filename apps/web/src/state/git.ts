@@ -1,4 +1,4 @@
-import { createGitEnvironmentAtoms } from "@hanzodev/client-runtime/state/git";
+import { createGitEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/git";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

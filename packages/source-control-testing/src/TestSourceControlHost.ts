@@ -6,9 +6,9 @@ import {
   type ServerSettingsPatch,
   VcsProcessExitError,
   VcsProcessSpawnError,
-} from "@hanzodev/contracts";
-import { applyServerSettingsPatch } from "@hanzodev/shared/serverSettings";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
+} from "@hanzo/dev-contracts";
+import { applyServerSettingsPatch } from "@hanzo/dev-shared/serverSettings";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -26,7 +26,7 @@ export interface TestSourceControlHostOptions {
 export class TestSourceControlHostSettings extends Context.Service<
   TestSourceControlHostSettings,
   { readonly update: (patch: ServerSettingsPatch) => Effect.Effect<void> }
->()("@hanzodev/source-control-testing/TestSourceControlHost/TestSourceControlHostSettings") {}
+>()("@hanzo/dev-source-control-testing/TestSourceControlHost/TestSourceControlHostSettings") {}
 
 type Git = SourceControlHost.SourceControlHost["Service"]["git"];
 

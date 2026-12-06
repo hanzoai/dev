@@ -1,4 +1,4 @@
-import { LOCAL_CHAT_DRIVER } from "@hanzodev/client-runtime/cloud-chat";
+import { LOCAL_CHAT_DRIVER } from "@hanzo/dev-client-runtime/cloud-chat";
 
 import type { ModelOption } from "../../lib/modelOptions";
 

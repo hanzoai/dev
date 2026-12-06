@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@hanzodev/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@hanzo/dev-contracts";
 import type { ComponentProps } from "react";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

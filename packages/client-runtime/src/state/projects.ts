@@ -5,7 +5,7 @@ import {
   isWindowsDrivePath,
   normalizeProjectPathForComparison,
   normalizeProjectPathForDispatch,
-} from "@hanzodev/shared/path";
+} from "@hanzo/dev-shared/path";
 
 export { normalizeProjectPathForComparison };
 

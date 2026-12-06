@@ -11,7 +11,7 @@ import {
   type PreparedVoiceTranscription,
   type VoiceTranscriber,
   type VoiceTranscriptionOptions,
-} from "@hanzodev/client-runtime/voice-input";
+} from "@hanzo/dev-client-runtime/voice-input";
 
 const isVoiceTranscriptionError = Schema.is(VoiceTranscriptionError);
 

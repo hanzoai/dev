@@ -1,4 +1,4 @@
-import { resolveIamEndpoints } from "@hanzodev/shared/hanzoIamAuth";
+import { resolveIamEndpoints } from "@hanzo/dev-shared/hanzoIamAuth";
 import { createRemoteJWKSet, jwtVerify, type JWTPayload } from "jose";
 
 import * as Effect from "effect/Effect";

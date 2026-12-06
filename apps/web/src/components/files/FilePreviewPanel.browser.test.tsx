@@ -1,5 +1,5 @@
 import { DEFAULT_THEMES, preloadHighlighter } from "@pierre/diffs";
-import { EnvironmentId, ThreadId, type ProjectReadFileResult } from "@hanzodev/contracts";
+import { EnvironmentId, ThreadId, type ProjectReadFileResult } from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { StrictMode, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -23,7 +23,7 @@ const state = vi.hoisted(() => ({
   openedBrowserUrls: [] as string[],
 }));
 
-vi.mock(import("@hanzodev/client-runtime/state/runtime"), async (original) => ({
+vi.mock(import("@hanzo/dev-client-runtime/state/runtime"), async (original) => ({
   ...(await original()),
   runAtomCommand: ((_registry: unknown, _command: unknown, request: unknown) =>
     state.writeFile(request)) as never,

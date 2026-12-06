@@ -4,8 +4,8 @@ import * as EffectNodeCrypto from "@effect/platform-node/NodeCrypto";
 import type {
   RelayEnvironmentLinkProofPayload,
   RelayEnvironmentLinkRequest,
-} from "@hanzodev/contracts/relay";
-import { RELAY_LINK_PROOF_TYP } from "@hanzodev/shared/relayJwt";
+} from "@hanzo/dev-contracts/relay";
+import { RELAY_LINK_PROOF_TYP } from "@hanzo/dev-shared/relayJwt";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

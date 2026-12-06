@@ -2,7 +2,7 @@ import {
   type PullRequestCheck,
   PullRequestComment,
   ThreadPullRequestWatch,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { assert, describe, it } from "@effect/vitest";
 
 import {

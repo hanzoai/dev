@@ -3,7 +3,7 @@ import type {
   RelayAgentActivityState,
   RelayAgentAwarenessPreferences,
   RelayManagedEndpointOrigin,
-} from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts/relay";
 import {
   bigint,
   boolean,

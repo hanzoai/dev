@@ -1,6 +1,6 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import { isZipError } from "@hanzodev/client-runtime/zip/error";
-import { ZIP_ERROR_MESSAGES } from "@hanzodev/client-runtime/zip/error-messages";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import { isZipError } from "@hanzo/dev-client-runtime/zip/error";
+import { ZIP_ERROR_MESSAGES } from "@hanzo/dev-client-runtime/zip/error-messages";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import type { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 
 interface FilterProject {
   readonly id: ProjectId;

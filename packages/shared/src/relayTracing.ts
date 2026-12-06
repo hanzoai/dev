@@ -25,13 +25,13 @@ export interface RelayClientTracingResource {
 }
 
 export class RelayClientTracer extends Context.Reference(
-  "@hanzodev/shared/relayTracing/RelayClientTracer",
+  "@hanzo/dev-shared/relayTracing/RelayClientTracer",
   {
     defaultValue: () => Option.none<Tracer.Tracer>(),
   },
 ) {}
 
-class LocalTracer extends Context.Reference("@hanzodev/shared/relayTracing/LocalTracer", {
+class LocalTracer extends Context.Reference("@hanzo/dev-shared/relayTracing/LocalTracer", {
   defaultValue: () => Option.none<Tracer.Tracer>(),
 }) {}
 

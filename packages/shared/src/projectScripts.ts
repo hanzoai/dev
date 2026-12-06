@@ -1,4 +1,4 @@
-import type { ProjectId, ProjectScript, ServerSettings } from "@hanzodev/contracts";
+import type { ProjectId, ProjectScript, ServerSettings } from "@hanzo/dev-contracts";
 
 type ProjectScriptSettings = Pick<
   ServerSettings,

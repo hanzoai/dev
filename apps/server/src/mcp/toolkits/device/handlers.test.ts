@@ -1,4 +1,4 @@
-import type { DeviceHostSummary } from "@hanzodev/contracts";
+import type { DeviceHostSummary } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import { describe, expect, it } from "@effect/vitest";
 

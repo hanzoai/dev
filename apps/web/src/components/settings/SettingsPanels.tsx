@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import { NotificationSettings } from "./NotificationSettings";
@@ -15,7 +15,7 @@ import {
   ProviderDriverKind,
   type ProviderInstanceId,
   type SidebarProjectGroupingMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   DEFAULT_UNIFIED_SETTINGS,
   type DiffLayout,
@@ -27,14 +27,14 @@ import {
   SidebarThreadRows,
   ScreenReaderAnnouncements,
   ToolCallVisibility,
-} from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts/settings";
 import {
   managedUpdatesDenial,
   managedUpdatesMessage,
-} from "@hanzodev/client-runtime/contract-labels";
-import { desktopUpdateChannelOf } from "@hanzodev/shared/cliRelease";
-import { createModelSelection, pickModelSelection } from "@hanzodev/shared/model";
-import { resolvePastedPath } from "@hanzodev/shared/path";
+} from "@hanzo/dev-client-runtime/contract-labels";
+import { desktopUpdateChannelOf } from "@hanzo/dev-shared/cliRelease";
+import { createModelSelection, pickModelSelection } from "@hanzo/dev-shared/model";
+import { resolvePastedPath } from "@hanzo/dev-shared/path";
 import * as Equal from "effect/Equal";
 import * as Schema from "effect/Schema";
 import { APP_VERSION, HOSTED_APP_CHANNEL, HOSTED_APP_CHANNEL_LABEL } from "../../branding";
@@ -117,7 +117,7 @@ import {
   SettingsSection,
 } from "./settingsLayout";
 import { useSearchableSetting } from "./settingsSearch";
-import { nativeLanguageName, SYSTEM_LANGUAGE } from "@hanzodev/client-runtime/locales";
+import { nativeLanguageName, SYSTEM_LANGUAGE } from "@hanzo/dev-client-runtime/locales";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { BackgroundActivitySettingsRow } from "./BackgroundActivitySettings";
 import { AdvancedSettings } from "./AdvancedSettings";

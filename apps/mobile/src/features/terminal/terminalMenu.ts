@@ -1,14 +1,14 @@
-import { type KnownTerminalSession } from "@hanzodev/client-runtime/state/terminal";
-import { DEFAULT_TERMINAL_ID, type ProjectScript } from "@hanzodev/contracts";
-import { nextTerminalId } from "@hanzodev/shared/terminalLabels";
-import { resolveTerminalSessionLabel } from "@hanzodev/shared/terminalLabelsCopy";
+import { type KnownTerminalSession } from "@hanzo/dev-client-runtime/state/terminal";
+import { DEFAULT_TERMINAL_ID, type ProjectScript } from "@hanzo/dev-contracts";
+import { nextTerminalId } from "@hanzo/dev-shared/terminalLabels";
+import { resolveTerminalSessionLabel } from "@hanzo/dev-shared/terminalLabelsCopy";
 import * as Arr from "effect/Array";
 import * as Order from "effect/Order";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 
-export { resolveTerminalSessionLabel } from "@hanzodev/shared/terminalLabelsCopy";
+export { resolveTerminalSessionLabel } from "@hanzo/dev-shared/terminalLabelsCopy";
 
 export interface TerminalMenuSession {
   readonly terminalId: string;

@@ -1,4 +1,4 @@
-import { ProviderDriverKind } from "@hanzodev/contracts";
+import { ProviderDriverKind } from "@hanzo/dev-contracts";
 import {
   makeCachedProviderMaintenanceResolution,
   makePackageManagedProviderMaintenanceResolver,
@@ -6,9 +6,9 @@ import {
   resolveProviderMaintenanceCapabilitiesEffect,
   type ProviderMaintenanceCapabilities,
   type ProviderMaintenanceResolverServices,
-} from "@hanzodev/provider-core/server/maintenanceResolver";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { fromLenientJson } from "@hanzodev/shared/schemaJson";
+} from "@hanzo/dev-provider-core/server/maintenanceResolver";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { fromLenientJson } from "@hanzo/dev-shared/schemaJson";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";

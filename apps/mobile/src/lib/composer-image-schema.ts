@@ -1,5 +1,5 @@
 import * as Schema from "effect/Schema";
-import { EnvironmentId, PastedTextAttachmentSource } from "@hanzodev/contracts";
+import { EnvironmentId, PastedTextAttachmentSource } from "@hanzo/dev-contracts";
 
 export const DraftComposerImageAttachmentSchema = Schema.Struct({
   id: Schema.String,

@@ -1,7 +1,7 @@
-import { ExecutionEnvironmentDescriptor } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as NetService from "@hanzodev/shared/Net";
-import { isLocalLoopbackHost, normalizeHostname } from "@hanzodev/shared/hostClassification";
+import { ExecutionEnvironmentDescriptor } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as NetService from "@hanzo/dev-shared/Net";
+import { isLocalLoopbackHost, normalizeHostname } from "@hanzo/dev-shared/hostClassification";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

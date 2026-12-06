@@ -6,8 +6,8 @@ import type {
   OrchestrationV2TurnItem,
   ThreadId,
   ThreadPullRequestLink,
-} from "@hanzodev/contracts";
-import { isOrchestrationV2WorkActive } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import { isOrchestrationV2WorkActive } from "@hanzo/dev-contracts";
 import * as Predicate from "effect/Predicate";
 
 import { resolveHanzoMcpToolId } from "./hanzoMcpToolPresentation.ts";

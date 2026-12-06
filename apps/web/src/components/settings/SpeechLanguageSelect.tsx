@@ -1,5 +1,5 @@
-import type { EnvironmentSpeechStatus } from "@hanzodev/contracts";
-import { effectiveSpeechLanguage } from "@hanzodev/shared/speech";
+import type { EnvironmentSpeechStatus } from "@hanzo/dev-contracts";
+import { effectiveSpeechLanguage } from "@hanzo/dev-shared/speech";
 import { useGT, useLocale } from "gt-react";
 import { updateClientSettings, useClientSettings } from "../../hooks/useSettings";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";

@@ -1,5 +1,5 @@
 import { expect, it } from "vite-plus/test";
-import { AuthMcpClientAccess, RuntimeMode } from "@hanzodev/contracts";
+import { AuthMcpClientAccess, RuntimeMode } from "@hanzo/dev-contracts";
 
 import {
   agentRedirectUrl,

@@ -2,7 +2,7 @@
  * The slash commands every composer shares beside the provider's own: `/skills` picks a skill
  * and `/plugins` manages plugins. A surface draws them in its `/` menu and carries out `command`.
  */
-import type { Plugin } from "@hanzodev/contracts";
+import type { Plugin } from "@hanzo/dev-contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

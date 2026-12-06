@@ -6,7 +6,7 @@ import {
   type PreviewAppearancePreference,
   type PreviewViewportSetting,
   type PreviewZoomFactor,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import {
   ensureClientSettingsHydrated,

@@ -2,17 +2,17 @@ import type {
   BrowserNavigationTarget,
   EnvironmentId,
   PreviewUrlResolution,
-} from "@hanzodev/contracts";
-import { isLoopbackHost, normalizePreviewUrl } from "@hanzodev/shared/preview";
-import { isLocalLoopbackHost, isPrivateNetworkHost } from "@hanzodev/shared/hostClassification";
+} from "@hanzo/dev-contracts";
+import { isLoopbackHost, normalizePreviewUrl } from "@hanzo/dev-shared/preview";
+import { isLocalLoopbackHost, isPrivateNetworkHost } from "@hanzo/dev-shared/hostClassification";
 
-import type { ConnectionTarget } from "@hanzodev/client-runtime/connection";
+import type { ConnectionTarget } from "@hanzo/dev-client-runtime/connection";
 
 import { isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isElectron } from "~/env";
 import { readPreparedConnection } from "~/state/session";
 
-export { normalizeHostname, isLocalLoopbackHost } from "@hanzodev/shared/hostClassification";
+export { normalizeHostname, isLocalLoopbackHost } from "@hanzo/dev-shared/hostClassification";
 
 const readEnvironmentUrl = (environmentId: EnvironmentId): URL => {
   const connection = readPreparedConnection(environmentId);

@@ -1,6 +1,6 @@
-import { spawnAndCollect } from "@hanzodev/provider-core/server/snapshotProbe";
-import { defineSecretProviderDriver } from "@hanzodev/secret-provider-core/server/driver";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import { spawnAndCollect } from "@hanzo/dev-provider-core/server/snapshotProbe";
+import { defineSecretProviderDriver } from "@hanzo/dev-secret-provider-core/server/driver";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

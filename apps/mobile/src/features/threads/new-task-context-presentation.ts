@@ -1,7 +1,7 @@
-import { sanitizeNewRefName } from "@hanzodev/shared/git";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sanitizeNewRefName } from "@hanzo/dev-shared/git";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { resolveSendEnvMode } from "@hanzodev/shared/projectSettings";
+import { resolveSendEnvMode } from "@hanzo/dev-shared/projectSettings";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

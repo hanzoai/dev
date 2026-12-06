@@ -1,5 +1,5 @@
-import type { EnvironmentShellStatus } from "@hanzodev/client-runtime/state/shell";
-import type { EnvironmentId, MessageId, ProjectId } from "@hanzodev/contracts";
+import type { EnvironmentShellStatus } from "@hanzo/dev-client-runtime/state/shell";
+import type { EnvironmentId, MessageId, ProjectId } from "@hanzo/dev-contracts";
 
 import { msg } from "gt-react-native";
 import { m, type MessageResolver } from "../i18n/messages";

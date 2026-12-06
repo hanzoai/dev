@@ -1,4 +1,4 @@
-import { chunkTerminalWrite } from "@hanzodev/contracts";
+import { chunkTerminalWrite } from "@hanzo/dev-contracts";
 
 import { encodeTerminalPaste } from "./terminalInput";
 

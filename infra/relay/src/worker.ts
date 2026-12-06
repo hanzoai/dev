@@ -21,11 +21,11 @@ import * as HttpRouter from "effect/http/HttpRouter";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 import * as HttpApiScalar from "effect/http-api/HttpApiScalar";
 
-import { RelayApi } from "@hanzodev/contracts/relay";
+import { RelayApi } from "@hanzo/dev-contracts/relay";
 import {
   DEFAULT_HANZO_IAM_CLIENT_ID,
   DEFAULT_HANZO_IAM_ISSUER,
-} from "@hanzodev/shared/hanzoIamAuth";
+} from "@hanzo/dev-shared/hanzoIamAuth";
 
 import {
   RELAY_HTTP_ROUTER_CONFIG,
@@ -574,7 +574,7 @@ export const layer = Api.make(
           Layer.unwrap(
             Effect.map(RelayObservability, (observability) =>
               Axiom.Telemetry({
-                serviceName: "hanzodev-relay",
+                serviceName: "hanzo-dev-relay",
                 token: observability.workerIngestToken,
                 traces: observability.traces,
               }),

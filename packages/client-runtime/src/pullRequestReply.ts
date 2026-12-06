@@ -1,4 +1,4 @@
-import type { PullRequestState } from "@hanzodev/contracts";
+import type { PullRequestState } from "@hanzo/dev-contracts";
 
 interface ObservedPullRequest {
   readonly state: PullRequestState;

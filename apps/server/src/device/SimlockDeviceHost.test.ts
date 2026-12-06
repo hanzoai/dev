@@ -1,8 +1,8 @@
 import { describe, expect, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { SecretProviderId, type SimlockDeviceHostConfig } from "@hanzodev/contracts";
-import * as SecretResolver from "@hanzodev/secret-provider-core/server/SecretResolver";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { SecretProviderId, type SimlockDeviceHostConfig } from "@hanzo/dev-contracts";
+import * as SecretResolver from "@hanzo/dev-secret-provider-core/server/SecretResolver";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as Clock from "effect/Clock";
 import * as Fiber from "effect/Fiber";

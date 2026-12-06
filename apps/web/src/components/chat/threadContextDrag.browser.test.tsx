@@ -1,6 +1,6 @@
 import { memo, useRef } from "react";
 import { describe, expect, it } from "vite-plus/test";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@hanzodev/contracts";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@hanzo/dev-contracts";
 
 import { act, render } from "../../../test/render";
 import { THREAD_CONTEXT_DROP_EVENT, useThreadContextDrop } from "./threadContextDrag";

@@ -1,4 +1,4 @@
-import { ensoRingPath } from "@hanzodev/client-runtime/enso-ring";
+import { ensoRingPath } from "@hanzo/dev-client-runtime/enso-ring";
 
 const BOX = 16;
 const STROKE = 1.75;

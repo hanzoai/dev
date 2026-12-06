@@ -5,7 +5,7 @@ import type {
   OrchestrationV2AppThread,
   OrchestrationV2ServerCommand,
   ThreadGuestShare,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Result from "effect/Result";
 

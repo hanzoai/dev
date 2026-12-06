@@ -1,22 +1,22 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import type {
   KeybindingCommand,
   ProjectId,
   ProjectScript,
   EnvironmentId,
-} from "@hanzodev/contracts";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@hanzodev/contracts";
-import type { UnifiedSettings } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@hanzo/dev-contracts";
+import type { UnifiedSettings } from "@hanzo/dev-contracts/settings";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import { resolveProjectScripts } from "@hanzodev/shared/projectScripts";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import { resolveProjectScripts } from "@hanzo/dev-shared/projectScripts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { useStableCallback } from "../../hooks/useStableCallback";

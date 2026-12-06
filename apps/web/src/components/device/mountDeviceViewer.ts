@@ -1,4 +1,4 @@
-import { createPhoneInteraction } from "@hanzodev/client-runtime/device/phone-interaction";
+import { createPhoneInteraction } from "@hanzo/dev-client-runtime/device/phone-interaction";
 import { observeResize } from "../../lib/observeResize";
 import { bindPhoneTrackpad } from "./phoneTrackpad";
 

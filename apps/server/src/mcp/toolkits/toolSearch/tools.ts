@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@hanzodev/contracts";
+import { OrchestratorMcpFailure } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 

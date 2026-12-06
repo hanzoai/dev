@@ -1,4 +1,4 @@
-import type { EnvironmentId, OrchestrationGetTurnDiffResult, ThreadId } from "@hanzodev/contracts";
+import type { EnvironmentId, OrchestrationGetTurnDiffResult, ThreadId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 

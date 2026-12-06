@@ -1,4 +1,4 @@
-import type { EnvironmentDiscovery } from "@hanzodev/client-runtime/discovery";
+import type { EnvironmentDiscovery } from "@hanzo/dev-client-runtime/discovery";
 
 export interface DrawerMac {
   readonly id: string;

@@ -1,5 +1,5 @@
 import { render } from "../../../test/render";
-import { DEFAULT_SERVER_SETTINGS, type ServerObservability } from "@hanzodev/contracts";
+import { DEFAULT_SERVER_SETTINGS, type ServerObservability } from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

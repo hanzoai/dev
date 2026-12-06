@@ -1,5 +1,5 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@hanzodev/contracts";
+import { ProviderInstanceId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 

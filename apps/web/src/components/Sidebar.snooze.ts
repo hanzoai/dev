@@ -1,12 +1,12 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
-import type { TimestampFormat } from "@hanzodev/contracts/settings";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import type { TimestampFormat } from "@hanzo/dev-contracts/settings";
 import { msg } from "gt-react";
 import {
   pickSnoozePreset as pickSharedSnoozePreset,
   resolveSnoozePresets as resolveSharedSnoozePresets,
   snoozeWakeLabel,
   type SnoozePreset,
-} from "@hanzodev/client-runtime/state/thread-settled";
+} from "@hanzo/dev-client-runtime/state/thread-settled";
 
 import { m, type MessageResolver } from "../i18n/messages";
 import { appAtomRegistry } from "../rpc/atomRegistry";

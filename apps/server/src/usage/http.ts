@@ -1,7 +1,7 @@
 // @effect-diagnostics globalDate:off
-import { AuthOrchestrationOperateScope, AuthOrchestrationReadScope } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { UsageSettings, type HostReadings, type ProviderSnapshot } from "@hanzodev/usage";
+import { AuthOrchestrationOperateScope, AuthOrchestrationReadScope } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { UsageSettings, type HostReadings, type ProviderSnapshot } from "@hanzo/dev-usage";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
@@ -75,7 +75,7 @@ const route = (
     ),
   );
 
-/** Provider usage for the panel, the tray and linked-desktop reports. Metadata only; see @hanzodev/usage. */
+/** Provider usage for the panel, the tray and linked-desktop reports. Metadata only; see @hanzo/dev-usage. */
 export const layer = Layer.mergeAll(
   route("GET", "/v1/usage", AuthOrchestrationReadScope, async (r, _q, host, browser) =>
     BrowserSources.withBrowserSnapshots(await r.summary(host), await browser()),

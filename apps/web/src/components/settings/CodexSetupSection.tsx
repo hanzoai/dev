@@ -1,23 +1,23 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import { AuthProvidersManageScope, ProviderDriverKind } from "@hanzodev/contracts";
+import { AuthProvidersManageScope, ProviderDriverKind } from "@hanzo/dev-contracts";
 import { readPreparedConnection, useEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   ChatGptHandoffInput,
   ChatGptTransferredProfile,
   EnvironmentId,
   ProviderInstanceId,
   ServerProvider,
-} from "@hanzodev/contracts";
-import { codexAuthHandoffUrl } from "@hanzodev/shared/codexAuthHandoff";
-import { providerAuthReturnUrl } from "@hanzodev/shared/providerAuthReturnUrl";
-import { isLoopbackHost } from "@hanzodev/shared/preview";
+} from "@hanzo/dev-contracts";
+import { codexAuthHandoffUrl } from "@hanzo/dev-shared/codexAuthHandoff";
+import { providerAuthReturnUrl } from "@hanzo/dev-shared/providerAuthReturnUrl";
+import { isLoopbackHost } from "@hanzo/dev-shared/preview";
 import { CheckIcon, ChevronRightIcon, ExternalLinkIcon } from "lucide-react";
 import {
   Children,

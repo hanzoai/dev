@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId, ThreadId } from "@hanzodev/contracts";
+import type { EnvironmentId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react";
 import { FolderGitIcon } from "lucide-react";
 

@@ -1,4 +1,4 @@
-import type { ProviderOptionDescriptor } from "@hanzodev/contracts";
+import type { ProviderOptionDescriptor } from "@hanzo/dev-contracts";
 import { ZapIcon } from "lucide-react";
 
 import type { ComposerControlSize } from "./ComposerControl";

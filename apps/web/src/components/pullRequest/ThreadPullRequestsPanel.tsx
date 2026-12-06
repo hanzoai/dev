@@ -1,15 +1,15 @@
-import type { ProjectId, ScopedThreadRef, ThreadPullRequestLink } from "@hanzodev/contracts";
+import type { ProjectId, ScopedThreadRef, ThreadPullRequestLink } from "@hanzo/dev-contracts";
 import {
   sourceControlClients,
   UNKNOWN_SOURCE_CONTROL_CLIENT,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   type PullRequestListLine,
   pullRequestListLines,
   resolveThreadPullRequestChains,
   visibleThreadPullRequests,
-} from "@hanzodev/client-runtime/thread-pull-requests";
-import { canStartThreadPullRequestWatch } from "@hanzodev/client-runtime/thread-pull-request-compatibility";
+} from "@hanzo/dev-client-runtime/thread-pull-requests";
+import { canStartThreadPullRequestWatch } from "@hanzo/dev-client-runtime/thread-pull-request-compatibility";
 import {
   ArrowUpRightIcon,
   EyeIcon,
@@ -27,7 +27,7 @@ import {
   encodePullRequestDragPayload,
 } from "~/components/chat/composerMentionDrag";
 import { writeTextToClipboard } from "~/hooks/useCopyToClipboard";
-import { findProjectForChangeRequest } from "@hanzodev/client-runtime/change-request-links";
+import { findProjectForChangeRequest } from "@hanzo/dev-client-runtime/change-request-links";
 import { pullRequestLinkPanelTarget, useOpenPrLink } from "~/lib/openPullRequestLink";
 import { useClientSettings } from "~/hooks/useSettings";
 import { usePrimaryEnvironmentId } from "~/state/environments";

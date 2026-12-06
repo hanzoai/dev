@@ -1,5 +1,5 @@
-import type { OlderSettledScope } from "@hanzodev/client-runtime/state/threads";
-import { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import type { OlderSettledScope } from "@hanzo/dev-client-runtime/state/threads";
+import { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

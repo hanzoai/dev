@@ -1,4 +1,4 @@
-import { EnvironmentId, ProjectId, SourceControlProviderKind } from "@hanzodev/contracts";
+import { EnvironmentId, ProjectId, SourceControlProviderKind } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { EnvironmentProject } from "./models.ts";

@@ -1,13 +1,13 @@
 import {
   getPromptControlledTraits,
   getTraitSelectChange,
-} from "@hanzodev/client-runtime/model-traits";
+} from "@hanzo/dev-client-runtime/model-traits";
 import {
   ProviderInstanceId,
   type ManagedPolicySummary,
   type ProviderOptionDescriptor,
   type RuntimeMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

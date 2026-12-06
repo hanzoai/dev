@@ -1,10 +1,10 @@
-import type { EnvironmentId, RunId, ThreadId } from "@hanzodev/contracts";
+import type { EnvironmentId, RunId, ThreadId } from "@hanzo/dev-contracts";
 import { msg } from "gt-react-native";
-import { assistantCitationsToPlainText } from "@hanzodev/shared/assistantCitations";
+import { assistantCitationsToPlainText } from "@hanzo/dev-shared/assistantCitations";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 
 export const REMOVE_QUEUED_MESSAGE_ACCESSIBILITY_LABEL = msg("Remove queued message");
 

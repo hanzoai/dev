@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import { scopeThreadRef, scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import { scopeThreadRef, scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import { AsyncResult } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
@@ -28,7 +28,7 @@ vi.mock("../state/server", async (original) => {
   };
 });
 
-import { DEFAULT_CLIENT_SETTINGS } from "@hanzodev/contracts/settings";
+import { DEFAULT_CLIENT_SETTINGS } from "@hanzo/dev-contracts/settings";
 import { __setClientSettingsForTests } from "../hooks/useSettings";
 import { ToastProvider } from "../components/ui/toast";
 import { AppAtomRegistryProvider } from "../rpc/atomRegistry";

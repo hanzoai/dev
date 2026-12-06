@@ -4,23 +4,23 @@ import type {
   ServerProvider,
   ServerProviderUsageWindow,
   UsageLimitSourceSnapshots,
-} from "@hanzodev/contracts";
-import { presentHarnessProfileStatus } from "@hanzodev/client-runtime/state/thread-execution";
+} from "@hanzo/dev-contracts";
+import { presentHarnessProfileStatus } from "@hanzo/dev-client-runtime/state/thread-execution";
 import {
   collectProviderUsageLimits,
   type LimitPace,
   paceOf,
   paceRemainingPercent,
   remainingPercent,
-} from "@hanzodev/shared/usageLimits";
-import { formatDuration, limitsNotice } from "@hanzodev/shared/usageLimitsCopy";
+} from "@hanzo/dev-shared/usageLimits";
+import { formatDuration, limitsNotice } from "@hanzo/dev-shared/usageLimitsCopy";
 import { Link } from "@tanstack/react-router";
 import { msg, useGT, useLocale, useMessages } from "gt-react";
 import type { ReactNode } from "react";
 
 import { usePrimarySettings } from "../../hooks/useSettings";
 import { useNowMinute } from "../../hooks/useNowMinute";
-import type { ContextWindowSnapshot } from "@hanzodev/client-runtime/state/context-window";
+import type { ContextWindowSnapshot } from "@hanzo/dev-client-runtime/state/context-window";
 import { formatContextWindowTokens } from "../../lib/contextWindow";
 import { cn } from "../../lib/utils";
 import { formatUpcomingTimestamp } from "../../timestampFormat";

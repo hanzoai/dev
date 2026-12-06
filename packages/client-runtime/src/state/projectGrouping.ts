@@ -5,8 +5,8 @@ import {
   type EnvironmentId,
   type ScopedProjectRef,
   type SidebarProjectGroupingMode,
-} from "@hanzodev/contracts";
-import type { ClientSettings } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts";
+import type { ClientSettings } from "@hanzo/dev-contracts/settings";
 
 import type { EnvironmentProject } from "./models.ts";
 import { normalizeProjectPathForComparison } from "./projects.ts";

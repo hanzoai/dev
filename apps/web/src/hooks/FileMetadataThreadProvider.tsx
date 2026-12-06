@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { OrchestrationV2ThreadProjection, ScopedThreadRef } from "@hanzodev/contracts";
-import { resolveWorkspaceFilePath } from "@hanzodev/shared/path";
+import type { OrchestrationV2ThreadProjection, ScopedThreadRef } from "@hanzo/dev-contracts";
+import { resolveWorkspaceFilePath } from "@hanzo/dev-shared/path";
 import { Atom } from "effect/reactivity";
 import { createContext, useEffect, useRef, type ReactNode } from "react";
 

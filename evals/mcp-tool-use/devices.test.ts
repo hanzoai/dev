@@ -30,7 +30,7 @@ import {
   hanzoSystemAppend,
   withDevices,
 } from "./run.ts";
-import { DeviceOperationError, LOCAL_DEVICE_HOST_ID } from "@hanzodev/contracts";
+import { DeviceOperationError, LOCAL_DEVICE_HOST_ID } from "@hanzo/dev-contracts";
 
 const MAC = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const IPHONE = "BBBBBBBB-BBBB-4BBB-8BBB-BBBBBBBBBBBB";

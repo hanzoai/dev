@@ -10,13 +10,13 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 
 import { ClaudeProviderCapabilitiesV2 } from "./Adapters/ClaudeAdapterV2.ts";
 import { CodexProviderCapabilitiesV2 } from "./Adapters/CodexAdapterV2.ts";
-import { CursorProviderCapabilitiesV2 } from "@hanzodev/provider-cursor/testing";
-import { makeGrokAcpAdapterFlavor } from "@hanzodev/provider-grok/testing";
+import { CursorProviderCapabilitiesV2 } from "@hanzo/dev-provider-cursor/testing";
+import { makeGrokAcpAdapterFlavor } from "@hanzo/dev-provider-grok/testing";
 import * as CommandPolicy from "./CommandPolicy.ts";
 
 const commandId = CommandId.make("command-policy-test");

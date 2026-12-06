@@ -1,6 +1,6 @@
 import { Alert, AlertDescription } from "../ui/alert";
-import type { AuthSessionState } from "@hanzodev/contracts";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import type { AuthSessionState } from "@hanzo/dev-contracts";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import React, { startTransition, useEffect, useEffectEvent, useRef, useState } from "react";
 

@@ -1,6 +1,6 @@
-import type { EnvironmentId, UsageLimitsReport } from "@hanzodev/contracts";
-import type { TimestampFormat } from "@hanzodev/contracts/settings";
-import { limitsNotice } from "@hanzodev/shared/usageLimitsCopy";
+import type { EnvironmentId, UsageLimitsReport } from "@hanzo/dev-contracts";
+import type { TimestampFormat } from "@hanzo/dev-contracts/settings";
+import { limitsNotice } from "@hanzo/dev-shared/usageLimitsCopy";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { GaugeIcon } from "lucide-react";
 

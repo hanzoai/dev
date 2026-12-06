@@ -1,12 +1,12 @@
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@hanzodev/client-runtime/state/thread-execution";
+} from "@hanzo/dev-client-runtime/state/thread-execution";
 import {
   isOrchestrationV2WorkActive,
   type EnvironmentId,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";

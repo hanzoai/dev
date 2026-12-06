@@ -1,5 +1,5 @@
-import type { ToolActivityIcon, ToolActivitySource } from "@hanzodev/contracts";
-import { resolveHanzoMcpToolDefinition } from "@hanzodev/shared/hanzoMcpToolPresentation";
+import type { ToolActivityIcon, ToolActivitySource } from "@hanzo/dev-contracts";
+import { resolveHanzoMcpToolDefinition } from "@hanzo/dev-shared/hanzoMcpToolPresentation";
 
 export function normalizeMcpText(value: unknown, maxLength = 160): string | undefined {
   if (typeof value !== "string") return undefined;

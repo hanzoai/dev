@@ -1,4 +1,4 @@
-import type { ClientSettings } from "@hanzodev/contracts";
+import type { ClientSettings } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 // Ids are stored in client settings, so never rename one.

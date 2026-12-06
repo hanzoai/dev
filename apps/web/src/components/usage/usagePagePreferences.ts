@@ -1,4 +1,4 @@
-import { UsageProviderKind } from "@hanzodev/contracts";
+import { UsageProviderKind } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 
 import { getLocalStorageItem, setLocalStorageItem } from "../../hooks/useLocalStorage";

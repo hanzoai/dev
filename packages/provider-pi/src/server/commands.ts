@@ -1,4 +1,4 @@
-import { type ServerProviderSkill, type ServerProviderSlashCommand } from "@hanzodev/contracts";
+import { type ServerProviderSkill, type ServerProviderSlashCommand } from "@hanzo/dev-contracts";
 import * as Predicate from "effect/Predicate";
 
 // Pi RPC get_commands omits TUI builtins. Advertise /compact so Hanzo can map it to RPC compact.

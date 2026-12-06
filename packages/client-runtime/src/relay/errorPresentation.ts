@@ -1,9 +1,9 @@
-import type { DpopFailureReason } from "@hanzodev/contracts";
+import type { DpopFailureReason } from "@hanzo/dev-contracts";
 import {
   HANZOCHAT_PLAN_TUNNEL_LIMITS,
   type RelayEnvironmentStatusResponse,
   type RelayProtectedError,
-} from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts/relay";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

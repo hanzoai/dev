@@ -4,7 +4,7 @@ import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
-import { IssueTrackerKind, IssueTrackerProjectBinding, ProjectId } from "@hanzodev/contracts";
+import { IssueTrackerKind, IssueTrackerProjectBinding, ProjectId } from "@hanzo/dev-contracts";
 
 import {
   PersistenceDecodeError,

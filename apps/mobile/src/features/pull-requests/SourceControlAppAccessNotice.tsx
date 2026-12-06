@@ -1,8 +1,8 @@
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import {
   readHostCredentialSettings,
   sourceControlClients,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 import { T, Var } from "gt-react-native";
 import { Linking, Pressable, View } from "react-native";
 

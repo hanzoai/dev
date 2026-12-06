@@ -1,6 +1,6 @@
-import { ORCHESTRATION_V2_WS_METHODS } from "@hanzodev/contracts";
-import { createOrchestrationEnvironmentAtoms } from "@hanzodev/client-runtime/state/orchestration";
-import { createEnvironmentRpcCommand } from "@hanzodev/client-runtime/state/runtime";
+import { ORCHESTRATION_V2_WS_METHODS } from "@hanzo/dev-contracts";
+import { createOrchestrationEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/orchestration";
+import { createEnvironmentRpcCommand } from "@hanzo/dev-client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell } from "./shell";

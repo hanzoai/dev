@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import type { ActiveTurnComposerAction } from "@hanzodev/client-runtime/state/composer-dispatch";
+import type { ActiveTurnComposerAction } from "@hanzo/dev-client-runtime/state/composer-dispatch";
 
 export function useSubmitAfterNativeImages(props: {
   readonly draftKey: string;

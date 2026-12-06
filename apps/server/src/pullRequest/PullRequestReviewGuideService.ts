@@ -21,9 +21,9 @@ import {
   ProjectId,
   type RepositoryIdentity,
   type ThreadPullRequestKey,
-} from "@hanzodev/contracts";
-import type { ReviewGuideStackLayer } from "@hanzodev/provider-core/server/textGeneration";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-contracts";
+import type { ReviewGuideStackLayer } from "@hanzo/dev-provider-core/server/textGeneration";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 
 import * as ServerConfig from "../config.ts";
