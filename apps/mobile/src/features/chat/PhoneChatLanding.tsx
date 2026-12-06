@@ -6,7 +6,9 @@ import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppText as Text } from "../../components/ui/AppText";
+import { setComposerDraftText } from "../../state/use-composer-drafts";
 import { useHanzoMobileAccounts } from "../cloud/hanzoMobileAuth";
+import { CHAT_LANDING_DRAFT_KEY, isIncompleteStarterPrompt } from "./chat-landing.logic";
 import { ChatLandingComposer } from "./ChatLandingComposer";
 import { useCloudChat } from "./cloud-chat";
 
@@ -75,7 +77,13 @@ export function PhoneChatLanding() {
                 <Pressable
                   key={rec.label}
                   accessibilityRole="button"
-                  onPress={() => send(rec.prompt)}
+                  onPress={() => {
+                    if (isIncompleteStarterPrompt(rec.prompt)) {
+                      setComposerDraftText(CHAT_LANDING_DRAFT_KEY, rec.prompt);
+                      return;
+                    }
+                    send(rec.prompt);
+                  }}
                   className="rounded-full border border-border bg-grouped-card/50 px-3.5 py-2"
                 >
                   <Text className="text-xs text-foreground-muted">{m(rec.label)}</Text>

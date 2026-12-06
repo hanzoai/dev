@@ -194,6 +194,8 @@ export function HomeComposer(props: {
   onOpenPersona?: () => void;
   /** Triggered when Web search is chosen from the `+` menu. */
   onToggleWebSearch?: () => void;
+  /** Imperative setter used by starter prefix chips to populate and focus the composer without submitting. */
+  seedPromptRef?: { current: ((prompt: string) => void) | null } | undefined;
   /** Said under the composer while a send is being prepared (files uploading and being read). */
   preparing?: string | null | undefined;
 }) {
@@ -506,6 +508,31 @@ export function HomeComposer(props: {
       window.dispatchEvent(new CustomEvent("hanzo:open-providers", { detail: { instanceId } }));
     }
   });
+
+  const seedPrompt = useStableCallback((nextPrompt: string) => {
+    promptRef.current = nextPrompt;
+    useComposerDraftStore.getState().setPrompt(draftTarget, nextPrompt);
+    composerRef.current?.resetCursorState({
+      cursor: nextPrompt.length,
+      expandedCursor: nextPrompt.length,
+    });
+    if (typeof window !== "undefined") {
+      window.requestAnimationFrame(() => {
+        composerRef.current?.focusAtEnd();
+      });
+    } else {
+      composerRef.current?.focusAtEnd();
+    }
+  });
+
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- exposes an imperative composer seed callback for starter prefix chips
+  useLayoutEffect(() => {
+    if (!props.seedPromptRef) return;
+    props.seedPromptRef.current = seedPrompt;
+    return () => {
+      if (props.seedPromptRef) props.seedPromptRef.current = null;
+    };
+  }, [props.seedPromptRef, seedPrompt]);
 
   const queuedTurns = props.queuedTurns ?? NONE;
 
