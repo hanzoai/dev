@@ -73,7 +73,7 @@ describe("models", () => {
     });
     expect(seen.Authorization).toBe("Bearer tok");
     expect(seen["X-Org-Id"]).toBe("acme");
-    expect(models.map((m) => m.id)).toContain("enso");
+    expect(models.map((m) => m.id)).toContain("enso-auto");
   });
 });
 

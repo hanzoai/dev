@@ -6,7 +6,6 @@
  */
 import { buildHanzoApiHeaders } from "@hanzodev/shared/hanzoIamAuth";
 import { isEnsoFreeModel } from "@hanzodev/shared/model";
-import { mFallback, msg } from "gt-i18n";
 
 import { createCloudSession, type DiscoveryFetch } from "../discovery/environments.ts";
 import { writesReplies } from "../replyModels.ts";
@@ -16,14 +15,17 @@ import { NO_TOOLS_NOTE } from "./toolText.ts";
 export const CLOUD_CHAT_BASE_URL = "https://api.hanzo.ai";
 /* oxlint-disable hanzo/no-untranslated-copy -- model names, spelled as their makers ship them */
 export const FALLBACK_MODELS: ReadonlyArray<CloudChatModel> = [
+  { id: "enso-auto", label: "Enso", provider: "hanzo" },
   { id: "enso-flash", label: "Enso Flash", provider: "hanzo" },
   { id: "enso-pro", label: "Enso Pro", provider: "hanzo" },
   { id: "enso-max", label: "Enso Max", provider: "hanzo" },
   { id: "enso-ultra", label: "Enso Ultra", provider: "hanzo" },
-  { id: "enso", label: "Enso", provider: "hanzo" },
-  { id: "zen6", label: "Zen 6", provider: "hanzo" },
-  { id: "zen6-flash", label: "Zen 6 Flash", provider: "hanzo" },
-  { id: "zen6-coder", label: "Zen 6 Coder", provider: "hanzo" },
+  { id: "zen7", label: "Zen 7", provider: "zoo" },
+  { id: "zen7-coder", label: "Zen 7 Coder", provider: "zoo" },
+  { id: "zen7-cyber", label: "Zen 7 Cyber", provider: "zoo" },
+  { id: "zen6", label: "Zen 6", provider: "zoo" },
+  { id: "zen6-flash", label: "Zen 6 Flash", provider: "zoo" },
+  { id: "zen6-coder", label: "Zen 6 Coder", provider: "zoo" },
   { id: "claude-opus-4-6", label: "Claude Opus 4.6", provider: "anthropic" },
   { id: "claude-sonnet-4-6", label: "Claude Sonnet 4.6", provider: "anthropic" },
   { id: "claude-haiku-4-5", label: "Claude Haiku 4.5", provider: "anthropic" },
@@ -36,19 +38,31 @@ export const FALLBACK_MODELS: ReadonlyArray<CloudChatModel> = [
   { id: "deepseek-r1", label: "DeepSeek R1", provider: "deepseek" },
 ];
 /* oxlint-enable hanzo/no-untranslated-copy */
-export const DEFAULT_MODEL_ID = "enso-flash";
-/** Auto: the model id that lets the gateway route each turn (hanzo.app Chat's `ENSO`). */
+export const DEFAULT_MODEL_ID = "enso-auto";
+/** Enso: the canonical model id that lets the gateway route each turn (hanzo.app Chat's `ENSO`). */
 const AUTO_MODEL_ID = "enso-auto";
+const ROUTER_ALIAS_IDS = new Set([
+  AUTO_MODEL_ID,
+  "enso",
+  "enso-hybrid",
+  "hanzo/enso",
+  "hanzo/enso-auto",
+  "hanzo/hybrid",
+  "hybrid",
+]);
 
-/** Auto first: it is always offered, whether or not the catalog lists the router. */
+/** Enso first: it is always offered once, whether or not the catalog lists the router or its aliases. */
 export function withAuto(models: ReadonlyArray<CloudChatModel>): ReadonlyArray<CloudChatModel> {
   return [
     {
       id: AUTO_MODEL_ID,
-      label: mFallback(msg("Auto", { $context: "model choice: the gateway picks the model" })),
+      label: "Enso",
+      provider: "hanzo",
     },
     ...models.filter(
-      (model) => model.id !== AUTO_MODEL_ID && !isEnsoFreeModel(model.id, model.label),
+      (model) =>
+        !ROUTER_ALIAS_IDS.has(model.id.trim().toLowerCase()) &&
+        !isEnsoFreeModel(model.id, model.label),
     ),
   ];
 }

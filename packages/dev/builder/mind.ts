@@ -183,9 +183,9 @@ export function useChoice(): readonly [Choice, (patch: Partial<Choice>) => void]
   return [useSyncExternalStore(subscribe, kept, () => FIRST), keep] as const
 }
 
-/** A model's name as the catalog spells it; Enso Auto for the router. */
+/** A model's name as the catalog spells it; Enso for the router. */
 export function nameOf(model: string, catalog: readonly Model[]): string {
-  if (model === ENSO) return 'Enso Auto'
+  if (model === ENSO) return 'Enso'
   const row = catalog.find((m) => m.id === model)
   return row?.name ?? spelled(model)
 }
@@ -210,8 +210,8 @@ const settled = new Map<string, Model[]>()
 /** Where this browser keeps the last list it read. */
 const LAST = 'hanzo.build.models'
 
-/** The router alone: what a chooser offers before any list was ever read, so it reads "Enso Auto" and not an id. */
-const ROUTER: Model[] = parseModels([{ id: ENSO, name: 'Enso Auto', family: 'enso', class: 'ours' }])
+/** The router alone: what a chooser offers before any list was ever read, so it reads "Enso" and not an id. */
+const ROUTER: Model[] = parseModels([{ id: ENSO, name: 'Enso', family: 'enso', class: 'ours' }])
 
 /** The last list this browser read, or none. */
 function last(): Model[] {

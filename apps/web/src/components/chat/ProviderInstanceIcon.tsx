@@ -16,7 +16,20 @@ import {
   OllamaIcon,
   OpenAI,
   OpenRouterIcon,
+  ZooIcon,
 } from "../Icons";
+
+/** True for Zoo Labs / ZenLM models (cloud `zen7*`, `zen6*`, `zoo/*`, or local `local:zen-*`). */
+export function isZooZenModel(slug: string, subProvider?: string | null): boolean {
+  const bare = slug
+    .trim()
+    .toLowerCase()
+    .replace(/^(local|device|team):/, "")
+    .replace(/^(zoo|zooai|zenlm|hanzo)\//, "");
+  if (/^(zen(\d|[-_:]|$)|zoo(\d|[-_:]|$))/.test(bare)) return true;
+  if (subProvider && /^(zoo|zenlm|zen\b)/i.test(subProvider.trim())) return true;
+  return false;
+}
 
 import { cn } from "~/lib/utils";
 import { Wordmark } from "../Wordmark";
@@ -41,6 +54,7 @@ const PROVIDER_ICON_BY_PROVIDER: Partial<Record<ProviderDriverKind, Icon>> = {
   [ProviderDriverKind.make("local")]: LaptopIcon as unknown as Icon,
   [ProviderDriverKind.make("hanzo-local")]: LaptopIcon as unknown as Icon,
   [ProviderDriverKind.make("ollama")]: OllamaIcon,
+  [ProviderDriverKind.make("zoo")]: ZooIcon,
 };
 
 const PROVIDER_TEXT_COLOR_BY_PROVIDER: Partial<Record<ProviderDriverKind, string>> = {
@@ -110,18 +124,23 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
   badgeClassName?: string;
   indicatorBackground?: string;
 }) {
+  const isZooLabs = props.driverKind === "zoo" || /^zoo\b/i.test(props.displayName);
   const isHanzoCloud = props.driverKind === "hanzo" && props.displayName === "Hanzo Cloud";
   const isLocalHanzoNode =
     props.driverKind === "local" ||
     props.driverKind === "hanzo-local" ||
     /local\s+(zen|device|node)|hanzo\s+engine/i.test(props.displayName);
-  const Icon = isLocalHanzoNode
-    ? (LaptopIcon as unknown as Icon)
-    : isHanzoCloud
-      ? (CloudIcon as unknown as Icon)
-      : (PROVIDER_ICON_BY_PROVIDER[props.driverKind] ?? null);
+  const Icon = isZooLabs
+    ? ZooIcon
+    : isLocalHanzoNode
+      ? (LaptopIcon as unknown as Icon)
+      : isHanzoCloud
+        ? (CloudIcon as unknown as Icon)
+        : (PROVIDER_ICON_BY_PROVIDER[props.driverKind] ?? null);
   const packageIcon =
-    isLocalHanzoNode || isHanzoCloud ? undefined : providerClients.get(props.driverKind)?.icon;
+    isZooLabs || isLocalHanzoNode || isHanzoCloud
+      ? undefined
+      : providerClients.get(props.driverKind)?.icon;
   const indicatorBackground = props.indicatorBackground ?? "var(--card)";
   const accentColor = normalizeProviderAccentColor(props.accentColor);
   const accentStyle = accentColor

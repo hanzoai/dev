@@ -554,3 +554,46 @@ export const OnePasswordIcon: Icon = (props) => (
     />
   </svg>
 );
+
+// Zoo Labs brand mark: three-circle CMYK Venn diagram.
+export const ZooIcon: Icon = (props) => {
+  const id = useId().replaceAll(":", "");
+  const clipId = `${id}-zoo-clip`;
+  const yellowId = `${id}-zoo-y`;
+  const magentaId = `${id}-zoo-m`;
+
+  return (
+    <svg viewBox="0 0 1024 1024" aria-hidden="true" {...props}>
+      <defs>
+        <clipPath id={clipId}>
+          <circle cx="512" cy="511" r="500" />
+        </clipPath>
+        <clipPath id={yellowId}>
+          <circle cx="512" cy="250" r="430" />
+        </clipPath>
+        <clipPath id={magentaId}>
+          <circle cx="240" cy="670" r="430" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${clipId})`}>
+        <circle cx="512" cy="250" r="430" fill="#FCF006" />
+        <circle cx="240" cy="670" r="430" fill="#EA018E" />
+        <circle cx="784" cy="670" r="430" fill="#01ACF1" />
+        <g clipPath={`url(#${yellowId})`}>
+          <circle cx="240" cy="670" r="430" fill="#ED1C24" />
+        </g>
+        <g clipPath={`url(#${yellowId})`}>
+          <circle cx="784" cy="670" r="430" fill="#00A652" />
+        </g>
+        <g clipPath={`url(#${magentaId})`}>
+          <circle cx="784" cy="670" r="430" fill="#2E3192" />
+        </g>
+        <g clipPath={`url(#${yellowId})`}>
+          <g clipPath={`url(#${magentaId})`}>
+            <circle cx="784" cy="670" r="430" fill="#000000" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  );
+};

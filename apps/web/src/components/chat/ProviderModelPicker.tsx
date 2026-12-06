@@ -27,7 +27,8 @@ import { retainedModelWhileProviderLocked } from "./ProviderModelPicker.logic";
 import { ChatGptSharingControl } from "./ChatGptSharingControl";
 import { ensoModelGap, isEnsoModel } from "@hanzodev/client-runtime/enso-ring";
 import { EnsoRing } from "./EnsoRing";
-import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
+import { ZooIcon } from "../Icons";
+import { isZooZenModel, ProviderInstanceIcon } from "./ProviderInstanceIcon";
 import { ModelEsque, getDisplayModelName, getTriggerDisplayModelName } from "./providerIconUtils";
 import { shouldShowInstanceBadge, type ProviderInstanceEntry } from "../../providerInstances";
 import { ComposerControl, type ComposerControlSize } from "./ComposerControl";
@@ -433,6 +434,14 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
                 <EnsoRing
                   gap={ensoModelGap(selectedModel?.slug ?? props.model)}
                   className={cn("size-[18px] shrink-0", props.activeProviderIconClassName)}
+                />
+              ) : isZooZenModel(
+                  selectedModel?.slug ?? props.model,
+                  selectedModel?.subProvider,
+                ) ? (
+                <ZooIcon
+                  className={cn("size-4 shrink-0", props.activeProviderIconClassName)}
+                  aria-hidden="true"
                 />
               ) : (
                 <ProviderInstanceIcon
