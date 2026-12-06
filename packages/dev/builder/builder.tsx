@@ -48,6 +48,7 @@ import { Project } from './project.tsx'
 import { Plans } from './plans.tsx'
 import { path, route } from './route.ts'
 import { Run } from './run.tsx'
+import { formatSessionLabel } from './run-mode.ts'
 import { dot } from './section.tsx'
 import { Library } from './library.tsx'
 import { Templates } from './shelf.tsx'
@@ -65,7 +66,7 @@ function Shell() {
   const recents = useRecents(t, Boolean(host.person))
   const [collapsed, setCollapsed] = useKept('hanzo.build.rail', false)
   const [drawer, setDrawer] = useState(false)
-  const [order, setOrder] = useState<Order>('newest')
+  const [order, setOrder] = useState<Order>('running')
   const [finding, setFinding] = useState(false)
   const who = useWho()
   const [slack, setSlack] = useKept('hanzo.build.slack', false)
@@ -76,8 +77,13 @@ function Shell() {
   }
 
   const rows: RailSession[] = useMemo(() => {
-    const list = recents.value.map((s) => ({ id: s.id, title: s.title || say('Untitled session'), status: dot(s) }))
-    if (order === 'running') list.sort((a, b) => Number(b.status === 'running') - Number(a.status === 'running'))
+    const rank = (status: string) => (status === 'running' ? 2 : status === 'paused' ? 1 : 0)
+    const list = recents.value.map((s) => ({
+      id: s.id,
+      title: formatSessionLabel(s, say('Untitled session')),
+      status: dot(s),
+    }))
+    if (order === 'running') list.sort((a, b) => rank(b.status) - rank(a.status))
     return list
   }, [recents.value, order, say])
 

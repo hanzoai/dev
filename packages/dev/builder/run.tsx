@@ -83,6 +83,7 @@ import { verdict } from './api/verdict.ts'
 import { useKept, useProjects, useRead, useRun, type RunState } from './data.ts'
 import { mark } from './runmeta.ts'
 import { Desk, SEED } from './desk.tsx'
+import { isSandboxHeld } from './run-mode.ts'
 import { useDevMode } from './dev-mode.ts'
 import { GitHubPullsPill } from './github-pulls.tsx'
 import { KeepAwake, useKeepAwake } from './awake.tsx'
@@ -313,7 +314,7 @@ function Job({ id, activeId, chain, state: read }: { id: string; activeId: strin
   const finished = signed && !live && !detail.error && Boolean(record)
   // A sandbox session is held by the coding service, which pauses it with its work
   // kept and has no resume of its own; a machine drains its commands itself.
-  const held = (record?.environment || 'sandbox') === 'sandbox'
+  const held = isSandboxHeld(record)
   // Words go to the session while it works, unless it is a paused sandbox session, which a follow-up turn carries on.
   const steering = running && !(paused && held)
   // A follow-up clones what the session kept, so it waits until the session has said where that is.
@@ -417,11 +418,18 @@ function Job({ id, activeId, chain, state: read }: { id: string; activeId: strin
   const tuned = (a: Ask): Ask => ({ ...a, model: mind.model, effort: level(mind.effort) })
 
   // A setup session's work IS its environment: the panel opens on it.
+  // A cloud-linked machine/CLI process without a sandbox or repo opens directly on Terminal.
   useEffect(() => {
-    if (mode === 'setup') side.open({ kind: 'environment', title: say('Environment') })
+    if (mode === 'setup') {
+      side.open({ kind: 'environment', title: say('Environment') })
+      return
+    }
+    if (record && !held && !record.sandbox && !record.repo && !site) {
+      side.open({ kind: 'terminal', title: say('Terminal') })
+    }
     // Once the session says what it is.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode])
+  }, [mode, Boolean(record), held, record?.sandbox, record?.repo, site])
 
   /** An answer's artifact, open in the panel as a page rendered from its own bytes. */
   const look = (a: Artifact) => {
@@ -795,6 +803,9 @@ function Job({ id, activeId, chain, state: read }: { id: string; activeId: strin
       title={title}
       project={record?.project ?? ''}
       sandbox={record?.sandbox ?? ''}
+      terminalUrl={record?.terminal ?? ''}
+      hostName={record?.host ?? ''}
+      cwd={record?.cwd ?? ''}
       site={site}
       published={end.published + publishRev}
       sessionStatus={state}
@@ -1084,7 +1095,15 @@ function Job({ id, activeId, chain, state: read }: { id: string; activeId: strin
               )}
             </XStack>
             <SizableText size="$1" color="$soft" numberOfLines={1} maxW="100%">
-              {[state ? say(STATUS[state] ?? state) : detail.loading ? say('reading') : '', record?.repo, devMode ? record?.branch : '', record?.published ? say('shared') : ''].filter(Boolean).join(' · ')}
+              {[
+                state ? say(STATUS[state] ?? state) : detail.loading ? say('reading') : '',
+                record?.host,
+                record?.repo || record?.cwd,
+                devMode ? record?.branch : '',
+                record?.published ? say('shared') : '',
+              ]
+                .filter(Boolean)
+                .join(' · ')}
             </SizableText>
           </YStack>
           {pr.href ? (

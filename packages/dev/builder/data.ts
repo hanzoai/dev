@@ -144,7 +144,7 @@ export function useRecents(t: Target, signed: boolean): Read<Session[]> {
   const read = useRead(
     signed
       ? async () => {
-          const [runs, talked] = await Promise.all([list(t, { kind: 'coding', limit: 50 }), list(t, { channel: TALK, limit: 50 })])
+          const [runs, talked] = await Promise.all([list(t, { limit: 50 }), list(t, { channel: TALK, limit: 50 })])
           const seen = new Set<string>()
           const unique = [...runs, ...talked]
             .filter((s) => !seen.has(s.id) && Boolean(seen.add(s.id)))
@@ -201,8 +201,7 @@ export function useRecents(t: Target, signed: boolean): Read<Session[]> {
                   r.repo.toLowerCase() === s.repo.toLowerCase()),
             )
             if (i === -1) {
-              // A session this list has not seen: re-read rather than guess its kind.
-              if (!s.kind || s.kind === 'coding') reload()
+              if (!s.parent) reload()
               return prev
             }
             const next = prev.slice()
@@ -211,9 +210,12 @@ export function useRecents(t: Target, signed: boolean): Read<Session[]> {
               ...existing,
               status: s.status || existing.status,
               title: existing.id === s.id ? s.title || existing.title : existing.title || s.title,
+              host: s.host || existing.host,
+              cwd: s.cwd || existing.cwd,
               branch: s.branch || existing.branch,
               pr: s.pr || existing.pr,
               sandbox: s.sandbox || existing.sandbox,
+              terminal: s.terminal || (s.endedAt ? '' : existing.terminal),
               updatedAt: s.updatedAt || s.createdAt || existing.updatedAt,
               endedAt: s.endedAt,
             }
@@ -355,9 +357,12 @@ export function useRun(t: Target, id: string | null): RunState {
       ...base,
       ...pushed,
       title: pushed.title || base.title,
+      host: pushed.host || base.host,
+      cwd: pushed.cwd || base.cwd,
       branch: pushed.branch || base.branch,
       pr: pushed.pr || base.pr,
       mode: pushed.mode || base.mode,
+      terminal: pushed.terminal || (pushed.endedAt ? '' : base.terminal),
     }
   }, [read, frame])
   return { detail, record, events, status: record?.status ?? '', refused }
