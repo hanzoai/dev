@@ -38,7 +38,7 @@ describe("local chat catalog", () => {
       [{ id: "enso-flash", label: "Enso Flash" }],
       [{ id: "zen4", engine: "Hanzo Engine" }, { id: "llama3" }],
     );
-    expect(providers.map((p) => p.displayName ?? p.driver)).toEqual(["hanzo", "Local device"]);
+    expect(providers.map((p) => p.displayName ?? p.driver)).toEqual(["hanzo", "Local Private AI"]);
     expect(providers[1]?.models.map((m) => m.slug)).toEqual(["local:zen4", "local:llama3"]);
     expect(providers[1]?.models[0]?.subProvider).toBe("Hanzo Engine");
   });

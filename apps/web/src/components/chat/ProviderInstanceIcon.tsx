@@ -16,6 +16,7 @@ import {
   OllamaIcon,
   OpenAI,
   OpenRouterIcon,
+  QwenIcon,
   ZooIcon,
 } from "../Icons";
 
@@ -28,6 +29,18 @@ export function isZooZenModel(slug: string, subProvider?: string | null): boolea
     .replace(/^(zoo|zooai|zenlm|hanzo)\//, "");
   if (/^(zen(\d|[-_:]|$)|zoo(\d|[-_:]|$))/.test(bare)) return true;
   if (subProvider && /^(zoo|zenlm|zen\b)/i.test(subProvider.trim())) return true;
+  return false;
+}
+
+/** True for Qwen models (local `qwen4*`, `qwen3*`, `local:qwen*`, or cloud `qwen/*`). */
+export function isQwenModel(slug: string, subProvider?: string | null): boolean {
+  const bare = slug
+    .trim()
+    .toLowerCase()
+    .replace(/^(local|device|team):/, "")
+    .replace(/^(alibaba|qwen|ollama|lmstudio)\//, "");
+  if (/^qwen(\d|[-_.:/]|$)/.test(bare)) return true;
+  if (subProvider && /^qwen\b/i.test(subProvider.trim())) return true;
   return false;
 }
 
@@ -54,6 +67,7 @@ const PROVIDER_ICON_BY_PROVIDER: Partial<Record<ProviderDriverKind, Icon>> = {
   [ProviderDriverKind.make("local")]: LaptopIcon as unknown as Icon,
   [ProviderDriverKind.make("hanzo-local")]: LaptopIcon as unknown as Icon,
   [ProviderDriverKind.make("ollama")]: OllamaIcon,
+  [ProviderDriverKind.make("qwen")]: QwenIcon,
   [ProviderDriverKind.make("zoo")]: ZooIcon,
 };
 
@@ -125,20 +139,26 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
   indicatorBackground?: string;
 }) {
   const isZooLabs = props.driverKind === "zoo" || /^zoo\b/i.test(props.displayName);
+  const isQwenLocal =
+    props.driverKind === "qwen" ||
+    ((props.driverKind === "local" || props.driverKind === "hanzo-local") &&
+      /qwen/i.test(props.displayName));
   const isHanzoCloud = props.driverKind === "hanzo" && props.displayName === "Hanzo Cloud";
   const isLocalHanzoNode =
     props.driverKind === "local" ||
     props.driverKind === "hanzo-local" ||
-    /local\s+(zen|device|node)|hanzo\s+engine/i.test(props.displayName);
+    /local\s+(zen|device|node|private)|hanzo\s+engine/i.test(props.displayName);
   const Icon = isZooLabs
     ? ZooIcon
-    : isLocalHanzoNode
-      ? (LaptopIcon as unknown as Icon)
-      : isHanzoCloud
-        ? (CloudIcon as unknown as Icon)
-        : (PROVIDER_ICON_BY_PROVIDER[props.driverKind] ?? null);
+    : isQwenLocal
+      ? QwenIcon
+      : isLocalHanzoNode
+        ? (LaptopIcon as unknown as Icon)
+        : isHanzoCloud
+          ? (CloudIcon as unknown as Icon)
+          : (PROVIDER_ICON_BY_PROVIDER[props.driverKind] ?? null);
   const packageIcon =
-    isZooLabs || isLocalHanzoNode || isHanzoCloud
+    isZooLabs || isQwenLocal || isLocalHanzoNode || isHanzoCloud
       ? undefined
       : providerClients.get(props.driverKind)?.icon;
   const indicatorBackground = props.indicatorBackground ?? "var(--card)";
