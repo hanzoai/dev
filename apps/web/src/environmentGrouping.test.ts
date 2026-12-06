@@ -1,10 +1,10 @@
-import { EnvironmentId, ProjectId, ProviderInstanceId } from "@hanzodev/contracts";
+import { EnvironmentId, ProjectId, ProviderInstanceId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
   deriveLogicalProjectKeyFromSettings,
   pickableProjectGroups,
-} from "@hanzodev/client-runtime/state/project-grouping";
+} from "@hanzo/dev-client-runtime/state/project-grouping";
 import {
   buildSidebarProjectPickerEntries,
   buildSidebarProjectSnapshots,

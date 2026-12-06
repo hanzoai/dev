@@ -1,6 +1,6 @@
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
-import type { VcsRef } from "@hanzodev/client-runtime/state/vcs";
-import { EnvironmentId } from "@hanzodev/contracts";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
+import type { VcsRef } from "@hanzo/dev-client-runtime/state/vcs";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";

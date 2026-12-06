@@ -1,5 +1,5 @@
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId, IssueRef } from "@hanzodev/contracts";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId, IssueRef } from "@hanzo/dev-contracts";
 import { msg, useGT } from "gt-react";
 import { ArrowUpIcon } from "lucide-react";
 import { useRef, useState } from "react";

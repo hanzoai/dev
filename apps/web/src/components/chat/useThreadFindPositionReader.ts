@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react";
-import type { RunId } from "@hanzodev/contracts";
-import type { ToolCallVisibility } from "@hanzodev/contracts/settings";
+import type { RunId } from "@hanzo/dev-contracts";
+import type { ToolCallVisibility } from "@hanzo/dev-contracts/settings";
 import type { TimelineEntry } from "../../session-logic";
 import {
   timelineTurnFoldRunIdsByEntryId,

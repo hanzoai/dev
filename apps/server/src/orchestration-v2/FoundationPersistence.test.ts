@@ -25,9 +25,9 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@hanzodev/contracts";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-contracts";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Queue from "effect/Queue";
 import * as Arr from "effect/Array";
@@ -65,7 +65,7 @@ import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EffectWorker from "./EffectWorker.ts";
 import * as EventSink from "./EventSink.ts";
 import * as EventStore from "./EventStore.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import * as ProjectionMaintenance from "./ProjectionMaintenance.ts";
 import * as ProjectionReplay from "./testkit/ProjectionReplay.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";

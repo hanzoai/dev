@@ -1,4 +1,4 @@
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { describe, expect, it } from "vite-plus/test";
 import {
   allowedMergeMethods,
@@ -11,7 +11,7 @@ import {
 const GITHUB = sourceControlClients.get("github").changeRequest;
 const GITLAB = sourceControlClients.get("gitlab").changeRequest;
 
-import type { PullRequestAction } from "@hanzodev/contracts";
+import type { PullRequestAction } from "@hanzo/dev-contracts";
 
 const ALL_PR_ACTIONS: readonly PullRequestAction[] = [
   "merge",

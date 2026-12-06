@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 
 import { environmentCatalog } from "../../connection/catalog";

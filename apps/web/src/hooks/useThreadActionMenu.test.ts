@@ -3,7 +3,7 @@ import {
   EnvironmentId,
   ThreadId,
   type ContextMenuItem,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
@@ -80,7 +80,7 @@ vi.mock("../localApi", () => ({
     },
   }),
 }));
-vi.mock("@hanzodev/client-runtime/state/project-grouping", () => ({
+vi.mock("@hanzo/dev-client-runtime/state/project-grouping", () => ({
   deriveLogicalProjectKeyFromSettings: () => "project",
   derivePhysicalProjectKey: () => "project",
   selectProjectGroupingSettings: () => ({}),

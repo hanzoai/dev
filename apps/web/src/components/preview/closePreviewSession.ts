@@ -1,10 +1,10 @@
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   EnvironmentId,
   PreviewCloseInput,
   PreviewSessionSnapshot,
   ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { rendersServerTabNatively } from "~/browser/previewRuntime";
 import { useClosedViewStore } from "~/closedViewStore";

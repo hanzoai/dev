@@ -1,5 +1,5 @@
 import { assert } from "@effect/vitest";
-import type { OrchestrationV2TurnItem, ProviderReplayTranscript } from "@hanzodev/contracts";
+import type { OrchestrationV2TurnItem, ProviderReplayTranscript } from "@hanzo/dev-contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {

@@ -1,11 +1,11 @@
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@hanzodev/contracts";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import { EnvironmentId, ProjectId, type ScopedThreadRef } from "@hanzo/dev-contracts";
 
 import {
   readPullRequestDetailSnapshot,
   resolvePullRequestReferenceHost,
 } from "../components/pullRequest/pullRequestDetail.logic";
-import { projectChangeRequestUrl } from "@hanzodev/client-runtime/change-request-links";
+import { projectChangeRequestUrl } from "@hanzo/dev-client-runtime/change-request-links";
 import { selectActiveRightPanelSurface, useRightPanelStore } from "../rightPanelStore";
 import { useProject } from "../state/entities";
 import { pullRequestEnvironment } from "../state/pullRequests";

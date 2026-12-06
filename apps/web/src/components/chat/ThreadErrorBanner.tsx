@@ -1,9 +1,9 @@
-import type { OrchestrationV2ProviderFailureClass } from "@hanzodev/contracts";
+import type { OrchestrationV2ProviderFailureClass } from "@hanzo/dev-contracts";
 import {
   CHATGPT_USAGE_LIMIT_CODE,
   CHATGPT_WORKSPACE_ADMIN_REQUEST,
   CHATGPT_WORKSPACE_USAGE_LIMIT_CODE,
-} from "@hanzodev/shared/usageLimits";
+} from "@hanzo/dev-shared/usageLimits";
 import { msg, T, useGT } from "gt-react";
 import { memo } from "react";
 import { m } from "../../i18n/messages";

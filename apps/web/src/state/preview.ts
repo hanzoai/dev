@@ -1,4 +1,4 @@
-import { createPreviewEnvironmentAtoms } from "@hanzodev/client-runtime/state/preview";
+import { createPreviewEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/preview";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

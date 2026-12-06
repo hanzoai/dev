@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -14,7 +14,7 @@ export class EnvironmentQueryStore extends Context.Reference<{
     key: string,
     payload: string,
   ) => Effect.Effect<void>;
-} | null>("@hanzodev/client-runtime/EnvironmentQueryStore", {
+} | null>("@hanzo/dev-client-runtime/EnvironmentQueryStore", {
   defaultValue: () => null,
 }) {}
 

@@ -3,8 +3,8 @@ import {
   BearerConnectionTarget,
   type ConnectionCatalogEntry,
   type ConnectionRoute,
-} from "@hanzodev/client-runtime/connection";
-import { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

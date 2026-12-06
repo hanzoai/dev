@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 
 import { environmentServerConfigsAtom, serverEnvironment } from "../../state/server";
 import { canShareWithGuest } from "./guestShareAvailability";

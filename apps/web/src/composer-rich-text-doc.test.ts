@@ -5,7 +5,7 @@ import { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import { EditorState, TextSelection } from "@tiptap/pm/state";
 import { splitBlockKeepMarks } from "@tiptap/pm/commands";
 import { describe, expect, it, onTestFinished } from "vite-plus/test";
-import { serializeComposerFileLink } from "@hanzodev/shared/composerTrigger";
+import { serializeComposerFileLink } from "@hanzo/dev-shared/composerTrigger";
 
 import {
   collapseExpandedComposerCursor,

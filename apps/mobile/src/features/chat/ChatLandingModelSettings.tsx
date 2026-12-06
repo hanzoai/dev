@@ -1,4 +1,4 @@
-import { cloudChatEffort, cloudChatSelection } from "@hanzodev/client-runtime/cloud-chat";
+import { cloudChatEffort, cloudChatSelection } from "@hanzo/dev-client-runtime/cloud-chat";
 import { useGT } from "gt-react-native";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";

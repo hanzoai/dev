@@ -16,9 +16,9 @@ import {
   terminalSequenceEnd,
   terminalSequenceStateAfter,
   TerminalProviderInstanceNotFoundError,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { SpawnExecutableResolution } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { SpawnExecutableResolution } from "@hanzo/dev-shared/shell";
 import * as NodePtyAdapter from "./NodePtyAdapter.ts";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";
@@ -53,7 +53,7 @@ import * as GitWorkflowService from "../git/GitWorkflowService.ts";
 import { makePrepareTerminalLaunch } from "../workspace/restoreMissingWorktree.ts";
 import { withWorkspaceLease } from "../workspace/workspaceLease.ts";
 import { terminalOutputStream } from "./OutputProtocol.ts";
-import * as PtyAdapter from "@hanzodev/shared/PtyAdapter";
+import * as PtyAdapter from "@hanzo/dev-shared/PtyAdapter";
 import packageJson from "../../package.json" with { type: "json" };
 
 vi.mock("effect/SynchronizedRef", async (importOriginal) => {

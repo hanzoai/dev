@@ -4,12 +4,12 @@ import {
   AcpRegistryOperationError,
   ProviderInstanceId,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import { toCustomModelSetting } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import { toCustomModelSetting } from "@hanzo/dev-shared/model";
 import { AcpRegistrySettings } from "../settings.ts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";

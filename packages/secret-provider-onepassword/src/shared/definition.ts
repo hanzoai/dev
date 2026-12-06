@@ -1,5 +1,5 @@
-import { SecretProviderKind } from "@hanzodev/contracts";
-import { defineSecretProvider } from "@hanzodev/secret-provider-core/shared/definition";
+import { SecretProviderKind } from "@hanzo/dev-contracts";
+import { defineSecretProvider } from "@hanzo/dev-secret-provider-core/shared/definition";
 import * as Schema from "effect/Schema";
 
 const ACCOUNT_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;

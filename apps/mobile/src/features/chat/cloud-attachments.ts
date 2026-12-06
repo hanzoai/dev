@@ -1,6 +1,6 @@
-import type { CloudChatAttachment } from "@hanzodev/client-runtime/cloud-chat";
+import type { CloudChatAttachment } from "@hanzo/dev-client-runtime/cloud-chat";
 
-import { imageMimeType } from "@hanzodev/shared/image";
+import { imageMimeType } from "@hanzo/dev-shared/image";
 
 import type { DraftComposerAttachment } from "../../lib/composerImages";
 

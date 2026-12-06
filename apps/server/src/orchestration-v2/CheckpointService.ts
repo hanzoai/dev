@@ -8,20 +8,20 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Hex from "effect/encoding/Hex";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 
 import { isGitImport, parseTurnDiffFilesFromNumstat } from "../checkpointing/Diffs.ts";
 import * as CheckpointStore from "../checkpointing/CheckpointStore.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 
 const CHECKPOINT_REFS_PREFIX = "refs/hanzo/orchestration-v2/checkpoints";
 const ROOT_CHECKPOINT_SCOPE_NAME = "root";

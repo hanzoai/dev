@@ -1,4 +1,4 @@
-import { normalizeProjectPathForComparison } from "@hanzodev/shared/path";
+import { normalizeProjectPathForComparison } from "@hanzo/dev-shared/path";
 
 export type FirstRunDecision = "pending" | "app" | "wizard";
 

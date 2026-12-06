@@ -2,10 +2,10 @@ import {
   type ServerProviderAuth,
   type ServerProviderModel,
   type ServerProviderSubProvider,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { FxSettings } from "../settings.ts";
-import { createModelCapabilities } from "@hanzodev/shared/model";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import { createModelCapabilities } from "@hanzo/dev-shared/model";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -37,7 +37,7 @@ import {
   providerProbeEnvironment,
   resolveProviderProbeTimeoutMs,
   spawnAndCollect,
-} from "@hanzodev/provider-core/server/snapshotProbe";
+} from "@hanzo/dev-provider-core/server/snapshotProbe";
 
 const fxPresentation = (fullAccess: boolean) => ({
   displayName: "fx",

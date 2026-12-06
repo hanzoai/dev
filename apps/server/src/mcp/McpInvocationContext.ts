@@ -9,11 +9,11 @@ import {
   type OrchestrationV2LinkedSender,
   type RuntimeMode,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
-import { formatThreadLink, hostedThreadLink } from "@hanzodev/shared/threadLinks";
+import { formatThreadLink, hostedThreadLink } from "@hanzo/dev-shared/threadLinks";
 
 const ALL_MCP_CAPABILITIES = [
   "preview",

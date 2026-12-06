@@ -7,9 +7,9 @@ import {
   RelayWebClientId,
   type RelayPublicClientId,
   type RelayEnvironmentLinkChallengeRequest,
-} from "@hanzodev/contracts/relay";
-import { encodeOAuthScope, parseAllowedOAuthScope } from "@hanzodev/shared/oauthScope";
-import { normalizeRelayIssuer, RelayJwtError } from "@hanzodev/shared/relayJwt";
+} from "@hanzo/dev-contracts/relay";
+import { encodeOAuthScope, parseAllowedOAuthScope } from "@hanzo/dev-shared/oauthScope";
+import { normalizeRelayIssuer, RelayJwtError } from "@hanzo/dev-shared/relayJwt";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -103,7 +103,7 @@ export class RelayTokens extends Context.Service<
       readonly token: string;
     }) => Effect.Effect<RelayDpopAccessTokenClaims | null>;
   }
->()("hanzodev-relay/auth/RelayTokens") {}
+>()("hanzo-dev-relay/auth/RelayTokens") {}
 
 const make = Effect.gen(function* () {
   const config = yield* RelayConfiguration.RelayConfiguration;

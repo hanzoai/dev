@@ -1,9 +1,9 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { type ChatAttachment, type ModelSelection, TextGenerationError } from "@hanzodev/contracts";
-import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@hanzodev/shared/git";
-import { extractJsonObject } from "@hanzodev/shared/schemaJson";
+import { type ChatAttachment, type ModelSelection, TextGenerationError } from "@hanzo/dev-contracts";
+import { formatGeneratedBranchName, sanitizeFeatureBranchName } from "@hanzo/dev-shared/git";
+import { extractJsonObject } from "@hanzo/dev-shared/schemaJson";
 
 import type { ProviderTextGeneration } from "./textGeneration.ts";
 import {

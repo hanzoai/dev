@@ -1,4 +1,4 @@
-import type { OrchestrationV2HistoricalMessage } from "@hanzodev/contracts";
+import type { OrchestrationV2HistoricalMessage } from "@hanzo/dev-contracts";
 import {
   ChatAttachment,
   CheckpointId,
@@ -35,7 +35,7 @@ import {
   RunId,
   ThreadId,
   TurnItemId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Schema from "effect/Schema";
 import type * as Effect from "effect/Effect";
@@ -852,4 +852,4 @@ export class ProviderAdapterV2 extends Context.Service<
       input: ProviderAdapterV2OpenSessionInput,
     ) => Effect.Effect<ProviderAdapterV2SessionRuntime, ProviderAdapterV2Error, Scope.Scope>;
   }
->()("@hanzodev/provider-core/server/ProviderAdapter/ProviderAdapterV2") {}
+>()("@hanzo/dev-provider-core/server/ProviderAdapter/ProviderAdapterV2") {}

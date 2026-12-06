@@ -6,7 +6,7 @@ import {
   ZAP_FRAME_METHOD,
   ZAP_HARNESS_STATUS_METHOD,
   ZAP_SESSION_METHOD,
-} from "@hanzodev/shared/zapFrames";
+} from "@hanzo/dev-shared/zapFrames";
 import { buildResponse, parseRequest, Status } from "@zap-proto/zap";
 import { afterEach, describe, expect, it, vi } from "@effect/vitest";
 import * as Effect from "effect/Effect";

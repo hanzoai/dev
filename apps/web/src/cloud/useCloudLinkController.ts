@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
 import { useAuth } from "./hanzoWebAuth";
-import { findErrorTraceId, thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { AuthRelayReadScope, AuthRelayWriteScope, type EnvironmentId } from "@hanzodev/contracts";
-import { ManagedRelay } from "@hanzodev/client-runtime/relay";
+import { findErrorTraceId, thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { AuthRelayReadScope, AuthRelayWriteScope, type EnvironmentId } from "@hanzo/dev-contracts";
+import { ManagedRelay } from "@hanzo/dev-client-runtime/relay";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
 import { useState } from "react";
 import { msg } from "gt-react";

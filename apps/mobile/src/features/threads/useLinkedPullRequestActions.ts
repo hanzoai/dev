@@ -1,24 +1,24 @@
 import {
   pullRequestLinkProject,
   resolveLinkPullRequestInput,
-} from "@hanzodev/client-runtime/pull-request-link-input";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+} from "@hanzo/dev-client-runtime/pull-request-link-input";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/shell";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   canStartThreadPullRequestWatch,
   planThreadPullRequestMutation,
-} from "@hanzodev/client-runtime/thread-pull-request-compatibility";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/thread-pull-request-compatibility";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { AuthOrchestrationOperateScope, type ThreadPullRequestLink } from "@hanzodev/contracts";
+import { AuthOrchestrationOperateScope, type ThreadPullRequestLink } from "@hanzo/dev-contracts";
 import * as Clipboard from "expo-clipboard";
 import { useGT } from "gt-react-native";
 

@@ -1,4 +1,4 @@
-import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@hanzodev/contracts";
+import type { EnvironmentId, SecretProviderConfig, SecretProviderId } from "@hanzo/dev-contracts";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { T, useGT, useMessages, Var } from "gt-react";

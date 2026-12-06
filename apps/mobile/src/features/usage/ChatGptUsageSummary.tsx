@@ -1,7 +1,7 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { CHATGPT_USAGE_URL } from "@hanzodev/shared/usageLimits";
-import { collectExternalUsageLinks } from "@hanzodev/shared/usageLimitsCopy";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { CHATGPT_USAGE_URL } from "@hanzo/dev-shared/usageLimits";
+import { collectExternalUsageLinks } from "@hanzo/dev-shared/usageLimitsCopy";
 import { T, useMessages, Var } from "gt-react-native";
 import { Linking, Pressable, View } from "react-native";
 import { AppText as Text } from "../../components/ui/AppText";

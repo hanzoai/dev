@@ -2,7 +2,7 @@ import type {
   PullRequestInvolvement,
   PullRequestListFilters,
   PullRequestListResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import type { PullRequestTabStatusSeed } from "~/components/RightPanelTabs";
 import { pullRequestSurfaceId } from "~/rightPanelStore";

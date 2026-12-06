@@ -1,8 +1,8 @@
 import {
   formatProviderSubagentStatus,
   type ProviderSubagentStatus,
-} from "@hanzodev/client-runtime/state/thread-execution";
-import { isOrchestrationV2WorkActive } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/thread-execution";
+import { isOrchestrationV2WorkActive } from "@hanzo/dev-contracts";
 import { T, useGT, useMessages } from "gt-react";
 import { ArrowUpLeftIcon } from "lucide-react";
 import type { ReactNode } from "react";

@@ -1,5 +1,5 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import { serverUpdateFailureText } from "@hanzodev/client-runtime/state/server";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import { serverUpdateFailureText } from "@hanzo/dev-client-runtime/state/server";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtom, useAtomValue } from "@effect/atom-react";
@@ -9,10 +9,10 @@ import {
   AuthOrchestrationReadScope,
   type EnvironmentId,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import { managedUpdatesDenial } from "@hanzodev/client-runtime/contract-labels";
-import { sessionPermissionsUnavailableMessage } from "@hanzodev/shared/authScopeOptions";
+} from "@hanzo/dev-contracts";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import { managedUpdatesDenial } from "@hanzo/dev-client-runtime/contract-labels";
+import { sessionPermissionsUnavailableMessage } from "@hanzo/dev-shared/authScopeOptions";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import { AsyncResult } from "effect/reactivity";

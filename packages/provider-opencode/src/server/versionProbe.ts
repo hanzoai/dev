@@ -1,5 +1,5 @@
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
-import { parseSemver } from "@hanzodev/shared/semver";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
+import { parseSemver } from "@hanzo/dev-shared/semver";
 import * as Cache from "effect/Cache";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -10,7 +10,7 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
-import { parseGenericCliVersion } from "@hanzodev/provider-core/server/snapshotProbe";
+import { parseGenericCliVersion } from "@hanzo/dev-provider-core/server/snapshotProbe";
 
 export interface ProbedOpenCode {
   readonly generation: "v1" | "v2";

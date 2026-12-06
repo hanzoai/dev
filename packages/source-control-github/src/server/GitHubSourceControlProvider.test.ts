@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Effect from "effect/Effect";
@@ -12,10 +12,10 @@ import * as Schema from "effect/Schema";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
 import * as TestClock from "effect/testing/TestClock";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 
-import type * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+import type * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 import * as GitHubRest from "./GitHubRest.ts";
 import * as GitHubRequestPolicy from "./GitHubRequestPolicy.ts";
 import * as GitHubCredentials from "./GitHubCredentials.ts";

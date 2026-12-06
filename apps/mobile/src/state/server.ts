@@ -1,9 +1,9 @@
-import { createServerEnvironmentAtoms } from "@hanzodev/client-runtime/state/server";
+import { createServerEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/server";
 import {
   createOutdatedServerDescriptionCommand,
   createOutdatedServerUpdateCommand,
-} from "@hanzodev/client-runtime/state/outdatedServerUpdate";
-import { createEnvironmentServerConfigsAtom } from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/outdatedServerUpdate";
+import { createEnvironmentServerConfigsAtom } from "@hanzo/dev-client-runtime/state/shell";
 
 import { environmentCatalog } from "../connection/catalog";
 import { connectionAtomRuntime } from "../connection/runtime";

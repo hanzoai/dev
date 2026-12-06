@@ -7,12 +7,12 @@ export default defineConfig({
       build: {
         command:
           "node scripts/stage-tauri-resources.mjs && cargo build --release --features custom-protocol --manifest-path src-tauri/Cargo.toml",
-        dependsOn: ["@hanzodev/web#build", "hanzo#build"],
+        dependsOn: ["@hanzo/dev-web#build", "hanzo#build"],
         cache: false,
       },
       "build:bundle": {
         command: "npx tauri build",
-        dependsOn: ["@hanzodev/web#build", "hanzo#build"],
+        dependsOn: ["@hanzo/dev-web#build", "hanzo#build"],
         cache: false,
       },
       dev: {

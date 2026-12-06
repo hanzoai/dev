@@ -1,9 +1,9 @@
-import type { DesktopDiscoveredLanEngine, EnvironmentId } from "@hanzodev/contracts";
+import type { DesktopDiscoveredLanEngine, EnvironmentId } from "@hanzo/dev-contracts";
 import {
   HANZO_DRIVER_KIND,
   ProviderInstanceId,
   type ProviderInstanceConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   BUILT_IN_LOCAL_ENGINES,
   engineCatalogAction,
@@ -20,7 +20,7 @@ import {
   type HanzodValidatorStatus,
   type LocalEngine,
   type LocalEngineStatus,
-} from "@hanzodev/shared/localAi";
+} from "@hanzo/dev-shared/localAi";
 import { T, useGT } from "gt-react";
 import {
   CpuIcon,

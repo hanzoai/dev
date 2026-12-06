@@ -1,5 +1,5 @@
 import { useAuth, useHanzoSession } from "../../cloud/hanzoWebAuth";
-import { readConnectAuthorizeRequest } from "@hanzodev/shared/connectAuth";
+import { readConnectAuthorizeRequest } from "@hanzo/dev-shared/connectAuth";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 

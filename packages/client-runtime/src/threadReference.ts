@@ -2,9 +2,9 @@ import type {
   ComposerContextClipboardFragment,
   ScopedThreadRef,
   ThreadPullRequestLink,
-} from "@hanzodev/contracts";
-import { threadContextRecord } from "@hanzodev/shared/composerContextReferences";
-import { hostedThreadLink } from "@hanzodev/shared/threadLinks";
+} from "@hanzo/dev-contracts";
+import { threadContextRecord } from "@hanzo/dev-shared/composerContextReferences";
+import { hostedThreadLink } from "@hanzo/dev-shared/threadLinks";
 
 import { resolveThreadCurrentPullRequestLink } from "./threadPullRequests.ts";
 import { mFallback, msg } from "gt-i18n";

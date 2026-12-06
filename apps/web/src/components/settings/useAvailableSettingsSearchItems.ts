@@ -1,5 +1,5 @@
 import { useMessages } from "gt-react";
-import { AuthEnvironmentMaintainScope } from "@hanzodev/contracts";
+import { AuthEnvironmentMaintainScope } from "@hanzo/dev-contracts";
 
 import { usePrimaryCloudLinkState } from "~/cloud/cloudLinkState";
 import { hasCloudPublicConfig } from "~/cloud/publicConfig";

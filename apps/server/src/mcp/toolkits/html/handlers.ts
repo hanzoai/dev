@@ -1,4 +1,4 @@
-import { OrchestratorMcpFailure } from "@hanzodev/contracts";
+import { OrchestratorMcpFailure } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 
 import * as HtmlRender from "../../../htmlRender/HtmlRender.ts";

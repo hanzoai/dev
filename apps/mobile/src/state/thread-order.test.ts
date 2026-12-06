@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import type { Atom } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 

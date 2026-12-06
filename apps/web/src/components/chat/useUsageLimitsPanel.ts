@@ -5,8 +5,8 @@ import type {
   ProviderInstanceId,
   ServerProvider,
   UsageLimitSourceSnapshots,
-} from "@hanzodev/contracts";
-import { collectProviderUsageLimits, hasProviderUsageLimits } from "@hanzodev/shared/usageLimits";
+} from "@hanzo/dev-contracts";
+import { collectProviderUsageLimits, hasProviderUsageLimits } from "@hanzo/dev-shared/usageLimits";
 import { useState } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { toastManager } from "../ui/toast";

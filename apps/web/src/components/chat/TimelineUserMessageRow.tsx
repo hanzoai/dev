@@ -1,10 +1,10 @@
 import { copySnapshot as copySnapshotToClipboard } from "./copySnapshot";
 import { InlineAudioPreview } from "../files/InlineAudioPreview";
-import { filePreviewKind } from "@hanzodev/shared/filePreview";
+import { filePreviewKind } from "@hanzo/dev-shared/filePreview";
 import {
   CHAT_USER_MARKDOWN_REMARK_PLUGINS,
   remarkEnableOrderedListNumbers,
-} from "@hanzodev/shared/markdownPipeline";
+} from "@hanzo/dev-shared/markdownPipeline";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { findRevealRef } from "./markdownFindContext";
 import {
@@ -13,15 +13,15 @@ import {
   type ScheduledTaskId,
   type ServerProviderSkill,
   ThreadId,
-} from "@hanzodev/contracts";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { resolveUserMessagePresentation } from "@hanzodev/client-runtime/user-message";
+} from "@hanzo/dev-contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { resolveUserMessagePresentation } from "@hanzo/dev-client-runtime/user-message";
 import { Link } from "@tanstack/react-router";
 import { useQuietThreadShell } from "../../state/entities";
 import { useEnvironment } from "../../state/environments";
 import { useEnvironmentQuery } from "../../state/query";
 import { serverEnvironment } from "../../state/server";
-import { replaceComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
+import { replaceComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
 import { memo, use, useState, type ReactNode } from "react";
 import {
   createMessageAttachmentPreviewProjector,
@@ -73,12 +73,12 @@ import {
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
   encodeComposerContextFragment,
-} from "@hanzodev/shared/composerContextClipboard";
+} from "@hanzo/dev-shared/composerContextClipboard";
 import { chatMarkdownClipboardPayload } from "../../markdown-clipboard";
 import type { ChatMarkdownContextReference } from "../ChatMarkdown";
 import { cn } from "~/lib/utils";

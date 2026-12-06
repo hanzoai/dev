@@ -4,7 +4,7 @@
  *   - list  GET /v1/agents/chat/conversations       -> summaries (id, title, last append)
  *   - read  GET /v1/agents/chat/conversations/{id}  -> every message in order
  */
-import { buildHanzoApiHeaders } from "@hanzodev/shared/hanzoIamAuth";
+import { buildHanzoApiHeaders } from "@hanzo/dev-shared/hanzoIamAuth";
 
 import {
   CLOUD_CHAT_BASE_URL,

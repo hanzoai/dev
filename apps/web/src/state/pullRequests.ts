@@ -1,5 +1,5 @@
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   applyPullRequestSummaryEdits,
   createLinkedPullRequestSummaryAtomFamily,
@@ -8,7 +8,7 @@ import {
   pullRequestPendingEditsFor,
   pullRequestHostAnswer,
   type PullRequestPendingEdit,
-} from "@hanzodev/client-runtime/state/pull-requests";
+} from "@hanzo/dev-client-runtime/state/pull-requests";
 import {
   PullRequestListResult,
   PullRequestOperationError,
@@ -24,11 +24,11 @@ import {
   type PullRequestRef,
   type PullRequestSummary,
   type ThreadPullRequestLink,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
-} from "@hanzodev/client-runtime/thread-pull-requests";
+} from "@hanzo/dev-client-runtime/thread-pull-requests";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";

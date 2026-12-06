@@ -3,8 +3,8 @@ import {
   isPrivateNetworkHost,
   isSharedAddressSpaceHost,
   isTailnetHost,
-} from "@hanzodev/shared/hostClassification";
-import type { DesktopSshEnvironmentTarget } from "@hanzodev/contracts";
+} from "@hanzo/dev-shared/hostClassification";
+import type { DesktopSshEnvironmentTarget } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 
 import {

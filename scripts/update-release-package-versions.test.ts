@@ -8,7 +8,7 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import { Command } from "effect/cli";
 import * as TestConsole from "effect/testing/TestConsole";
-import { fromJsonStringPretty } from "@hanzodev/shared/schemaJson";
+import { fromJsonStringPretty } from "@hanzo/dev-shared/schemaJson";
 
 import {
   releasePackageFiles,

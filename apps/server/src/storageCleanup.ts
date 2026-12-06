@@ -5,7 +5,7 @@ import {
   GitCommandError,
   OrchestrationV2AppThreadJson,
   OrchestrationV2ProviderSessionJson,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Base64Url from "effect/encoding/Base64Url";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";
@@ -19,10 +19,10 @@ import type {
   StorageCleanupReport,
   StorageCleanupReportEntry,
   ThreadId,
-} from "@hanzodev/contracts";
-import { resolveWorktreeCleanup } from "@hanzodev/shared/projectSettings";
-import { resolveWorktreeHanzoHome } from "@hanzodev/shared/devHome";
-import { makeDrainableWorker } from "@hanzodev/shared/DrainableWorker";
+} from "@hanzo/dev-contracts";
+import { resolveWorktreeCleanup } from "@hanzo/dev-shared/projectSettings";
+import { resolveWorktreeHanzoHome } from "@hanzo/dev-shared/devHome";
+import { makeDrainableWorker } from "@hanzo/dev-shared/DrainableWorker";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
 import * as Layer from "effect/Layer";
@@ -60,9 +60,9 @@ import * as GitVcsDriver from "./vcs/GitVcsDriver.ts";
 import { isNonRepositoryGitStderr } from "./vcs/GitVcsDriverCore.ts";
 import { isLinkedWorktree, removeLinkedWorktree } from "./vcs/worktreeRemoval.ts";
 import { withWorkspaceLease } from "./workspace/workspaceLease.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
-import { isNetworkPath } from "@hanzodev/shared/path";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
+import { isNetworkPath } from "@hanzo/dev-shared/path";
 
 const decodeCleanupThread = Schema.decodeUnknownEffect(
   Schema.fromJsonString(OrchestrationV2AppThreadJson),

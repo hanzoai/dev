@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope } from "@hanzodev/contracts";
+import { AuthOrchestrationOperateScope } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 import { useMessages } from "gt-react-native";
 import { useMemo } from "react";
-import { threadKey } from "@hanzodev/client-runtime/state/entities";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
+import { threadKey } from "@hanzo/dev-client-runtime/state/entities";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import {
   buildPendingNewTasks,
   isQueuedCreationSending,

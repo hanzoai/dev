@@ -2,7 +2,7 @@ import { msg } from "gt-i18n";
 
 /**
  * Whole sentences for each Hanzo MCP tool row, keyed by the tool's labels from
- * `@hanzodev/shared/hanzoMcpToolPresentation`. Resolve with `{ status }`, and for
+ * `@hanzo/dev-shared/hanzoMcpToolPresentation`. Resolve with `{ status }`, and for
  * `changeRequest` also `{ changeRequest, number }`.
  */
 export interface HanzoToolSentence {

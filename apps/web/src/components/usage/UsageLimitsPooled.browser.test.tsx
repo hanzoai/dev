@@ -3,8 +3,8 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import { CHATGPT_USAGE_URL } from "@hanzodev/shared/usageLimits";
+} from "@hanzo/dev-contracts";
+import { CHATGPT_USAGE_URL } from "@hanzo/dev-shared/usageLimits";
 import { describe, expect, it } from "vite-plus/test";
 
 import { render } from "../../../test/render";

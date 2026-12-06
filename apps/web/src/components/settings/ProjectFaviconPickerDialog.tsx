@@ -1,8 +1,8 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { isWindowsAbsolutePath } from "@hanzodev/shared/path";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { isWindowsAbsolutePath } from "@hanzo/dev-shared/path";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

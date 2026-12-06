@@ -1,5 +1,5 @@
-import { assistantCitationsToPlainText } from "@hanzodev/shared/assistantCitations";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@hanzodev/shared/composerContextReferences";
+import { assistantCitationsToPlainText } from "@hanzo/dev-shared/assistantCitations";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@hanzo/dev-shared/composerContextReferences";
 import * as Effect from "effect/Effect";
 import type * as SqlClient from "effect/sql/SqlClient";
 

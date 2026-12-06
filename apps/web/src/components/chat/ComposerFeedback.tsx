@@ -1,7 +1,7 @@
 import {
   codexFeedbackNotice,
   type CodexFeedbackSubmission,
-} from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-client-runtime/state/threads";
 import { msg } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 

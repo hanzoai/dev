@@ -1,15 +1,15 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import {
   EnvironmentId,
   ProviderDriverKind,
   ProviderInstanceId,
   ThreadId,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import { DEFAULT_UNIFIED_SETTINGS } from "@hanzodev/contracts/settings";
-import { createModelSelection } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { DEFAULT_UNIFIED_SETTINGS } from "@hanzo/dev-contracts/settings";
+import { createModelSelection } from "@hanzo/dev-shared/model";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";

@@ -1,8 +1,8 @@
-import { parsePullRequestAnchor } from "@hanzodev/shared/pullRequestAnchor";
-import { resolveChangeRequestLinkTarget } from "@hanzodev/client-runtime/change-request-links";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import { EnvironmentId, ProjectId, type IssueRef } from "@hanzodev/contracts";
+import { parsePullRequestAnchor } from "@hanzo/dev-shared/pullRequestAnchor";
+import { resolveChangeRequestLinkTarget } from "@hanzo/dev-client-runtime/change-request-links";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import { EnvironmentId, ProjectId, type IssueRef } from "@hanzo/dev-contracts";
 
 /** The PullRequest route for a change request link from a project, or null for the browser. */
 export function nativePullRequestDestination(

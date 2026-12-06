@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/issue-tracker-linear",
+  "name": "@hanzo/dev-issue-tracker-linear",
   "private": true,
   "type": "module",
   "exports": {
@@ -18,8 +18,8 @@
     "generate": "graphqlgen"
   },
   "dependencies": {
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/source-control-core": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

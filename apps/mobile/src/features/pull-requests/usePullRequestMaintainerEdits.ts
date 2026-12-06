@@ -1,11 +1,11 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useAtomRefresh } from "@effect/atom-react";
 import {
   maintainerEditsChoiceInForce,
   type MaintainerEditsChoice,
-} from "@hanzodev/client-runtime/pull-request-editing";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import type { PullRequestDetail } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/pull-request-editing";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import type { PullRequestDetail } from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useGT } from "gt-react-native";
 import { useRef, useState } from "react";

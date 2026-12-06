@@ -1,12 +1,12 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   editHeldPullRequestListEntries,
   pullRequestHostAnswer,
   pullRequestPendingEditsFor,
-} from "@hanzodev/client-runtime/state/pull-requests";
+} from "@hanzo/dev-client-runtime/state/pull-requests";
 import { RegistryContext, useAtomMount, useAtomSubscribe, useAtomValue } from "@effect/atom-react";
-import { executeAtomQuery, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId, PullRequestDiffStat, PullRequestListInput } from "@hanzodev/contracts";
+import { executeAtomQuery, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId, PullRequestDiffStat, PullRequestListInput } from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";

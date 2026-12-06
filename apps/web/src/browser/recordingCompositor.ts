@@ -1,4 +1,4 @@
-import type { DesktopPreviewRecordingInput } from "@hanzodev/contracts";
+import type { DesktopPreviewRecordingInput } from "@hanzo/dev-contracts";
 
 import { readPreviewAnnotationTheme } from "./annotationTheme";
 

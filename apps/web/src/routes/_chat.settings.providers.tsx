@@ -1,5 +1,5 @@
 import { createFileRoute, useLocation } from "@tanstack/react-router";
-import { EnvironmentId, ProviderInstanceId } from "@hanzodev/contracts";
+import { EnvironmentId, ProviderInstanceId } from "@hanzo/dev-contracts";
 import { useGT } from "gt-react";
 import { useState } from "react";
 

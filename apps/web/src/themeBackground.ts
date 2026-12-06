@@ -1,6 +1,6 @@
-import { resolveAssetUrl } from "@hanzodev/client-runtime/state/assets";
-import { executeAtomQuery } from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { resolveAssetUrl } from "@hanzo/dev-client-runtime/state/assets";
+import { executeAtomQuery } from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 
 import { appAtomRegistry, subscribeAtomChanges } from "./rpc/atomRegistry";
 import { assetEnvironment } from "./state/assets";

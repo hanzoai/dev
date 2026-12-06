@@ -1,4 +1,4 @@
-import type { DesktopAppBranding } from "@hanzodev/contracts";
+import type { DesktopAppBranding } from "@hanzo/dev-contracts";
 import {
   formatAppDisplayName,
   resolveHostedAppChannelLabel,

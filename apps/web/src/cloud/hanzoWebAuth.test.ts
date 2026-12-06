@@ -4,7 +4,7 @@ import {
   HANZO_IAM_VAULT_STORAGE_KEY,
   type HanzoIamAccount,
   upsertHanzoIamVaultAccount,
-} from "@hanzodev/shared/hanzoIamAuth";
+} from "@hanzo/dev-shared/hanzoIamAuth";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { HanzoWebAuthController } from "./hanzoWebAuth";

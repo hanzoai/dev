@@ -1,12 +1,12 @@
-import { PrimaryConnectionTarget } from "@hanzodev/client-runtime/connection";
-import { createEnvironmentThreadShellAtoms } from "@hanzodev/client-runtime/state/threads";
+import { PrimaryConnectionTarget } from "@hanzo/dev-client-runtime/connection";
+import { createEnvironmentThreadShellAtoms } from "@hanzo/dev-client-runtime/state/threads";
 import {
   applyShellStreamEvent,
   createEnvironmentSnapshotAtom,
   EMPTY_SHELL_STATE,
   type EnvironmentShellState,
   type EnvironmentShellStatus,
-} from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/shell";
 import { makeThreadProjectionFixture } from "./test-fixtures";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
@@ -15,8 +15,8 @@ import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@hanzodev/client-runtime/environment";
-import { DEFAULT_UNIFIED_SETTINGS } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-client-runtime/environment";
+import { DEFAULT_UNIFIED_SETTINGS } from "@hanzo/dev-contracts/settings";
 import {
   defaultInstanceIdForDriver,
   DEFAULT_MODEL,
@@ -35,8 +35,8 @@ import {
   type ProviderOptionSelection,
   type ScopedThreadRef,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import { createModelSelection } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { createModelSelection } from "@hanzo/dev-shared/model";
 
 const CODEX_INSTANCE = ProviderInstanceId.make("codex");
 const CODEX_SECONDARY_INSTANCE = ProviderInstanceId.make("codex_secondary");
@@ -104,7 +104,7 @@ import {
   environmentContextRecord,
   terminalContextReference,
 } from "./lib/composerContextRecords";
-import { threadContextRecord } from "@hanzodev/shared/composerContextReferences";
+import { threadContextRecord } from "@hanzo/dev-shared/composerContextReferences";
 import {
   copiedComposerAttachmentFile,
   rememberCopiedComposerAttachments,

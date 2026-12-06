@@ -11,7 +11,7 @@ import {
   parseHarnessProfileStatusFromRuntime,
   type HarnessProfile,
   type HarnessProfileStatus,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 const DEFAULT_DISCOVERY_API_BASE_URL = "https://api.hanzo.ai";
 

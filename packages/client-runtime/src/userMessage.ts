@@ -8,14 +8,14 @@ import {
   type OrchestrationV2IdleCompaction,
   type OrchestrationV2UserMessageInputIntent,
   ScheduledTaskId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@hanzodev/shared/composerContextReferences";
-import { filePreviewKind } from "@hanzodev/shared/filePreview";
-import { imageMimeType } from "@hanzodev/shared/image";
-import { videoMimeType } from "@hanzodev/shared/video";
+} from "@hanzo/dev-shared/composerContextReferences";
+import { filePreviewKind } from "@hanzo/dev-shared/filePreview";
+import { imageMimeType } from "@hanzo/dev-shared/image";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import { msg } from "gt-i18n";
 
 /** The working row while Hanzo Dev's own compaction runs. */

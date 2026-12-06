@@ -1,14 +1,14 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
 import {
   makeQueuedRunEditStore,
   makeQueuedRunsAtom,
-} from "@hanzodev/client-runtime/queued-run-edit";
-import type { ComposerDispatchMode } from "@hanzodev/client-runtime/state/composer-dispatch";
-import type { ThreadStructure } from "@hanzodev/client-runtime/state/shell";
-import { deriveThreadQueueWorkflowState } from "@hanzodev/client-runtime/state/thread-workflows";
+} from "@hanzo/dev-client-runtime/queued-run-edit";
+import type { ComposerDispatchMode } from "@hanzo/dev-client-runtime/state/composer-dispatch";
+import type { ThreadStructure } from "@hanzo/dev-client-runtime/state/shell";
+import { deriveThreadQueueWorkflowState } from "@hanzo/dev-client-runtime/state/thread-workflows";
 import {
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type ChatAttachment,
@@ -23,12 +23,12 @@ import {
   type ScopedThreadRef,
   type ThreadContextRecord,
   type ThreadId,
-} from "@hanzodev/contracts";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import {
   restoreAttachmentOnlyBootstrapPrompt,
   stripAttachmentOnlyBootstrapPrompt,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import { Atom } from "effect/reactivity";
 import type { RefObject } from "react";
 import { useAssetUrls } from "../../assets/assetUrls";

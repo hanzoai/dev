@@ -1,7 +1,7 @@
 import {
   isMonochromeSourceControlIcon,
   sourceControlClients,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 import type { ImageSourcePropType } from "react-native";
 
 import { SOURCE_CONTROL_LINK_ICON_SOURCES } from "./markdownLinkIcons.generated";

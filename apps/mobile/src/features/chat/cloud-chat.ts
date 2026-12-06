@@ -7,9 +7,9 @@ import {
   type CloudChatController,
   type CloudChatModel,
   type CloudChatState,
-} from "@hanzodev/client-runtime/cloud-chat";
-import type { ServerConfig } from "@hanzodev/contracts";
-import type { DiscoveryFetch } from "@hanzodev/client-runtime/discovery";
+} from "@hanzo/dev-client-runtime/cloud-chat";
+import type { ServerConfig } from "@hanzo/dev-contracts";
+import type { DiscoveryFetch } from "@hanzo/dev-client-runtime/discovery";
 import { fetch as expoFetch } from "expo/fetch";
 import { useAtomValue } from "@effect/atom-react";
 import { useEffect, useMemo, useSyncExternalStore } from "react";

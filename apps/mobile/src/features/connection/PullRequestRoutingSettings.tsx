@@ -7,7 +7,7 @@ import {
   pullRequestRoutingConnectionKey,
   pullRequestRoutingPermissionFor,
   type PullRequestRoutingPermission,
-} from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/connection";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 

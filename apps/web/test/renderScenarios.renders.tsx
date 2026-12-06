@@ -2,7 +2,7 @@
 // fixed fixtures, counts React commits and component renders while it drives them,
 // and writes the counts through the writeRenderReport browser command. They mount the
 // components ChatView composes, not ChatView, which needs a live environment connection.
-import { EnvironmentId, MessageId } from "@hanzodev/contracts";
+import { EnvironmentId, MessageId } from "@hanzo/dev-contracts";
 import type { LegendListRef } from "@legendapp/list/react";
 import { createRef, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { expect, it, vi } from "vite-plus/test";

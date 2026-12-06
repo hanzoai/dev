@@ -1,4 +1,4 @@
-import { TerminalWriteInput } from "@hanzodev/contracts";
+import { TerminalWriteInput } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vite-plus/test";
 

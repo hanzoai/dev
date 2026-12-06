@@ -1,6 +1,6 @@
-import { ProviderDriverKind, type ServerProvider } from "@hanzodev/contracts";
+import { ProviderDriverKind, type ServerProvider } from "@hanzo/dev-contracts";
 import { MuseSettings } from "../settings.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Ref from "effect/Ref";
@@ -10,20 +10,20 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderLatestVersions from "@hanzodev/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
+import * as ProviderLatestVersions from "@hanzo/dev-provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
 import { makeMuseTextGeneration } from "./textGeneration.ts";
-import { ProviderDriverError } from "@hanzodev/provider-core/server/errors";
+import { ProviderDriverError } from "@hanzo/dev-provider-core/server/errors";
 import { makeMuseAdapterV2 } from "./adapter.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import { checkMuseProviderStatus, makePendingMuseProvider } from "./status.ts";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
-import { makeManagedServerProvider } from "@hanzodev/provider-core/server/managedProvider";
-import type { ProviderUsageLimitsReport } from "@hanzodev/provider-core/server/snapshot";
-import { makeUsageLimits } from "@hanzodev/provider-core/server/usageLimits";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
+import { makeManagedServerProvider } from "@hanzo/dev-provider-core/server/managedProvider";
+import type { ProviderUsageLimitsReport } from "@hanzo/dev-provider-core/server/snapshot";
+import { makeUsageLimits } from "@hanzo/dev-provider-core/server/usageLimits";
 import { enrichMuseSnapshot, latestMuseVersion, museMaintenance } from "./maintenance.ts";
 import { makeMuseEnvironment } from "./sdk.ts";
 import { museUsageReader } from "./usage.ts";
@@ -32,18 +32,18 @@ import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@hanzodev/provider-core/server/driver";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
+} from "@hanzo/dev-provider-core/server/driver";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
 import {
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@hanzodev/provider-core/server/maintenanceResolver";
+} from "@hanzo/dev-provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@hanzodev/provider-core/server/snapshotSettings";
-import { withInstanceIdentity } from "@hanzodev/provider-core/server/instanceIdentity";
+} from "@hanzo/dev-provider-core/server/snapshotSettings";
+import { withInstanceIdentity } from "@hanzo/dev-provider-core/server/instanceIdentity";
 
 const DRIVER_KIND = ProviderDriverKind.make("muse");
 const decodeMuseSettings = Schema.decodeSync(MuseSettings);

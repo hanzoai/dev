@@ -7,9 +7,9 @@ import {
   type SourceControlProviderDiscoveryItem,
   type SourceControlProviderInfo,
   type SourceControlProviderKind,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { SpawnExecutableResolution } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { SpawnExecutableResolution } from "@hanzo/dev-shared/shell";
 import type * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

@@ -1,8 +1,8 @@
 import {
   nextThreadAnnouncement,
   type ThreadAnnouncementMemory,
-} from "@hanzodev/client-runtime/state/thread-activity-announcement";
-import { RunId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/thread-activity-announcement";
+import { RunId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

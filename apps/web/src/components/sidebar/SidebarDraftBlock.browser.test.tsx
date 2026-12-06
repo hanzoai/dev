@@ -1,5 +1,5 @@
-import { scopeProjectRef, scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { EnvironmentId, MessageId, ProjectId, ThreadId } from "@hanzodev/contracts";
+import { scopeProjectRef, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { EnvironmentId, MessageId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
 import { Profiler } from "react";
 import { expect, it, vi } from "vite-plus/test";
 

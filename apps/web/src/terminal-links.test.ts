@@ -1,4 +1,4 @@
-import { resolvePathLinkTarget } from "@hanzodev/shared/fileLinks";
+import { resolvePathLinkTarget } from "@hanzo/dev-shared/fileLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

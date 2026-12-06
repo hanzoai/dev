@@ -1,12 +1,12 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import * as Dialog from "../../components/ui/Dialog";
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
 import {
   executeAtomQuery,
   settlePromise,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId, PullRequestAction } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId, PullRequestAction } from "@hanzo/dev-contracts";
 import { Atom, AsyncResult } from "effect/reactivity";
 import { useGT, useMessages } from "gt-react-native";
 import { use, useRef, useState } from "react";
@@ -19,7 +19,7 @@ import {
   openOnProviderLabel,
   pullRequestActionLabel,
 } from "./pullRequestActions";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 import { scopedPullRequestListKey, type EnvironmentPullRequestListEntry } from "./pullRequestList";
 import { copyPullRequestLink, sharePullRequestLink } from "./pullRequestLink";

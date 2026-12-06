@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/mobile-highlights-native",
+  "name": "@hanzo/dev-mobile-highlights-native",
   "version": "0.0.0",
   "private": true,
   "types": "./src/HanzoHighlights.nitro.ts",

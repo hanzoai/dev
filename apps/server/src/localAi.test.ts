@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { LocalEngineStatus } from "@hanzodev/shared/localAi";
+import type { LocalEngineStatus } from "@hanzo/dev-shared/localAi";
 
 import { engineFor, modelsBody, parseChatBody } from "./localAi.ts";
 

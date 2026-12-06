@@ -1,16 +1,16 @@
 import {
   getPromptControlledTraits,
   getTraitSelectChange,
-} from "@hanzodev/client-runtime/model-traits";
+} from "@hanzo/dev-client-runtime/model-traits";
 import { T, useGT, useLocale, useMessages } from "gt-react-native";
 import * as Dialog from "../../components/ui/Dialog";
 import { createV5StackNavigator as createNativeStackNavigator } from "../../native/createV5StackNavigator";
 import { useSheetStackOptions } from "../layout/nested-stacks";
-import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@hanzodev/contracts";
+import { DEFAULT_SERVER_SETTINGS, ProviderInstanceId } from "@hanzo/dev-contracts";
 import {
   modelPreferencesMigrationPatch,
   resolveModelPreferences,
-} from "@hanzodev/shared/serverSettings";
+} from "@hanzo/dev-shared/serverSettings";
 import type {
   EnvironmentId,
   ModelSelection,
@@ -20,14 +20,14 @@ import type {
   RuntimeMode,
   ServerSettings,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { LegendListRenderItemProps } from "@legendapp/list/react-native";
 import { RegistryContext, useAtomMount, useAtomValue } from "@effect/atom-react";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import {
   getProviderOptionCurrentLabel,
   getProviderOptionCurrentValue,
-} from "@hanzodev/shared/model";
+} from "@hanzo/dev-shared/model";
 import {
   useNavigation,
   useRoute,
@@ -73,7 +73,7 @@ import {
   type ProviderGroup,
   withStoredThreadModelOptions,
 } from "../../lib/modelOptions";
-import { groupModelsBySubProvider } from "@hanzodev/client-runtime/providerSubProviders";
+import { groupModelsBySubProvider } from "@hanzo/dev-client-runtime/providerSubProviders";
 import { applyProviderOptionSelection } from "../../lib/providerOptions";
 import { resolveProviderOptionDescriptors } from "../../lib/providerOptions";
 import {
@@ -125,7 +125,7 @@ import {
   pendingModelAfterPress,
   providerSectionIsCollapsed,
 } from "./thread-settings-sheet-state";
-import { formatProviderUpdateRequiredNotice } from "@hanzodev/client-runtime/providerUpdateRequiredModels";
+import { formatProviderUpdateRequiredNotice } from "@hanzo/dev-client-runtime/providerUpdateRequiredModels";
 import type { MessageResolver } from "../../i18n/messages";
 
 const PRIMARY_PROVIDER_DRIVERS: ReadonlySet<string> = new Set([

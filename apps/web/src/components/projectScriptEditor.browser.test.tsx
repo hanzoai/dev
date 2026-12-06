@@ -1,5 +1,5 @@
 import { act, render, type Screen } from "../../test/render";
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { StrictMode } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";

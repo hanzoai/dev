@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { AcpRegistrySettings } from "@hanzodev/provider-acp-registry/settings";
-import { resolveSelfInvocation } from "@hanzodev/shared/nodeRuntime";
+import { AcpRegistrySettings } from "@hanzo/dev-provider-acp-registry/settings";
+import { resolveSelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -9,10 +9,10 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
-import type { ProviderReplayGate } from "@hanzodev/provider-testing/replayGate";
+import type { ProviderReplayGate } from "@hanzo/dev-provider-testing/replayGate";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
 import {
   type AcpReplayTranscript,
@@ -25,8 +25,8 @@ import {
   ACP_REGISTRY_DEFAULT_INSTANCE_ID,
   ACP_REGISTRY_PROVIDER,
   makeAcpRegistryAdapterV2,
-} from "@hanzodev/provider-acp-registry/testing";
-import * as AcpRegistrySupport from "@hanzodev/provider-acp-registry/server/AcpRegistrySupport";
+} from "@hanzo/dev-provider-acp-registry/testing";
+import * as AcpRegistrySupport from "@hanzo/dev-provider-acp-registry/server/AcpRegistrySupport";
 
 const REPLAY_SETTINGS = Schema.decodeSync(AcpRegistrySettings)({
   agentId: "replay-agent",

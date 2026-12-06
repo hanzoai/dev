@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
 import type {
   DesktopPreviewAnnotationVoiceConfig,
   DesktopPreviewAnnotationVoiceEvent,
   ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
 import { useEffect, useRef } from "react";

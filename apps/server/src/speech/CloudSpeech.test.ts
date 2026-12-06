@@ -1,6 +1,6 @@
 import { it } from "@effect/vitest";
-import { DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS, SecretProviderId } from "@hanzodev/contracts";
-import * as SecretResolver from "@hanzodev/secret-provider-core/server/SecretResolver";
+import { DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS, SecretProviderId } from "@hanzo/dev-contracts";
+import * as SecretResolver from "@hanzo/dev-secret-provider-core/server/SecretResolver";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";

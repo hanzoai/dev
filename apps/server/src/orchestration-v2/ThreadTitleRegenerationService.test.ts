@@ -13,14 +13,14 @@ import {
   RunId,
   TextGenerationError,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as TestClock from "effect/testing/TestClock";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@hanzodev/shared/composerContextReferences";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@hanzo/dev-shared/composerContextReferences";
 
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ProjectStore from "./ProjectStore.ts";
@@ -35,7 +35,7 @@ import * as ThreadManagement from "./ThreadManagementService.ts";
 import * as ThreadTitleRegeneration from "./ThreadTitleRegenerationService.ts";
 import * as ProviderReplayHarness from "./testkit/ProviderReplayHarness.ts";
 import { placeholderThreadTitle } from "./placeholderThreadTitle.ts";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 
 const projectId = ProjectId.make("project:title-regeneration");
 const modelSelection = {

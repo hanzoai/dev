@@ -1,4 +1,4 @@
-import type { CloudAccountSource } from "@hanzodev/client-runtime/relay";
+import type { CloudAccountSource } from "@hanzo/dev-client-runtime/relay";
 import {
   buildHanzoApiHeaders,
   buildHanzoIamAccountFromTokens,
@@ -34,7 +34,7 @@ import {
   serializeHanzoIamVaultJson,
   switchHanzoIamVaultOrg,
   upsertHanzoIamVaultAccount,
-} from "@hanzodev/shared/hanzoIamAuth";
+} from "@hanzo/dev-shared/hanzoIamAuth";
 import { msg, T, useGT } from "gt-react";
 import {
   Building2Icon,

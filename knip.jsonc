@@ -60,7 +60,7 @@
       // CLI archive and desktop sidecar stage them from this manifest.
       "ignoreDependencies": [
         "@effect/platform-node-shared",
-        "@hanzodev/web",
+        "@hanzo/dev-web",
         "@napi-rs/keyring",
         "ffi-rs",
         "transcribe-cpp",
@@ -111,8 +111,8 @@
         "@expo-google-fonts/dm-sans",
         // app.config.ts names its font files by path.
         "@hanzo/font",
-        "@hanzodev/mobile-review-diff-native",
-        "@hanzodev/mobile-terminal-native",
+        "@hanzo/dev-mobile-review-diff-native",
+        "@hanzo/dev-mobile-terminal-native",
       ],
     },
     "apps/mobile/modules/hanzo-highlights": {

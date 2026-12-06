@@ -4,10 +4,10 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFS from "node:fs";
 import * as NodePath from "node:path";
 
-import type { ThreadId } from "@hanzodev/contracts";
-import type * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
-import { makeAsyncRotatingFileSink } from "@hanzodev/shared/logging";
-import { errorTag } from "@hanzodev/shared/observability";
+import type { ThreadId } from "@hanzo/dev-contracts";
+import type * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
+import { makeAsyncRotatingFileSink } from "@hanzo/dev-shared/logging";
+import { errorTag } from "@hanzo/dev-shared/observability";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

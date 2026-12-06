@@ -1,4 +1,4 @@
-import type { DuoPose } from "@hanzodev/client-runtime/device/duo-control";
+import type { DuoPose } from "@hanzo/dev-client-runtime/device/duo-control";
 import { cn } from "~/lib/utils";
 
 const stancePaths = {

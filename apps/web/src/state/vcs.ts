@@ -2,7 +2,7 @@ import {
   createVcsActionManager,
   createVcsEnvironmentAtoms,
   createVcsStatusRevalidationAtomFamily,
-} from "@hanzodev/client-runtime/state/vcs";
+} from "@hanzo/dev-client-runtime/state/vcs";
 import * as Equal from "effect/Equal";
 import { AsyncResult, Atom } from "effect/reactivity";
 

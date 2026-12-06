@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import { deadlineStore, recordServerClock, secondTick, toServerClock } from "./clock.ts";
 

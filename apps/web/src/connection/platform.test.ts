@@ -5,16 +5,16 @@ import {
   type DesktopBridge,
   type DesktopSshEnvironmentBootstrap,
   type DesktopSshEnvironmentTarget,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import { afterEach, vi } from "vite-plus/test";
-import { ClientCapabilities } from "@hanzodev/client-runtime/platform";
+import { ClientCapabilities } from "@hanzo/dev-client-runtime/platform";
 import {
   ConnectionBlockedError,
   ConnectionTransientError,
-} from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/connection";
 
 import {
   canRetainCachedPlatformRegistrationAfterRefreshFailure,

@@ -1,4 +1,4 @@
-import { scopedProjectKey } from "@hanzodev/client-runtime/environment";
+import { scopedProjectKey } from "@hanzo/dev-client-runtime/environment";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
 import { useGT } from "gt-react-native";

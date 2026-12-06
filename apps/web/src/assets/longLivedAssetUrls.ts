@@ -5,8 +5,8 @@ import {
   assetUrlStateFromResult,
   blockedAssetUrlState,
   EMPTY_ASSET_URL_ATOM,
-} from "@hanzodev/client-runtime/state/assets";
-import { AssetResource, type AssetCreateUrlResult, EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/assets";
+import { AssetResource, type AssetCreateUrlResult, EnvironmentId } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";
 

@@ -1,4 +1,4 @@
-import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@hanzodev/contracts";
+import type { OrchestrationV2Run, OrchestrationV2ThreadProjection } from "@hanzo/dev-contracts";
 
 import { cancelledBeforeStart } from "./RestartBackgroundNote.ts";
 

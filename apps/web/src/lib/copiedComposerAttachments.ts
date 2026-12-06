@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 
 // Keep the latest copy's files alive after source removal, including preview URL revocation.
 // Replacing the copy releases the previous files instead of accumulating draft attachments.

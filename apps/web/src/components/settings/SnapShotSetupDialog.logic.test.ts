@@ -1,4 +1,4 @@
-import { DEFAULT_CLIENT_SETTINGS, type DesktopSnapShotState } from "@hanzodev/contracts";
+import { DEFAULT_CLIENT_SETTINGS, type DesktopSnapShotState } from "@hanzo/dev-contracts";
 import { expect, it } from "vite-plus/test";
 import {
   captureSetupAccessReady,

@@ -4,8 +4,8 @@ import {
   WS_METHODS,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@hanzodev/contracts";
-import { scoreQueryMatch } from "@hanzodev/shared/searchRanking";
+} from "@hanzo/dev-contracts";
+import { scoreQueryMatch } from "@hanzo/dev-shared/searchRanking";
 import { Atom } from "effect/reactivity";
 
 import { mFallback, msg } from "gt-i18n";

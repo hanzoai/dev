@@ -1,4 +1,4 @@
-import { fileBasename } from "@hanzodev/shared/path";
+import { fileBasename } from "@hanzo/dev-shared/path";
 import type { SidebarProjectSnapshot } from "../../sidebarProjectGrouping";
 import type { EnvironmentPresentation } from "../../state/environments";
 import type { ResolvedSettingsScope, SettingsScopeSearch } from "./settingsScope";

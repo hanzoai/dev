@@ -3,8 +3,8 @@ import type {
   SetThreadInteractionModeInput,
   SetThreadRuntimeModeInput,
   StartThreadTurnInput,
-} from "@hanzodev/client-runtime/operations";
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/operations";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   EnvironmentId,
   MessageId,
@@ -13,7 +13,7 @@ import type {
   RunId,
   RuntimeMode,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 type Command<Input, E> = (request: {
   readonly environmentId: EnvironmentId;

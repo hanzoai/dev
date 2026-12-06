@@ -1,5 +1,5 @@
-import { pullRequestFilterProjects } from "@hanzodev/client-runtime/pull-request-project-filter";
-import { parsePullRequestQuery } from "@hanzodev/client-runtime/pull-request-query";
+import { pullRequestFilterProjects } from "@hanzo/dev-client-runtime/pull-request-project-filter";
+import { parsePullRequestQuery } from "@hanzo/dev-client-runtime/pull-request-query";
 import {
   ProjectId,
   resolvePullRequestAuthorFilter,
@@ -9,7 +9,7 @@ import {
   type PullRequestListInput,
   type PullRequestListResult,
   type PullRequestListStatsInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { msg } from "gt-react-native";
 import type { PullRequestListControls } from "../../persistence/mobile-preferences";
 import { compareTimestamps } from "../../lib/time";

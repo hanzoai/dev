@@ -1,7 +1,7 @@
-import type { ProviderDriverKind, ServerProvider } from "@hanzodev/contracts";
+import type { ProviderDriverKind, ServerProvider } from "@hanzo/dev-contracts";
 
-import type { ProviderInstance } from "@hanzodev/provider-core/server/driver";
-import type { ServerProviderDraft } from "@hanzodev/provider-core/server/snapshotProbe";
+import type { ProviderInstance } from "@hanzo/dev-provider-core/server/driver";
+import type { ServerProviderDraft } from "@hanzo/dev-provider-core/server/snapshotProbe";
 
 export const withInstanceIdentity =
   (input: {

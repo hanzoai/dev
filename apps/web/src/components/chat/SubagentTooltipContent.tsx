@@ -6,13 +6,13 @@ import type {
   ProviderDriverKind,
   ProviderInstanceId,
   OrchestrationV2Subagent,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   resolveSubagentMetadata,
   subagentDetailPreview,
-} from "@hanzodev/client-runtime/state/subagent-display";
-import { REASONING_EFFORT_OPTION_IDS } from "@hanzodev/client-runtime/state/thread-execution";
-import { getModelSelectionStringOptionValue, resolveSelectableModel } from "@hanzodev/shared/model";
+} from "@hanzo/dev-client-runtime/state/subagent-display";
+import { REASONING_EFFORT_OPTION_IDS } from "@hanzo/dev-client-runtime/state/thread-execution";
+import { getModelSelectionStringOptionValue, resolveSelectableModel } from "@hanzo/dev-shared/model";
 import { getTraitsSpeedDisplay, TraitsSpeedIcon } from "./TraitsSpeed";
 import { useGT, useMessages } from "gt-react";
 import type { ReactNode } from "react";

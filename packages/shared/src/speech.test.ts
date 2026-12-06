@@ -2,7 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 import {
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   SPEECH_MAX_OPTIONS_BYTES,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import {
   chooseSetupSpeechModel,

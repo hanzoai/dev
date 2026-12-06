@@ -8,8 +8,8 @@ import {
   EnvironmentId,
   ThreadId,
   sessionGrantsScope,
-} from "@hanzodev/contracts";
-import { type KnownTerminalSession } from "@hanzodev/client-runtime/state/terminal";
+} from "@hanzo/dev-contracts";
+import { type KnownTerminalSession } from "@hanzo/dev-client-runtime/state/terminal";
 import { SymbolView } from "../../components/ui/AppSymbol";
 import { AppBar } from "../../components/ui/AppBar";
 import { useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";

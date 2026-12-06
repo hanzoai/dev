@@ -1,7 +1,7 @@
 import { DownloadIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useSyncExternalStore } from "react";
-import type { RelayClientInstallProgressStage } from "@hanzodev/contracts";
+import type { RelayClientInstallProgressStage } from "@hanzo/dev-contracts";
 
 import {
   completeRelayClientInstallDialogClose,

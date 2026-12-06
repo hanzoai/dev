@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@hanzodev/contracts";
+import { WS_METHODS } from "@hanzo/dev-contracts";
 import * as Stream from "effect/Stream";
 import { Atom } from "effect/reactivity";
 

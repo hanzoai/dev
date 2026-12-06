@@ -6,8 +6,8 @@ import {
   SecretProviderId,
   SecretProviderKind,
   type ServerSettings,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";
 import * as Effect from "effect/Effect";

@@ -6,7 +6,7 @@ import {
   type AuthEnvironmentScope,
   type EditorId,
   type ThreadPullRequestLink,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
@@ -96,7 +96,7 @@ vi.mock(import("../localApi"), async (original) => ({
       shell: { openExternal: state.openExternal },
     }) as never,
 }));
-vi.mock(import("@hanzodev/client-runtime/change-request-links"), async (original) => ({
+vi.mock(import("@hanzo/dev-client-runtime/change-request-links"), async (original) => ({
   ...(await original()),
   resolvePullRequestPreviewTarget: () => null,
   findProjectForChangeRequest: ((projects: readonly { id: ProjectId }[]) => projects[0]) as never,

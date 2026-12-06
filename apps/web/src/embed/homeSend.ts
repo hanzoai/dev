@@ -12,7 +12,7 @@ import {
   type FileRef,
   type PersonaRecord,
   type WorkFile,
-} from "@hanzodev/client-runtime/cloud-chat";
+} from "@hanzo/dev-client-runtime/cloud-chat";
 
 /** How long a send waits for a freshly attached file to have passages before it says so. */
 const READ_WAIT_MS = 30_000;

@@ -1,4 +1,4 @@
-import { createReviewEnvironmentAtoms } from "@hanzodev/client-runtime/state/review";
+import { createReviewEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/review";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

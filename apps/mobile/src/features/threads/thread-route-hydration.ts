@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
-import type { EnvironmentShellStatus } from "@hanzodev/client-runtime/state/shell";
-import type { EnvironmentThreadStatus } from "@hanzodev/client-runtime/state/threads";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentShellStatus } from "@hanzo/dev-client-runtime/state/shell";
+import type { EnvironmentThreadStatus } from "@hanzo/dev-client-runtime/state/threads";
 import * as Option from "effect/Option";
 
 export function threadRouteIsHydrating(input: {

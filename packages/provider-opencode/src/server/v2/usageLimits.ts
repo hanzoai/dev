@@ -1,9 +1,9 @@
-import type { ServerProviderUsageWindow } from "@hanzodev/contracts";
+import type { ServerProviderUsageWindow } from "@hanzo/dev-contracts";
 import {
   clampPercent,
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@hanzodev/provider-core/server/usageLimits";
+} from "@hanzo/dev-provider-core/server/usageLimits";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

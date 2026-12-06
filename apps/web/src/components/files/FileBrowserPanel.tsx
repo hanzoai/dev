@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import type {
   ContextMenuItem as TreeContextMenuItem,
   ContextMenuOpenContext as TreeContextMenuOpenContext,
 } from "@pierre/trees";
-import type { EnvironmentId, ProjectEntry } from "@hanzodev/contracts";
+import type { EnvironmentId, ProjectEntry } from "@hanzo/dev-contracts";
 import { FileTree, useFileTree, useFileTreeSearch, useFileTreeSelector } from "@pierre/trees/react";
-import { settlePromise } from "@hanzodev/client-runtime/state/runtime";
-import { serializeComposerFileLink } from "@hanzodev/shared/composerTrigger";
+import { settlePromise } from "@hanzo/dev-client-runtime/state/runtime";
+import { serializeComposerFileLink } from "@hanzo/dev-shared/composerTrigger";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { T, useGT, useMessages } from "gt-react";

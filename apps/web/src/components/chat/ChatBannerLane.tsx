@@ -4,7 +4,7 @@ import type {
   ProviderInstanceId,
   ServerProvider,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { Dispatch, SetStateAction } from "react";
 import {
   dismissProviderStatusBannerForSession,

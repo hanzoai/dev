@@ -1,8 +1,8 @@
-import type { ThreadId } from "@hanzodev/contracts";
+import type { ThreadId } from "@hanzo/dev-contracts";
 import {
   formatComposerContextReference,
   toKindScopedComposerContextId,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 
 export interface TerminalContextSelection {
   terminalId: string;

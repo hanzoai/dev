@@ -5,7 +5,7 @@ import {
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
   type SnapShotAccessibility,
   type SnapShotAccessibilityNode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 

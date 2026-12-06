@@ -1,4 +1,4 @@
-import type { ActiveTurnComposerAction } from "@hanzodev/client-runtime/state/composer-dispatch";
+import type { ActiveTurnComposerAction } from "@hanzo/dev-client-runtime/state/composer-dispatch";
 
 export type FollowUpBehavior = Extract<ActiveTurnComposerAction, "queue" | "steer">;
 

@@ -5,7 +5,7 @@ import {
   type ServerConfig,
   type ThreadId,
   type VcsListRefsResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -55,7 +55,7 @@ export class ConnectionTargetStore extends Context.Service<
     readonly list: Effect.Effect<ReadonlyArray<ConnectionTarget>, ConnectionPersistenceError>;
     readonly listDisabled: Effect.Effect<ReadonlyArray<EnvironmentId>, ConnectionPersistenceError>;
   }
->()("@hanzodev/client-runtime/platform/persistence/ConnectionTargetStore") {}
+>()("@hanzo/dev-client-runtime/platform/persistence/ConnectionTargetStore") {}
 
 export class ConnectionRegistrationStore extends Context.Service<
   ConnectionRegistrationStore,
@@ -82,7 +82,7 @@ export class ConnectionRegistrationStore extends Context.Service<
       enabled: boolean,
     ) => Effect.Effect<void, ConnectionPersistenceError>;
   }
->()("@hanzodev/client-runtime/platform/persistence/ConnectionRegistrationStore") {}
+>()("@hanzo/dev-client-runtime/platform/persistence/ConnectionRegistrationStore") {}
 
 export class EnvironmentCacheStore extends Context.Service<
   EnvironmentCacheStore,
@@ -146,11 +146,11 @@ export class EnvironmentCacheStore extends Context.Service<
       environmentId: EnvironmentId,
     ) => Effect.Effect<void, ConnectionPersistenceError>;
   }
->()("@hanzodev/client-runtime/platform/persistence/EnvironmentCacheStore") {}
+>()("@hanzo/dev-client-runtime/platform/persistence/EnvironmentCacheStore") {}
 
 export class EnvironmentOwnedDataCleanup extends Context.Reference<{
   readonly clear: (environmentId: EnvironmentId) => Effect.Effect<void>;
-}>("@hanzodev/client-runtime/platform/persistence/EnvironmentOwnedDataCleanup", {
+}>("@hanzo/dev-client-runtime/platform/persistence/EnvironmentOwnedDataCleanup", {
   defaultValue: () => ({
     clear: () => Effect.void,
   }),

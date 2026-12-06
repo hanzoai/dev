@@ -1,4 +1,4 @@
-import { type PeerLinkSummary, WS_METHODS } from "@hanzodev/contracts";
+import { type PeerLinkSummary, WS_METHODS } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

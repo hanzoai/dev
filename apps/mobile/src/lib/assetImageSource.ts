@@ -1,9 +1,9 @@
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   SOURCE_CONTROL_MEDIA_ASSET,
   type AssetResource,
   type EnvironmentId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { ImageSource } from "expo-image";
 
 /**

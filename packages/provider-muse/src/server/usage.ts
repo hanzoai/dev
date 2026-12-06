@@ -3,17 +3,17 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import { providerProbeEnvironment } from "@hanzodev/provider-core/server/snapshotProbe";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import { providerProbeEnvironment } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import {
   tokenCount,
   totalTokens,
   type ProviderUsageReader,
   type TranscriptUsageFormat,
   type UsageRecord,
-} from "@hanzodev/provider-core/server/usage";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-provider-core/server/usage";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import type { MuseSettings } from "../settings.ts";
 import { makeMuseEnvironment } from "./sdk.ts";
 import * as MuseUsageHome from "./MuseUsageHome.ts";

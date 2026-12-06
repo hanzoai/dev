@@ -7,8 +7,8 @@ import type {
   PreviewViewportSetting,
   PreviewZoomFactor,
   ScopedThreadRef,
-} from "@hanzodev/contracts";
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-contracts";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 

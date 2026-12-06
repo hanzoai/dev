@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@hanzodev/contracts";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
 import { type ComponentProps, useLayoutEffect } from "react";
 import { useIncrementalTimelineEntries } from "../../hooks/useIncrementalTimelineEntries";
 import type { TimelineEntriesInput, TimelineEntry } from "../../session-logic";

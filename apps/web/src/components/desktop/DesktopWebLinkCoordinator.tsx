@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
-import { scopeProjectRef, scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId, ScopedThreadRef } from "@hanzodev/contracts";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { promptLinkAppPath } from "@hanzodev/shared/promptLinks";
-import { parseHanzoIamCallbackUrl } from "@hanzodev/shared/hanzoIamAuth";
-import { readPairingAppLink, resolveRemotePairingTarget } from "@hanzodev/shared/remote";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId, ScopedThreadRef } from "@hanzo/dev-contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { promptLinkAppPath } from "@hanzo/dev-shared/promptLinks";
+import { parseHanzoIamCallbackUrl } from "@hanzo/dev-shared/hanzoIamAuth";
+import { readPairingAppLink, resolveRemotePairingTarget } from "@hanzo/dev-shared/remote";
 import { useRouter } from "@tanstack/react-router";
 import * as Effect from "effect/Effect";
 import { AtomRegistry } from "effect/reactivity";

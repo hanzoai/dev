@@ -11,8 +11,8 @@ import {
   type ThreadPullRequestLink,
   type ThreadId,
   type ThreadPullRequestWatch,
-} from "@hanzodev/contracts";
-import { commandIndicatesFailure } from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-contracts";
+import { commandIndicatesFailure } from "@hanzo/dev-shared/toolOutput";
 import {
   changeRequestsClosedBy,
   isChangeRequestCloseCommand,
@@ -40,7 +40,7 @@ import * as Stream from "effect/Stream";
 import {
   type ProviderChangeRequestWatchFingerprint,
   PullRequestProviderError,
-} from "@hanzodev/source-control-core/server/PullRequestProvider";
+} from "@hanzo/dev-source-control-core/server/PullRequestProvider";
 import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import { forkParked } from "../serverActivation.ts";
 import * as Orchestrator from "./Orchestrator.ts";

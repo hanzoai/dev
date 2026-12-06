@@ -4,10 +4,10 @@ import {
   normalizeProviderAccentColor,
   providerAccentForegroundColor,
   providerInstanceInitials,
-} from "@hanzodev/client-runtime/state/provider-instance-display";
+} from "@hanzo/dev-client-runtime/state/provider-instance-display";
 
 import { CloudIcon, LaptopIcon } from "lucide-react";
-import { ProviderDriverKind } from "@hanzodev/contracts";
+import { ProviderDriverKind } from "@hanzo/dev-contracts";
 import {
   AnthropicIcon,
   AntigravityIcon,

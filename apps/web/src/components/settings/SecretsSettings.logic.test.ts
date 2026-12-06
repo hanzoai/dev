@@ -1,4 +1,4 @@
-import { ServerSettings } from "@hanzodev/contracts";
+import { ServerSettings } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { expect, it } from "vite-plus/test";
 

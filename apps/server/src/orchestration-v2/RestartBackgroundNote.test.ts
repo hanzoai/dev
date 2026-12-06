@@ -5,7 +5,7 @@ import {
   RunAttemptId,
   RunId,
   type OrchestrationV2Run,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 
 import {

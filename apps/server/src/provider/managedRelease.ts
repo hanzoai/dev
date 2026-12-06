@@ -1,4 +1,4 @@
-import { compareSemverVersions, parseSemver } from "@hanzodev/shared/semver";
+import { compareSemverVersions, parseSemver } from "@hanzo/dev-shared/semver";
 
 // Older pins recorded non-semver versions such as `agy_acp_server_1.1.1`; any
 // other release is an update from those.

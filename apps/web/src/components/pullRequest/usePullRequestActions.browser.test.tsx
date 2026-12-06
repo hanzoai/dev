@@ -1,5 +1,5 @@
-import { EnvironmentId, ProjectId, ThreadId, type PullRequestRef } from "@hanzodev/contracts";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { EnvironmentId, ProjectId, ThreadId, type PullRequestRef } from "@hanzo/dev-contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

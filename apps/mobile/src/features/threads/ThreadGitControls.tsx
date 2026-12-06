@@ -10,14 +10,14 @@ import {
   type ProjectScript,
   ThreadId,
   type VcsStatusResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   type GitActionRequestInput,
   requiresDefaultBranchConfirmation,
   resolveQuickAction,
-} from "@hanzodev/client-runtime/state/vcs";
+} from "@hanzo/dev-client-runtime/state/vcs";
 import { useNavigation } from "@react-navigation/native";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
 
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -29,7 +29,7 @@ import {
   projectScriptMenuIcon,
   type TerminalMenuSession,
 } from "../terminal/terminalMenu";
-import { projectScriptMenuLabel } from "@hanzodev/shared/projectScriptsCopy";
+import { projectScriptMenuLabel } from "@hanzo/dev-shared/projectScriptsCopy";
 
 function truncateMiddle(value: string, maxLength: number): string {
   if (value.length <= maxLength) {

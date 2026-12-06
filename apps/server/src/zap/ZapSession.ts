@@ -6,7 +6,7 @@ import {
   ZAP_HARNESS_STATUS_METHOD,
   ZAP_SESSION_METHOD,
   ZAP_SHELL_METHOD,
-} from "@hanzodev/shared/zapFrames";
+} from "@hanzo/dev-shared/zapFrames";
 import { buildResponse, parseRequest, Status } from "@zap-proto/zap";
 import * as Clock from "effect/Clock";
 import * as Deferred from "effect/Deferred";

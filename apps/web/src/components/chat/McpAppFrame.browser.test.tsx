@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId, TurnItemId } from "@hanzodev/contracts";
+import { EnvironmentId, ThreadId, TurnItemId } from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

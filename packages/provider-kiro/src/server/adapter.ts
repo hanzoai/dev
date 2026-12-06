@@ -1,12 +1,12 @@
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveSelfInvocation, type SelfInvocation } from "@hanzodev/shared/nodeRuntime";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveSelfInvocation, type SelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
 import {
   type ModelSelection,
   ProviderDriverKind,
   type OrchestrationV2ProviderCapabilities,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { KiroSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@hanzodev/shared/model";
+import { getModelSelectionStringOptionValue } from "@hanzo/dev-shared/model";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
@@ -19,27 +19,27 @@ import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import type * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
 import {
   AcpProviderCapabilitiesV2,
   makeAcpAdapterV2,
   type AcpAdapterV2Flavor,
   type AcpAdapterV2RuntimeInput,
   type AcpAdapterV2SubagentUpdate,
-} from "@hanzodev/provider-acp/server/adapter";
-import type { AcpToolCallState } from "@hanzodev/provider-acp/server/runtimeModel";
-import { makeAcpNativeLoggerFactory } from "@hanzodev/provider-acp/server/nativeLogging";
+} from "@hanzo/dev-provider-acp/server/adapter";
+import type { AcpToolCallState } from "@hanzo/dev-provider-acp/server/runtimeModel";
+import { makeAcpNativeLoggerFactory } from "@hanzo/dev-provider-acp/server/nativeLogging";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@hanzodev/provider-core/server/adapterDriver";
-import { makeProviderFailure } from "@hanzodev/provider-core/server/failure";
-import type * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import type * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
-import type * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
+} from "@hanzo/dev-provider-core/server/adapterDriver";
+import { makeProviderFailure } from "@hanzo/dev-provider-core/server/failure";
+import type * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import type * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
+import type * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
 import {
   KIRO_AGENT_CONFIG_ID,
   KIRO_AUTOPILOT_CONFIG_ID,

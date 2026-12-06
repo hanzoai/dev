@@ -1,4 +1,4 @@
-import { isEnsoModel } from "@hanzodev/client-runtime/enso-ring";
+import { isEnsoModel } from "@hanzo/dev-client-runtime/enso-ring";
 import { T, useGT, useLocale, useMessages } from "gt-react";
 import { useLegendListRef } from "~/hooks/useLegendListRef";
 import {
@@ -8,11 +8,11 @@ import {
   type ProviderDriverKind,
   type ResolvedKeybindingsConfig,
   MODEL_PICKER_JUMP_KEYBINDING_COMMANDS,
-} from "@hanzodev/contracts";
-import { isEnsoFreeModel, resolveSelectableModel } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { isEnsoFreeModel, resolveSelectableModel } from "@hanzo/dev-shared/model";
 import { useAtomValue } from "@effect/atom-react";
-import { formatProviderUpdateRequiredNotice } from "@hanzodev/client-runtime/providerUpdateRequiredModels";
-import { groupModelsBySubProvider } from "@hanzodev/client-runtime/providerSubProviders";
+import { formatProviderUpdateRequiredNotice } from "@hanzo/dev-client-runtime/providerUpdateRequiredModels";
+import { groupModelsBySubProvider } from "@hanzo/dev-client-runtime/providerSubProviders";
 import { useNavigate } from "@tanstack/react-router";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import {
@@ -27,7 +27,7 @@ import {
 } from "react";
 import { ChevronRightIcon } from "lucide-react";
 import { ModelListRow } from "./ModelListRow";
-import { isLocalEngineInstanceId } from "@hanzodev/shared/localAi";
+import { isLocalEngineInstanceId } from "@hanzo/dev-shared/localAi";
 import { ModelPickerSidebar } from "./ModelPickerSidebar";
 import { useProviderWorkspaceSnapshotRefresh } from "./useProviderWorkspaceSnapshotRefresh";
 import { getProviderStatusMessage, hasProviderSetup } from "./ProviderStatusBanner";
@@ -38,7 +38,7 @@ import {
   parseModelPickerLegacySectionKey,
   parseModelPickerModelKey,
 } from "./modelPickerKeys";
-import { rankModelPickerSearch } from "@hanzodev/client-runtime/model-search";
+import { rankModelPickerSearch } from "@hanzo/dev-client-runtime/model-search";
 import {
   Combobox,
   ComboboxEmpty,

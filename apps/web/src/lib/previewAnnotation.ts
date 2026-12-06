@@ -1,4 +1,4 @@
-import type { PreviewAnnotationPayload } from "@hanzodev/contracts";
+import type { PreviewAnnotationPayload } from "@hanzo/dev-contracts";
 
 import { dataUrlToFile } from "./imageCompression";
 

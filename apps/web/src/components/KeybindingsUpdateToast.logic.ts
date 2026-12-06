@@ -1,4 +1,4 @@
-import type { ServerConfigStreamEvent } from "@hanzodev/contracts";
+import type { ServerConfigStreamEvent } from "@hanzo/dev-contracts";
 
 const KEYBINDINGS_TOAST_COOLDOWN_MS = 2_000;
 

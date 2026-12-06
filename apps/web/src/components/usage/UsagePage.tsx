@@ -1,5 +1,5 @@
 import { ChatGptUsageButton } from "../settings/ChatGptUsageButton";
-import { usesChatGptSharing } from "@hanzodev/shared/usageLimits";
+import { usesChatGptSharing } from "@hanzo/dev-shared/usageLimits";
 import { RefreshIcon } from "~/components/ui/refresh-icon";
 import { useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
@@ -8,19 +8,19 @@ import {
   type EnvironmentId,
   type UsageProviderKind,
   type UsageSummaryInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { CircleAlertIcon, ChevronDownIcon, InfoIcon, SlidersHorizontalIcon } from "lucide-react";
 import { T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { settlePromise } from "@hanzodev/client-runtime/state/runtime";
+import { settlePromise } from "@hanzo/dev-client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
-import { refreshUsageLimits } from "@hanzodev/client-runtime/state/usage";
+import { refreshUsageLimits } from "@hanzo/dev-client-runtime/state/usage";
 import {
   updatingProvidersLabel,
   usageEnvironmentProgress,
   usageLoadingState,
-} from "@hanzodev/client-runtime/state/usage-progress";
+} from "@hanzo/dev-client-runtime/state/usage-progress";
 
 import {
   isCompatibleUsageContractVersion,
@@ -28,7 +28,7 @@ import {
   type DailyTotals,
   type HourlyTotals,
   type MergedUsage,
-} from "@hanzodev/shared/usageMerge";
+} from "@hanzo/dev-shared/usageMerge";
 
 import { cn } from "../../lib/utils";
 import { usePrimarySettings } from "../../hooks/useSettings";
@@ -52,8 +52,8 @@ import {
   formatTokens,
   formatUsd,
   makeWindow,
-} from "@hanzodev/shared/usageFormat";
-import { formatUsageContractMismatch, usageSourceMessages } from "@hanzodev/shared/usageFormatCopy";
+} from "@hanzo/dev-shared/usageFormat";
+import { formatUsageContractMismatch, usageSourceMessages } from "@hanzo/dev-shared/usageFormatCopy";
 import { Button, InlineButton } from "../ui/button";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 import {

@@ -1,7 +1,7 @@
 import type {
   OrchestrationV2ProjectedTurnItem,
   OrchestrationV2ThreadProjection,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { restoreSnapshotBodies } from "./orchestrationV2DedupedBodies.ts";
 

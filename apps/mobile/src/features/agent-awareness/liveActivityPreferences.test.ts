@@ -3,8 +3,8 @@ import { describe, expect, it } from "@effect/vitest";
 import * as Exit from "effect/Exit";
 import * as Option from "effect/Option";
 import * as Effect from "effect/Effect";
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { ManagedRelay } from "@hanzodev/client-runtime/relay";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { ManagedRelay } from "@hanzo/dev-client-runtime/relay";
 
 import type { SavedRemoteConnection } from "../../lib/connection";
 import { CloudEnvironmentLinkError } from "../cloud/linkEnvironment";

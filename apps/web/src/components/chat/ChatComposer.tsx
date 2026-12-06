@@ -38,7 +38,7 @@ import type {
   ScopedThreadRef,
   ServerProvider,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   EnvironmentRequestInvalidError,
   AuthOrchestrationOperateScope,
@@ -47,18 +47,18 @@ import {
   ProviderInstanceId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
-} from "@hanzodev/contracts";
-import type { EnvironmentConnectionPresentation } from "@hanzodev/client-runtime/connection";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-contracts";
+import type { EnvironmentConnectionPresentation } from "@hanzo/dev-client-runtime/connection";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import * as Schema from "effect/Schema";
-import { formatComposerModelMention } from "@hanzodev/client-runtime/composer-model-mentions";
-import { isPasteAsTextShortcut } from "@hanzodev/client-runtime/text-paste";
-import { scopedThreadKey, scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { serializeComposerFileLink } from "@hanzodev/shared/composerTrigger";
+import { formatComposerModelMention } from "@hanzo/dev-client-runtime/composer-model-mentions";
+import { isPasteAsTextShortcut } from "@hanzo/dev-client-runtime/text-paste";
+import { scopedThreadKey, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { serializeComposerFileLink } from "@hanzo/dev-shared/composerTrigger";
 import { type FolderDropTarget, folderDropTarget, resolveDroppedFolderPath } from "./folderDrop";
 import { splitTransferredFiles } from "./workspaceFileDrop";
-import { createModelSelection, normalizeModelSlug } from "@hanzodev/shared/model";
-import { USAGE_LIMITS_COMMAND } from "@hanzodev/shared/usageLimits";
+import { createModelSelection, normalizeModelSlug } from "@hanzo/dev-shared/model";
+import { USAGE_LIMITS_COMMAND } from "@hanzo/dev-shared/usageLimits";
 import {
   memo,
   use,
@@ -158,7 +158,7 @@ import {
   formatComposerContextReference,
   threadContextRecord,
   toKindScopedComposerContextId,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import {
   shouldUseCompactComposerPrimaryActions,
   shouldUseCompactComposerFooter,
@@ -200,12 +200,12 @@ import { useThreadContextDrop, threadContextDropTargetProps } from "./threadCont
 import { droppedThreadContextRecord } from "./threadContextDrop.logic";
 import { readThreadShell } from "~/state/entities";
 import { useLinkedEnvironments } from "~/state/peerLinks";
-import { encodeComposerContextFragment } from "@hanzodev/shared/composerContextClipboard";
+import { encodeComposerContextFragment } from "@hanzo/dev-shared/composerContextClipboard";
 import type {
   ComposerContextRecord,
   OrchestrationV2Run,
   ThreadPullRequestLink,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { threadContextAttachment } from "~/lib/threadContextAttachment";
 import {
   type ComposerCommandItem,
@@ -251,13 +251,13 @@ import type { ComposerShelf } from "./ComposerShelfDialog";
 import { m as resolveMessage } from "../../i18n/messages";
 import { BuildingIcon, PlayIcon, ReplyIcon } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
-import { assistantCitationLabel } from "@hanzodev/shared/assistantCitations";
+import { assistantCitationLabel } from "@hanzo/dev-shared/assistantCitations";
 import { assistantCitationNavigation } from "../../lib/assistantCitationNavigation";
 import { Button } from "../ui/button";
 import { useManagedPolicy } from "../../state/managedPolicy";
 import { hasProviderSetup } from "./ProviderStatusBanner";
 import { type AppModelOption, getAppModelOptionsForInstance } from "../../modelSelection";
-import type { UnifiedSettings } from "@hanzodev/contracts/settings";
+import type { UnifiedSettings } from "@hanzo/dev-contracts/settings";
 import { isVideoAttachment, type SessionPhase, type Thread } from "../../types";
 import { type ComposerPromptHistoryPosition } from "./composerPromptHistory";
 import { usePendingUserInputDraft } from "./usePendingThreadRequests";
@@ -266,11 +266,11 @@ import {
   composerRunsDraftLocally,
   resolveComposerDispatchMode,
   type ComposerDispatchMode,
-} from "@hanzodev/client-runtime/state/composer-dispatch";
+} from "@hanzo/dev-client-runtime/state/composer-dispatch";
 import {
   resolveProviderSkillsForCwd,
   resolveProviderSlashCommandsForCwd,
-} from "@hanzodev/client-runtime/providerSkills";
+} from "@hanzo/dev-client-runtime/providerSkills";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { Kbd } from "../ui/kbd";
 import { useSoftwareKeyboardOpen } from "../../hooks/useSoftwareKeyboardOpen";

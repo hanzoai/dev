@@ -1,4 +1,4 @@
-import type { ConfirmDialogOptions, ContextMenuItem, LocalApi } from "@hanzodev/contracts";
+import type { ConfirmDialogOptions, ContextMenuItem, LocalApi } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 import { isWebUrl } from "./browser/webUrl";

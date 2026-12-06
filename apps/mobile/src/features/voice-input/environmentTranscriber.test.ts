@@ -1,4 +1,4 @@
-import { VOICE_RECORDING_LIMIT_SECONDS } from "@hanzodev/client-runtime/voice-input";
+import { VOICE_RECORDING_LIMIT_SECONDS } from "@hanzo/dev-client-runtime/voice-input";
 import { expect, it, vi } from "vite-plus/test";
 import { createEnvironmentTranscriber } from "./environmentTranscriber";
 

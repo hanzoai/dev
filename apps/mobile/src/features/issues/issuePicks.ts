@@ -1,5 +1,5 @@
-import { noIssuePicks } from "@hanzodev/client-runtime/issue-selection";
-import type { IssueAssigneeCandidate, IssueLabelCandidate } from "@hanzodev/contracts";
+import { noIssuePicks } from "@hanzo/dev-client-runtime/issue-selection";
+import type { IssueAssigneeCandidate, IssueLabelCandidate } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 
 // Outside the sheets: a sheet is gone before its write lands, and one reopened in between must

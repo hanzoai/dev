@@ -4,11 +4,11 @@ import {
   MessageId,
   PROVIDER_SEND_TURN_MAX_INPUT_CHARS,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
-} from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-shared/assistantCitations";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { isComposerSubmissionBlocked, submitComposerDraft } from "./composerSubmission";

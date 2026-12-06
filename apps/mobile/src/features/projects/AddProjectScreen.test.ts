@@ -3,14 +3,14 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 import * as NodeModule from "node:module";
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
 import { workspaceDetailRouter } from "../layout/workspace/workspace-detail-selection";
 import type { NavigationState } from "@react-navigation/native";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { act, createElement, isValidElement, type ReactNode } from "react";

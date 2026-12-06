@@ -7,9 +7,9 @@ import {
   CONFIGURED_LOCAL_SERVER_URLS_MAX_ITEMS,
   PREVIEW_URL_MAX_LENGTH,
   type DiscoveredLocalServer,
-} from "@hanzodev/contracts";
-import * as ProcessGroup from "@hanzodev/provider-core/server/processGroup";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-contracts";
+import * as ProcessGroup from "@hanzo/dev-provider-core/server/processGroup";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
@@ -26,7 +26,7 @@ import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import * as PortScanner from "./PortScanner.ts";
 
-vi.mock("@hanzodev/provider-core/server/processGroup", { spy: true });
+vi.mock("@hanzo/dev-provider-core/server/processGroup", { spy: true });
 
 const processProbeFailure: ProcessRunner.ProcessRunner["Service"]["run"] = (input) =>
   Effect.fail(

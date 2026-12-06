@@ -1,5 +1,5 @@
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import type { NativeAppIconReference } from "@hanzodev/contracts";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import type { NativeAppIconReference } from "@hanzo/dev-contracts";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Digest from "effect/crypto/Digest";
@@ -17,7 +17,7 @@ import * as PlatformError from "effect/PlatformError";
 import * as Semaphore from "effect/Semaphore";
 import * as Hex from "effect/encoding/Hex";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 import * as ServerConfig from "../config.ts";
 

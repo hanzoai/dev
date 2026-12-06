@@ -5,10 +5,10 @@ import {
   DEFAULT_SERVER_SETTINGS,
   ProviderDriverKind,
   ProviderInstanceId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { SpawnExecutableResolution } from "@hanzodev/shared/shell";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { SpawnExecutableResolution } from "@hanzo/dev-shared/shell";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -24,7 +24,7 @@ import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as AcpRegistrySupport from "./AcpRegistrySupport.ts";
 import { prefersHttpMcpTransport } from "./mcpTransport.ts";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
 
 const registryUrl = "https://registry.test/registry.json";
 const archiveUrl = "https://registry.test/example-agent.bin";

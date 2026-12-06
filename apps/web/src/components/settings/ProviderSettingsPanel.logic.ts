@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
@@ -8,7 +8,7 @@ import {
   sessionGrantsScope,
   type ServerSettings,
   type SessionGrantInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 export interface ProviderEnvironmentOptionLike {
   readonly environmentId: EnvironmentId;

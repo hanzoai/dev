@@ -22,17 +22,17 @@ import {
   type RuntimeMode,
   type ScopedThreadRef,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { useEffect, useState } from "react";
 import { AsyncResult, Atom, type AtomRegistry } from "effect/reactivity";
 import * as Option from "effect/Option";
-import { parseScopedThreadKey, scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import { parseScopedThreadKey, scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import type {
   EnvironmentShellState,
   EnvironmentThreadShell,
-} from "@hanzodev/client-runtime/state/shell";
-import { draftModelPickMatchesThread } from "@hanzodev/shared/model";
+} from "@hanzo/dev-client-runtime/state/shell";
+import { draftModelPickMatchesThread } from "@hanzo/dev-shared/model";
 
 import { writeFileAtomically } from "../lib/atomic-file";
 import { createComposerContextHistory, referencedComposerContext } from "../lib/composerContext";
@@ -42,9 +42,9 @@ import {
   formatComposerContextReference,
   sanitizeComposerContextLabel,
   replaceComposerContextReferences,
-} from "@hanzodev/shared/composerContextReferences";
-import { imageMimeType } from "@hanzodev/shared/image";
-import { videoMimeType } from "@hanzodev/shared/video";
+} from "@hanzo/dev-shared/composerContextReferences";
+import { imageMimeType } from "@hanzo/dev-shared/image";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import { DraftComposerAttachmentSchema } from "../lib/composer-image-schema";
 import {
   composerAttachmentFileReferenceKey,

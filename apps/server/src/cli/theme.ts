@@ -7,9 +7,9 @@ import {
   EnvironmentThemeFile,
   EnvironmentThemeId,
   environmentThemeFileHasColors,
-} from "@hanzodev/contracts";
-import { fromJsonStringPretty, fromLenientJson } from "@hanzodev/shared/schemaJson";
-import { BUILT_IN_THEME_IDS, UNPUBLISHABLE_THEME_IDS } from "@hanzodev/shared/themePalettes";
+} from "@hanzo/dev-contracts";
+import { fromJsonStringPretty, fromLenientJson } from "@hanzo/dev-shared/schemaJson";
+import { BUILT_IN_THEME_IDS, UNPUBLISHABLE_THEME_IDS } from "@hanzo/dev-shared/themePalettes";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
@@ -20,7 +20,7 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import { Argument, Command, Flag } from "effect/cli";
 
-import { writeFileStringAtomically } from "@hanzodev/shared/atomicWrite";
+import { writeFileStringAtomically } from "@hanzo/dev-shared/atomicWrite";
 import * as ServerConfig from "../config.ts";
 import {
   MAX_THEME_FILE_BYTES,

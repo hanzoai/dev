@@ -1,7 +1,7 @@
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { type ToolActivityIcon } from "@hanzodev/contracts";
-import { toolActivityFaviconUrl } from "@hanzodev/shared/favicon";
-import { getProjectFaviconCacheKey } from "@hanzodev/shared/projectFavicon";
+import { type ToolActivityIcon } from "@hanzo/dev-contracts";
+import { toolActivityFaviconUrl } from "@hanzo/dev-shared/favicon";
+import { getProjectFaviconCacheKey } from "@hanzo/dev-shared/projectFavicon";
 import { use, useState } from "react";
 import { Wordmark } from "../Wordmark";
 import {

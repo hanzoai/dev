@@ -2,19 +2,19 @@ import {
   type EnvironmentId,
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@hanzodev/client-runtime/state/attachments";
+} from "@hanzo/dev-client-runtime/state/attachments";
 import { msg } from "gt-react";
 
 import type { ComposerFileAttachment, ComposerImageAttachment } from "../../composerDraftStore";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { isHeicImageFile } from "../../lib/imageCompression";
 import { isVideoAttachment, videoMimeType } from "../../types";
-import { isSvgAttachment } from "@hanzodev/shared/image";
-import { isWorkspaceImagePreviewPath } from "@hanzodev/shared/mediaPreview";
+import { isSvgAttachment } from "@hanzo/dev-shared/image";
+import { isWorkspaceImagePreviewPath } from "@hanzo/dev-shared/mediaPreview";
 
 type ComposerAttachmentFileKind = "image" | "file" | "unsupported-image";
 

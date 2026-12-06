@@ -1,6 +1,6 @@
 import { Atom, AsyncResult } from "effect/reactivity";
 import * as Cause from "effect/Cause";
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
 import { useState } from "react";
 import { page, userEvent } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";

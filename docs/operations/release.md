@@ -166,7 +166,7 @@ Personal stages reference the production-owned zones.
 Developers deploy personal stages locally:
 
 ```sh
-vp run --filter hanzodev-relay deploy -- --stage "$USER" --env-file .env.local
+vp run --filter hanzo-dev-relay deploy -- --stage "$USER" --env-file .env.local
 ```
 
 A same-repository PR labeled `relay:preview` deploys stage `pr-<number>` through
@@ -220,7 +220,7 @@ Ship the web and mobile builds that show the offline reason before enabling lega
 user whose host is affected sees what to do. The relay adds the `tunnel_released_at` allocation
 column in its first deploy with this change; the legacy switch stays `off` until you set it.
 
-1. Run `vp run --filter hanzodev-relay tunnels:census` with a read-only Cloudflare token. It counts
+1. Run `vp run --filter hanzo-dev-relay tunnels:census` with a read-only Cloudflare token. It counts
    tunnels in every relay stage. The reaper only sees its own stage's tunnels, so clean up the rest
    by hand.
 2. Set the legacy mode to `dry-run`, deploy, and read `wouldDeleteLegacy`, `legacyOver30Days`,

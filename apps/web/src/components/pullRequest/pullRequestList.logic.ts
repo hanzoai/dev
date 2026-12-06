@@ -1,7 +1,7 @@
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
-import { resolvePullRequestAuthorFilter } from "@hanzodev/contracts";
+import { resolvePullRequestAuthorFilter } from "@hanzo/dev-contracts";
 import type {
   EnvironmentId,
   PullRequestListEntry,
@@ -19,10 +19,10 @@ import type {
   PullRequestListState,
   PullRequestState,
   PullRequestSummary,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
-import { isStalePullRequestReply } from "@hanzodev/client-runtime/pull-request-reply";
-import { toSortableTimestamp } from "@hanzodev/client-runtime/state/thread-sort";
+import { isStalePullRequestReply } from "@hanzo/dev-client-runtime/pull-request-reply";
+import { toSortableTimestamp } from "@hanzo/dev-client-runtime/state/thread-sort";
 import type { PullRequestListSort } from "./pullRequestListPreferences";
 
 export interface EnvironmentPullRequestEntry extends PullRequestListEntry {

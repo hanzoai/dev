@@ -1,4 +1,4 @@
-import type { OfficePreviewKind } from "@hanzodev/shared/filePreview";
+import type { OfficePreviewKind } from "@hanzo/dev-shared/filePreview";
 import { lazy, Suspense } from "react";
 
 import { FileSurfaceLoading } from "./fileSurfaceChrome";

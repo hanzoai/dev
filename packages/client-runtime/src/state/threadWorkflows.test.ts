@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { OrchestrationV2ThreadProjection } from "@hanzodev/contracts";
+import type { OrchestrationV2ThreadProjection } from "@hanzo/dev-contracts";
 
 import {
   canForkProjectedAssistantItem,

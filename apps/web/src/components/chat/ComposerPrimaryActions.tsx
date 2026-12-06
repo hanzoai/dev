@@ -27,7 +27,7 @@ import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import {
   alternateComposerDispatchAction,
   resolveComposerDispatchMode,
-} from "@hanzodev/client-runtime/state/composer-dispatch";
+} from "@hanzo/dev-client-runtime/state/composer-dispatch";
 
 interface PendingActionState {
   questionIndex: number;

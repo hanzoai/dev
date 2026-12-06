@@ -1,6 +1,6 @@
 import { T, useGT, useLocale, Var } from "gt-react";
-import { formatPercent, formatTokens, formatUsd } from "@hanzodev/shared/usageFormat";
-import { isModelCostUnknown, type ModelTotals } from "@hanzodev/shared/usageMerge";
+import { formatPercent, formatTokens, formatUsd } from "@hanzo/dev-shared/usageFormat";
+import { isModelCostUnknown, type ModelTotals } from "@hanzo/dev-shared/usageMerge";
 
 import { mergeAnsweredUsage, type EnvironmentUsageStatus } from "../../state/usage";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";

@@ -1,5 +1,5 @@
-import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@hanzodev/contracts";
-import { applyServerSettingsPatch } from "@hanzodev/shared/serverSettings";
+import { DEFAULT_SERVER_SETTINGS, type ServerSettings } from "@hanzo/dev-contracts";
+import { applyServerSettingsPatch } from "@hanzo/dev-shared/serverSettings";
 import { describe, expect, it } from "vite-plus/test";
 
 import { sourceIdFromUrl } from "./AddUsageLimitSourceDialog.logic";

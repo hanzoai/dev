@@ -23,11 +23,11 @@ import type {
   VcsStatusResult,
   VcsStatusStreamEvent,
   VcsStatusSubscriptionInput,
-} from "@hanzodev/contracts";
-import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@hanzodev/contracts";
-import { mergeGitStatusParts } from "@hanzodev/shared/git";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-contracts";
+import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@hanzo/dev-contracts";
+import { mergeGitStatusParts } from "@hanzo/dev-shared/git";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as GitWorkflowService from "../git/GitWorkflowService.ts";

@@ -1,14 +1,14 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import { settlePromise } from "@hanzodev/client-runtime/state/runtime";
-import type { DesktopPreviewAnnotationVoiceConfig } from "@hanzodev/contracts";
-import { previewStreamDownloadUrl } from "@hanzodev/client-runtime/preview/server-browser-stream";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import { settlePromise } from "@hanzo/dev-client-runtime/state/runtime";
+import type { DesktopPreviewAnnotationVoiceConfig } from "@hanzo/dev-contracts";
+import { previewStreamDownloadUrl } from "@hanzo/dev-client-runtime/preview/server-browser-stream";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   DEFAULT_BROWSER_PROFILE_ID,
@@ -19,14 +19,14 @@ import {
   DEFAULT_PREVIEW_ZOOM_FACTOR,
   PREVIEW_ZOOM_LEVELS,
   type PreviewAdjustInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   normalizePreviewUrl,
   isPreviewUrlNormalizationError,
   resolveAddressBarInput,
   previewPdfAssetUrl,
   resolveSearchUrlTemplate,
-} from "@hanzodev/shared/preview";
+} from "@hanzo/dev-shared/preview";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 

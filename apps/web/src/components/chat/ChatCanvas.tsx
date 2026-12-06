@@ -5,7 +5,7 @@ import type { ChatCanvasPreview } from "./chatCanvasLayout";
 import { resolveChatCanvasModel, type ChatCanvasStore } from "./canvasStore";
 import { selectThreadPanelOpen, useRightPanelStore } from "../../rightPanelStore";
 import { observeResize } from "../../lib/observeResize";
-import type { ScopedThreadRef } from "@hanzodev/contracts";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
 
 function panelWidthTransitions(element: HTMLElement) {
   const panels = element

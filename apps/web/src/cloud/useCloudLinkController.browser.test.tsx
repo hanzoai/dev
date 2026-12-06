@@ -5,12 +5,12 @@ import {
   AuthRelayConfigureScope,
   EnvironmentId,
   type EnvironmentCloudLinkStateResult,
-} from "@hanzodev/contracts";
-import { ManagedRelay } from "@hanzodev/client-runtime/relay";
+} from "@hanzo/dev-contracts";
+import { ManagedRelay } from "@hanzo/dev-client-runtime/relay";
 import {
   RelayEnvironmentLinkLimitExceededError,
   type RelayManagedEndpointProviderKind,
-} from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts/relay";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { useLayoutEffect } from "react";

@@ -21,7 +21,7 @@ import {
   isSecretReference,
   type SecretReference,
   withIdleCompaction,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
@@ -29,7 +29,7 @@ import * as Deferred from "effect/Deferred";
 import * as Duration from "effect/Duration";
 import * as Equal from "effect/Equal";
 import * as Effect from "effect/Effect";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import * as Exit from "effect/Exit";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -43,17 +43,17 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 import * as SqlClient from "effect/sql/SqlClient";
-import { writeFileStringAtomically } from "@hanzodev/shared/atomicWrite";
-import { resolveSymlinkTarget } from "@hanzodev/shared/symlink";
+import { writeFileStringAtomically } from "@hanzo/dev-shared/atomicWrite";
+import { resolveSymlinkTarget } from "@hanzo/dev-shared/symlink";
 import * as ServerConfig from "./config.ts";
-import { type DeepPartial, deepMerge } from "@hanzodev/shared/Struct";
-import { fromJsonStringPretty, fromLenientJson } from "@hanzodev/shared/schemaJson";
+import { type DeepPartial, deepMerge } from "@hanzo/dev-shared/Struct";
+import { fromJsonStringPretty, fromLenientJson } from "@hanzo/dev-shared/schemaJson";
 import {
   applyServerSettingsPatch,
   deriveLegacyProjectOverrides,
   fallbackTextGenerationModelSelection,
   isModelSelectionProviderEnabled,
-} from "@hanzodev/shared/serverSettings";
+} from "@hanzo/dev-shared/serverSettings";
 import * as ServerSecretStore from "./auth/ServerSecretStore.ts";
 import * as ManagedPolicy from "./policy/ManagedPolicy.ts";
 import { secretProviderDefinitions } from "./secrets/secretProviderDefinitions.ts";
@@ -74,7 +74,7 @@ import {
 export {
   resolveReviewGuideModelSelection,
   resolveSourceControlWriterModelSelection,
-} from "@hanzodev/shared/serverSettings";
+} from "@hanzo/dev-shared/serverSettings";
 
 const encodeServerSettings = Schema.encodeEffect(ServerSettings);
 const encodeServerSettingsJson = Schema.encodeUnknownEffect(fromJsonStringPretty(ServerSettings));

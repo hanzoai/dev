@@ -7,7 +7,7 @@ import {
   ProviderSessionId,
   ThreadId,
   ProviderSetupError,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -15,12 +15,12 @@ import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";
 
-import * as ProviderAuthFlow from "@hanzodev/provider-core/server/providerAuthFlow";
+import * as ProviderAuthFlow from "@hanzo/dev-provider-core/server/providerAuthFlow";
 import type { ProviderAuthController } from "../provider/ProviderAuthService.ts";
-import type { ProviderInstance } from "@hanzodev/provider-core/server/driver";
+import type { ProviderInstance } from "@hanzo/dev-provider-core/server/driver";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 
 const driver = ProviderDriverKind.make("codex");
 const personalId = ProviderInstanceId.make("codex_personal");

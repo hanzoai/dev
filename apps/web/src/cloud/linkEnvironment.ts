@@ -16,15 +16,15 @@ import {
   EnvironmentHttpUnauthorizedError,
   EnvironmentId,
   WS_METHODS,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   type RelayEnvironmentLinkResponse,
   type RelayManagedEndpointProviderKind,
-} from "@hanzodev/contracts/relay";
-import { EnvironmentRegistry, EnvironmentSupervisor } from "@hanzodev/client-runtime/connection";
-import { request, runStream } from "@hanzodev/client-runtime/rpc";
-import { ManagedRelay, relayRequestFailureDetail } from "@hanzodev/client-runtime/relay";
-import { executeConnectedEnvironmentHttpRequest } from "@hanzodev/client-runtime/state/environmentHttpAuth";
+} from "@hanzo/dev-contracts/relay";
+import { EnvironmentRegistry, EnvironmentSupervisor } from "@hanzo/dev-client-runtime/connection";
+import { request, runStream } from "@hanzo/dev-client-runtime/rpc";
+import { ManagedRelay, relayRequestFailureDetail } from "@hanzo/dev-client-runtime/relay";
+import { executeConnectedEnvironmentHttpRequest } from "@hanzo/dev-client-runtime/state/environmentHttpAuth";
 
 import { m } from "../i18n/messages";
 import { resolveCloudPublicConfig } from "./publicConfig";

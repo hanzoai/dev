@@ -3,14 +3,14 @@ import {
   compileResolvedKeybindingsConfig,
   DEFAULT_RESOLVED_KEYBINDINGS,
   mergeWithDefaultKeybindings,
-} from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-shared/keybindings";
 
 import {
   type KeybindingCommand,
   type KeybindingShortcut,
   type KeybindingWhenNode,
   type ResolvedKeybindingsConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   effectiveShortcutsForCommand,
   formatShortcutLabel,

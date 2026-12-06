@@ -11,7 +11,7 @@ import {
   TurnItemId,
   type OrchestrationV2DomainEvent,
   type ThreadLinkedPullRequest,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -22,8 +22,8 @@ import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as SqlClient from "effect/sql/SqlClient";
-import { serializeAssistantCitation } from "@hanzodev/shared/assistantCitations";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@hanzodev/shared/composerContextReferences";
+import { serializeAssistantCitation } from "@hanzo/dev-shared/assistantCitations";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@hanzo/dev-shared/composerContextReferences";
 
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import { rebuildMessageSearch } from "./messageSearchIndex.ts";

@@ -1,4 +1,4 @@
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import { useMatches } from "@tanstack/react-router";
 import { useState } from "react";
 

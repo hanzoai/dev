@@ -1,29 +1,29 @@
-import { ProviderDriverKind, TextGenerationError } from "@hanzodev/contracts";
+import { ProviderDriverKind, TextGenerationError } from "@hanzo/dev-contracts";
 import { KiroSettings } from "../settings.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
+import type * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@hanzodev/provider-core/server/driver";
-import { ProviderDriverError } from "@hanzodev/provider-core/server/errors";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import { withInstanceIdentity } from "@hanzodev/provider-core/server/instanceIdentity";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@hanzodev/provider-core/server/maintenanceResolver";
-import { makeManagedServerProvider } from "@hanzodev/provider-core/server/managedProvider";
+} from "@hanzo/dev-provider-core/server/driver";
+import { ProviderDriverError } from "@hanzo/dev-provider-core/server/errors";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import { withInstanceIdentity } from "@hanzo/dev-provider-core/server/instanceIdentity";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@hanzo/dev-provider-core/server/maintenanceResolver";
+import { makeManagedServerProvider } from "@hanzo/dev-provider-core/server/managedProvider";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@hanzodev/provider-core/server/snapshotSettings";
-import type { ProviderTextGeneration } from "@hanzodev/provider-core/server/textGeneration";
+} from "@hanzo/dev-provider-core/server/snapshotSettings";
+import type { ProviderTextGeneration } from "@hanzo/dev-provider-core/server/textGeneration";
 import { type KiroAdapterV2DriverEnv, makeKiroAdapterV2Driver } from "./adapter.ts";
 import {
   buildInitialKiroProviderSnapshot,

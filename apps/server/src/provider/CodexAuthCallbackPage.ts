@@ -1,4 +1,4 @@
-import { providerAuthReturnUrl } from "@hanzodev/shared/providerAuthReturnUrl";
+import { providerAuthReturnUrl } from "@hanzo/dev-shared/providerAuthReturnUrl";
 
 export const codexAuthReturnUrl = providerAuthReturnUrl;
 

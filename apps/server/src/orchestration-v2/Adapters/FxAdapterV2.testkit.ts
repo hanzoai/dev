@@ -1,23 +1,23 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { FxSettings } from "@hanzodev/provider-fx/settings";
+import { FxSettings } from "@hanzo/dev-provider-fx/settings";
 import {
   FX_ACP_CANCEL_BEHAVIOR,
   FX_DRIVER_KIND,
   makeFxAdapterV2,
-} from "@hanzodev/provider-fx/testing";
-import { ProviderInstanceId } from "@hanzodev/contracts";
+} from "@hanzo/dev-provider-fx/testing";
+import { ProviderInstanceId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import { resolveSelfInvocation } from "@hanzodev/shared/nodeRuntime";
+import { resolveSelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
 
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import type { ProviderReplayGate } from "@hanzodev/provider-testing/replayGate";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import type { ProviderReplayGate } from "@hanzo/dev-provider-testing/replayGate";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
 import {

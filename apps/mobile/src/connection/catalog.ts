@@ -1,4 +1,4 @@
-import { createEnvironmentCatalogAtoms } from "@hanzodev/client-runtime/state/connections";
+import { createEnvironmentCatalogAtoms } from "@hanzo/dev-client-runtime/state/connections";
 
 import { connectionAtomRuntime } from "./runtime";
 

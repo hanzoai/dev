@@ -1,5 +1,5 @@
-import { DpopProof, ManagedRelay } from "@hanzodev/client-runtime/relay";
-import { RelayMobileClientId } from "@hanzodev/contracts/relay";
+import { DpopProof, ManagedRelay } from "@hanzo/dev-client-runtime/relay";
+import { RelayMobileClientId } from "@hanzo/dev-contracts/relay";
 import * as Layer from "effect/Layer";
 
 import { loadOrCreateProofKey } from "./dpop";

@@ -1,8 +1,8 @@
 import type { DraftId } from "~/composerDraftStore";
 import { useComposerDraftStore } from "~/composerDraftStore";
-import { type ScopedProjectRef } from "@hanzodev/contracts";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
-import { isTriagePrompt } from "@hanzodev/shared/triagePrompt";
+import { type ScopedProjectRef } from "@hanzo/dev-contracts";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
+import { isTriagePrompt } from "@hanzo/dev-shared/triagePrompt";
 import { T } from "gt-react";
 
 import { openCommandPalette } from "~/commandPaletteBus";

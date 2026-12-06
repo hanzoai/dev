@@ -1,22 +1,22 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import { PrimaryConnectionTarget } from "@hanzodev/client-runtime/connection";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import { PrimaryConnectionTarget } from "@hanzo/dev-client-runtime/connection";
 import * as Option from "effect/Option";
 import type { EnvironmentPresentation } from "../../state/environments";
-import type { ServerProvider } from "@hanzodev/contracts";
+import type { ServerProvider } from "@hanzo/dev-contracts";
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@hanzodev/client-runtime/environment";
-import { createModelSelection } from "@hanzodev/shared/model";
-import { DEFAULT_UNIFIED_SETTINGS } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-client-runtime/environment";
+import { createModelSelection } from "@hanzo/dev-shared/model";
+import { DEFAULT_UNIFIED_SETTINGS } from "@hanzo/dev-contracts/settings";
 import {
   EnvironmentId,
   ProjectId,
   ProviderDriverKind,
   ProviderInstanceId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { act, render } from "../../../test/render";

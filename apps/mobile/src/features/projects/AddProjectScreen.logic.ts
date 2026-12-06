@@ -1,6 +1,6 @@
-import { canCreateProjectInEnvironment } from "@hanzodev/client-runtime/operations/projects";
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
-import { type EnvironmentId, FilesystemBrowseError } from "@hanzodev/contracts";
+import { canCreateProjectInEnvironment } from "@hanzo/dev-client-runtime/operations/projects";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
+import { type EnvironmentId, FilesystemBrowseError } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 
 const isFilesystemBrowseError = Schema.is(FilesystemBrowseError);

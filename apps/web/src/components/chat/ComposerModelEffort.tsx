@@ -3,11 +3,11 @@ import {
   getDescriptorStringValue,
   isReasoningControl,
   selectableProviderOptionChoices,
-} from "@hanzodev/client-runtime/model-traits";
-import type { ProviderOptionDescriptor, RuntimeMode } from "@hanzodev/contracts";
-import type { EffortDisplay } from "@hanzodev/contracts/settings";
-import { getProviderOptionCurrentLabel } from "@hanzodev/shared/model";
-import { ensoModelGap, ensoRingDot, isEnsoModel } from "@hanzodev/client-runtime/enso-ring";
+} from "@hanzo/dev-client-runtime/model-traits";
+import type { ProviderOptionDescriptor, RuntimeMode } from "@hanzo/dev-contracts";
+import type { EffortDisplay } from "@hanzo/dev-contracts/settings";
+import { getProviderOptionCurrentLabel } from "@hanzo/dev-shared/model";
+import { ensoModelGap, ensoRingDot, isEnsoModel } from "@hanzo/dev-client-runtime/enso-ring";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { CheckIcon, ChevronRightIcon, ChevronUpIcon, WorkflowIcon } from "lucide-react";
 import { type KeyboardEvent, type ReactNode, use, useRef, useState } from "react";

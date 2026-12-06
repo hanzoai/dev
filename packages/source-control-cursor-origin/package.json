@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/source-control-cursor-origin",
+  "name": "@hanzo/dev-source-control-cursor-origin",
   "private": true,
   "type": "module",
   "exports": {
@@ -18,10 +18,10 @@
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/provider-core": "workspace:*",
-    "@hanzodev/shared": "workspace:*",
-    "@hanzodev/source-control-core": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-provider-core": "workspace:*",
+    "@hanzo/dev-shared": "workspace:*",
+    "@hanzo/dev-source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

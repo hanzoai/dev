@@ -5,16 +5,16 @@ import type {
   OrchestrationV2SearchThreadResult,
   OrchestrationV2ThreadHistoryPage,
   ProjectId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   latestExecutedRun,
   latestRootProviderFailure,
   orchestrationV2WorktreePending,
   runRanAfter,
   usageLimitBlockedRun,
-} from "@hanzodev/shared/orchestrationV2ThreadError";
-import { threadIssueKeysEqual } from "@hanzodev/contracts";
-import { canonicalizeGitCafePullRequestUrl } from "@hanzodev/source-control-definitions/registry";
+} from "@hanzo/dev-shared/orchestrationV2ThreadError";
+import { threadIssueKeysEqual } from "@hanzo/dev-contracts";
+import { canonicalizeGitCafePullRequestUrl } from "@hanzo/dev-source-control-definitions/registry";
 import { threadPullRequestsOf } from "../sourceControl/threadPullRequests.ts";
 import {
   normalizeThreadPullRequestKey,
@@ -82,20 +82,20 @@ import {
   TurnItemId,
   TrimmedNonEmptyString,
   managedRuntimeModeCeilingMessage,
-} from "@hanzodev/contracts";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
-import { modelSelectionsEqual } from "@hanzodev/shared/model";
-import { expandAssistantCitationsForProvider } from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-contracts";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
+import { modelSelectionsEqual } from "@hanzo/dev-shared/model";
+import { expandAssistantCitationsForProvider } from "@hanzo/dev-shared/assistantCitations";
 import { modelSwitchSince } from "./modelSwitch.ts";
 import { contextBoundaryOrdinal, isScheduledFreshRun } from "./contextBoundary.ts";
 import { isPlaceholderThreadTitle } from "./placeholderThreadTitle.ts";
 import { combinePullRequestWatchWakes, type PullRequestWatchWake } from "./pullRequestWatch.ts";
-import { recordThreadOpen } from "@hanzodev/shared/paletteSearch";
+import { recordThreadOpen } from "@hanzo/dev-shared/paletteSearch";
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,
   pendingBackgroundTurnItems,
-} from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
+} from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -133,7 +133,7 @@ import {
   visibleConversationItems,
   visibleDeltaRunOrdinals,
 } from "./ContextHandoffService.ts";
-import { notificationTurnItem } from "@hanzodev/provider-core/server/notification";
+import { notificationTurnItem } from "@hanzo/dev-provider-core/server/notification";
 import {
   cancelledBeforeStart,
   continuationFailedBeforePrompt,
@@ -166,7 +166,7 @@ import { decideThreadTriageCommand } from "./ThreadTriageDecider.ts";
 import * as EffectOutbox from "./EffectOutbox.ts";
 import { withCommandMetrics } from "../observability/Metrics.ts";
 import type { OrchestrationEffectRequestV2, PendingOrchestrationEffectV2 } from "./EffectOutbox.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import {
   DispatchModeLimit,
@@ -194,8 +194,8 @@ import {
   type ShellSnapshotOptions,
 } from "./ProjectionStore.ts";
 import { ProviderAdapterRegistryV2 } from "./ProviderAdapterRegistry.ts";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
-import { makeProviderFailure } from "@hanzodev/provider-core/server/failure";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure } from "@hanzo/dev-provider-core/server/failure";
 import * as RunExecutionService from "./RunExecutionService.ts";
 import { ProviderSessionManagerV2 } from "./ProviderSessionManager.ts";
 import { ProviderSwitchServiceV2 } from "./ProviderSwitchService.ts";
@@ -209,14 +209,14 @@ import {
   delegatedTaskProgress,
   delegatedTaskReportRuns,
   subagentThreadTitle,
-} from "@hanzodev/provider-core/server/subagentProjection";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
 import {
   forkableSourceRunStatusError,
   isForkableSourceRunStatus,
   ThreadForkServiceV2,
 } from "./ThreadForkService.ts";
 import { planThreadDeletion } from "./ThreadDeletion.ts";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import * as ServerSettings from "../serverSettings.ts";
 
 const isMessageQuestionAnswer = Schema.is(
@@ -6069,7 +6069,7 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
     readonly messageId: OrchestrationV2ConversationMessage["id"];
     readonly text: string;
     readonly attachments: ReadonlyArray<ChatAttachment>;
-    readonly context?: import("@hanzodev/contracts").OrchestrationMessageContext | undefined;
+    readonly context?: import("@hanzo/dev-contracts").OrchestrationMessageContext | undefined;
     readonly createdBy: OrchestrationV2ConversationMessage["createdBy"];
     readonly creationSource: OrchestrationV2ConversationMessage["creationSource"];
     readonly scheduledTaskId?: OrchestrationV2ConversationMessage["scheduledTaskId"];

@@ -5,7 +5,7 @@ import {
   type ProviderAuthResponse,
   type ProviderAuthState,
   type ProviderInstanceId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

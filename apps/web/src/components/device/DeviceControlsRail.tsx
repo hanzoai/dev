@@ -1,4 +1,4 @@
-import type { DeviceHostSummary, DevicePlatform } from "@hanzodev/contracts";
+import type { DeviceHostSummary, DevicePlatform } from "@hanzo/dev-contracts";
 import {
   Camera,
   ChevronLeft,

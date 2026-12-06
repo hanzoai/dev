@@ -4,7 +4,7 @@ import {
   type EnvironmentId,
   type ProviderDriverKind,
   type ResolvedKeybindingsConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { RegistryContext } from "@effect/atom-react";
 import { T, useGT } from "gt-react";
 import {
@@ -25,7 +25,7 @@ import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { ModelPickerContent, resolveModelPickerSelectedModel } from "./ModelPickerContent";
 import { retainedModelWhileProviderLocked } from "./ProviderModelPicker.logic";
 import { ChatGptSharingControl } from "./ChatGptSharingControl";
-import { ensoModelGap, isEnsoModel } from "@hanzodev/client-runtime/enso-ring";
+import { ensoModelGap, isEnsoModel } from "@hanzo/dev-client-runtime/enso-ring";
 import { EnsoRing } from "./EnsoRing";
 import { ZooIcon } from "../Icons";
 import { isZooZenModel, ProviderInstanceIcon } from "./ProviderInstanceIcon";

@@ -1,5 +1,5 @@
-import type { ScopedProjectRef, ScopedThreadRef } from "@hanzodev/contracts";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import type { ScopedProjectRef, ScopedThreadRef } from "@hanzo/dev-contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 
 import { type DraftId, useComposerDraftStore } from "../composerDraftStore";
 import { releaseDraftAttachments } from "./attachmentUploadQueue";

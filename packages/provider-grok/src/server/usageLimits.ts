@@ -1,4 +1,4 @@
-import type { ServerProviderUsageWindow } from "@hanzodev/contracts";
+import type { ServerProviderUsageWindow } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -12,8 +12,8 @@ import {
   clampPercent,
   makeUnavailableUsageLimits,
   makeUsageLimits,
-} from "@hanzodev/provider-core/server/usageLimits";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-provider-core/server/usageLimits";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 const GrokCredentials = Schema.Record(
   Schema.String,

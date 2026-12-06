@@ -1,4 +1,4 @@
-import type { ManagedPolicyDocument } from "@hanzodev/contracts";
+import type { ManagedPolicyDocument } from "@hanzo/dev-contracts";
 import { assert, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -8,7 +8,7 @@ import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 import { ChildProcessSpawner } from "effect/process";
 
-import * as NetService from "@hanzodev/shared/Net";
+import * as NetService from "@hanzo/dev-shared/Net";
 
 import * as EnvironmentAuthPolicy from "../auth/EnvironmentAuthPolicy.ts";
 import * as ManagedLimits from "./managedLimits.ts";

@@ -1,4 +1,4 @@
-import { MessageId } from "@hanzodev/contracts";
+import { MessageId } from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { pendingThreadMessageJump, requestThreadMessageJump } from "./threadMessageJump";

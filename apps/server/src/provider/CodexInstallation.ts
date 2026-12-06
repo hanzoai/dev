@@ -3,11 +3,11 @@ import {
   ProviderDriverKind,
   type ProviderInstallState,
   type ServerProviderCompatibilityAdvisory,
-} from "@hanzodev/contracts";
-import { cliArchiveTarCommand, parseChecksums } from "@hanzodev/shared/cliRelease";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveCommandPath, resolveSpawnCommand } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-contracts";
+import { cliArchiveTarCommand, parseChecksums } from "@hanzo/dev-shared/cliRelease";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveCommandPath, resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import * as Clock from "effect/Clock";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";

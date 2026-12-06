@@ -1,4 +1,4 @@
-export * from "@hanzodev/shared/advertisedEndpoint";
+export * from "@hanzo/dev-shared/advertisedEndpoint";
 
 export const environmentEndpointUrl = (httpBaseUrl: string, pathname: string): string => {
   const url = new URL(httpBaseUrl);

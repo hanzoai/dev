@@ -1,10 +1,10 @@
-import type { UsageTokenTotals } from "@hanzodev/contracts";
+import type { UsageTokenTotals } from "@hanzo/dev-contracts";
 import {
   isModelCostUnknown,
   type CategoryCost,
   type ModelTotals,
   type SpeedCost,
-} from "@hanzodev/shared/usageMerge";
+} from "@hanzo/dev-shared/usageMerge";
 
 import { msg } from "gt-react";
 

@@ -1,7 +1,7 @@
-import type { ServerProvider, ServerProviderUsageWindow } from "@hanzodev/contracts";
-import { accountName } from "@hanzodev/usage/account";
-import { providerById } from "@hanzodev/usage/catalog";
-import type { ProviderSnapshot } from "@hanzodev/usage/schema";
+import type { ServerProvider, ServerProviderUsageWindow } from "@hanzo/dev-contracts";
+import { accountName } from "@hanzo/dev-usage/account";
+import { providerById } from "@hanzo/dev-usage/catalog";
+import type { ProviderSnapshot } from "@hanzo/dev-usage/schema";
 import { useGT } from "gt-react";
 import { useSyncExternalStore } from "react";
 

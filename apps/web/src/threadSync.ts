@@ -1,4 +1,4 @@
-import type { EnvironmentThreadStatus } from "@hanzodev/client-runtime/state/threads";
+import type { EnvironmentThreadStatus } from "@hanzo/dev-client-runtime/state/threads";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "./i18n/messages";

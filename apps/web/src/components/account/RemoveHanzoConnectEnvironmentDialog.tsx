@@ -1,5 +1,5 @@
-import { Discovery } from "@hanzodev/client-runtime/relay";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { Discovery } from "@hanzo/dev-client-runtime/relay";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 

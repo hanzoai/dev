@@ -5,8 +5,8 @@ import {
   ThreadId,
   WS_METHODS,
   type PullRequestRef,
-} from "@hanzodev/contracts";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-contracts";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import {
   EnvironmentRegistry,
   EnvironmentSupervisor,
@@ -15,8 +15,8 @@ import {
   type SupervisorConnectionState,
   type PreparedConnection,
   type ConnectionCatalogEntry,
-} from "@hanzodev/client-runtime/connection";
-import type { RpcSession } from "@hanzodev/client-runtime/rpc";
+} from "@hanzo/dev-client-runtime/connection";
+import type { RpcSession } from "@hanzo/dev-client-runtime/rpc";
 import * as Effect from "effect/Effect";
 import * as Latch from "effect/Latch";
 import * as Option from "effect/Option";
@@ -48,7 +48,7 @@ vi.mock("react-native", () => ({
 vi.mock("../connection/runtime", async () => {
   const { Atom } = await import("effect/reactivity");
   const Layer = await import("effect/Layer");
-  const { EnvironmentRegistry } = await import("@hanzodev/client-runtime/connection");
+  const { EnvironmentRegistry } = await import("@hanzo/dev-client-runtime/connection");
   return {
     connectionAtomRuntime: Atom.runtime(
       Layer.suspend(() =>

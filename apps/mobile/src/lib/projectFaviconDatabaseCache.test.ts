@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { PROJECT_FAVICON_MAX_DATA_URL_LENGTH } from "@hanzodev/client-runtime/project-favicon-cache";
+import { PROJECT_FAVICON_MAX_DATA_URL_LENGTH } from "@hanzo/dev-client-runtime/project-favicon-cache";
 
 const native = vi.hoisted(() => ({
   load: vi.fn(async (_url: string, options: { maxWidth: number; maxHeight: number }) => ({

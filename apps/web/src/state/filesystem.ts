@@ -1,8 +1,8 @@
 import {
   createFilesystemEnvironmentAtoms,
   resolveFilesystemReadAccess,
-} from "@hanzodev/client-runtime/state/filesystem";
-import type { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/filesystem";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { m, type MessageResolver } from "../i18n/messages";

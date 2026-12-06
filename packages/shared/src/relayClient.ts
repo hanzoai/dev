@@ -5,7 +5,7 @@ import * as Clock from "effect/Clock";
 import type {
   RelayClientInstallProgressEvent,
   RelayClientInstallProgressStage,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
@@ -182,7 +182,7 @@ export function isPinnedManagedRelayClient(client: AvailableRelayClient): boolea
 }
 
 export class RelayClient extends Context.Service<RelayClient, RelayClientShape>()(
-  "@hanzodev/shared/relayClient",
+  "@hanzo/dev-shared/relayClient",
 ) {}
 
 function executableFileName(platform: NodeJS.Platform): string {

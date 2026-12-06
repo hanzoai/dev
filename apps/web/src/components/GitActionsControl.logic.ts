@@ -4,13 +4,13 @@ import type {
   PullRequestChangeBreakdown,
   ReviewDiffPreviewSource,
   VcsStatusResult,
-} from "@hanzodev/contracts";
-import { summarizeChangedFiles } from "@hanzodev/shared/changedFileKind";
-import { isTemporaryWorktreeBranch } from "@hanzodev/shared/git";
+} from "@hanzo/dev-contracts";
+import { summarizeChangedFiles } from "@hanzo/dev-shared/changedFileKind";
+import { isTemporaryWorktreeBranch } from "@hanzo/dev-shared/git";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
-import type { ChangeRequestTerminology } from "@hanzodev/client-runtime/source-control-clients";
+import type { ChangeRequestTerminology } from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   changeRequestTerminologyFor,
   type DefaultBranchActionDialogCopy,
@@ -18,13 +18,13 @@ import {
   type GitActionIconName,
   type GitDialogAction,
   vcsActionLabelText,
-} from "@hanzodev/client-runtime/state/vcs";
+} from "@hanzo/dev-client-runtime/state/vcs";
 
 export {
   requiresDefaultBranchConfirmation,
   type DefaultBranchConfirmableAction,
   type GitActionIconName,
-} from "@hanzodev/client-runtime/state/vcs";
+} from "@hanzo/dev-client-runtime/state/vcs";
 
 export interface GitActionMenuItem {
   id: "commit" | "push" | "pr";

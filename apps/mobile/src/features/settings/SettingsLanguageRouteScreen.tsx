@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useGT } from "gt-react-native";
 import { useLanguagePreference } from "../../i18n/I18nProvider";
-import { SYSTEM_LANGUAGE, nativeLanguageName } from "@hanzodev/client-runtime/locales";
+import { SYSTEM_LANGUAGE, nativeLanguageName } from "@hanzo/dev-client-runtime/locales";
 import { SUPPORTED_LOCALES } from "../../i18n/locales";
 import { mobilePreferencesAtom, updateMobilePreferencesAtom } from "../../state/preferences";
 import { ListChoiceRow as SettingsChoiceRow } from "../../components/ui/ListChoiceRow";

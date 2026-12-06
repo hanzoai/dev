@@ -1,4 +1,4 @@
-import type { EnvironmentId, EnvironmentMachineKind } from "@hanzodev/contracts";
+import type { EnvironmentId, EnvironmentMachineKind } from "@hanzo/dev-contracts";
 import { useGT } from "gt-react";
 
 import type { SidebarProjectSnapshot } from "~/sidebarProjectGrouping";

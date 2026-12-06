@@ -7,7 +7,7 @@ import {
   type ServerProvider,
   type ServerProviderSkill,
   type ServerProviderSlashCommand,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 
 import { deadlineStore } from "./clock.ts";

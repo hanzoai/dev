@@ -1,10 +1,10 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Result from "effect/Result";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import * as BitbucketPullRequestApi from "./BitbucketPullRequestApi.ts";

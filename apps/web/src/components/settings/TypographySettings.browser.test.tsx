@@ -1,4 +1,4 @@
-import { DEFAULT_UNIFIED_SETTINGS } from "@hanzodev/contracts/settings";
+import { DEFAULT_UNIFIED_SETTINGS } from "@hanzo/dev-contracts/settings";
 import * as Schema from "effect/Schema";
 import { describe, expect, it, vi } from "vite-plus/test";
 

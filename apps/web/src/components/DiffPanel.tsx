@@ -5,14 +5,14 @@ import type { FileDiffContentsLoader, FileDiffMetadata } from "@pierre/diffs";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@hanzodev/client-runtime/errors";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { safeErrorLogAttributes } from "@hanzo/dev-client-runtime/errors";
 import {
   CHECKPOINT_DIFF_TRUNCATED_MARKER,
   type ReviewBranchCommitsResult,
   type ScopedThreadRef,
   type RunId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -48,7 +48,7 @@ import {
   useDiffPanelStore,
 } from "../diffPanelStore";
 import { useLocalStorage } from "../hooks/useLocalStorage";
-import { isTestChangedFile } from "@hanzodev/shared/changedFileKind";
+import { isTestChangedFile } from "@hanzo/dev-shared/changedFileKind";
 import { useHideTestFiles } from "./diffs/useHideTestFiles";
 import { useRenderedAppearance } from "../hooks/useTheme";
 import { useStableCallback } from "../hooks/useStableCallback";
@@ -122,7 +122,7 @@ import { useReviewFilePatches } from "./diffs/useReviewFilePatches";
 import { DiffFileLoadingBoundary } from "./diffs/DiffFileLoadingBoundary";
 import { DiffFileStatus } from "./diffs/DiffFileStatus";
 import { useThreadRouteRef } from "../hooks/useThreadRouteTarget";
-import { projectCommitUrl } from "@hanzodev/client-runtime/change-request-links";
+import { projectCommitUrl } from "@hanzo/dev-client-runtime/change-request-links";
 import { useOpenLink } from "../browser/useOpenLink";
 
 type DiffThemeType = "light" | "dark";

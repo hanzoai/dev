@@ -1,4 +1,4 @@
-import { writesReplies } from "@hanzodev/client-runtime/replyModels";
+import { writesReplies } from "@hanzo/dev-client-runtime/replyModels";
 import {
   DEFAULT_TEXT_GENERATION_MODEL,
   DEFAULT_TEXT_GENERATION_MODEL_BY_PROVIDER,
@@ -9,17 +9,17 @@ import {
   ProviderInstanceId,
   type ServerProvider,
   type ServerSettings,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   type CustomModelDefinition,
   createModelSelection,
   normalizeCustomModelSlug,
   readCustomModelEntries,
   resolveSelectableModel,
-} from "@hanzodev/shared/model";
+} from "@hanzo/dev-shared/model";
 import { getComposerProviderState } from "./components/chat/composerProviderState";
-import { type ClientSettings, UnifiedSettings } from "@hanzodev/contracts/settings";
-import { resolveModelPreferences } from "@hanzodev/shared/serverSettings";
+import { type ClientSettings, UnifiedSettings } from "@hanzo/dev-contracts/settings";
+import { resolveModelPreferences } from "@hanzo/dev-shared/serverSettings";
 import * as Arr from "effect/Array";
 import * as Equal from "effect/Equal";
 import * as Result from "effect/Result";
@@ -39,7 +39,7 @@ import {
   resolveProjectDefaultProviderModelSelection,
 } from "./providerInstances";
 import { sortModelsForProviderInstance } from "./modelOrdering";
-import { resolveModelShortName } from "@hanzodev/client-runtime/provider-clients";
+import { resolveModelShortName } from "@hanzo/dev-client-runtime/provider-clients";
 
 export const MAX_CUSTOM_MODEL_LENGTH = 256;
 const DEFAULT_TEXT_GENERATION_INSTANCE_ID = ProviderInstanceId.make("codex");

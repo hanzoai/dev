@@ -2,7 +2,7 @@
 /** Workflow members appear only in transcripts, not provider events. */
 import * as NodePath from "node:path";
 
-import { OrchestrationWorkflowFileError } from "@hanzodev/contracts";
+import { OrchestrationWorkflowFileError } from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

@@ -7,7 +7,7 @@ import {
   ProjectId,
   type PullRequestFilterOptionKind,
   type PullRequestFilterOptionsInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useGT } from "gt-react-native";

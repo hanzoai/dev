@@ -5,9 +5,9 @@ import {
   buildMenuItems,
   getGitActionDisabledReason,
   requiresDefaultBranchConfirmation,
-} from "@hanzodev/client-runtime/state/vcs";
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/state/vcs";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../../lib/changeRequestTerm";
 import {
   CommonActions,

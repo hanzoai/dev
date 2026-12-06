@@ -3,7 +3,7 @@
 // Hermes has no WebAssembly, so wasm2c supplies C for HanzoHighlights.
 // Token and language IDs are an ABI; generate native code and JS tables from the same version.
 // After bumping @pierre/highlights:
-// WASM2C=/path/to/wabt-1.0.42/bin/wasm2c vp run --filter @hanzodev/mobile generate:highlights
+// WASM2C=/path/to/wabt-1.0.42/bin/wasm2c vp run --filter @hanzo/dev-mobile generate:highlights
 
 import * as NodeChildProcess from "node:child_process";
 import * as NodeCrypto from "node:crypto";

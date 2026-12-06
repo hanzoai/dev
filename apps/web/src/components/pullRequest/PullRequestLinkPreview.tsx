@@ -1,8 +1,8 @@
 import type { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card";
-import { isAtomCommandInterrupted } from "@hanzodev/client-runtime/state/runtime";
+import { isAtomCommandInterrupted } from "@hanzo/dev-client-runtime/state/runtime";
 import { useMessages } from "gt-react";
-import { parsePullRequestAnchor, pullRequestLinkCommit } from "@hanzodev/shared/pullRequestAnchor";
-import type { EnvironmentId, PullRequestRef } from "@hanzodev/contracts";
+import { parsePullRequestAnchor, pullRequestLinkCommit } from "@hanzo/dev-shared/pullRequestAnchor";
+import type { EnvironmentId, PullRequestRef } from "@hanzo/dev-contracts";
 import {
   cloneElement,
   useRef,

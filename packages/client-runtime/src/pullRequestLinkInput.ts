@@ -1,5 +1,5 @@
-import type { RepositoryIdentity } from "@hanzodev/contracts";
-import { canonicalizeGitCafePullRequestUrl } from "@hanzodev/source-control-definitions/registry";
+import type { RepositoryIdentity } from "@hanzo/dev-contracts";
+import { canonicalizeGitCafePullRequestUrl } from "@hanzo/dev-source-control-definitions/registry";
 
 import { sourceControlClients, type ChangeRequestTerminology } from "./sourceControlClients.ts";
 import { mFallback, msg } from "gt-i18n";

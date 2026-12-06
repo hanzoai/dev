@@ -11,14 +11,14 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
-} from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-shared/toolOutput";
 
-import { signalProcessGroup } from "@hanzodev/provider-core/server/processGroup";
+import { signalProcessGroup } from "@hanzo/dev-provider-core/server/processGroup";
 
 export class PiRpcError extends Schema.TaggedError<PiRpcError>()("PiRpcError", {
   operation: Schema.String,

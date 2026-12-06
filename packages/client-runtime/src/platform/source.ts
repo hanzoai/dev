@@ -11,4 +11,4 @@ export class PlatformConnectionSource extends Context.Service<
     // alongside it).
     readonly registrations: Stream.Stream<ReadonlyArray<PlatformConnectionRegistration>>;
   }
->()("@hanzodev/client-runtime/platform/source/PlatformConnectionSource") {}
+>()("@hanzo/dev-client-runtime/platform/source/PlatformConnectionSource") {}

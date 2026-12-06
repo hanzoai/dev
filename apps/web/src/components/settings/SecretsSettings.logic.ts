@@ -8,9 +8,9 @@ import {
   SimlockDeviceHostConfig,
   TextGeneratorConfig,
   UsageLimitSourceConfig,
-} from "@hanzodev/contracts";
-import { getProviderClient } from "@hanzodev/client-runtime/provider-clients";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-contracts";
+import { getProviderClient } from "@hanzo/dev-client-runtime/provider-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

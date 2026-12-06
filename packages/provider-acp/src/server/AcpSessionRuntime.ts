@@ -28,11 +28,11 @@ import * as EffectAcpClient from "effect-acp/client";
 import * as EffectAcpErrors from "effect-acp/errors";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpProtocol from "effect-acp/protocol";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
-import { AgentScope, AgentScopeThreadId, RAISE_OOM_SCORE_LINE } from "@hanzodev/shared/AgentScope";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
+import { AgentScope, AgentScopeThreadId, RAISE_OOM_SCORE_LINE } from "@hanzo/dev-shared/AgentScope";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
-import { signalProcessGroup } from "@hanzodev/provider-core/server/processGroup";
+import { signalProcessGroup } from "@hanzo/dev-provider-core/server/processGroup";
 import { appendAcpStderrTail, sanitizeAcpStderrExcerpt } from "./stderr.ts";
 import {
   collectSessionConfigOptionValues,
@@ -1211,7 +1211,7 @@ export class AcpSessionRuntime extends Context.Service<
       payload: unknown,
     ) => Effect.Effect<void, EffectAcpErrors.AcpError>;
   }
->()("@hanzodev/provider-acp/server/AcpSessionRuntime") {}
+>()("@hanzo/dev-provider-acp/server/AcpSessionRuntime") {}
 
 interface AcpStartedState extends AcpSessionRuntimeStartResult {}
 

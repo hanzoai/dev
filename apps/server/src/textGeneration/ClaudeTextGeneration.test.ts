@@ -1,8 +1,8 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it } from "@effect/vitest";
-import { ClaudeSettings, ProviderInstanceId } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { createModelSelection } from "@hanzodev/shared/model";
+import { ClaudeSettings, ProviderInstanceId } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { createModelSelection } from "@hanzo/dev-shared/model";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
@@ -19,9 +19,9 @@ import {
   SYNTHETIC_CLAUDE_STANDARD_MODEL,
 } from "../provider/ClaudeModelCatalog.testFixtures.ts";
 import * as TextGeneration from "./TextGeneration.ts";
-import { sanitizeThreadTitle } from "@hanzodev/provider-core/server/textGenerationUtils";
+import { sanitizeThreadTitle } from "@hanzo/dev-provider-core/server/textGenerationUtils";
 import { makeClaudeTextGeneration } from "./ClaudeTextGeneration.ts";
-import { writeFakeCli } from "@hanzodev/provider-testing/fakeCli";
+import { writeFakeCli } from "@hanzo/dev-provider-testing/fakeCli";
 const decodeClaudeSettings = Schema.decodeSync(ClaudeSettings);
 
 const layerClaudeTextGenerationTest = ServerConfig.ServerConfig.layerTest(process.cwd(), {

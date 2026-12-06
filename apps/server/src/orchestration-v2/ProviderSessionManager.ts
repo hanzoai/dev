@@ -1,6 +1,6 @@
-import { AgentScope } from "@hanzodev/shared/AgentScope";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import {
   isOrchestrationV2WorkActive,
   ModelSelection,
@@ -18,7 +18,7 @@ import {
   type OrchestrationV2TurnItem,
   type ProviderThreadId,
   type ProviderTurnId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -51,19 +51,19 @@ import {
 import { ProviderWorkspaceMissingError } from "../provider/Errors.ts";
 import * as ProviderInstallationGate from "../provider/ProviderInstallationGate.ts";
 import * as ProjectService from "../project/ProjectService.ts";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
 import * as ServerSettings from "../serverSettings.ts";
 import * as McpSessionRegistry from "../mcp/McpSessionRegistry.ts";
 import * as EventSink from "./EventSink.ts";
 import * as CommandOutputHub from "./CommandOutputHub.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import * as ProviderEventIngestor from "./ProviderEventIngestor.ts";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import { makeProviderFailure } from "@hanzodev/provider-core/server/failure";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import { makeProviderFailure } from "@hanzo/dev-provider-core/server/failure";
 import {
   endOrphanedNativeSubagent,
   endRunlessRootTurns,
-} from "@hanzodev/provider-core/server/subagentProjection";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
 import * as ProviderAdapterRegistry from "./ProviderAdapterRegistry.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";
 

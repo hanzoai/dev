@@ -1,8 +1,8 @@
-import { PullRequestProviderError } from "@hanzodev/source-control-core/server/PullRequestProvider";
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { PullRequestProviderError } from "@hanzo/dev-source-control-core/server/PullRequestProvider";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import { limitRecoveryCommand } from "./UsageLimitRecoveryWorker.ts";
-import { createOrchestrationV2TurnItemVisibility } from "@hanzodev/shared/orchestrationV2Timeline";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
+import { createOrchestrationV2TurnItemVisibility } from "@hanzo/dev-shared/orchestrationV2Timeline";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
 import * as SourceControlProviderRegistry from "../sourceControl/SourceControlProviderRegistry.ts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
@@ -40,7 +40,7 @@ import {
   RunId,
   ScheduledTaskId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -67,7 +67,7 @@ import * as ProjectService from "../project/ProjectService.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as McpSessionRegistryTestkit from "../mcp/McpSessionRegistry.testkit.ts";
 import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
-import type { ProviderInstance } from "@hanzodev/provider-core/server/driver";
+import type { ProviderInstance } from "@hanzo/dev-provider-core/server/driver";
 import * as VcsDriverRegistry from "../vcs/VcsDriverRegistry.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";
 import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
@@ -104,7 +104,7 @@ import * as ResourceCleanupService from "./ResourceCleanupService.ts";
 import * as ThreadLaunchService from "./ThreadLaunchService.ts";
 import * as ThreadCommandExecutor from "./ThreadCommandExecutor.ts";
 import * as DelegatedTaskQuestionReactor from "./DelegatedTaskQuestionReactor.ts";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 
 const layerPlatformTest = Layer.merge(
   Layer.mergeAll(NodeServices.layer, NodeCrypto.layer),

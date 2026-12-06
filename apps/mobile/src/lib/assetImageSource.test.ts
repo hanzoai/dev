@@ -1,4 +1,4 @@
-import { EnvironmentId, SOURCE_CONTROL_MEDIA_ASSET, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, SOURCE_CONTROL_MEDIA_ASSET, ThreadId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { assetImageCacheKey, assetImageSource } from "./assetImageSource";

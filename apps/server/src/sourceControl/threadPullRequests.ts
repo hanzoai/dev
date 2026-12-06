@@ -1,8 +1,8 @@
-import { makeThreadPullRequests } from "@hanzodev/source-control-core/shared/threadPullRequests";
+import { makeThreadPullRequests } from "@hanzo/dev-source-control-core/shared/threadPullRequests";
 
 import { sourceControlDefinitions } from "./sourceControlDefinitions.ts";
 
-export { visibleThreadPullRequests } from "@hanzodev/shared/threadPullRequests";
+export { visibleThreadPullRequests } from "@hanzo/dev-shared/threadPullRequests";
 
 export const {
   normalizeThreadPullRequestKey,

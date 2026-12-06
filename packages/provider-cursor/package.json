@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/provider-cursor",
+  "name": "@hanzo/dev-provider-cursor",
   "private": true,
   "type": "module",
   "exports": {
@@ -46,9 +46,9 @@
   },
   "dependencies": {
     "@cursor/sdk": "1.3.1",
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/provider-core": "workspace:*",
-    "@hanzodev/shared": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-provider-core": "workspace:*",
+    "@hanzo/dev-shared": "workspace:*",
     "effect": "catalog:",
     "jsonc-parser": "3.3.1",
     "yaml": "catalog:"
@@ -56,7 +56,7 @@
   "devDependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@hanzodev/provider-testing": "workspace:*",
+    "@hanzo/dev-provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

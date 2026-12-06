@@ -1,4 +1,4 @@
-import { createRelayEnvironmentDiscoveryAtoms } from "@hanzodev/client-runtime/state/relay";
+import { createRelayEnvironmentDiscoveryAtoms } from "@hanzo/dev-client-runtime/state/relay";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

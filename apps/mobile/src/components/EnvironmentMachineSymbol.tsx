@@ -1,4 +1,4 @@
-import type { EnvironmentMachineKind } from "@hanzodev/contracts";
+import type { EnvironmentMachineKind } from "@hanzo/dev-contracts";
 import { msg, useMessages } from "gt-react-native";
 
 import { SymbolView, type AppSymbolName } from "./ui/AppSymbol";

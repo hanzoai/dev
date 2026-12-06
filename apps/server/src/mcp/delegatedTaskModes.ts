@@ -6,7 +6,7 @@ import {
   type OrchestratorMcpRuntimeMode,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 
 /** How much a runtime mode allows, narrowest first. */

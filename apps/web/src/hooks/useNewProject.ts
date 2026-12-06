@@ -1,13 +1,13 @@
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
 import {
   getNewProjectRepository,
   type NewProjectPublishTarget,
-} from "@hanzodev/client-runtime/operations/projects";
+} from "@hanzo/dev-client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 import { stackedThreadToast, toastManager } from "~/components/ui/toast";

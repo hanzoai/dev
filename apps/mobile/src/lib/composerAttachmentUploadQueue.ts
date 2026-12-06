@@ -1,6 +1,6 @@
-import { EnvironmentId, type ServerConfig } from "@hanzodev/contracts";
-import { clampFileAttachmentUploadBytes } from "@hanzodev/client-runtime/state/attachments";
-import type { AttachmentUploadStatus } from "@hanzodev/client-runtime/state/attachment-uploads";
+import { EnvironmentId, type ServerConfig } from "@hanzo/dev-contracts";
+import { clampFileAttachmentUploadBytes } from "@hanzo/dev-client-runtime/state/attachments";
+import type { AttachmentUploadStatus } from "@hanzo/dev-client-runtime/state/attachment-uploads";
 import { msg } from "gt-react-native";
 import { m, type MessageResolver } from "../i18n/messages";
 

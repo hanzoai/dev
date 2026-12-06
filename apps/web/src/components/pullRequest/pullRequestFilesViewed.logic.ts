@@ -1,4 +1,4 @@
-import type { PullRequestFileViewedState, PullRequestFilesViewedResult } from "@hanzodev/contracts";
+import type { PullRequestFileViewedState, PullRequestFilesViewedResult } from "@hanzo/dev-contracts";
 
 export type FileViewedStates = ReadonlyMap<string, PullRequestFileViewedState>;
 

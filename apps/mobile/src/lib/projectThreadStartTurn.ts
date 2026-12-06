@@ -8,11 +8,11 @@ import {
   type ProjectId,
   type ProviderInteractionMode,
   type RuntimeMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   deriveThreadTitleSeed,
   threadTitleTextFromPrompt,
-} from "@hanzodev/client-runtime/operations";
+} from "@hanzo/dev-client-runtime/operations";
 import { msg } from "gt-react-native";
 
 import { m } from "../i18n/messages";

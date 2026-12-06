@@ -1,4 +1,4 @@
-import type { ProviderOptionDescriptor } from "@hanzodev/contracts";
+import type { ProviderOptionDescriptor } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { buildTraitsTriggerDisplay, getDescriptorStringValue } from "./modelTraits.ts";

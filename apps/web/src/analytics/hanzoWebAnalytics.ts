@@ -3,7 +3,7 @@ import {
   type HanzoAnalyticsClient,
   type HanzoAnalyticsEnvelope,
   type HanzoAnalyticsEventName,
-} from "@hanzodev/shared/hanzoAnalytics";
+} from "@hanzo/dev-shared/hanzoAnalytics";
 
 import { isElectron } from "../env";
 

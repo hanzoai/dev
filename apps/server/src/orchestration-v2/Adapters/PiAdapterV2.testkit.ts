@@ -5,7 +5,7 @@ import {
   type ResolvedProviderInstanceEnvironment,
   type ProviderReplayTranscript,
   type ProviderReplayEntry as ProviderReplayEntryType,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -15,12 +15,12 @@ import * as Sink from "effect/Sink";
 import * as Stream from "effect/Stream";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import { ProviderAdapterDriverCreateError } from "@hanzodev/provider-core/server/adapterDriver";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import { ProviderAdapterDriverCreateError } from "@hanzo/dev-provider-core/server/adapterDriver";
 import * as ProviderAdapterRegistry from "../ProviderAdapterRegistry.ts";
 import type { OrchestratorV2ProviderReplayHarness } from "../testkit/ProviderReplayHarness.ts";
-import { PI_PROVIDER, PiAdapterV2Driver } from "@hanzodev/provider-pi/server";
+import { PI_PROVIDER, PiAdapterV2Driver } from "@hanzo/dev-provider-pi/server";
 
 export const PI_RPC_REPLAY_PROTOCOL = "pi.rpc-jsonl";
 export const PI_REPLAY_ANY = "<any>";

@@ -1,6 +1,6 @@
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
-import { imageMimeType } from "@hanzodev/shared/image";
-import { videoMimeType } from "@hanzodev/shared/video";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
+import { imageMimeType } from "@hanzo/dev-shared/image";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 
 import type { CONTEXT_CHIP_ICON_SOURCES } from "./contextChipIcons.generated";
 import { resolveMarkdownFileIcon, type MarkdownFileIcon } from "./markdownLinks";

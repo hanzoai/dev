@@ -65,13 +65,13 @@ import {
   latestProviderTurnForAttempt,
   resolveProjectProviderInstanceEnabled,
   SECRET_REQUEST_UNSAVED_NOTE,
-} from "@hanzodev/contracts";
-import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@hanzodev/shared/model";
-import { backgroundWorkHoldsCompletion } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
-import { runRanAfter } from "@hanzodev/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
-import { formatThreadLink } from "@hanzodev/shared/threadLinks";
-import { threadPullRequestUpdatedAtMs } from "@hanzodev/shared/threadPullRequests";
+} from "@hanzo/dev-contracts";
+import { getProviderOptionCurrentValue, withLegacyUltracodeEffort } from "@hanzo/dev-shared/model";
+import { backgroundWorkHoldsCompletion } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
+import { runRanAfter } from "@hanzo/dev-shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
+import { formatThreadLink } from "@hanzo/dev-shared/threadLinks";
+import { threadPullRequestUpdatedAtMs } from "@hanzo/dev-shared/threadPullRequests";
 import {
   normalizeThreadPullRequestKey,
   visibleThreadPullRequests,
@@ -94,7 +94,7 @@ import {
   subagentResultForRun,
   delegatedTaskProgress,
   delegatedTaskReportRuns,
-} from "@hanzodev/provider-core/server/subagentProjection";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
 import {
   DispatchModeLimit,
   type DispatchModeRefusal,

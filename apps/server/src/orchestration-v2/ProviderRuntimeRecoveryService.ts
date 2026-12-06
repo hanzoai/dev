@@ -1,5 +1,5 @@
-import { runRanAfter } from "@hanzodev/shared/orchestrationV2ThreadError";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+import { runRanAfter } from "@hanzo/dev-shared/orchestrationV2ThreadError";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import {
   CommandId,
   isProviderNativeSubagentThread,
@@ -11,7 +11,7 @@ import {
   type OrchestrationV2ThreadProjection,
   isOrchestrationV2WorkActive,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -22,7 +22,7 @@ import * as Schema from "effect/Schema";
 
 import * as EffectOutbox from "./EffectOutbox.ts";
 import * as EventSink from "./EventSink.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import * as ProjectionStore from "./ProjectionStore.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import {
@@ -35,7 +35,7 @@ import { queuedRunsInDeliveryOrder } from "./QueuedRunOrder.ts";
 import {
   endOrphanedNativeSubagent,
   endRunlessRootTurns,
-} from "@hanzodev/provider-core/server/subagentProjection";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
 import {
   awaitingProviderThreadId,
   cancelledRosterTaskWork,

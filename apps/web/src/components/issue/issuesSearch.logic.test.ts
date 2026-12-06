@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/models";
-import { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/models";
+import { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 
 import { issueFilterProjects, issuesSearchFromUrl } from "./issuesSearch.logic";
 

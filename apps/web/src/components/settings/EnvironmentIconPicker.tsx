@@ -5,7 +5,7 @@ import {
   resolveEnvironmentMachineKind,
   type EnvironmentId,
   type ServerConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import { m, type MessageResolver } from "../../i18n/messages";

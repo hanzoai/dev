@@ -1,5 +1,5 @@
-import { claimThreadOpen } from "@hanzodev/client-runtime/state/thread-search";
-import { EnvironmentId, type ScopedThreadRef, ThreadId } from "@hanzodev/contracts";
+import { claimThreadOpen } from "@hanzo/dev-client-runtime/state/thread-search";
+import { EnvironmentId, type ScopedThreadRef, ThreadId } from "@hanzo/dev-contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 

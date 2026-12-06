@@ -1,4 +1,4 @@
-import { managedCapabilityDenial } from "@hanzodev/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@hanzo/dev-client-runtime/contract-labels";
 import { useAuth } from "../../cloud/hanzoWebAuth";
 import { Link } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";

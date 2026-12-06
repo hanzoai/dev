@@ -1,8 +1,8 @@
-import { findErrorTraceId, thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { findErrorTraceId, thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { msg } from "gt-react";
 import { useState } from "react";
 

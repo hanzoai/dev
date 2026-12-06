@@ -1,6 +1,6 @@
 import * as DateTime from "effect/DateTime";
-import { ProviderDriverKind, ProviderInstanceId } from "@hanzodev/contracts";
-import { exhaustedUsageWindow } from "@hanzodev/shared/usageLimits";
+import { ProviderDriverKind, ProviderInstanceId } from "@hanzo/dev-contracts";
+import { exhaustedUsageWindow } from "@hanzo/dev-shared/usageLimits";
 import * as CodexErrors from "effect-codex-app-server/errors";
 import { describe, expect, it } from "vite-plus/test";
 

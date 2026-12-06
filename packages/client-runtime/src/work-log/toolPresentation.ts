@@ -1,11 +1,11 @@
-import { isWorkspaceImagePreviewPath } from "@hanzodev/shared/mediaPreview";
-import { COMPUTER_USE_TOOL_SOURCE, dynamicToolSurface } from "@hanzodev/shared/toolActivity";
+import { isWorkspaceImagePreviewPath } from "@hanzo/dev-shared/mediaPreview";
+import { COMPUTER_USE_TOOL_SOURCE, dynamicToolSurface } from "@hanzo/dev-shared/toolActivity";
 import type {
   ToolActivityIcon,
   ToolActivityNativeAppReference,
   ToolActivitySource,
   ToolActivitySurface,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 export interface ExtractedToolActivityPresentation {
   readonly viewedImagePath?: string;

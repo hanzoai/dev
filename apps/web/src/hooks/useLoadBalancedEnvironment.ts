@@ -1,7 +1,7 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { chooseLoadBalancedEnvironment } from "@hanzodev/client-runtime/load-balancing";
-import { executeAtomQuery } from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { chooseLoadBalancedEnvironment } from "@hanzo/dev-client-runtime/load-balancing";
+import { executeAtomQuery } from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 import { useContext } from "react";
 

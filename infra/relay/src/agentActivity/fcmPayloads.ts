@@ -1,4 +1,4 @@
-import type { RelayAgentActivityAggregateState } from "@hanzodev/contracts/relay";
+import type { RelayAgentActivityAggregateState } from "@hanzo/dev-contracts/relay";
 import {
   activityPhasePriority,
   TERMINAL_AGENT_ACTIVITY_DISPLAY_TTL_MS,

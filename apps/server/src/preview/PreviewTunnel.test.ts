@@ -5,7 +5,7 @@ import {
   AuthOrchestrationReadScope,
   AuthSessionId,
   AuthTerminalOperateScope,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as NodeNet from "node:net";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";

@@ -1,5 +1,5 @@
-import type { EnvironmentId, SidebarProjectGroupingMode } from "@hanzodev/contracts";
-import { DEFAULT_SIDEBAR_PROJECT_SORT_ORDER } from "@hanzodev/contracts";
+import type { EnvironmentId, SidebarProjectGroupingMode } from "@hanzo/dev-contracts";
+import { DEFAULT_SIDEBAR_PROJECT_SORT_ORDER } from "@hanzo/dev-contracts";
 import { RegistryContext, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { Atom } from "effect/reactivity";
 import { createContext, createElement, useContext, useState, type PropsWithChildren } from "react";

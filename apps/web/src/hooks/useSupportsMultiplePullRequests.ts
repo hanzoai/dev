@@ -1,4 +1,4 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { useServerConfigs } from "~/state/entities";
 
 export function useSupportsMultiplePullRequests(environmentId: EnvironmentId | null): boolean {

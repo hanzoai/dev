@@ -3,7 +3,7 @@ import {
   ProviderSetupError,
   type ProviderAuthState,
   type ProviderInstanceId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -19,7 +19,7 @@ import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 
 import { isCursorSdkError, loadCursorSdk } from "./sdk.ts";
-import type { ProviderAuthController } from "@hanzodev/provider-core/server/auth";
+import type { ProviderAuthController } from "@hanzo/dev-provider-core/server/auth";
 
 const AUTH_TIMEOUT_MS = 300_000;
 

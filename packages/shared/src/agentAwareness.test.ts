@@ -5,8 +5,8 @@ import type {
   OrchestrationV2ThreadShell,
   Project,
   ThreadId,
-} from "@hanzodev/contracts";
-import { ProviderInstanceId, RuntimeRequestId } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import { ProviderInstanceId, RuntimeRequestId } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 
 import { projectThreadAwarenessV2 } from "./agentAwareness.ts";

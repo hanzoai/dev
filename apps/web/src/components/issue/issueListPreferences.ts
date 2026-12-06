@@ -1,6 +1,6 @@
 import * as Schema from "effect/Schema";
 
-import { EnvironmentId, IssueInvolvement, IssueListState, ProjectId } from "@hanzodev/contracts";
+import { EnvironmentId, IssueInvolvement, IssueListState, ProjectId } from "@hanzo/dev-contracts";
 
 /**
  * What the issues page remembers between visits; the selection in the URL is not part of it.

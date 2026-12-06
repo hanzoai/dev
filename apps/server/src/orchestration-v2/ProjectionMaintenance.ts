@@ -1,4 +1,4 @@
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";

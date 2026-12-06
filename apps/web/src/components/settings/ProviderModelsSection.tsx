@@ -5,9 +5,9 @@ import {
   ProviderDriverKind,
   type ProviderInstanceId,
   type ServerProviderModel,
-} from "@hanzodev/contracts";
-import { isReasoningControl } from "@hanzodev/client-runtime/model-traits";
-import { type CustomModelDefinition, normalizeCustomModelSlug } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { isReasoningControl } from "@hanzo/dev-client-runtime/model-traits";
+import { type CustomModelDefinition, normalizeCustomModelSlug } from "@hanzo/dev-shared/model";
 
 import { useStableCallback } from "../../hooks/useStableCallback";
 import type { MessageResolver } from "../../i18n/messages";

@@ -1,8 +1,8 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import {
   readHostCredentialSettings,
   sourceControlClients,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 import { ExternalLinkIcon } from "lucide-react";
 import { T, Var } from "gt-react";
 

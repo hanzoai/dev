@@ -1,5 +1,5 @@
-import type { ScheduledTaskWebhookEndpoint } from "@hanzodev/contracts";
-import { isLocalLoopbackHost } from "@hanzodev/shared/hostClassification";
+import type { ScheduledTaskWebhookEndpoint } from "@hanzo/dev-contracts";
+import { isLocalLoopbackHost } from "@hanzo/dev-shared/hostClassification";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

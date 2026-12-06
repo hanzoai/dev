@@ -1,15 +1,15 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { decodeMsg, msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { ThreadContextDragGhost } from "./chat/ThreadContextDragGhost";
-import { threadPullRequestLinkMode } from "@hanzodev/client-runtime/thread-pull-request-compatibility";
-import { visibleThreadPullRequests } from "@hanzodev/shared/threadPullRequests";
+import { threadPullRequestLinkMode } from "@hanzo/dev-client-runtime/thread-pull-request-compatibility";
+import { visibleThreadPullRequests } from "@hanzo/dev-shared/threadPullRequests";
 
 import {
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-client-runtime/environment";
 import {
   canCreateProjectInEnvironment,
   getCloneDestinationBrowsePath,
@@ -31,22 +31,22 @@ import {
   sortAddProjectProviderSources,
   type AddProjectRemoteSource,
   type AddProjectRemoteSourceReadiness,
-} from "@hanzodev/client-runtime/operations/projects";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { connectionStatusText } from "@hanzodev/client-runtime/connection";
-import { resolveThreadReferenceCopyTarget } from "@hanzodev/client-runtime/thread-reference";
+} from "@hanzo/dev-client-runtime/operations/projects";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { connectionStatusText } from "@hanzo/dev-client-runtime/connection";
+import { resolveThreadReferenceCopyTarget } from "@hanzo/dev-client-runtime/thread-reference";
 import {
   canPreloadBrowsePath,
   createBrowseNavigationCoordinator,
   filterFilesystemBrowseEntries,
   getFilesystemBrowsePath,
   getFilesystemBrowseTabCompletion,
-} from "@hanzodev/client-runtime/state/filesystem";
+} from "@hanzo/dev-client-runtime/state/filesystem";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -57,7 +57,7 @@ import {
   SourceControlProviderKind,
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   resolveEnvironmentMachineKind,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import {
   ArrowLeftIcon,
@@ -153,7 +153,7 @@ import {
   useVisibleThreadShells,
   waitForProject,
 } from "../state/entities";
-import { isShownUnderParent, visibleLinkedThreads } from "@hanzodev/client-runtime/state/threads";
+import { isShownUnderParent, visibleLinkedThreads } from "@hanzo/dev-client-runtime/state/threads";
 import {
   resolveThreadActionProjectRef,
   startNewThreadFromContext,
@@ -170,8 +170,8 @@ import {
   isScratchProject,
   isUnsupportedWindowsProjectPath,
   resolveProjectPathForDispatch,
-} from "@hanzodev/client-runtime/state/projects";
-import { resolvePastedPath } from "@hanzodev/shared/path";
+} from "@hanzo/dev-client-runtime/state/projects";
+import { resolvePastedPath } from "@hanzo/dev-shared/path";
 import {
   dispatchCommandPalette,
   getCommandPaletteReturnFocus,
@@ -183,8 +183,8 @@ import {
   selectActiveRightPanel,
   useRightPanelStore,
 } from "../rightPanelStore";
-import { getLatestThreadForProject, sortThreads } from "@hanzodev/client-runtime/state/thread-sort";
-import { effectiveSnoozed } from "@hanzodev/client-runtime/state/thread-settled";
+import { getLatestThreadForProject, sortThreads } from "@hanzo/dev-client-runtime/state/thread-sort";
+import { effectiveSnoozed } from "@hanzo/dev-client-runtime/state/thread-settled";
 import {
   cn,
   getLocalFileManagerName,
@@ -282,14 +282,14 @@ import { suggestAppAccessForRemote } from "./sourceControlAppAccessToast";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "./ui/tooltip";
 import { ComposerHandleContext, useComposerHandleContext } from "../composerHandleContext";
 import type { ChatComposerHandle } from "./chat/ChatComposer";
-import { pickableProjectGroups } from "@hanzodev/client-runtime/state/project-grouping";
+import { pickableProjectGroups } from "@hanzo/dev-client-runtime/state/project-grouping";
 import { buildSidebarProjectPickerEntries } from "../sidebarProjectGrouping";
 import { PullRequestGlyph } from "~/components/pullRequest/pullRequestIcons";
 import { readPullRequestListPreferences } from "~/components/pullRequest/pullRequestListPreferences";
 import { readIssueListPreferences } from "~/components/issue/issueListPreferences";
 import { IssueGlyph } from "~/components/issue/issuePresentation";
 import { useThreadRouteTarget } from "../hooks/useThreadRouteTarget";
-import { threadRecentUse } from "@hanzodev/shared/paletteSearch";
+import { threadRecentUse } from "@hanzo/dev-shared/paletteSearch";
 
 const EMPTY_BROWSE_ENTRIES: FilesystemBrowseResult["entries"] = [];
 const ADD_PROJECT_ENTRY_GROUP = "add-project";

@@ -1,7 +1,7 @@
 import { createMemoryHistory } from "@tanstack/react-router";
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import { ProjectId } from "@hanzodev/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@hanzodev/contracts/settings";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import { ProjectId } from "@hanzo/dev-contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@hanzo/dev-contracts/settings";
 import type * as Context from "effect/Context";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

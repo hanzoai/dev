@@ -1,4 +1,4 @@
-import type { BrowserLinkTarget } from "@hanzodev/contracts";
+import type { BrowserLinkTarget } from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { resolveLinkTarget } from "./browserLinkTarget";

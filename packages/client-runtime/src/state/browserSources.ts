@@ -1,4 +1,4 @@
-import { WS_METHODS } from "@hanzodev/contracts";
+import { WS_METHODS } from "@hanzo/dev-contracts";
 import type { Atom } from "effect/reactivity";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";

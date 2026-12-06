@@ -1,8 +1,8 @@
-import { vcsActionLabelText } from "@hanzodev/client-runtime/state/vcs";
+import { vcsActionLabelText } from "@hanzo/dev-client-runtime/state/vcs";
 import { useMessages } from "gt-react-native";
 import { useMemo } from "react";
 
-import { dedupeRemoteBranchesWithLocalMatches } from "@hanzodev/shared/git";
+import { dedupeRemoteBranchesWithLocalMatches } from "@hanzo/dev-shared/git";
 
 import { useBranches } from "./queries";
 import { useEnvironmentQuery } from "./query";

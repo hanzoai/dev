@@ -1,5 +1,5 @@
 // No Hanzo imports inside the string; resolve Pi and typebox from the user's Pi install.
-import { HANZO_DEV_ORCHESTRATION_INSTRUCTIONS } from "@hanzodev/provider-core/server/orchestrationInstructions";
+import { HANZO_DEV_ORCHESTRATION_INSTRUCTIONS } from "@hanzo/dev-provider-core/server/orchestrationInstructions";
 
 export const PI_HANZO_MCP_EXTENSION_FILENAME = "pi-hanzo-mcp-extension.ts";
 

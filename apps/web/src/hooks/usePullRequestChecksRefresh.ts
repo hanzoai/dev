@@ -1,5 +1,5 @@
-import { pullRequestChecksRefreshIntervalMs } from "@hanzodev/client-runtime/pull-request-checks";
-import type { PullRequestCheck } from "@hanzodev/contracts";
+import { pullRequestChecksRefreshIntervalMs } from "@hanzo/dev-client-runtime/pull-request-checks";
+import type { PullRequestCheck } from "@hanzo/dev-contracts";
 
 import { useLiveRefresh } from "./useLiveRefresh";
 

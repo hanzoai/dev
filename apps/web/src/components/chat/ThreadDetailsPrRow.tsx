@@ -1,13 +1,13 @@
-import { resolvePullRequestDetailChecks } from "@hanzodev/client-runtime/pull-request-checks";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { resolvePullRequestDetailChecks } from "@hanzo/dev-client-runtime/pull-request-checks";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../pullRequest/changeRequestTerm";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { PullRequestChangeBreakdownRows } from "../pullRequest/PullRequestChangeBreakdownStat";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { PullRequestGlyph } from "../pullRequest/pullRequestIcons";
-import { selectEnvironmentQueryData } from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import type { EnvironmentId, ProjectId, PullRequestRef } from "@hanzodev/contracts";
+import { selectEnvironmentQueryData } from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import type { EnvironmentId, ProjectId, PullRequestRef } from "@hanzo/dev-contracts";
 import {
   ArrowUpRightIcon,
   EyeIcon,

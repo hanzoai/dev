@@ -1,9 +1,9 @@
-import type { AtomCommand } from "@hanzodev/client-runtime/state/runtime";
+import type { AtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   EnvironmentAuthorizationError,
   EnvironmentId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { assert, beforeEach, expect, it, vi } from "vite-plus/test";

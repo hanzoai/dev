@@ -1,10 +1,10 @@
-import type { ModelSelection, ProviderOptionDescriptor } from "@hanzodev/contracts";
+import type { ModelSelection, ProviderOptionDescriptor } from "@hanzo/dev-contracts";
 import {
   buildProviderOptionSelectionsFromDescriptors,
   getProviderOptionCurrentLabel,
   getProviderOptionCurrentValue,
   isClaudeUltrathinkPrompt,
-} from "@hanzodev/shared/model";
+} from "@hanzo/dev-shared/model";
 import { REASONING_EFFORT_OPTION_IDS } from "./state/threadExecution.ts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";

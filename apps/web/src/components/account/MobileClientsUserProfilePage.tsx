@@ -1,4 +1,4 @@
-import type { RelayClientDeviceRecord } from "@hanzodev/contracts/relay";
+import type { RelayClientDeviceRecord } from "@hanzo/dev-contracts/relay";
 import { T, useGT, useMessages } from "gt-react";
 import { SmartphoneIcon } from "lucide-react";
 

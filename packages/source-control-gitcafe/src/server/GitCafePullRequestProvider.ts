@@ -1,8 +1,8 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { randomUuidV4 } from "@hanzodev/provider-core/server/randomUuid";
+import { randomUuidV4 } from "@hanzo/dev-provider-core/server/randomUuid";
 import {
   IsoDateTime,
   NonNegativeInt,
@@ -11,7 +11,7 @@ import {
   type PullRequestCapabilities,
   type PullRequestListFilters,
   type PullRequestStackHead,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   gitHubActionsJobId,
   PullRequestProviderError,
@@ -20,7 +20,7 @@ import {
   type ProviderCheckRerun,
   type ProviderRepositoryRef,
   type PullRequestProviderApi,
-} from "@hanzodev/source-control-core/server/PullRequestProvider";
+} from "@hanzo/dev-source-control-core/server/PullRequestProvider";
 
 import * as GitCafeApi from "./GitCafeApi.ts";
 import * as GitCafeHosts from "./gitCafeHosts.ts";

@@ -1,4 +1,4 @@
-import { CommandId, EnvironmentId, MessageId, ThreadId } from "@hanzodev/contracts";
+import { CommandId, EnvironmentId, MessageId, ThreadId } from "@hanzo/dev-contracts";
 import { expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import { afterEach, beforeEach, vi } from "vite-plus/test";
@@ -134,8 +134,8 @@ vi.mock("./attachments", () => ({
   attachmentEnvironment: { createUploadUrl: native.mint, remove: native.remove },
 }));
 vi.mock("./assets", () => ({ assetEnvironment: { createUrl: (input: unknown) => input } }));
-vi.mock("@hanzodev/client-runtime/state/runtime", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@hanzodev/client-runtime/state/runtime")>()),
+vi.mock("@hanzo/dev-client-runtime/state/runtime", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@hanzo/dev-client-runtime/state/runtime")>()),
   createEnvironmentRpcCommand: () => Symbol("rpc-command"),
   executeAtomQuery: async (
     _registry: unknown,

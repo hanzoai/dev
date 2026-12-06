@@ -1,4 +1,4 @@
-import { MessageId, ThreadId } from "@hanzodev/contracts";
+import { MessageId, ThreadId } from "@hanzo/dev-contracts";
 import { AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 

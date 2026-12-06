@@ -8,7 +8,7 @@ import * as Path from "effect/Path";
 import type * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 
-import type { OtlpEndpointSource } from "@hanzodev/contracts";
+import type { OtlpEndpointSource } from "@hanzo/dev-contracts";
 import { sweepStalePendingAttachments } from "./attachmentStore.ts";
 import { markNoCopyOnWrite } from "./noCopyOnWrite.ts";
 import {
@@ -16,9 +16,9 @@ import {
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
   type SignalExport,
-} from "@hanzodev/shared/observability";
-import * as OtelEnvironment from "@hanzodev/shared/otelEnvironment";
-import { type ReleaseChannel, releaseResourceAttributes } from "@hanzodev/shared/releaseResource";
+} from "@hanzo/dev-shared/observability";
+import * as OtelEnvironment from "@hanzo/dev-shared/otelEnvironment";
+import { type ReleaseChannel, releaseResourceAttributes } from "@hanzo/dev-shared/releaseResource";
 import packageJson from "../package.json" with { type: "json" };
 
 // Official release workflows set this telemetry channel; other builds report dev.

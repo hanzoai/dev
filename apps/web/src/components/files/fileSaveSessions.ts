@@ -1,5 +1,5 @@
-import { AuthFilesystemWriteScope, type EnvironmentId } from "@hanzodev/contracts";
-import { type AtomCommandResult, runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
+import { AuthFilesystemWriteScope, type EnvironmentId } from "@hanzo/dev-contracts";
+import { type AtomCommandResult, runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
 import { useEffect } from "react";
 
 import { appAtomRegistry } from "~/rpc/atomRegistry";

@@ -4,20 +4,20 @@ import {
   AuthSettingsWriteScope,
   AuthProvidersManageScope,
   AuthOrchestrationReadScope,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useEnvironmentScope, readEnvironmentScope } from "../../state/session";
 import { useAtomValue } from "@effect/atom-react";
-import { connectionErrorText, connectionStatusTitle } from "@hanzodev/client-runtime/connection";
+import { connectionErrorText, connectionStatusTitle } from "@hanzo/dev-client-runtime/connection";
 import {
   errorDisplayMessage,
   safeErrorLogAttributes,
   thrownErrorMessage,
-} from "@hanzodev/client-runtime/errors";
+} from "@hanzo/dev-client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   defaultInstanceIdForDriver,
   type EnvironmentId,
@@ -31,12 +31,12 @@ import {
   resolveEnvironmentMachineKind,
   resolveProjectProviderInstanceEnabled,
   resolveProviderInstanceEnabled,
-} from "@hanzodev/contracts";
-import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts";
+import { DEFAULT_UNIFIED_SETTINGS, type UnifiedSettings } from "@hanzo/dev-contracts/settings";
 import {
   getBackgroundActivityPresetSettings,
   resolveServerBackgroundActivitySettings,
-} from "@hanzodev/shared/backgroundActivitySettings";
+} from "@hanzo/dev-shared/backgroundActivitySettings";
 import * as Arr from "effect/Array";
 import * as Duration from "effect/Duration";
 import * as Result from "effect/Result";

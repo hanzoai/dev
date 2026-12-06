@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@hanzodev/contracts";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
 import { useParams } from "@tanstack/react-router";
 
 import {

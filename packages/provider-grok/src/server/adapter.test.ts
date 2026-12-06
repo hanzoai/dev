@@ -13,9 +13,9 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveSelfInvocation } from "@hanzodev/shared/nodeRuntime";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveSelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -25,11 +25,11 @@ import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
+import * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
 import { GrokSettings } from "../settings.ts";
 import { makeGrokAcpAdapterFlavor, makeGrokAdapterV2 } from "./adapter.ts";
 

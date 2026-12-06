@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import type { ScopedThreadRef } from "@hanzodev/contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 

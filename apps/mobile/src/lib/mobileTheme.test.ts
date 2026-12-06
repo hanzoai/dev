@@ -7,7 +7,7 @@ import {
   MOBILE_THEME_IDS,
   ZEN_THEME,
   getThemeColorsForAppearance,
-} from "@hanzodev/shared/themePalettes";
+} from "@hanzo/dev-shared/themePalettes";
 import {
   readDefaultMobileThemeVariables,
   readGeneratedMobileThemeVariables,

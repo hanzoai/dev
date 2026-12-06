@@ -3,8 +3,8 @@ import type {
   PullRequestDetailView,
   PullRequestRef,
   PullRequestConversationThread,
-} from "@hanzodev/contracts";
-import { canResolvePullRequestThread } from "@hanzodev/client-runtime/pull-request-editing";
+} from "@hanzo/dev-contracts";
+import { canResolvePullRequestThread } from "@hanzo/dev-client-runtime/pull-request-editing";
 import { msg, useGT } from "gt-react";
 import { useState } from "react";
 

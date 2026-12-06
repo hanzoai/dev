@@ -1,4 +1,4 @@
-import { DeviceHostUnavailableError, EnvironmentId } from "@hanzodev/contracts";
+import { DeviceHostUnavailableError, EnvironmentId } from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";

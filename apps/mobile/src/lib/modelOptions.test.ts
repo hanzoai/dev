@@ -8,7 +8,7 @@ import {
   type ModelSelection,
   type ServerConfig,
   type ServerSettings,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import {
   buildModelOptions,
@@ -21,7 +21,7 @@ import {
   withStoredThreadModelOptions,
   type ModelOption,
 } from "./modelOptions";
-import { groupModelsBySubProvider } from "@hanzodev/client-runtime/providerSubProviders";
+import { groupModelsBySubProvider } from "@hanzo/dev-client-runtime/providerSubProviders";
 
 describe("mobile model options", () => {
   it("distinguishes same-name OpenCode models without changing their routing", () => {

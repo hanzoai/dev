@@ -1,22 +1,22 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import { deriveThreadQueueWorkflowState } from "@hanzodev/client-runtime/state/thread-workflows";
-import { assistantCitationsToPlainText } from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { deriveThreadQueueWorkflowState } from "@hanzo/dev-client-runtime/state/thread-workflows";
+import { assistantCitationsToPlainText } from "@hanzo/dev-shared/assistantCitations";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import type {
   ChatAttachment as ContractChatAttachment,
   EnvironmentId,
   MessageId,
   RunId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { resolveUserMessagePresentation } from "@hanzodev/client-runtime/user-message";
+} from "@hanzo/dev-contracts";
+import { resolveUserMessagePresentation } from "@hanzo/dev-client-runtime/user-message";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowUpIcon,
@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { useId, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 
 import { useAssetUrls } from "../../assets/assetUrls";
@@ -43,7 +43,7 @@ import { Button, InlineButton } from "../ui/button";
 import { toastManager } from "../ui/toast";
 import { m } from "../../i18n/messages";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
-import type { TimestampFormat } from "@hanzodev/contracts/settings";
+import type { TimestampFormat } from "@hanzo/dev-contracts/settings";
 import { GuestMessageName } from "./guestMessageStyle";
 import { TimelineRowTimestamp } from "./TimelineRowParts";
 import { FoldedMessageHeader, useScheduledTaskTitle } from "./TimelineUserMessageRow";

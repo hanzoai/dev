@@ -1,4 +1,4 @@
-import { isCommitSha } from "@hanzodev/source-control-core/server/pullRequestUtils";
+import { isCommitSha } from "@hanzo/dev-source-control-core/server/pullRequestUtils";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -22,11 +22,11 @@ import type {
   PullRequestReviewThread,
   PullRequestReviewVerdict,
   PullRequestReviewerCandidateList,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
-import { parseDiffFileRevisions } from "@hanzodev/source-control-core/server/diffFileRevisions";
-import { sortChecks } from "@hanzodev/source-control-core/server/pullRequestChecks";
+import { parseDiffFileRevisions } from "@hanzo/dev-source-control-core/server/diffFileRevisions";
+import { sortChecks } from "@hanzo/dev-source-control-core/server/pullRequestChecks";
 import {
   buildReviewThreads,
   decodeCommentsJson,
@@ -43,7 +43,7 @@ import {
   type BitbucketPullRequest,
   type BitbucketRawComment,
 } from "./bitbucketPullRequestJson.ts";
-import type { ProviderListCursor } from "@hanzodev/source-control-core/server/PullRequestProvider";
+import type { ProviderListCursor } from "@hanzo/dev-source-control-core/server/PullRequestProvider";
 
 export class BitbucketPullRequestReadError extends Schema.TaggedError<BitbucketPullRequestReadError>()(
   "BitbucketPullRequestReadError",
@@ -272,7 +272,7 @@ export class BitbucketPullRequestApi extends Context.Service<
       readonly resolved: boolean;
     }) => Effect.Effect<void, BitbucketPullRequestApiError>;
   }
->()("@hanzodev/source-control-bitbucket/server/BitbucketPullRequestApi") {}
+>()("@hanzo/dev-source-control-bitbucket/server/BitbucketPullRequestApi") {}
 
 function repositorySegments(
   repository: string,

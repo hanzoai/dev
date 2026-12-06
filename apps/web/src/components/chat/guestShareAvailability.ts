@@ -1,5 +1,5 @@
-import { managedCapabilityDenial } from "@hanzodev/client-runtime/contract-labels";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { managedCapabilityDenial } from "@hanzo/dev-client-runtime/contract-labels";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentPresentations } from "~/state/presentation";

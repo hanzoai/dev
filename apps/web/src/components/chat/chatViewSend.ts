@@ -5,17 +5,17 @@ import {
   type ScopedThreadRef,
   type ThreadId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   wasBootstrapThreadDeleted,
   wasBootstrapThreadNotCreated,
-} from "@hanzodev/client-runtime/errors";
+} from "@hanzo/dev-client-runtime/errors";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-react";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { m } from "../../i18n/messages";
 import { readLocalApi } from "../../localApi";
 import {
@@ -34,8 +34,8 @@ import {
   useComposerDraftStore,
   DraftId,
 } from "../../composerDraftStore";
-import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@hanzodev/shared/composerContextReferences";
-import { createModelSelection } from "@hanzodev/shared/model";
+import { ATTACHMENT_ONLY_BOOTSTRAP_PROMPT } from "@hanzo/dev-shared/composerContextReferences";
+import { createModelSelection } from "@hanzo/dev-shared/model";
 import type { ProviderInstanceEntry } from "../../providerInstances";
 import { getComposerPromptInjectionState, getComposerProviderState } from "./composerProviderState";
 import {

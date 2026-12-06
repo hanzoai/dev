@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { useAuth } from "../../cloud/hanzoWebAuth";
 import { useAtomValue } from "@effect/atom-react";
 import {
   managedCapabilityDenial,
   managedRuntimeModeDenial,
-} from "@hanzodev/client-runtime/contract-labels";
-import { offersLinkedEnvironments } from "@hanzodev/client-runtime/link-request";
+} from "@hanzo/dev-client-runtime/contract-labels";
+import { offersLinkedEnvironments } from "@hanzo/dev-client-runtime/link-request";
 import {
   AuthAccessWriteScope,
   AuthMcpClientAccess,
@@ -14,7 +14,7 @@ import {
   type EnvironmentId,
   mcpClientScopes,
   sessionGrantsScope,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import * as Option from "effect/Option";

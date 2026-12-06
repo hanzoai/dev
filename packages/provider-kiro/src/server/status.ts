@@ -1,15 +1,15 @@
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import {
   type ModelCapabilities,
   ProviderDriverKind,
   type ProviderOptionDescriptor,
   type ServerProviderAuth,
   type ServerProviderModel,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { KiroSettings } from "../settings.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { createModelCapabilities } from "@hanzodev/shared/model";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { createModelCapabilities } from "@hanzo/dev-shared/model";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -35,7 +35,7 @@ import {
   type ServerProviderDraft,
   providerProbeEnvironment,
   spawnAndCollect,
-} from "@hanzodev/provider-core/server/snapshotProbe";
+} from "@hanzo/dev-provider-core/server/snapshotProbe";
 
 const KIRO_DRIVER_KIND = ProviderDriverKind.make("kiro");
 const KIRO_PRESENTATION = {

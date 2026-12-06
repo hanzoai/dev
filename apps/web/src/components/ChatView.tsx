@@ -1,13 +1,13 @@
 import { formatA2UIActionMessage, type A2UIActionEvent } from "@hanzo/ui/a2ui";
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { useGT, useMessages } from "gt-react";
-import { isLocalEngineInstanceId } from "@hanzodev/shared/localAi";
+import { isLocalEngineInstanceId } from "@hanzo/dev-shared/localAi";
 import { ChildThreadApprovals } from "./chat/ChildThreadApprovals";
 import { workspaceAreaProps } from "../lib/workspaceFocus";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { resolveNewThreadModelSelection } from "@hanzodev/shared/usageLimits";
-import { queuedRunEditBlockedReason } from "@hanzodev/client-runtime/queued-run-edit";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { resolveNewThreadModelSelection } from "@hanzo/dev-shared/usageLimits";
+import { queuedRunEditBlockedReason } from "@hanzo/dev-client-runtime/queued-run-edit";
 import { ScrollToEndButton, WorkspaceFileDropOverlay } from "./chat/TimelineOverlays";
 import { usePasteToFocusComposer } from "./chat/usePasteToFocusComposer";
 import { useFocusComposerOnThreadOpen } from "./chat/useFocusComposerOnThreadOpen";
@@ -15,7 +15,7 @@ import { configuredHostedAppUrl } from "../hostedPairing";
 import {
   announcedRun,
   isDetailBehindShell,
-} from "@hanzodev/client-runtime/state/thread-activity-announcement";
+} from "@hanzo/dev-client-runtime/state/thread-activity-announcement";
 import {
   deriveAvailableRevertTurnCounts,
   deriveThreadPendingBackgroundTasks,
@@ -51,10 +51,10 @@ import { useStableCallback } from "../hooks/useStableCallback";
 import { useProjectScriptEditing } from "./chat/useProjectScriptEditing";
 import { RightPanelSurfaceContent } from "./chat/RightPanelSurfaceContent";
 import { usePendingThreadRequests } from "./chat/usePendingThreadRequests";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
 import { AttachProjectControl } from "./chat/AttachProjectControl";
-import { visibleThreadPullRequests } from "@hanzodev/shared/threadPullRequests";
-import type { UsageLimitSourceSnapshots } from "@hanzodev/contracts";
+import { visibleThreadPullRequests } from "@hanzo/dev-shared/threadPullRequests";
+import type { UsageLimitSourceSnapshots } from "@hanzo/dev-contracts";
 import { feedbackBannerItem } from "./chat/ComposerFeedback";
 import { freshSessionBannerItem } from "./chat/ComposerFreshSession";
 import { armFreshSession, disarmFreshSession, useFreshSessionArmed } from "./chat/freshSessionArms";
@@ -83,7 +83,7 @@ import {
   ProviderInteractionMode,
   resolveIdleCompaction,
   RuntimeMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   canResumeThread,
   deriveProviderSubagentStatus,
@@ -97,18 +97,18 @@ import {
   deriveLatestThreadRun,
   deriveThreadStructureRuntime,
   limitRecoveryOwnsSnooze,
-} from "@hanzodev/client-runtime/state/thread-execution";
+} from "@hanzo/dev-client-runtime/state/thread-execution";
 import {
   resolveWorkflowOpening,
   workflowOpeningParentThreadId,
-} from "@hanzodev/client-runtime/state/subagentRuntime";
+} from "@hanzo/dev-client-runtime/state/subagentRuntime";
 import {
   getUserQueuedThreadRuns,
   threadSteersDuringCompaction,
   threadSupportsProviderHandoff,
-} from "@hanzodev/client-runtime/state/thread-workflows";
-import { compactionBlocksSteering } from "@hanzodev/client-runtime/state/composer-dispatch";
-import { resolvePendingHandoff } from "@hanzodev/client-runtime/handoff";
+} from "@hanzo/dev-client-runtime/state/thread-workflows";
+import { compactionBlocksSteering } from "@hanzo/dev-client-runtime/state/composer-dispatch";
+import { resolvePendingHandoff } from "@hanzo/dev-client-runtime/handoff";
 import { HandoffRow } from "./chat/V2LifecycleRow";
 import {
   codexFeedbackMessage,
@@ -116,19 +116,19 @@ import {
   isCompleteTurnItemRow,
   shouldShowLoadEarlierControl,
   type CodexFeedbackSubmission,
-} from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-client-runtime/state/threads";
 import {
   parseScopedThreadKey,
   scopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
-} from "@hanzodev/client-runtime/environment";
-import { formatModelSlugName, resolveSelectableModel } from "@hanzodev/shared/model";
-import { projectScriptCwd, resolveProjectScripts } from "@hanzodev/shared/projectScripts";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
-import { orchestrationV2WorktreePending } from "@hanzodev/shared/orchestrationV2ThreadError";
-import { resolveThreadReferenceCopyTarget } from "@hanzodev/client-runtime/thread-reference";
-import { resolveTerminalSessionLabel } from "@hanzodev/shared/terminalLabelsCopy";
+} from "@hanzo/dev-client-runtime/environment";
+import { formatModelSlugName, resolveSelectableModel } from "@hanzo/dev-shared/model";
+import { projectScriptCwd, resolveProjectScripts } from "@hanzo/dev-shared/projectScripts";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
+import { orchestrationV2WorktreePending } from "@hanzo/dev-shared/orchestrationV2ThreadError";
+import { resolveThreadReferenceCopyTarget } from "@hanzo/dev-client-runtime/thread-reference";
+import { resolveTerminalSessionLabel } from "@hanzo/dev-shared/terminalLabelsCopy";
 import { useAtomValue } from "@effect/atom-react";
 import {
   type MouseEvent as ReactMouseEvent,
@@ -155,7 +155,7 @@ import {
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import { isElectron } from "../env";
 import { useActiveThreadRef } from "../hooks/useActiveThreadRef";
@@ -208,7 +208,7 @@ import { BranchToolbar, type BranchToolbarHandle } from "./BranchToolbar";
 import { ComposerContextPermissions } from "./ComposerContextPermissions";
 import { makeWorkspaceFileDropHandlers } from "./chat/workspaceFileDrop";
 import { isEditableFocused } from "../lib/editableFocus";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzo/dev-shared/keybindings";
 import { shortcutLabelForCommand } from "../keybindings";
 import { cn } from "~/lib/utils";
 import { COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS } from "~/workspaceTitlebar";
@@ -241,7 +241,7 @@ import { draftModelSelectionApplies, threadHasStarted } from "../lib/chatThreadA
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@hanzodev/client-runtime/state/project-grouping";
+} from "@hanzo/dev-client-runtime/state/project-grouping";
 import {
   isSameSidebarThreadRef,
   useSidebarPendingFileDropStore,
@@ -266,7 +266,7 @@ import { threadEnvironment } from "../state/threads";
 import {
   resolveProviderSkillsForCwd,
   resolveProvidersForCwd,
-} from "@hanzodev/client-runtime/providerSkills";
+} from "@hanzo/dev-client-runtime/providerSkills";
 import { chatGitStatusAtom, NO_CHAT_GIT_STATUS_ATOM, vcsEnvironment } from "../state/vcs";
 import {
   type EnvironmentPresentation,
@@ -353,7 +353,7 @@ import {
   hasDismissedResumeCompaction,
   latestProviderTurnTokenUsage,
   shouldOfferResumeCompaction,
-} from "@hanzodev/client-runtime/state/context-window";
+} from "@hanzo/dev-client-runtime/state/context-window";
 import {
   MOBILE_COMPOSER_VIEW_TRANSITION_NAME,
   MOBILE_DRAFT_HEADLINE_VIEW_TRANSITION_NAME,
@@ -376,7 +376,7 @@ import {
 } from "./ChatView.logic";
 import { useLocalStorage } from "~/hooks/useLocalStorage";
 import { useComposerHandleContext } from "../composerHandleContext";
-import { clampFileAttachmentUploadBytes } from "@hanzodev/client-runtime/state/attachments";
+import { clampFileAttachmentUploadBytes } from "@hanzo/dev-client-runtime/state/attachments";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { assetEnvironment } from "../state/assets";
 import { readEnvironmentScope, readPreparedConnection } from "../state/session";
@@ -390,7 +390,7 @@ import { ChatRightPanel } from "./chat/ChatRightPanel";
 import { useDraftEnvironmentRouting } from "./chat/useDraftEnvironmentRouting";
 import { branchMismatchBannerItem, extensionStatusBannerItem } from "./chat/ThreadActivityBanners";
 import { ThreadNow } from "./chat/ThreadNow";
-import type { ThreadStructure } from "@hanzodev/client-runtime/state/shell";
+import type { ThreadStructure } from "@hanzo/dev-client-runtime/state/shell";
 import { useDelayedStatus } from "../hooks/useDelayedStatus";
 import { useTimelineFollow } from "./chat/useTimelineFollow";
 import {
@@ -409,7 +409,7 @@ import {
 const EMPTY_PROVIDERS: ServerProvider[] = [];
 const EMPTY_PROVIDER_MODELS: ServerProvider["models"] = [];
 const EMPTY_USAGE_LIMIT_SOURCES: UsageLimitSourceSnapshots = [];
-import type { CodexArtifactTemplate } from "@hanzodev/shared/codexArtifactTemplates";
+import type { CodexArtifactTemplate } from "@hanzo/dev-shared/codexArtifactTemplates";
 
 const EMPTY_FEEDBACK_SUBMISSIONS: ReadonlyArray<CodexFeedbackSubmission> = [];
 const EMPTY_PROVIDER_SKILLS: ServerProvider["skills"] = [];

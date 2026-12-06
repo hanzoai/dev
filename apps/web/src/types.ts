@@ -1,4 +1,4 @@
-import { imageMimeType } from "@hanzodev/shared/image";
+import { imageMimeType } from "@hanzo/dev-shared/image";
 import type {
   ChatFileAttachment as ContractChatFileAttachment,
   ChatImageAttachment as ContractChatImageAttachment,
@@ -16,16 +16,16 @@ import type {
   OrchestrationV2LinkedSender,
   ScheduledTaskId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
   ThreadRuntimeSummary,
-} from "@hanzodev/client-runtime/state/shell";
-import type { ThreadCheckpointSummary } from "@hanzodev/client-runtime/state/thread-checkpoints";
-import { videoMimeType } from "@hanzodev/shared/video";
+} from "@hanzo/dev-client-runtime/state/shell";
+import type { ThreadCheckpointSummary } from "@hanzo/dev-client-runtime/state/thread-checkpoints";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 
-export { videoMimeType } from "@hanzodev/shared/video";
+export { videoMimeType } from "@hanzo/dev-shared/video";
 
 export type SessionPhase = "disconnected" | "connecting" | "ready" | "running";
 export const DEFAULT_RUNTIME_MODE: RuntimeMode = "full-access";
@@ -73,7 +73,7 @@ export function isVideoAttachment(attachment: ChatFileAttachment): boolean {
 }
 
 export interface ChatMessage {
-  readonly context?: import("@hanzodev/contracts").OrchestrationMessageContext | undefined;
+  readonly context?: import("@hanzo/dev-contracts").OrchestrationMessageContext | undefined;
   readonly id: MessageId;
   readonly role: "user" | "assistant" | "system";
   readonly text: string;
@@ -85,7 +85,7 @@ export interface ChatMessage {
   readonly scheduledTaskId?: ScheduledTaskId;
   readonly senderThreadId?: ThreadId;
   readonly linkedSender?: OrchestrationV2LinkedSender;
-  readonly idleCompaction?: import("@hanzodev/contracts").OrchestrationV2IdleCompaction;
+  readonly idleCompaction?: import("@hanzo/dev-contracts").OrchestrationV2IdleCompaction;
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly inputIntent?: OrchestrationV2UserMessageInputIntent | undefined;

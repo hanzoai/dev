@@ -1,4 +1,4 @@
-import { PreviewAutomationControlReason } from "@hanzodev/contracts";
+import { PreviewAutomationControlReason } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

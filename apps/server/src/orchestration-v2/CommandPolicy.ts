@@ -9,8 +9,8 @@ import {
   OrchestrationV2ThreadProjection,
   ProviderInstanceId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { latestExecutedRun } from "@hanzodev/shared/orchestrationV2ThreadError";
+} from "@hanzo/dev-contracts";
+import { latestExecutedRun } from "@hanzo/dev-shared/orchestrationV2ThreadError";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -64,7 +64,7 @@ type MessageDispatchMode = Extract<
 export function isNativeMaintenanceCommand(message: {
   readonly text: string;
   readonly attachments: ReadonlyArray<ChatAttachment>;
-  readonly context?: import("@hanzodev/contracts").OrchestrationMessageContext | undefined;
+  readonly context?: import("@hanzo/dev-contracts").OrchestrationMessageContext | undefined;
 }): boolean {
   return decide("commandPolicyNativeMaintenance", {
     text: message.text,

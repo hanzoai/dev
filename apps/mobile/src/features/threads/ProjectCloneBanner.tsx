@@ -1,6 +1,6 @@
 import { Button } from "../../components/ui/Button";
-import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@hanzodev/contracts";
-import { projectCloneProgressSummary } from "@hanzodev/client-runtime/contract-labels";
+import { projectCloneDisplayName, type ProjectCloneSnapshot } from "@hanzo/dev-contracts";
+import { projectCloneProgressSummary } from "@hanzo/dev-client-runtime/contract-labels";
 import { T, useGT, useMessages, Var } from "gt-react-native";
 import { View } from "react-native";
 

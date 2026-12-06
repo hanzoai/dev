@@ -4,7 +4,7 @@ import {
   type ProviderApprovalOption,
   ProviderDriverKind,
   type RuntimeMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { GrokSettings } from "../settings.ts";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
@@ -12,10 +12,10 @@ import * as Layer from "effect/Layer";
 import * as Scope from "effect/Scope";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as EffectAcpErrors from "effect-acp/errors";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { normalizeModelSlug } from "@hanzodev/shared/model";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { normalizeModelSlug } from "@hanzo/dev-shared/model";
 
-import * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
+import * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
 import { makeXAiPromptCompletionRuntime } from "./xaiAcpExtension.ts";
 
 const GROK_API_KEY_ENV = "XAI_API_KEY";

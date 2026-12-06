@@ -1,4 +1,4 @@
-import { ProjectId } from "@hanzodev/contracts";
+import { ProjectId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { pullRequestCandidateForIssueLink } from "./pullRequestNavigation";

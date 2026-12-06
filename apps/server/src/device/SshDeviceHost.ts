@@ -4,11 +4,11 @@ import {
   DeviceToolVersions,
   deviceToolInstallMessage,
   type SshDeviceHostConfig,
-} from "@hanzodev/contracts";
-import { runSshCommand, baseSshArgs, resolveSshCommand } from "@hanzodev/ssh/command";
-import { SshCommandError } from "@hanzodev/ssh/errors";
-import * as NetService from "@hanzodev/shared/Net";
-import { waitForHttpReady } from "@hanzodev/shared/httpReadiness";
+} from "@hanzo/dev-contracts";
+import { runSshCommand, baseSshArgs, resolveSshCommand } from "@hanzo/dev-ssh/command";
+import { SshCommandError } from "@hanzo/dev-ssh/errors";
+import * as NetService from "@hanzo/dev-shared/Net";
+import { waitForHttpReady } from "@hanzo/dev-shared/httpReadiness";
 import * as Digest from "effect/crypto/Digest";
 import * as Exit from "effect/Exit";
 import * as Effect from "effect/Effect";

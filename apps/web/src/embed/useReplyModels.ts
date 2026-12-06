@@ -1,4 +1,4 @@
-import { listChatModels, type CloudChatModel } from "@hanzodev/client-runtime/cloud-chat";
+import { listChatModels, type CloudChatModel } from "@hanzo/dev-client-runtime/cloud-chat";
 import { useEffect, useState } from "react";
 
 import type { DevCloud } from "./runtime";

@@ -1,6 +1,6 @@
 import type * as AcpSchema from "effect-acp/compat";
-import type { AcpToolCallState } from "@hanzodev/provider-acp/server/runtimeModel";
-import type { AcpAdapterV2SubagentUpdate } from "@hanzodev/provider-acp/server/adapter";
+import type { AcpToolCallState } from "@hanzo/dev-provider-acp/server/runtimeModel";
+import type { AcpAdapterV2SubagentUpdate } from "@hanzo/dev-provider-acp/server/adapter";
 
 function record(value: unknown): Record<string, unknown> | undefined {
   return typeof value === "object" && value !== null && !Array.isArray(value)

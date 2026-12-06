@@ -7,14 +7,14 @@ import {
   type UsageSummary,
   type UsageProviderKind,
   type UsageSummaryInput,
-} from "@hanzodev/contracts";
-import { refreshUsage, usageSummaryInput } from "@hanzodev/client-runtime/state/usage";
-import { resolveUsageAccess } from "@hanzodev/client-runtime/state/usage-access";
+} from "@hanzo/dev-contracts";
+import { refreshUsage, usageSummaryInput } from "@hanzo/dev-client-runtime/state/usage";
+import { resolveUsageAccess } from "@hanzo/dev-client-runtime/state/usage-access";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg } from "gt-react";
 import { useState } from "react";
 
-import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@hanzodev/shared/usageMerge";
+import { mergeUsage, type EnvironmentUsage, type MergedUsage } from "@hanzo/dev-shared/usageMerge";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentPresentations } from "./presentation";
 import { serverEnvironment } from "./server";

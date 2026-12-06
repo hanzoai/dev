@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestLinkedThreadsResult } from "@hanzodev/contracts";
+import type { EnvironmentId, PullRequestLinkedThreadsResult } from "@hanzo/dev-contracts";
 
 import { dispatchCommandPalette, isCommandPaletteMounted } from "./commandPaletteStore";
 

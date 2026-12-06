@@ -1,7 +1,7 @@
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- the SDK's spawn hook returns a Node child process.
 import * as NodeChildProcess from "node:child_process";
 
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import {
   type ClaudeSettings,
   type ModelCapabilities,
@@ -9,7 +9,7 @@ import {
   type ServerProviderModel,
   type ServerProviderSlashCommand,
   type ServerProviderResetCredits,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -20,11 +20,11 @@ import * as Ref from "effect/Ref";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
-import { createModelCapabilities } from "@hanzodev/shared/model";
-import { envTrampoline, supportsEnvChdir } from "@hanzodev/shared/envTrampoline";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { createModelCapabilities } from "@hanzo/dev-shared/model";
+import { envTrampoline, supportsEnvChdir } from "@hanzo/dev-shared/envTrampoline";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as SpawnWorker from "../process/SpawnWorker.ts";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import {
   query as claudeQuery,
   type ModelInfo as ClaudeModelInfo,
@@ -46,7 +46,7 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ServerProviderDraft,
-} from "@hanzodev/provider-core/server/snapshotProbe";
+} from "@hanzo/dev-provider-core/server/snapshotProbe";
 import { resolveClaudeSdkExecutablePath } from "./Drivers/ClaudeExecutable.ts";
 import {
   claudeSignedOutMessage,
@@ -58,8 +58,8 @@ import {
   discoverClaudeSkills,
   readClaudeSettingsEnv,
 } from "./Drivers/ClaudeSkills.ts";
-import type { ProviderWorkspaceSnapshot } from "@hanzodev/provider-core/server/driver";
-import { makeUnavailableUsageLimits } from "@hanzodev/provider-core/server/usageLimits";
+import type { ProviderWorkspaceSnapshot } from "@hanzo/dev-provider-core/server/driver";
+import { makeUnavailableUsageLimits } from "@hanzo/dev-provider-core/server/usageLimits";
 import {
   type ClaudeScopedLimitNames,
   claudeUsageResponseToLimits,

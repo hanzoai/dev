@@ -1,4 +1,4 @@
-import { AuthOrchestrationReadScope, EnvironmentHttpApi } from "@hanzodev/contracts";
+import { AuthOrchestrationReadScope, EnvironmentHttpApi } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as HttpApiBuilder from "effect/http-api/HttpApiBuilder";
 

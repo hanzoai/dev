@@ -3,7 +3,7 @@ import type {
   GuestThreadModel,
   OrchestrationV2AppThread,
   ServerProvider,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 /** The thread's model as the owner's composer labels it, from the configured providers. */
 export function guestThreadModel(

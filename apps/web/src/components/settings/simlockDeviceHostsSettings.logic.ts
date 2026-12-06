@@ -3,7 +3,7 @@ import {
   type EnvironmentId,
   type SettingsSecretValue,
   type SimlockDeviceHostConfig as SimlockDeviceHostConfigType,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react";

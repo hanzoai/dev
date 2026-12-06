@@ -1,4 +1,4 @@
-import { ComposerContextRecord, ForwardCompatibleArray } from "@hanzodev/contracts";
+import { ComposerContextRecord, ForwardCompatibleArray } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { create } from "zustand";
 

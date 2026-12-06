@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId, type OrchestrationV2ThreadShell } from "@hanzodev/contracts";
+import { EnvironmentId, ThreadId, type OrchestrationV2ThreadShell } from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { expect, it, vi } from "vite-plus/test";
 

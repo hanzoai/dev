@@ -1,6 +1,6 @@
 import { createMemoryHistory } from "@tanstack/react-router";
-import { ProviderInstanceId } from "@hanzodev/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@hanzodev/contracts/settings";
+import { ProviderInstanceId } from "@hanzo/dev-contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@hanzo/dev-contracts/settings";
 import type * as Context from "effect/Context";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

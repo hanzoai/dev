@@ -1,5 +1,5 @@
-import { AVAILABLE_CONNECTION_STATE } from "@hanzodev/client-runtime/connection";
-import { EnvironmentId, type ServerConfig } from "@hanzodev/contracts";
+import { AVAILABLE_CONNECTION_STATE } from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentId, type ServerConfig } from "@hanzo/dev-contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 

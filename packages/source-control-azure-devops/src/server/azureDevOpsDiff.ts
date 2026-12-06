@@ -1,4 +1,4 @@
-import { quoteGitPatchPath } from "@hanzodev/shared/gitPatchPath";
+import { quoteGitPatchPath } from "@hanzo/dev-shared/gitPatchPath";
 import { structuredPatch } from "diff";
 
 import type { AzureDevOpsChangeEntry } from "./azureDevOpsPullRequestJson.ts";

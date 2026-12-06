@@ -1,6 +1,6 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 
 import {
   findExistingAddProject,

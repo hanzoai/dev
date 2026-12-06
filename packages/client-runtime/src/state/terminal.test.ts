@@ -5,7 +5,7 @@ import {
   type TerminalResizeInput,
   type TerminalWriteInput,
   type TerminalCloseInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { expect, it } from "vite-plus/test";

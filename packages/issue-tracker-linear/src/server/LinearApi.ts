@@ -19,8 +19,8 @@ import {
 import { HttpClient } from "effect/http";
 import * as Headers from "effect/http/Headers";
 import { LINEAR_KIND } from "../shared/issueUrl.ts";
-import { IssueTrackerError } from "@hanzodev/source-control-core/server/IssueTracker";
-import * as IssueTrackerHost from "@hanzodev/source-control-core/server/IssueTrackerHost";
+import { IssueTrackerError } from "@hanzo/dev-source-control-core/server/IssueTracker";
+import * as IssueTrackerHost from "@hanzo/dev-source-control-core/server/IssueTrackerHost";
 
 import type {
   CommentCreateInput,
@@ -157,15 +157,15 @@ export class LinearApi extends Context.Service<
       IssueTrackerError
     >;
   }
->()("@hanzodev/issue-tracker-linear/server/LinearApi") {}
+>()("@hanzo/dev-issue-tracker-linear/server/LinearApi") {}
 
 /** The API key a call is sent with: the stored one, or a new one being vetted. */
 class LinearToken extends Context.Service<LinearToken, string>()(
-  "@hanzodev/issue-tracker-linear/server/LinearApi/LinearToken",
+  "@hanzo/dev-issue-tracker-linear/server/LinearApi/LinearToken",
 ) {}
 
 class LinearAuth extends GraphQLMiddleware.Service<LinearAuth, { requires: LinearToken }>()(
-  "@hanzodev/issue-tracker-linear/server/LinearApi/LinearAuth",
+  "@hanzo/dev-issue-tracker-linear/server/LinearApi/LinearAuth",
 ) {}
 
 const LinearGroup = LinearApiGraphQLGroup.middleware(LinearAuth);

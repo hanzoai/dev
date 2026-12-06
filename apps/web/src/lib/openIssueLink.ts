@@ -2,8 +2,8 @@ import type {
   EnvironmentId,
   IssueTrackerConnectionList,
   ScopedThreadRef,
-} from "@hanzodev/contracts";
-import { resolveIssueLinkTarget } from "@hanzodev/client-runtime/issue-links";
+} from "@hanzo/dev-contracts";
+import { resolveIssueLinkTarget } from "@hanzo/dev-client-runtime/issue-links";
 import { useNavigate } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 

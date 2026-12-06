@@ -2,18 +2,18 @@ import {
   AuthFilesystemReadScope,
   type EnvironmentId,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   parseFileUrlHref,
   resolvePathLinkTarget,
   splitFilePathPosition,
-} from "@hanzodev/shared/fileLinks";
+} from "@hanzo/dev-shared/fileLinks";
 import {
   isAbsolutePath,
   isNetworkPath,
   normalizeProjectPathForComparison,
-} from "@hanzodev/shared/path";
-import { safeDecodeURIComponent } from "@hanzodev/shared/markdownLinks";
+} from "@hanzo/dev-shared/path";
+import { safeDecodeURIComponent } from "@hanzo/dev-shared/markdownLinks";
 import { useContext } from "react";
 
 import { useEnvironmentScope } from "../state/session";

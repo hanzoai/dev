@@ -1,4 +1,4 @@
-import { TextGenerationError } from "@hanzodev/contracts";
+import { TextGenerationError } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

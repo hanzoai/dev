@@ -1,5 +1,5 @@
 import { msg, useGT, useMessages } from "gt-react";
-import type { VoiceInputErrorCode } from "@hanzodev/client-runtime/voice-input";
+import type { VoiceInputErrorCode } from "@hanzo/dev-client-runtime/voice-input";
 import { useNavigate } from "@tanstack/react-router";
 import { CircleAlertIcon, XIcon } from "lucide-react";
 

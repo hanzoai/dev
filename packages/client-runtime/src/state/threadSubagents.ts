@@ -1,6 +1,6 @@
 import * as DateTime from "effect/DateTime";
-import type { OrchestrationV2Subagent, OrchestrationV2ThreadProjection } from "@hanzodev/contracts";
-import { copySorted } from "@hanzodev/shared/Array";
+import type { OrchestrationV2Subagent, OrchestrationV2ThreadProjection } from "@hanzo/dev-contracts";
+import { copySorted } from "@hanzo/dev-shared/Array";
 
 import { isActiveSubagentStatus, isTerminalSubagentStatus } from "./subagentRuntime.ts";
 import { resolveActiveThreadRun } from "./threadWorkflows.ts";

@@ -1,12 +1,12 @@
 import { useNativeFileDrag } from "../../useNativeFileDrag";
 import { useAssetUrlState } from "../../assets/assetUrls";
-import { formatFilePathForClipboard } from "@hanzodev/client-runtime/media-actions";
+import { formatFilePathForClipboard } from "@hanzo/dev-client-runtime/media-actions";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
-import type { ContextMenuSource, EnvironmentId, ScopedThreadRef } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import type { ContextMenuSource, EnvironmentId, ScopedThreadRef } from "@hanzo/dev-contracts";
 import { memo, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { useGT } from "gt-react";
 import { FolderIcon } from "lucide-react";

@@ -13,7 +13,7 @@ import {
   MIN_APPEARANCE_CONTRAST,
   MIN_GLASS_OPACITY,
   MIN_PANEL_ANIMATION_DURATION_MS,
-} from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts/settings";
 import {
   resolveSidebarStageBackdropVariant,
   type SidebarStageBackdropVariant,

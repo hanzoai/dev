@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -7,18 +7,18 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Result from "effect/Result";
 import * as Semaphore from "effect/Semaphore";
-import { SourceControlProviderError } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
+import { SourceControlProviderError } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
 import * as ForgejoCli from "./ForgejoCli.ts";
-import * as SourceControlProvider from "@hanzodev/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@hanzo/dev-source-control-core/server/SourceControlProvider";
 import {
   isMissingExecutable,
   providerAuth,
   probeSourceControlProvider,
   type SourceControlCliDiscoverySpec,
   type SourceControlManagedCliDiscoverySpec,
-} from "@hanzodev/source-control-core/server/discovery";
+} from "@hanzo/dev-source-control-core/server/discovery";
 import { ForgejoPullRequestSchema, toForgejoChangeRequest } from "./forgejoPullRequests.ts";
 
 const isForgejoCliError = Schema.is(ForgejoCli.ForgejoCliError);

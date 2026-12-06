@@ -1,11 +1,11 @@
-import { issueTrackerSummary } from "@hanzodev/client-runtime/state/issue-trackers";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { issueTrackerSummary } from "@hanzo/dev-client-runtime/state/issue-trackers";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   EnvironmentId,
   IssueTrackerConnection,
   IssueTrackerConnectionList,
   ProjectId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { useNavigation } from "@react-navigation/native";
 import { useGT, useMessages } from "gt-react-native";

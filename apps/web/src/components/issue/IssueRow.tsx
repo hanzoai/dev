@@ -1,4 +1,4 @@
-import type { EnvironmentIssueEntry } from "@hanzodev/client-runtime/issue-list";
+import type { EnvironmentIssueEntry } from "@hanzo/dev-client-runtime/issue-list";
 import { MessageSquareIcon } from "lucide-react";
 import { memo } from "react";
 

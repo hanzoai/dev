@@ -1,4 +1,4 @@
-import { ThreadId, type WorktreeSetupSnapshot } from "@hanzodev/contracts";
+import { ThreadId, type WorktreeSetupSnapshot } from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import "~/index.css";
@@ -88,7 +88,7 @@ it("contains long branch names, commands, and errors without horizontal overflow
     setupScript: {
       name: "Bootstrap",
       command:
-        "pnpm install --frozen-lockfile && pnpm --filter @hanzodev/web run build --mode production",
+        "pnpm install --frozen-lockfile && pnpm --filter @hanzo/dev-web run build --mode production",
       terminalId: "setup-1",
     },
     error:

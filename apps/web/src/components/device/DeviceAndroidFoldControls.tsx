@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
 import * as Schema from "effect/Schema";
-import type { DeviceHubAccess } from "@hanzodev/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
 import { useAtomMount, useAtomSet, useAtomValue } from "@effect/atom-react";
 import { T, useGT } from "gt-react";
 import { useRef, useState } from "react";

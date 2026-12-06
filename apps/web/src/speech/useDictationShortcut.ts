@@ -1,8 +1,8 @@
 import {
   createFnVoiceController,
   type VoiceInputState,
-} from "@hanzodev/client-runtime/voice-input";
-import type { ResolvedKeybindingsConfig } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/voice-input";
+import type { ResolvedKeybindingsConfig } from "@hanzo/dev-contracts";
 import { useEffect, useRef, type RefObject } from "react";
 
 import { isCommandPaletteOpen } from "../commandPaletteBus";

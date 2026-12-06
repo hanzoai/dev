@@ -1,5 +1,5 @@
-import type { ChangeRequestTerminology } from "@hanzodev/client-runtime/source-control-clients";
-import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@hanzodev/contracts";
+import type { ChangeRequestTerminology } from "@hanzo/dev-client-runtime/source-control-clients";
+import type { PullRequestRef, PullRequestStack, ThreadPullRequestLink } from "@hanzo/dev-contracts";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

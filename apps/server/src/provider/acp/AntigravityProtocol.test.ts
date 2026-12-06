@@ -18,8 +18,8 @@ import {
 import {
   mergeToolCallState,
   parseSessionUpdateEvent,
-} from "@hanzodev/provider-acp/server/runtimeModel";
-import { acpToolCallDiffPatch } from "@hanzodev/provider-acp/server/adapter";
+} from "@hanzo/dev-provider-acp/server/runtimeModel";
+import { acpToolCallDiffPatch } from "@hanzo/dev-provider-acp/server/adapter";
 
 const isSessionNotification = Schema.is(AcpWireSchema.SessionNotification);
 

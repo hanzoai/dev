@@ -1,4 +1,4 @@
-import type { AuthClientMetadata, AuthPairingLink } from "@hanzodev/contracts";
+import type { AuthClientMetadata, AuthPairingLink } from "@hanzo/dev-contracts";
 import { msg } from "gt-react-native";
 
 import { m } from "../../i18n/messages";

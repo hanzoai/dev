@@ -3,11 +3,11 @@ import {
   AuthOrchestrationOperateScope,
   AuthOrchestrationReadScope,
   EnvironmentHttpApi,
-} from "@hanzodev/contracts";
-import { isDevProxiedPath } from "@hanzodev/shared/devProxy";
-import { injectMcpAppCookieBootstrap, injectMcpAppThemeBootstrap } from "@hanzodev/shared/mcpApp";
-import { FILE_PREVIEW_SCROLL_SCRIPT } from "@hanzodev/shared/htmlRender";
-import { decodeOtlpTraceRecords } from "@hanzodev/shared/observability";
+} from "@hanzo/dev-contracts";
+import { isDevProxiedPath } from "@hanzo/dev-shared/devProxy";
+import { injectMcpAppCookieBootstrap, injectMcpAppThemeBootstrap } from "@hanzo/dev-shared/mcpApp";
+import { FILE_PREVIEW_SCROLL_SCRIPT } from "@hanzo/dev-shared/htmlRender";
+import { decodeOtlpTraceRecords } from "@hanzo/dev-shared/observability";
 import * as ByteSize from "effect/ByteSize";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

@@ -14,10 +14,10 @@ import {
   type OrchestrationV2AppThread,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ProviderThread,
-} from "@hanzodev/contracts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as AcpRegistryRuntimeCoordinator from "@hanzodev/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-contracts";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as AcpRegistryRuntimeCoordinator from "@hanzo/dev-provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

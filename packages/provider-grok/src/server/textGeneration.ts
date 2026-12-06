@@ -6,11 +6,11 @@ import * as Schema from "effect/Schema";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpErrors from "effect-acp/errors";
 
-import { TextGenerationError } from "@hanzodev/contracts";
+import { TextGenerationError } from "@hanzo/dev-contracts";
 import type { GrokSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@hanzodev/shared/model";
+import { getModelSelectionStringOptionValue } from "@hanzo/dev-shared/model";
 
-import * as TextGenerationOperations from "@hanzodev/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@hanzo/dev-provider-core/server/textGenerationOperations";
 import {
   applyGrokAcpModelSelection,
   currentGrokModelIdFromSessionSetup,

@@ -6,7 +6,7 @@ import {
   type OrchestrationV2DomainEvent,
   type OrchestrationV2RunStatus,
   type OrchestrationV2StoredEvent,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 
 import {

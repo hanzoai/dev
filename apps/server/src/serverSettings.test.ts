@@ -17,8 +17,8 @@ import {
   ServerSettingsPatch,
   UsageLimitSourceId,
   type SimlockDeviceHostConfig,
-} from "@hanzodev/contracts";
-import { createModelSelection } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { createModelSelection } from "@hanzo/dev-shared/model";
 import { assert, it } from "@effect/vitest";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -36,7 +36,7 @@ import * as ServerSecretStore from "./auth/ServerSecretStore.ts";
 import { sourceControlHostSecretName } from "./sourceControl/sourceControlHostSecrets.ts";
 import * as ServerConfig from "./config.ts";
 import * as SqlitePersistence from "./persistence/Sqlite.ts";
-import { writeFileStringAtomically } from "@hanzodev/shared/atomicWrite";
+import { writeFileStringAtomically } from "@hanzo/dev-shared/atomicWrite";
 import * as ServerSettingsModule from "./serverSettings.ts";
 import { SECRET_REDACTED } from "./settingsSecrets.ts";
 import * as ManagedPolicy from "./policy/ManagedPolicy.ts";

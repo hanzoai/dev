@@ -18,7 +18,7 @@ import type {
   RelayManagedEndpoint,
   RelayManagedEndpointOrigin,
   RelayManagedEndpointRuntimeConfig,
-} from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts/relay";
 
 import * as RelayConfiguration from "../Config.ts";
 import {
@@ -189,7 +189,7 @@ export class ManagedEndpointProvider extends Context.Service<
       readonly markReleased?: boolean;
     }) => Effect.Effect<boolean, ManagedEndpointDeprovisioningFailed>;
   }
->()("hanzodev-relay/environments/ManagedEndpointProvider") {}
+>()("hanzo-dev-relay/environments/ManagedEndpointProvider") {}
 
 export interface ManagedEndpointTunnel {
   readonly id?: string | null;
@@ -284,7 +284,7 @@ export class ManagedEndpointTunnelClient extends Context.Service<
     ) => Effect.Effect<string, ManagedEndpointTunnelClientError>;
     readonly delete: (tunnelId: string) => Effect.Effect<unknown, ManagedEndpointTunnelClientError>;
   }
->()("hanzodev-relay/environments/ManagedEndpointProvider/ManagedEndpointTunnelClient") {}
+>()("hanzo-dev-relay/environments/ManagedEndpointProvider/ManagedEndpointTunnelClient") {}
 
 export const layerTunnelClient = (client: ManagedEndpointTunnelClient["Service"]) =>
   Layer.succeed(ManagedEndpointTunnelClient, client);
@@ -336,7 +336,7 @@ export class ManagedEndpointDnsClient extends Context.Service<
       dnsRecordId: string,
     ) => Effect.Effect<unknown, ManagedEndpointDnsClientError>;
   }
->()("hanzodev-relay/environments/ManagedEndpointProvider/ManagedEndpointDnsClient") {}
+>()("hanzo-dev-relay/environments/ManagedEndpointProvider/ManagedEndpointDnsClient") {}
 
 export const layerDnsClient = (client: ManagedEndpointDnsClient["Service"]) =>
   Layer.succeed(ManagedEndpointDnsClient, client);

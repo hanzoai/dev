@@ -1,11 +1,11 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { AuthOrchestrationOperateScope, type ProjectIconOverride } from "@hanzodev/contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { AuthOrchestrationOperateScope, type ProjectIconOverride } from "@hanzo/dev-contracts";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { AsyncResult } from "effect/reactivity";
 import * as Cause from "effect/Cause";
 import { msg } from "gt-react";

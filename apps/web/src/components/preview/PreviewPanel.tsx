@@ -3,7 +3,7 @@ import {
   AuthPreviewOperateScope,
   type PreviewAnnotationPayload,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { Globe, Lock } from "lucide-react";
 
 import type { ComposerImageAttachment } from "~/composerDraftStore";

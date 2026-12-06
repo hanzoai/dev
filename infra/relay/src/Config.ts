@@ -73,7 +73,7 @@ export class RelayConfiguration extends Context.Service<
     readonly legacyTunnelGraceMinutes?: number;
     readonly hanzoChat?: HanzoChatSettings;
   }
->()("hanzodev-relay/Config/RelayConfiguration") {}
+>()("hanzo-dev-relay/Config/RelayConfiguration") {}
 
 export const layer = (configuration: RelayConfiguration["Service"]) =>
   Layer.succeed(RelayConfiguration, RelayConfiguration.of(configuration));

@@ -1,4 +1,4 @@
-import type { UsageProviderKind, UsageSummary } from "@hanzodev/contracts";
+import type { UsageProviderKind, UsageSummary } from "@hanzo/dev-contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 

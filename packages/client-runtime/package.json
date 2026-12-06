@@ -1,11 +1,15 @@
 {
-  "name": "@hanzodev/client-runtime",
+  "name": "@hanzo/dev-client-runtime",
   "private": true,
   "type": "module",
   "exports": {
     "./replyModels": {
       "types": "./src/replyModels.ts",
       "default": "./src/replyModels.ts"
+    },
+    "./team-ai": {
+      "types": "./src/teamAi.ts",
+      "default": "./src/teamAi.ts"
     },
     "./pull-request-diff-fold": {
       "types": "./src/pullRequestDiffFold.ts",
@@ -665,21 +669,21 @@
     "test": "vp test run"
   },
   "dependencies": {
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/issue-tracker-linear": "workspace:*",
-    "@hanzodev/provider-acp-registry": "workspace:*",
-    "@hanzodev/provider-core": "workspace:*",
-    "@hanzodev/provider-cursor": "workspace:*",
-    "@hanzodev/provider-fx": "workspace:*",
-    "@hanzodev/provider-grok": "workspace:*",
-    "@hanzodev/provider-kiro": "workspace:*",
-    "@hanzodev/provider-muse": "workspace:*",
-    "@hanzodev/provider-opencode": "workspace:*",
-    "@hanzodev/provider-pi": "workspace:*",
-    "@hanzodev/secret-provider-definitions": "workspace:*",
-    "@hanzodev/shared": "workspace:*",
-    "@hanzodev/source-control-core": "workspace:*",
-    "@hanzodev/source-control-definitions": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-issue-tracker-linear": "workspace:*",
+    "@hanzo/dev-provider-acp-registry": "workspace:*",
+    "@hanzo/dev-provider-core": "workspace:*",
+    "@hanzo/dev-provider-cursor": "workspace:*",
+    "@hanzo/dev-provider-fx": "workspace:*",
+    "@hanzo/dev-provider-grok": "workspace:*",
+    "@hanzo/dev-provider-kiro": "workspace:*",
+    "@hanzo/dev-provider-muse": "workspace:*",
+    "@hanzo/dev-provider-opencode": "workspace:*",
+    "@hanzo/dev-provider-pi": "workspace:*",
+    "@hanzo/dev-secret-provider-definitions": "workspace:*",
+    "@hanzo/dev-shared": "workspace:*",
+    "@hanzo/dev-source-control-core": "workspace:*",
+    "@hanzo/dev-source-control-definitions": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@zap-proto/zap": "1.6.0",
     "effect": "catalog:",

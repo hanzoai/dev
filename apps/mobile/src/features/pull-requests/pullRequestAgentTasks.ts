@@ -1,9 +1,9 @@
 import {
   sourceControlClients,
   type ChangeRequestTerminology,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 import type { MenuAction } from "@react-native-menu/menu";
-import type { PullRequestDetail, PullRequestLinkedThreadsResult } from "@hanzodev/contracts";
+import type { PullRequestDetail, PullRequestLinkedThreadsResult } from "@hanzo/dev-contracts";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

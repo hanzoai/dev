@@ -1,16 +1,16 @@
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import type { VcsRef } from "@hanzodev/client-runtime/state/vcs";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import type { VcsRef } from "@hanzo/dev-client-runtime/state/vcs";
 import {
   type AtomCommandResult,
   mapAtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   VcsListRefsInput,
   VcsListRefsResult,
   VcsSwitchRefInput,
   VcsSwitchRefResult,
-} from "@hanzodev/contracts";
-import { deriveLocalBranchNameFromRemoteRef } from "@hanzodev/shared/git";
+} from "@hanzo/dev-contracts";
+import { deriveLocalBranchNameFromRemoteRef } from "@hanzo/dev-shared/git";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react-native";

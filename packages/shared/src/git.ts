@@ -5,7 +5,7 @@ import type {
   VcsStatusRemoteResult,
   VcsStatusResult,
   VcsStatusStreamEvent,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Arr from "effect/Array";
 import * as Result from "effect/Result";
 

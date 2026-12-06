@@ -11,8 +11,8 @@ import {
   DESKTOP_ROUTABLE_PROVIDERS,
   type DesktopProviderState,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import { UsageReport, type ProviderSnapshot, type UsageSummary } from "@hanzodev/usage";
+} from "@hanzo/dev-contracts";
+import { UsageReport, type ProviderSnapshot, type UsageSummary } from "@hanzo/dev-usage";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -27,8 +27,8 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { hanzoSourceZapUrl } from "@hanzodev/shared/hanzoIamAuth";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { hanzoSourceZapUrl } from "@hanzo/dev-shared/hanzoIamAuth";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import packageJson from "../../package.json" with { type: "json" };
 import * as ServerConfig from "../config.ts";

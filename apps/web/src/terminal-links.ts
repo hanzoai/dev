@@ -1,4 +1,4 @@
-import { parseFileUrlHref, resolvePathLinkTarget } from "@hanzodev/shared/fileLinks";
+import { parseFileUrlHref, resolvePathLinkTarget } from "@hanzo/dev-shared/fileLinks";
 import { isMacPlatform } from "./lib/utils";
 
 export type TerminalLinkKind = "url" | "path";

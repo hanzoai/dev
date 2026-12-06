@@ -2,8 +2,8 @@ import {
   buildHanzoSurfaceLaunchUrl,
   DEFAULT_HANZO_LOGIN_URL,
   type HanzoIamAccount,
-} from "@hanzodev/shared/hanzoIamAuth";
-import { isSharedSuperAdmin } from "@hanzodev/shared/hanzoSharedIdentity";
+} from "@hanzo/dev-shared/hanzoIamAuth";
+import { isSharedSuperAdmin } from "@hanzo/dev-shared/hanzoSharedIdentity";
 import { useAtomValue } from "@effect/atom-react";
 import {
   ChartNoAxesColumnIcon,

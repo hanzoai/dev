@@ -3,7 +3,7 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import { PluginId, PluginOperationError } from "@hanzodev/contracts";
+import { PluginId, PluginOperationError } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import { afterEach, describe, expect, it } from "@effect/vitest";
 

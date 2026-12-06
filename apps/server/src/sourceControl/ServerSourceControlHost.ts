@@ -1,5 +1,5 @@
-import * as SecretResolver from "@hanzodev/secret-provider-core/server/SecretResolver";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
+import * as SecretResolver from "@hanzo/dev-secret-provider-core/server/SecretResolver";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

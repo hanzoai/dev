@@ -1,13 +1,13 @@
-import { enabledEnvironmentIds } from "@hanzodev/client-runtime/state/connections";
+import { enabledEnvironmentIds } from "@hanzo/dev-client-runtime/state/connections";
 import {
   createEnvironmentShellAtoms,
   createEnvironmentShellSummaryAtom,
   createEnvironmentSnapshotAtom,
   EMPTY_SHELL_STATE,
   type EnvironmentShellState,
-} from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/shell";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { msg, T, useMessages } from "gt-react";
 import { useState } from "react";
 

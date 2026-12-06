@@ -1,7 +1,7 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import * as Dialog from "../../components/ui/Dialog";
 import { RegistryContext, useAtomMount, useAtomValue } from "@effect/atom-react";
-import { normalizeProviderAccentColor } from "@hanzodev/client-runtime/state/provider-instance-display";
+import { normalizeProviderAccentColor } from "@hanzo/dev-client-runtime/state/provider-instance-display";
 import {
   AuthProvidersManageScope,
   type EnvironmentId,
@@ -10,15 +10,15 @@ import {
   type ServerProvider,
   type ServerProviderResetCredits,
   type ServerProviderUsageWindow,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   type ResetCreditChoice,
   paceOf,
   paceRemainingPercent,
   remainingPercent,
   resetCountdown,
-} from "@hanzodev/shared/usageLimits";
-import { formatDuration, limitsNotice, resetCreditChoices } from "@hanzodev/shared/usageLimitsCopy";
+} from "@hanzo/dev-shared/usageLimits";
+import { formatDuration, limitsNotice, resetCreditChoices } from "@hanzo/dev-shared/usageLimitsCopy";
 import { msg, T, useGT, useMessages, Var } from "gt-react-native";
 import { type ReactNode, useContext, useRef, useState } from "react";
 import { Atom } from "effect/reactivity";

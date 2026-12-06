@@ -1,5 +1,5 @@
-import { PROVIDER_DISPLAY_NAMES, type ServerProvider } from "@hanzodev/contracts";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
+import { PROVIDER_DISPLAY_NAMES, type ServerProvider } from "@hanzo/dev-contracts";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
 import { mFallback, msg } from "gt-i18n";
 import { formatConjunctionList } from "./listFormat.ts";
 import type { MFunctionType } from "gt-i18n/types";

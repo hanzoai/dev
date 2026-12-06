@@ -1,10 +1,10 @@
 import { RegistryContext } from "@effect/atom-react";
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import {
   EnvironmentRegistry,
   PrimaryConnectionTarget,
   type ConnectionCatalogEntry,
-} from "@hanzodev/client-runtime/connection";
+} from "@hanzo/dev-client-runtime/connection";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as SubscriptionRef from "effect/SubscriptionRef";
@@ -26,7 +26,7 @@ const fixture = vi.hoisted(() => ({
 vi.mock("../../connection/runtime", async () => {
   const { Atom } = await import("effect/reactivity");
   const Layer = await import("effect/Layer");
-  const { EnvironmentRegistry } = await import("@hanzodev/client-runtime/connection");
+  const { EnvironmentRegistry } = await import("@hanzo/dev-client-runtime/connection");
   return {
     connectionAtomRuntime: Atom.runtime(
       Layer.suspend(() =>

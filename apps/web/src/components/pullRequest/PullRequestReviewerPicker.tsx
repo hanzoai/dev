@@ -3,19 +3,19 @@ import type {
   EnvironmentId,
   PullRequestRef,
   PullRequestReviewerCandidate,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   hostReviewerQuery,
   reviewerCandidateView,
   type ReviewerTruncation,
-} from "@hanzodev/client-runtime/pull-request-reviewers";
+} from "@hanzo/dev-client-runtime/pull-request-reviewers";
 import {
   emptySelection,
   isSelected,
   changeBatches,
   selectionChanges,
   toggleSelection,
-} from "@hanzodev/client-runtime/pull-request-selection";
+} from "@hanzo/dev-client-runtime/pull-request-selection";
 import { CheckIcon, UserPlusIcon } from "lucide-react";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
@@ -25,7 +25,7 @@ import { m, type MessageResolver } from "~/i18n/messages";
 import { pullRequestEnvironment } from "~/state/pullRequests";
 import { useEnvironmentQuery } from "~/state/query";
 import { useDebouncedValue } from "~/state/queries";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 
 import { toastManager } from "../ui/toast";
 import { PullRequestCandidatePicker } from "./PullRequestCandidatePicker";

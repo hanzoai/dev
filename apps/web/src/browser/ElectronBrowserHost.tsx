@@ -1,13 +1,13 @@
-import { parseScopedThreadKey } from "@hanzodev/client-runtime/environment";
+import { parseScopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 import {
   AuthPreviewOperateScope,
   type DesktopPreviewBridge,
   type DesktopPreviewOpenLinkEvent,
   type EnvironmentId,
   FILL_PREVIEW_VIEWPORT,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
 import { type ComponentProps, useState } from "react";
 
 import { primaryEnvironmentIdAtom } from "~/state/primaryEnvironment";

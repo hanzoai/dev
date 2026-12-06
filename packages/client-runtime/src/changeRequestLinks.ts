@@ -3,8 +3,8 @@ import type {
   ProjectId,
   PullRequestRef,
   RepositoryIdentity,
-} from "@hanzodev/contracts";
-import type { ChangeRequestLink } from "@hanzodev/source-control-core/shared/definition";
+} from "@hanzo/dev-contracts";
+import type { ChangeRequestLink } from "@hanzo/dev-source-control-core/shared/definition";
 
 import { sourceControlClients } from "./sourceControlClients.ts";
 

@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting } from "@hanzodev/contracts";
+import type { PreviewViewportSetting } from "@hanzo/dev-contracts";
 
 export async function commitViewportAndAspectRatio(
   setting: PreviewViewportSetting,

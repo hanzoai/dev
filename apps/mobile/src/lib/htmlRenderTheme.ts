@@ -1,4 +1,4 @@
-import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@hanzodev/shared/htmlRender";
+import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@hanzo/dev-shared/htmlRender";
 
 import {
   DEFAULT_MOBILE_THEME_ID,

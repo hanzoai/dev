@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { ProviderInstanceId, ProviderThreadId } from "@hanzodev/contracts";
+import { ProviderInstanceId, ProviderThreadId } from "@hanzo/dev-contracts";
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,

@@ -7,12 +7,12 @@ import {
   type ProviderInstanceId,
   type ServerProvider,
   type ServerProviderModel,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   createModelCapabilities,
   resolveSelectableModel,
   withHanzoReasoningCapabilities,
-} from "@hanzodev/shared/model";
+} from "@hanzo/dev-shared/model";
 
 const EMPTY_CAPABILITIES: ModelCapabilities = createModelCapabilities({
   optionDescriptors: [],

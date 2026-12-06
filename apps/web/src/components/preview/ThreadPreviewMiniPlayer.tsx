@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
-import { FILL_PREVIEW_VIEWPORT, type ScopedThreadRef } from "@hanzodev/contracts";
-import { previewPdfAssetUrl } from "@hanzodev/shared/preview";
+import { FILL_PREVIEW_VIEWPORT, type ScopedThreadRef } from "@hanzo/dev-contracts";
+import { previewPdfAssetUrl } from "@hanzo/dev-shared/preview";
 import { useEnvironmentHttpBaseUrl } from "~/state/environments";
 import { PanelRightIcon, PictureInPicture2, XIcon } from "lucide-react";
 import {
@@ -15,7 +15,7 @@ import {
 import { T, useGT } from "gt-react";
 import { create } from "zustand";
 import { useAtomValue } from "@effect/atom-react";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
 
 import { useChatCanvas } from "../chat/ChatCanvasContext";
 import type { ChatCanvasPreview } from "../chat/chatCanvasLayout";
@@ -55,10 +55,10 @@ import { useRightPanelStore } from "~/rightPanelStore";
 import { useDeviceState } from "~/state/device";
 
 import { DeviceStreamView } from "../device/DeviceStreamView";
-import type { DeviceScreenSize } from "@hanzodev/client-runtime/device/stream";
+import type { DeviceScreenSize } from "@hanzo/dev-client-runtime/device/stream";
 import { Atom } from "effect/reactivity";
 import { deviceScreenKey, deviceStreamScreenAtom } from "../device/deviceStreamSession";
-import type { PreviewStreamViewport } from "@hanzodev/client-runtime/preview/server-browser-stream";
+import type { PreviewStreamViewport } from "@hanzo/dev-client-runtime/preview/server-browser-stream";
 import { previewBridge } from "./previewBridge";
 import { PreviewUnreachable } from "./PreviewUnreachable";
 import { showPreviewPopup } from "./showPreviewPopup";

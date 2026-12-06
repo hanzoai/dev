@@ -1,4 +1,4 @@
-import type { SourceControlProviderKind } from "@hanzodev/contracts";
+import type { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import { T, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon, TriangleAlertIcon } from "lucide-react";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { totalTokens } from "@hanzodev/provider-core/server/usage";
+import { totalTokens } from "@hanzo/dev-provider-core/server/usage";
 
 import {
   type CodexScanState,

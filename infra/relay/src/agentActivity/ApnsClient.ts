@@ -1,4 +1,4 @@
-import type { RelayAgentActivityAggregateState } from "@hanzodev/contracts/relay";
+import type { RelayAgentActivityAggregateState } from "@hanzo/dev-contracts/relay";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -262,7 +262,7 @@ export class ApnsClient extends Context.Service<
       readonly issuedAtUnixSeconds: number;
     }) => Effect.Effect<ApnsDeliveryResult, ApnsError>;
   }
->()("hanzodev-relay/agentActivity/ApnsClient") {}
+>()("hanzo-dev-relay/agentActivity/ApnsClient") {}
 
 const make = Effect.gen(function* () {
   const httpClient = yield* HttpClient.HttpClient;

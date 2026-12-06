@@ -1,4 +1,4 @@
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import {
   buildEnvironmentCaptureCommand,
   extractEnvironmentValues,
@@ -10,8 +10,8 @@ import {
   resolveWindowsEnvironment,
   setWindowsPath,
   WindowsShellEnvironment,
-} from "@hanzodev/shared/shell";
-import { USAGE_ENV_KEYS } from "@hanzodev/usage/catalog";
+} from "@hanzo/dev-shared/shell";
+import { USAGE_ENV_KEYS } from "@hanzo/dev-usage/catalog";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

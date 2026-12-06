@@ -1,9 +1,9 @@
-import type { UsageProviderKind } from "@hanzodev/contracts";
+import type { UsageProviderKind } from "@hanzo/dev-contracts";
 import type {
   TranscriptUsageFormat,
   UsageRecord,
   UsageSpeed,
-} from "@hanzodev/provider-core/server/usage";
+} from "@hanzo/dev-provider-core/server/usage";
 import * as Schema from "effect/Schema";
 
 import { CLAUDE_SYNTHETIC_MODEL } from "../provider/Drivers/claudeUsage.ts";

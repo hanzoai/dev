@@ -1,4 +1,4 @@
-import { GUEST_RENDER_ROUTE, GUEST_SHARE_PARAM } from "@hanzodev/contracts";
+import { GUEST_RENDER_ROUTE, GUEST_SHARE_PARAM } from "@hanzo/dev-contracts";
 import {
   type HtmlRenderReference,
   HTML_RENDER_COLUMN_WIDTH,
@@ -9,7 +9,7 @@ import {
   htmlRenderThemeMessage,
   readHtmlRenderContentHeight,
   readHtmlRenderLinkRequest,
-} from "@hanzodev/shared/htmlRender";
+} from "@hanzo/dev-shared/htmlRender";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { useHtmlRenderTheme } from "~/hooks/useHtmlRenderTheme";

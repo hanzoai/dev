@@ -1,4 +1,4 @@
-import type { ProviderInteractionMode } from "@hanzodev/contracts";
+import type { ProviderInteractionMode } from "@hanzo/dev-contracts";
 
 // Codex truncates entries over 4,000 bytes; keep each section self-contained and below that limit.
 export const HANZO_DEV_ORCHESTRATION_SECTIONS: ReadonlyArray<string> = [

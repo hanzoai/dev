@@ -1,5 +1,5 @@
-import type { IssueState, IssueTrackerKind } from "@hanzodev/contracts";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import type { IssueState, IssueTrackerKind } from "@hanzo/dev-contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { CircleCheckIcon, CircleDotIcon, CircleSlashIcon, TicketIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";

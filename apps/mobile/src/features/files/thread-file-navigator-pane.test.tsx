@@ -1,11 +1,11 @@
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { act, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";
 
 const queries = vi.hoisted(() => [] as { cwd: string | null; searchQuery: string }[]);
 
-vi.mock("@hanzodev/client-runtime/state/filesystem", () => ({
+vi.mock("@hanzo/dev-client-runtime/state/filesystem", () => ({
   resolveFilesystemReadAccess: () => ({ canReadFiles: true, isPending: false }),
 }));
 vi.mock("../../state/session", () => ({ environmentSession: { sessionStateAtom: () => null } }));

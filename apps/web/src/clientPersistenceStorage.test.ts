@@ -1,4 +1,4 @@
-import { DEFAULT_CLIENT_SETTINGS } from "@hanzodev/contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@hanzo/dev-contracts";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 function createLocalStorageStub(): Storage {

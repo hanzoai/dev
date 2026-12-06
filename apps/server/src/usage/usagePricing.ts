@@ -3,9 +3,9 @@ import type {
   UsageCostSource,
   UsageModelPriceOverride,
   UsageTokenTotals,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
-import type { UsageRecord, UsageSpeed } from "@hanzodev/provider-core/server/usage";
+import type { UsageRecord, UsageSpeed } from "@hanzo/dev-provider-core/server/usage";
 
 export interface TokenRates {
   readonly inputCostPerToken: number;

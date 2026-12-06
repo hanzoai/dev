@@ -3,7 +3,7 @@ import {
   DEFAULT_MAX_TERMINAL_BUFFER_BYTES,
   EMPTY_TERMINAL_BUFFER_STATE,
   terminalOutputText,
-} from "@hanzodev/client-runtime/state/terminal";
+} from "@hanzo/dev-client-runtime/state/terminal";
 import { expect, it, vi } from "vite-plus/test";
 
 import { createTerminalOutputWriter } from "./terminalOutputWriter";

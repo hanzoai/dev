@@ -11,7 +11,7 @@ import {
   ThreadId,
   ThreadIssueLinkSource,
   TrimmedNonEmptyString,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import * as Tool from "effect/ai/Tool";
 import * as Toolkit from "effect/ai/Toolkit";

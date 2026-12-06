@@ -49,7 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           corepack enable
-          pnpm install --frozen-lockfile --ignore-scripts --filter '@hanzodev/web...' --filter '@hanzo/dev...'
+          pnpm install --frozen-lockfile --ignore-scripts --filter '@hanzo/dev-web...' --filter '@hanzo/dev...'
           (cd apps/web && ./node_modules/.bin/vp build --config vite.embed.config.ts)
           pnpm --filter @hanzo/dev run build:builder
           pnpm --filter @hanzo/dev run build:assemble

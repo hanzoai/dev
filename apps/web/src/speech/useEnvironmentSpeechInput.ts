@@ -6,18 +6,18 @@ import {
   selectEnvironmentSpeechModel,
   voiceInputBlocksSubmission,
   type VoiceInputState,
-} from "@hanzodev/client-runtime/voice-input";
-import type { PreparedConnection } from "@hanzodev/client-runtime/connection";
-import { AuthOrchestrationOperateScope, CLOUD_SPEECH_LABELS } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/voice-input";
+import type { PreparedConnection } from "@hanzo/dev-client-runtime/connection";
+import { AuthOrchestrationOperateScope, CLOUD_SPEECH_LABELS } from "@hanzo/dev-contracts";
 import type {
   EnvironmentId,
   EnvironmentSpeechModel,
   EnvironmentSpeechStatus,
   ProjectId,
   SpeechBenchmarkTier,
-} from "@hanzodev/contracts";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
-import { chooseSetupSpeechModel } from "@hanzodev/shared/speech";
+} from "@hanzo/dev-contracts";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
+import { chooseSetupSpeechModel } from "@hanzo/dev-shared/speech";
 import { useRouter } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import { msg, useGT } from "gt-react";

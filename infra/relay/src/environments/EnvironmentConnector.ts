@@ -4,8 +4,8 @@ import {
   EnvironmentHttpForbiddenError,
   EnvironmentHttpInternalServerError,
   EnvironmentHttpUnauthorizedError,
-} from "@hanzodev/contracts";
-import { makeEnvironmentHttpApiClient } from "@hanzodev/client-runtime/rpc";
+} from "@hanzo/dev-contracts";
+import { makeEnvironmentHttpApiClient } from "@hanzo/dev-client-runtime/rpc";
 import {
   RelayCloudEnvironmentHealthProofPayload,
   RelayEnvironmentHealthResponse,
@@ -18,7 +18,7 @@ import {
   type RelayEnvironmentConnectResponse,
   type RelayEnvironmentStatusResponse,
   type RelayManagedEndpoint,
-} from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts/relay";
 import {
   normalizeRelayIssuer,
   RELAY_HEALTH_REQUEST_TYP,
@@ -26,8 +26,8 @@ import {
   RELAY_MINT_REQUEST_TYP,
   RELAY_MINT_RESPONSE_TYP,
   verifyRelayJwt,
-} from "@hanzodev/shared/relayJwt";
-import { stableStringify } from "@hanzodev/shared/relaySigning";
+} from "@hanzo/dev-shared/relayJwt";
+import { stableStringify } from "@hanzo/dev-shared/relaySigning";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Signature from "effect/crypto/Signature";
@@ -149,7 +149,7 @@ export class EnvironmentConnector extends Context.Service<
       readonly environmentId: string;
     }) => Effect.Effect<RelayEnvironmentStatusResponse, EnvironmentConnectorError>;
   }
->()("hanzodev-relay/environments/EnvironmentConnector") {}
+>()("hanzo-dev-relay/environments/EnvironmentConnector") {}
 
 const isEnvironmentHealthError = Schema.is(
   Schema.Union([

@@ -1,6 +1,6 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { settlePromise } from "@hanzodev/client-runtime/state/runtime";
-import type { DesktopSshPasswordPromptRequest } from "@hanzodev/contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { settlePromise } from "@hanzo/dev-client-runtime/state/runtime";
+import type { DesktopSshPasswordPromptRequest } from "@hanzo/dev-contracts";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import { msg, T, useGT, Var } from "gt-react";

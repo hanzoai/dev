@@ -2,8 +2,8 @@ import { useFocusEffect } from "@react-navigation/native";
 import {
   pullRequestChecksRefreshIntervalMs,
   resolvePullRequestDetailChecks,
-} from "@hanzodev/client-runtime/pull-request-checks";
-import type { PullRequestDetail } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/pull-request-checks";
+import type { PullRequestDetail } from "@hanzo/dev-contracts";
 import { useEnvironmentServerConfig } from "../../state/entities";
 import { composerPullRequests } from "../../state/pull-requests";
 import { useEnvironmentQuery } from "../../state/query";

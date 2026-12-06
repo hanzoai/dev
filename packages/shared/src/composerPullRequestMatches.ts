@@ -1,4 +1,4 @@
-import type { ThreadPullRequestKey, ThreadPullRequestLink } from "@hanzodev/contracts";
+import type { ThreadPullRequestKey, ThreadPullRequestLink } from "@hanzo/dev-contracts";
 
 import { visibleThreadPullRequests } from "./threadPullRequests.ts";
 

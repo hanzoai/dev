@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import type { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 import { createContext, type MouseEvent } from "react";
 
 export interface ComposerContextActions {

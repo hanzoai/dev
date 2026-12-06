@@ -1,20 +1,20 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { Tooltip, TooltipTrigger, TooltipPopup } from "../ui/tooltip";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { visibleLinkedThreads } from "@hanzodev/client-runtime/state/threads";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId, PullRequestRef, ScopedThreadRef, ThreadId } from "@hanzodev/contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { visibleLinkedThreads } from "@hanzo/dev-client-runtime/state/threads";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId, PullRequestRef, ScopedThreadRef, ThreadId } from "@hanzo/dev-contracts";
 import { MessageSquareIcon } from "lucide-react";
 import { Branch, msg, T, useGT } from "gt-react";
 import { useState } from "react";
 
 import { m } from "~/i18n/messages";
-import { threadPullRequestLinkMode } from "@hanzodev/client-runtime/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@hanzo/dev-client-runtime/thread-pull-request-compatibility";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { normalizeThreadPullRequestKey } from "@hanzodev/client-runtime/thread-pull-requests";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { normalizeThreadPullRequestKey } from "@hanzo/dev-client-runtime/thread-pull-requests";
 import {
   useAnyEnvironmentHiding,
   useEnvironmentThreadRefs,

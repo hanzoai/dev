@@ -20,12 +20,12 @@ import {
   TurnItemId,
   type ModelSelection,
   type OrchestrationV2DomainEvent,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
-} from "@hanzodev/shared/assistantCitations";
-import { projectComposerContextForProvider } from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/assistantCitations";
+import { projectComposerContextForProvider } from "@hanzo/dev-shared/composerContextReferences";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -46,9 +46,9 @@ import * as ServerSettings from "../serverSettings.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as CommandReceiptStore from "./CommandReceiptStore.ts";
 import { userFacingDispatchErrorMessage } from "./UserFacingErrors.ts";
-import { checkpointWorkspace } from "@hanzodev/provider-testing/replayWorkspace";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+import { checkpointWorkspace } from "@hanzo/dev-provider-testing/replayWorkspace";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 
 const driver = ProviderDriverKind.make("codex");
 const instanceId = ProviderInstanceId.make("codex");

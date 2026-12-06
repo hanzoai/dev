@@ -1,6 +1,6 @@
-import { TextGenerationError } from "@hanzodev/contracts";
+import { TextGenerationError } from "@hanzo/dev-contracts";
 import { FxSettings } from "../settings.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -9,37 +9,37 @@ import * as Schema from "effect/Schema";
 import * as HttpClient from "effect/http/HttpClient";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import type * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import * as ProviderLatestVersions from "@hanzodev/provider-core/server/ProviderLatestVersions";
+import type * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import * as ProviderLatestVersions from "@hanzo/dev-provider-core/server/ProviderLatestVersions";
 import { type FxAdapterV2DriverEnv, makeFxAdapterV2Driver } from "./adapter.ts";
-import { ProviderDriverError } from "@hanzodev/provider-core/server/errors";
+import { ProviderDriverError } from "@hanzo/dev-provider-core/server/errors";
 import {
   buildInitialFxProviderSnapshot,
   checkFxProviderStatus,
   readFxDefaultChoice,
 } from "./status.ts";
-import { makeManagedServerProvider } from "@hanzodev/provider-core/server/managedProvider";
+import { makeManagedServerProvider } from "@hanzo/dev-provider-core/server/managedProvider";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@hanzodev/provider-core/server/driver";
-import { withInstanceIdentity } from "@hanzodev/provider-core/server/instanceIdentity";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
+} from "@hanzo/dev-provider-core/server/driver";
+import { withInstanceIdentity } from "@hanzo/dev-provider-core/server/instanceIdentity";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
 import { discoverFxSkills } from "./skills.ts";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   makeCachedProviderMaintenanceResolution,
   resolveProviderMaintenanceCapabilitiesEffect,
-} from "@hanzodev/provider-core/server/maintenanceResolver";
+} from "@hanzo/dev-provider-core/server/maintenanceResolver";
 import { fetchLatestFxVersion, makeFxMaintenance } from "./maintenance.ts";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@hanzodev/provider-core/server/snapshotSettings";
-import type { ProviderTextGeneration } from "@hanzodev/provider-core/server/textGeneration";
+} from "@hanzo/dev-provider-core/server/snapshotSettings";
+import type { ProviderTextGeneration } from "@hanzo/dev-provider-core/server/textGeneration";
 import { FX_DRIVER_KIND } from "./acpSupport.ts";
 
 const decodeFxSettings = Schema.decodeSync(FxSettings);

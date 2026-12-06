@@ -1,16 +1,16 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { filePreviewDelimiter } from "@hanzodev/shared/delimitedPreview";
-import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@hanzodev/contracts";
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
-import { readFilePreviewResponse } from "@hanzodev/client-runtime/file-preview";
-import { settlePromise } from "@hanzodev/client-runtime/state/runtime";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { filePreviewDelimiter } from "@hanzo/dev-shared/delimitedPreview";
+import type { AssetResource, EnvironmentId, ScopedThreadRef } from "@hanzo/dev-contracts";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
+import { readFilePreviewResponse } from "@hanzo/dev-client-runtime/file-preview";
+import { settlePromise } from "@hanzo/dev-client-runtime/state/runtime";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Cause from "effect/Cause";
 import {
   filePreviewKind,
   officePreviewKind,
   FILE_TEXT_PREVIEW_MAX_BYTES,
-} from "@hanzodev/shared/filePreview";
+} from "@hanzo/dev-shared/filePreview";
 import {
   ChevronRightIcon,
   DownloadIcon,
@@ -29,7 +29,7 @@ import { m, type MessageResolver } from "~/i18n/messages";
 
 import { useAssetUrlRefresh } from "~/assets/assetUrls";
 import ChatMarkdown from "~/components/ChatMarkdown";
-import { maskMarkdownFrontmatter } from "@hanzodev/shared/markdownFrontmatter";
+import { maskMarkdownFrontmatter } from "@hanzo/dev-shared/markdownFrontmatter";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { toastManager } from "~/components/ui/toast";
 import { namedClipboardTarget, useCopyToClipboard } from "~/hooks/useCopyToClipboard";

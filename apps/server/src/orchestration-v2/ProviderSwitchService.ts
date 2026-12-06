@@ -3,8 +3,8 @@ import {
   OrchestrationV2ThreadProjection,
   ProviderSessionId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { modelSelectionsEqual } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { modelSelectionsEqual } from "@hanzo/dev-shared/model";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

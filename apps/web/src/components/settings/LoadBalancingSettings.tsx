@@ -1,4 +1,4 @@
-import { resolveEnvironmentMachineKind } from "@hanzodev/contracts";
+import { resolveEnvironmentMachineKind } from "@hanzo/dev-contracts";
 import { msg, T, useGT, useMessages } from "gt-react";
 
 import {

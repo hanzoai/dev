@@ -6,15 +6,15 @@ import {
   type OrchestrationV2Subagent,
   type RuntimeRequestId,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import type * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import { reportLabel } from "@hanzodev/provider-core/server/notification";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
+import { reportLabel } from "@hanzo/dev-provider-core/server/notification";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
 
 import { forkParked } from "../serverActivation.ts";
 import * as Orchestrator from "./Orchestrator.ts";

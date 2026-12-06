@@ -1,7 +1,7 @@
 import { msg } from "gt-react";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m } from "~/i18n/messages";
-import type { EnvironmentThreadShell, ThreadStructure } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentThreadShell, ThreadStructure } from "@hanzo/dev-client-runtime/state/shell";
 import type { ComposerThreadTarget } from "../../composerDraftStore";
 import type { ComposerHandleRef } from "../../composerHandleContext";
 import type { SessionPhase } from "../../types";
@@ -13,13 +13,13 @@ import {
   type ScopedThreadRef,
   type ThreadId,
   type RunId,
-} from "@hanzodev/contracts";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import { useNavigate } from "@tanstack/react-router";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { readLocalApi } from "../../localApi";
 import { findRevertCheckpoint } from "../../session-logic";
 import { type ChatMessage } from "../../types";

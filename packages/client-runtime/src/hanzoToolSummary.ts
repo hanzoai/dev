@@ -1,6 +1,6 @@
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
-import type { HanzoMcpToolSummaryAction } from "@hanzodev/shared/hanzoMcpToolPresentation";
+import type { HanzoMcpToolSummaryAction } from "@hanzo/dev-shared/hanzoMcpToolPresentation";
 
 export interface HanzoToolSummaryCall {
   readonly input: unknown;

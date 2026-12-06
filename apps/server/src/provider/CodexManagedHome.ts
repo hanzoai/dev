@@ -1,4 +1,4 @@
-import type { CodexSettings, ProviderInstanceId } from "@hanzodev/contracts";
+import type { CodexSettings, ProviderInstanceId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Path from "effect/Path";
 import { resolveCodexHomeLayout } from "./Drivers/CodexHomeLayout.ts";

@@ -1,4 +1,4 @@
-import type { DesktopBridge, DesktopDiscoveredSshHost } from "@hanzodev/contracts";
+import type { DesktopBridge, DesktopDiscoveredSshHost } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";

@@ -5,9 +5,9 @@ import {
   type IssueCandidatesTarget,
   type IssueListTarget,
   type MergedIssueList,
-} from "@hanzodev/client-runtime/state/issues";
+} from "@hanzo/dev-client-runtime/state/issues";
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentId, ThreadIssueLink } from "@hanzodev/contracts";
+import type { EnvironmentId, ThreadIssueLink } from "@hanzo/dev-contracts";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "../rpc/atomRegistry";

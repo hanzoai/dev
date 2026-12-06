@@ -5,9 +5,9 @@ import {
   deviceToolVersionLabels,
   deviceToolUpdateOwnership,
   deviceToolUpdatePolicy,
-} from "@hanzodev/client-runtime/state/device";
+} from "@hanzo/dev-client-runtime/state/device";
 import { useIsFocused, useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { msg, T, useGT } from "gt-react-native";
 import { useEffect, useRef, useState, type RefObject } from "react";

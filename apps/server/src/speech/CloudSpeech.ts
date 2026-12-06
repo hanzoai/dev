@@ -11,9 +11,9 @@ import {
   type CloudSpeechProvider,
   EnvironmentSpeechTranscriptionResult,
   type SpeechTranscriptionOptions,
-} from "@hanzodev/contracts";
-import * as SecretResolver from "@hanzodev/secret-provider-core/server/SecretResolver";
-import { cloudSpeechLanguages, effectiveSpeechLanguage } from "@hanzodev/shared/speech";
+} from "@hanzo/dev-contracts";
+import * as SecretResolver from "@hanzo/dev-secret-provider-core/server/SecretResolver";
+import { cloudSpeechLanguages, effectiveSpeechLanguage } from "@hanzo/dev-shared/speech";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

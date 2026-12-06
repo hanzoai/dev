@@ -22,10 +22,10 @@ import {
   type OrchestrationV2ServerCommand,
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2ThreadShell,
-} from "@hanzodev/contracts";
-import { pinOrderKeyBetween } from "@hanzodev/shared/pinOrderKey";
+} from "@hanzo/dev-contracts";
+import { pinOrderKeyBetween } from "@hanzo/dev-shared/pinOrderKey";
 import * as DateTime from "effect/DateTime";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as TestClock from "effect/testing/TestClock";
@@ -78,7 +78,7 @@ const declaredFailure = (result: McpSchema.CallToolResult) => {
   const text = result.content[0];
   return result.isError === true && text?.type === "text" ? JSON.parse(text.text) : undefined;
 };
-import { htmlRenderFromToolItem } from "@hanzodev/shared/toolOutput";
+import { htmlRenderFromToolItem } from "@hanzo/dev-shared/toolOutput";
 
 const decodeMcpAttachmentInput = Schema.decodeUnknownEffect(McpAttachmentInput);
 const decodeThreadReadResult = Schema.decodeUnknownEffect(OrchestratorMcpThreadReadResult);

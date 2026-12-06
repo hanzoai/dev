@@ -1,7 +1,7 @@
 import { useAtomMount } from "@effect/atom-react";
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import { createThreadVisitTracker } from "@hanzodev/client-runtime/state/thread-visits";
-import { type ScopedThreadRef } from "@hanzodev/contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import { createThreadVisitTracker } from "@hanzo/dev-client-runtime/state/thread-visits";
+import { type ScopedThreadRef } from "@hanzo/dev-contracts";
 
 import { environmentCatalog } from "../../connection/catalog";
 import { useUiStateStore } from "../../uiStateStore";

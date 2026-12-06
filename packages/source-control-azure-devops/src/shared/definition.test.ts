@@ -1,9 +1,9 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
-import type { ChangeRequestProjectIdentity } from "@hanzodev/source-control-core/shared/definition";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
+import type { ChangeRequestProjectIdentity } from "@hanzo/dev-source-control-core/shared/definition";
 import {
   makeSourceControlDefinitionRegistry,
   recognizeRemoteWith,
-} from "@hanzodev/source-control-core/shared/definition";
+} from "@hanzo/dev-source-control-core/shared/definition";
 import { describe, expect, it } from "vite-plus/test";
 
 import { definition } from "./definition.ts";

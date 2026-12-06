@@ -1,4 +1,4 @@
-import type { SourceControlMediaRequest } from "@hanzodev/source-control-core/server/driver";
+import type { SourceControlMediaRequest } from "@hanzo/dev-source-control-core/server/driver";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";

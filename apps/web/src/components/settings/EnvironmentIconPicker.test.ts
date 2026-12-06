@@ -1,4 +1,4 @@
-import type { ServerConfig } from "@hanzodev/contracts";
+import type { ServerConfig } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveEnvironmentIconPickerLock } from "./EnvironmentIconPicker";

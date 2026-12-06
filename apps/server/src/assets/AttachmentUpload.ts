@@ -5,8 +5,8 @@ import {
   ATTACHMENT_UPLOAD_URL_TTL_MS,
   type AttachmentCreateUploadUrlInput,
   AttachmentUploadSigningKeyError,
-} from "@hanzodev/contracts";
-import { isSvgAttachment } from "@hanzodev/shared/image";
+} from "@hanzo/dev-contracts";
+import { isSvgAttachment } from "@hanzo/dev-shared/image";
 import * as Clock from "effect/Clock";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";

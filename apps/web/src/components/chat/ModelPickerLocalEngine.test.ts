@@ -1,4 +1,4 @@
-import type { ProviderInstanceId } from "@hanzodev/contracts";
+import type { ProviderInstanceId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { ProviderInstanceEntry } from "../../providerInstances";

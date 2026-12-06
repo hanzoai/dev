@@ -1,20 +1,20 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { SourceControlProviderError, type ChangeRequest } from "@hanzodev/contracts";
+import { SourceControlProviderError, type ChangeRequest } from "@hanzo/dev-contracts";
 
 import * as AzureDevOpsChangeRequestTemplate from "./azureDevOpsChangeRequestTemplate.ts";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
 import * as AzureDevOpsCli from "./AzureDevOpsCli.ts";
 import type { NormalizedAzureDevOpsPullRequestRecord } from "./azureDevOpsPullRequests.ts";
-import * as SourceControlProvider from "@hanzodev/source-control-core/server/SourceControlProvider";
+import * as SourceControlProvider from "@hanzo/dev-source-control-core/server/SourceControlProvider";
 import {
   combinedAuthOutput,
   firstSafeAuthLine,
   providerAuth,
   type SourceControlAuthProbeInput,
   type SourceControlCliDiscoverySpec,
-} from "@hanzodev/source-control-core/server/discovery";
+} from "@hanzo/dev-source-control-core/server/discovery";
 
 function parseAzureAuth(input: SourceControlAuthProbeInput) {
   const account = input.stdout.trim().split(/\r?\n/)[0]?.trim();

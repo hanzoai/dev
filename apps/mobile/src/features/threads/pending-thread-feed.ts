@@ -2,11 +2,11 @@ import {
   isCompactionCommandMessage,
   type ThreadGuestMessage,
   type ThreadGuestShare,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { LIVE_ACTIVITY_ROW_ID, type ThreadFeedEntry } from "../../lib/threadActivity";
 import { scopedThreadKey } from "../../lib/scopedEntities";
-import { threadHasCaughtUpTo } from "@hanzodev/client-runtime/state/threads";
-import { resolveUserMessageGrouping } from "@hanzodev/client-runtime/user-message";
+import { threadHasCaughtUpTo } from "@hanzo/dev-client-runtime/state/threads";
+import { resolveUserMessageGrouping } from "@hanzo/dev-client-runtime/user-message";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

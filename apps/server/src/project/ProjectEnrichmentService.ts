@@ -1,4 +1,4 @@
-import type { RepositoryIdentity } from "@hanzodev/contracts";
+import type { RepositoryIdentity } from "@hanzo/dev-contracts";
 import * as Cache from "effect/Cache";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";

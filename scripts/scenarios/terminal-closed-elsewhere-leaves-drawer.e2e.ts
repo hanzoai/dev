@@ -1,4 +1,4 @@
-import { ThreadId } from "@hanzodev/contracts";
+import { ThreadId } from "@hanzo/dev-contracts";
 import { expect } from "e2e";
 import * as Effect from "effect/Effect";
 

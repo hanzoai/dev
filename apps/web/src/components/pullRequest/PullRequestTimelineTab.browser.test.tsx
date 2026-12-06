@@ -3,7 +3,7 @@ import {
   ProjectId,
   SourceControlProviderKind,
   type PullRequestDetailView,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 
 import { render } from "../../../test/render";

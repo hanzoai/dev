@@ -1,4 +1,4 @@
-import { SecretProviderId } from "@hanzodev/contracts";
+import { SecretProviderId } from "@hanzo/dev-contracts";
 import * as Result from "effect/Result";
 import { describe, expect, it } from "vite-plus/test";
 

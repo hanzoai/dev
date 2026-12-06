@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestRef } from "@hanzodev/contracts";
+import type { EnvironmentId, PullRequestRef } from "@hanzo/dev-contracts";
 import { T } from "gt-react";
 import { useState } from "react";
 

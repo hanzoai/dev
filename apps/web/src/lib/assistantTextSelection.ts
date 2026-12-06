@@ -1,18 +1,18 @@
-import { type AssistantCitation } from "@hanzodev/contracts";
+import { type AssistantCitation } from "@hanzo/dev-contracts";
 
 import { mathWrapperOf } from "../markdown-clipboard";
 
 export {
   createAssistantTextSelector,
   findAssistantCitationText,
-} from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-shared/assistantCitations";
 import {
   createAssistantTextSelector,
   findAssistantCitationText,
   splitsSurrogatePair,
   type AssistantTextSelector,
-} from "@hanzodev/shared/assistantCitations";
-export type { AssistantTextSelector } from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-shared/assistantCitations";
+export type { AssistantTextSelector } from "@hanzo/dev-shared/assistantCitations";
 
 export type AssistantCitationSourceAnchor = {
   source: HTMLElement;

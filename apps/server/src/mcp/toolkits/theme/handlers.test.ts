@@ -4,7 +4,7 @@ import {
   type EnvironmentThemeFile,
   ProviderInstanceId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Stream from "effect/Stream";

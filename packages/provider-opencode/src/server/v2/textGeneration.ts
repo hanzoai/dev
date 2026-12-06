@@ -1,7 +1,7 @@
 // Generate endpoints return 403 on the free tier; use and remove a temporary prompt session.
 import { AbsolutePath, Location, Model, Provider, Session } from "@opencode/client/effect";
-import { TextGenerationError } from "@hanzodev/contracts";
-import { getModelSelectionStringOptionValue } from "@hanzodev/shared/model";
+import { TextGenerationError } from "@hanzo/dev-contracts";
+import { getModelSelectionStringOptionValue } from "@hanzo/dev-shared/model";
 import * as NodeURL from "node:url";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -9,11 +9,11 @@ import * as FileSystem from "effect/FileSystem";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import { isProviderNativeImageAttachment } from "@hanzodev/provider-core/server/attachmentPrompt";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
+import { isProviderNativeImageAttachment } from "@hanzo/dev-provider-core/server/attachmentPrompt";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
 import * as OpenCode2Server from "./OpenCode2Server.ts";
 import * as OpenCodeRuntime from "../OpenCodeRuntime.ts";
-import * as TextGenerationOperations from "@hanzodev/provider-core/server/textGenerationOperations";
+import * as TextGenerationOperations from "@hanzo/dev-provider-core/server/textGenerationOperations";
 
 const isTextGenerationError = Schema.is(TextGenerationError);
 

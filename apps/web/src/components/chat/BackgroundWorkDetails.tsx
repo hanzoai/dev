@@ -2,9 +2,9 @@ import type {
   EnvironmentId,
   OrchestrationV2PendingBackgroundTask,
   ThreadId,
-} from "@hanzodev/contracts";
-import type { ThreadStructure } from "@hanzodev/client-runtime/state/shell";
-import { backgroundWorkHoldsCompletion } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
+} from "@hanzo/dev-contracts";
+import type { ThreadStructure } from "@hanzo/dev-client-runtime/state/shell";
+import { backgroundWorkHoldsCompletion } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
 import { T, useGT } from "gt-react";
 import { useState } from "react";
 

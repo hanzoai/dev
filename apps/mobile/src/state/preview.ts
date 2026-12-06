@@ -1,15 +1,15 @@
 import { useAtomValue } from "@effect/atom-react";
-import { parseScopedThreadKey, scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import { PREVIEW_STREAM_BASE_PATH } from "@hanzodev/client-runtime/preview/server-browser-stream";
-import { createPreviewEnvironmentAtoms } from "@hanzodev/client-runtime/state/preview";
-import { resolveDeviceHubAccess } from "@hanzodev/client-runtime/state/deviceHubAccess";
+import { parseScopedThreadKey, scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import { PREVIEW_STREAM_BASE_PATH } from "@hanzo/dev-client-runtime/preview/server-browser-stream";
+import { createPreviewEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/preview";
+import { resolveDeviceHubAccess } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
 import type {
   EnvironmentId,
   PreviewEvent,
   PreviewListResult,
   PreviewSessionSnapshot,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";

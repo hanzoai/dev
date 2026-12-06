@@ -2,7 +2,7 @@ import {
   RelayClientTracer,
   withLocalTracing,
   withRelayClientTracing,
-} from "@hanzodev/shared/relayTracing";
+} from "@hanzo/dev-shared/relayTracing";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";

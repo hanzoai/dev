@@ -1,14 +1,14 @@
-import { threadChipCopyTarget } from "@hanzodev/client-runtime/thread-reference";
+import { threadChipCopyTarget } from "@hanzo/dev-client-runtime/thread-reference";
 import {
   type ComposerContextClipboardFragment,
   EnvironmentId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextFragment,
-} from "@hanzodev/shared/composerContextClipboard";
-import { threadContextRecord } from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextClipboard";
+import { threadContextRecord } from "@hanzo/dev-shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 
 import { importPastedComposerText } from "./composerInlineTokenPaste";

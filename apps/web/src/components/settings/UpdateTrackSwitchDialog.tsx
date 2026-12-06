@@ -1,10 +1,10 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { useAtomValue } from "@effect/atom-react";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import type { DesktopUpdateChannel } from "@hanzodev/contracts";
-import { acceptsTrackSwitchRelease, desktopUpdateChannelOf } from "@hanzodev/shared/cliRelease";
-import { isMacPlatform } from "@hanzodev/shared/keybindings";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import type { DesktopUpdateChannel } from "@hanzo/dev-contracts";
+import { acceptsTrackSwitchRelease, desktopUpdateChannelOf } from "@hanzo/dev-shared/cliRelease";
+import { isMacPlatform } from "@hanzo/dev-shared/keybindings";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { useState } from "react";
 import { AsyncResult } from "effect/reactivity";

@@ -1,4 +1,4 @@
-import { projectComposerContextForProvider } from "@hanzodev/shared/composerContextReferences";
+import { projectComposerContextForProvider } from "@hanzo/dev-shared/composerContextReferences";
 import {
   MessageId,
   type ModelSelection,
@@ -8,7 +8,7 @@ import {
   ProviderTurnId,
   RunAttemptId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type * as DateTime from "effect/DateTime";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -17,7 +17,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import * as McpAppModelContext from "../mcpApps/McpAppModelContext.ts";
 import * as EventSink from "./EventSink.ts";
 import * as ProjectionStore from "./ProjectionStore.ts";

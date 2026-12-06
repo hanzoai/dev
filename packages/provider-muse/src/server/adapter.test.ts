@@ -20,9 +20,9 @@ import {
   ThreadId,
   type OrchestrationV2AppThread,
   type OrchestrationV2ProviderThread,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { AgentScope } from "@hanzodev/shared/AgentScope";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
 import { MuseSettings } from "../settings.ts";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -36,14 +36,14 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
 
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
 import type { MuseItem, MuseSubscriptionUsage } from "./protocol.ts";
 import type { MuseSdkHost, MuseSdkHostOptions } from "./sdk.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import type { ProviderUsageLimitsReport } from "@hanzodev/provider-core/server/snapshot";
-import type * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import type { ProviderUsageLimitsReport } from "@hanzo/dev-provider-core/server/snapshot";
+import type * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import { makeMuseAdapterV2, type MuseAdapterV2Options } from "./adapter.ts";
 
 const testLayer = Layer.mergeAll(

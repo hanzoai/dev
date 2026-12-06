@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { act } from "react";
 import * as React from "react";
 import { createRoot } from "react-dom/client";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { retargetSavedNewTaskDraft } from "../../state/use-composer-drafts";
 

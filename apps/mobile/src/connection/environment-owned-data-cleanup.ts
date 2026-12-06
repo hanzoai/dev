@@ -1,6 +1,6 @@
-import { safeErrorLogAttributes } from "@hanzodev/client-runtime/errors";
-import { Persistence } from "@hanzodev/client-runtime/platform";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { safeErrorLogAttributes } from "@hanzo/dev-client-runtime/errors";
+import { Persistence } from "@hanzo/dev-client-runtime/platform";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";

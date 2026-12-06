@@ -1,4 +1,4 @@
-import { parseNewThreadLink } from "@hanzodev/shared/promptLinksCopy";
+import { parseNewThreadLink } from "@hanzo/dev-shared/promptLinksCopy";
 import { createFileRoute, useLocation } from "@tanstack/react-router";
 import { T, useMessages } from "gt-react";
 import { NewThreadLinkView } from "../components/promptLinks/NewThreadLinkView";

@@ -1,5 +1,5 @@
-import type { EnvironmentRpcSubscriptionObservation } from "@hanzodev/client-runtime/rpc";
-import { type BackgroundScope, type EnvironmentId, WS_METHODS } from "@hanzodev/contracts";
+import type { EnvironmentRpcSubscriptionObservation } from "@hanzo/dev-client-runtime/rpc";
+import { type BackgroundScope, type EnvironmentId, WS_METHODS } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 
 interface RetainedScope {

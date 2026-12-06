@@ -1,4 +1,4 @@
-import type { PullRequestRef, PullRequestStack } from "@hanzodev/contracts";
+import type { PullRequestRef, PullRequestStack } from "@hanzo/dev-contracts";
 import { CheckIcon } from "lucide-react";
 import { MenuItem, MenuGroupLabel } from "../ui/menu";
 import { PullRequestStackLayerContent } from "./PullRequestStackLayerContent";

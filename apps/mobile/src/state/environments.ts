@@ -3,9 +3,9 @@ import {
   connectionCatalogDisplayUrl,
   hasRelayRoute,
   type EnvironmentPresentation as BaseEnvironmentPresentation,
-} from "@hanzodev/client-runtime/connection";
-import type { ComposerEnvironmentCandidate } from "@hanzodev/client-runtime/composerThreadItems";
-import { type EnvironmentId, resolveEnvironmentMachineKind } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import type { ComposerEnvironmentCandidate } from "@hanzo/dev-client-runtime/composerThreadItems";
+import { type EnvironmentId, resolveEnvironmentMachineKind } from "@hanzo/dev-contracts";
 
 import { environmentCatalog } from "../connection/catalog";
 import { environmentPresentations } from "./presentation";

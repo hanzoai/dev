@@ -1,9 +1,9 @@
-import { AuthSettingsWriteScope } from "@hanzodev/contracts";
+import { AuthSettingsWriteScope } from "@hanzo/dev-contracts";
 import { useEnvironmentsWithScope } from "../../state/session";
 import {
   requiredScopesForServerSettingsPatch,
   EnvironmentAuthorizationError,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { readEnvironmentScope } from "../../state/session";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
@@ -14,7 +14,7 @@ import {
   type ProjectScopedServerSettingKey,
   type ServerSettings,
   type UnifiedSettings,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { persistClientSettingsPatch, useMergedSettings } from "../../hooks/useSettings";
 import { m } from "../../i18n/messages";

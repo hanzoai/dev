@@ -8,14 +8,14 @@ import type {
   ServerSettings,
   SourceControlDiscoveryResult,
   SourceControlRepositoryInfo,
-} from "@hanzodev/contracts";
-import { SourceControlProviderKind } from "@hanzodev/contracts";
-import { cloneUrlRepositoryPath } from "@hanzodev/shared/cloneUrl";
+} from "@hanzo/dev-contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
+import { cloneUrlRepositoryPath } from "@hanzo/dev-shared/cloneUrl";
 import {
   isAbsolutePath,
   isExplicitRelativePath,
   newProjectFolderName,
-} from "@hanzodev/shared/path";
+} from "@hanzo/dev-shared/path";
 import * as Arr from "effect/Array";
 import * as Option from "effect/Option";
 import * as Order from "effect/Order";

@@ -4,14 +4,14 @@ import {
   EditorId,
   EnvironmentAuthorizationError,
   EnvironmentId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   mapAtomCommandResult,
   type AtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
-import { parseFileUrlHref, splitFilePathPosition } from "@hanzodev/shared/fileLinks";
-import { safeDecodeURIComponent } from "@hanzodev/shared/markdownLinks";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { parseFileUrlHref, splitFilePathPosition } from "@hanzo/dev-shared/fileLinks";
+import { safeDecodeURIComponent } from "@hanzo/dev-shared/markdownLinks";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";

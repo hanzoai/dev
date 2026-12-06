@@ -1,9 +1,9 @@
-import type { OrchestrationV2CommandOutputFrame } from "@hanzodev/contracts";
+import type { OrchestrationV2CommandOutputFrame } from "@hanzo/dev-contracts";
 import {
   appendTerminalOutput,
   EMPTY_TERMINAL_OUTPUT,
   type TerminalOutputState,
-} from "@hanzodev/shared/terminalOutput";
+} from "@hanzo/dev-shared/terminalOutput";
 
 /** One command row's output as a client holds it. */
 export interface CommandOutputView {

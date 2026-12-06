@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { DpopPublicJwk, verifyDpopProof } from "@hanzodev/shared/dpop";
+import { DpopPublicJwk, verifyDpopProof } from "@hanzo/dev-shared/dpop";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Signature from "effect/crypto/Signature";

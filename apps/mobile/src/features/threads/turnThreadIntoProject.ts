@@ -2,10 +2,10 @@ import {
   isAtomCommandInterrupted,
   runAtomCommand,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import { AuthOrchestrationOperateScope } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import { AuthOrchestrationOperateScope } from "@hanzo/dev-contracts";
 import * as Haptics from "expo-haptics";
 import { msg } from "gt-react-native";
 

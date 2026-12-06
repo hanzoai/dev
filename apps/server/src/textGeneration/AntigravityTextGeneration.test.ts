@@ -4,8 +4,8 @@ import {
   ANTIGRAVITY_DEFAULT_MODEL,
   ProviderInstanceId,
   ProviderSetupError,
-} from "@hanzodev/contracts";
-import { symlinksSupported } from "@hanzodev/shared/testing/symlinks";
+} from "@hanzo/dev-contracts";
+import { symlinksSupported } from "@hanzo/dev-shared/testing/symlinks";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -20,7 +20,7 @@ import { type AcpError, AcpRequestError } from "effect-acp/errors";
 import type * as AcpSchema from "effect-acp/compat";
 import { expect } from "vite-plus/test";
 
-import type * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
+import type * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
 import { removeAntigravitySessionFiles } from "../provider/acp/AntigravitySessionFiles.ts";
 
 import {

@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@hanzodev/contracts";
+import type { DesktopBridge } from "@hanzo/dev-contracts";
 
 export const DESKTOP_PASTE_AS_TEXT_EVENT = "hanzo:paste-as-text";
 

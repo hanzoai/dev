@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { PullRequestReviewGuideStop } from "@hanzodev/contracts";
-import type { ReviewGuideGenerationResult } from "@hanzodev/provider-core/server/textGeneration";
+import type { PullRequestReviewGuideStop } from "@hanzo/dev-contracts";
+import type { ReviewGuideGenerationResult } from "@hanzo/dev-provider-core/server/textGeneration";
 
 import { normalizeReviewGuide, parseReviewGuideChange } from "./pullRequestReviewGuideNormalize.ts";
 

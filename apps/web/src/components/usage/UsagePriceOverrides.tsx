@@ -3,7 +3,7 @@ import {
   AuthSettingsWriteScope,
   type EnvironmentId,
   sessionGrantsScope,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { ChevronDownIcon, PlusIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, T, useGT, useMessages, Var } from "gt-react";

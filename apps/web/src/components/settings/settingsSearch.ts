@@ -1,14 +1,14 @@
 import { HOSTED_APP_CHANNEL } from "~/branding";
 import { isElectron, isSecretsFeatureEnabled } from "~/env";
 import { isMacPlatform, isWindowsPlatform, normalizeSearchText } from "~/lib/utils";
-import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@hanzodev/contracts";
-import type { EnvironmentId } from "@hanzodev/contracts";
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
+import { STATIC_KEYBINDING_COMMANDS, type KeybindingCommand } from "@hanzo/dev-contracts";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
 import {
   sourceControlClients,
   type SourceControlDefinition,
-} from "@hanzodev/client-runtime/source-control-clients";
-import { DEFAULT_KEYBINDINGS } from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-client-runtime/source-control-clients";
+import { DEFAULT_KEYBINDINGS } from "@hanzo/dev-shared/keybindings";
 import * as Schema from "effect/Schema";
 import { decodeMsg, msg, useMessages } from "gt-react";
 import { TYPOGRAPHY_ADVANCED_STORAGE_KEY } from "../../appearanceFonts";

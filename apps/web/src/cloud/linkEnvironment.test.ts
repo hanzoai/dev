@@ -3,8 +3,8 @@ import {
   EnvironmentId,
   type RelayClientInstallProgressEvent,
   WS_METHODS,
-} from "@hanzodev/contracts";
-import { RelayWebClientId } from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts";
+import { RelayWebClientId } from "@hanzo/dev-contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -19,11 +19,11 @@ import {
   BearerConnectionTarget,
   PrimaryConnectionTarget,
   EnvironmentSupervisor,
-} from "@hanzodev/client-runtime/connection";
-import { type RpcSession } from "@hanzodev/client-runtime/rpc";
-import { EnvironmentRegistry } from "@hanzodev/client-runtime/connection";
-import { ManagedRelay } from "@hanzodev/client-runtime/relay";
-import { layerRemoteHttpClient } from "@hanzodev/client-runtime/rpc";
+} from "@hanzo/dev-client-runtime/connection";
+import { type RpcSession } from "@hanzo/dev-client-runtime/rpc";
+import { EnvironmentRegistry } from "@hanzo/dev-client-runtime/connection";
+import { ManagedRelay } from "@hanzo/dev-client-runtime/relay";
+import { layerRemoteHttpClient } from "@hanzo/dev-client-runtime/rpc";
 import { __resetDesktopPrimaryAuthForTests } from "../environments/primary/desktopAuth";
 
 import { readCloudLinkState, unlinkEnvironmentFromCloud } from "./linkEnvironment";

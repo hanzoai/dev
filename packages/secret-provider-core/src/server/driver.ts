@@ -1,4 +1,4 @@
-import type { SecretProviderKind } from "@hanzodev/contracts";
+import type { SecretProviderKind } from "@hanzo/dev-contracts";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";

@@ -1,4 +1,4 @@
-import { hostFreezeNotice } from "@hanzodev/client-runtime/connection";
+import { hostFreezeNotice } from "@hanzo/dev-client-runtime/connection";
 import { m } from "../i18n/messages";
 
 import { appAtomRegistry } from "../rpc/atomRegistry";

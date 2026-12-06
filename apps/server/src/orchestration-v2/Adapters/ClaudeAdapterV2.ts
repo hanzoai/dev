@@ -3,14 +3,14 @@ import {
   compactDynamicToolOutput,
   mcpToolResultOutput,
   toolOutputImages,
-} from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-shared/toolOutput";
 import { makeProviderTextDeltaCoalescer } from "./ProviderTextDeltaCoalescer.ts";
 import { claudeTaskOutputRoot, tailClaudeTaskOutput } from "./ClaudeTaskOutputTail.ts";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@hanzodev/shared/toolActivity";
+} from "@hanzo/dev-shared/toolActivity";
 import { field, text } from "../unknownField.ts";
 import { mergeWorkflowAgentMetadata, type WorkflowAgentMetadata } from "../workflowAgentAnswers.ts";
 import {
@@ -25,7 +25,7 @@ import {
   parseClaudeWorkflowRunHandles,
 } from "./claudeWorkflowProgress.ts";
 
-import { isWorkspaceImagePreviewPath } from "@hanzodev/shared/filePreview";
+import { isWorkspaceImagePreviewPath } from "@hanzo/dev-shared/filePreview";
 import {
   addClaudeLedgerUsage,
   claudeLedgerDelta,
@@ -72,26 +72,26 @@ import type {
 // @effect-diagnostics-next-line nodeBuiltinImport:off -- the SDK takes a Node ChildProcess for the CLI.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeUtil from "node:util";
-import { parseCliArgs } from "@hanzodev/shared/cliArgs";
-import { fromLenientJson } from "@hanzodev/shared/schemaJson";
+import { parseCliArgs } from "@hanzo/dev-shared/cliArgs";
+import { fromLenientJson } from "@hanzo/dev-shared/schemaJson";
 import {
   claudeMcpToolName,
   claudeMcpToolNamePart,
   claudeMcpToolPrefix,
   MCP_APP_OUTPUT_KEY,
   mcpAppToolResourceUri,
-} from "@hanzodev/shared/mcpApp";
-import { AgentScope } from "@hanzodev/shared/AgentScope";
+} from "@hanzo/dev-shared/mcpApp";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
 import * as ProviderProcesses from "../../process/providerProcesses.ts";
 import * as SpawnWorker from "../../process/SpawnWorker.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { applyClaudePromptEffortPrefix } from "@hanzodev/shared/model";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { applyClaudePromptEffortPrefix } from "@hanzo/dev-shared/model";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
 import {
   CLAUDE_RESUME_COMPACTION_COMPACT_ANSWER,
   CLAUDE_RESUME_COMPACTION_NEVER_ANSWER,
   formatClaudeResumeCompactionQuestion,
-} from "@hanzodev/shared/claudeCompaction";
+} from "@hanzo/dev-shared/claudeCompaction";
 import {
   type ChatAttachment,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
@@ -134,7 +134,7 @@ import {
   type ThreadId,
   resolveIdleCompaction,
   isDelegatedAppThread,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { FILE_HEADERS_ONLY, formatPatch, structuredPatch } from "diff";
 import * as Cause from "effect/Cause";
@@ -184,9 +184,9 @@ import * as ServerConfig from "../../config.ts";
 import * as PortScanner from "../../preview/PortScanner.ts";
 import * as ProcessRunner from "../../processRunner.ts";
 import * as ServerSettings from "../../serverSettings.ts";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import { spawnAndCollect } from "@hanzodev/provider-core/server/snapshotProbe";
-import { signalProcessGroup } from "@hanzodev/provider-core/server/processGroup";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import { spawnAndCollect } from "@hanzo/dev-provider-core/server/snapshotProbe";
+import { signalProcessGroup } from "@hanzo/dev-provider-core/server/processGroup";
 import {
   claudeLocalSettingsDirectory,
   claudeSignedOutMessage,
@@ -207,46 +207,46 @@ import {
   boundProviderEventForLogging,
   shouldPersistProviderEvent,
 } from "../../provider/EventNdjsonLogger.ts";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
 import {
   claudeRateLimitEventToUpdate,
   type ClaudeScopedLimitNames,
 } from "../../provider/claudeUsageLimits.ts";
-import type { ManagedServerProvider } from "@hanzodev/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@hanzo/dev-provider-core/server/snapshot";
 import {
   HANZO_DEV_DEVICE_TOOL_INSTRUCTIONS_WITH_TOOL_SEARCH,
   HANZO_DEV_ORCHESTRATION_INSTRUCTIONS,
-} from "@hanzodev/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
+} from "@hanzo/dev-provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
 import {
   mcpToolPresentation,
   normalizeMcpText,
-} from "@hanzodev/provider-core/server/mcpToolPresentation";
-import * as McpProviderSession from "@hanzodev/provider-core/server/mcpSession";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
+} from "@hanzo/dev-provider-core/server/mcpToolPresentation";
+import * as McpProviderSession from "@hanzo/dev-provider-core/server/mcpSession";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
   PROVIDER_RETRY_BUDGET_MS,
-} from "@hanzodev/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@hanzodev/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@hanzodev/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@hanzo/dev-provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@hanzo/dev-provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriverCreateInput,
-} from "@hanzodev/provider-core/server/adapterDriver";
+} from "@hanzo/dev-provider-core/server/adapterDriver";
 import {
   type BackgroundWorkReport,
   backgroundWorkNotification,
-} from "@hanzodev/provider-core/server/notification";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+} from "@hanzo/dev-provider-core/server/notification";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@hanzodev/provider-core/server/subagentProjection";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
 
 export const CLAUDE_PROVIDER = ProviderDriverKind.make("claudeAgent");
 /** The query exited before the turn attached, so the prompt was never offered. */

@@ -1,6 +1,6 @@
-import { OrchestratorMcpFailure } from "@hanzodev/contracts";
-import { THEME_GUIDE } from "@hanzodev/shared/themeCss";
-import { MOBILE_THEME_IDS } from "@hanzodev/shared/themePalettes";
+import { OrchestratorMcpFailure } from "@hanzo/dev-contracts";
+import { THEME_GUIDE } from "@hanzo/dev-shared/themeCss";
+import { MOBILE_THEME_IDS } from "@hanzo/dev-shared/themePalettes";
 import * as Effect from "effect/Effect";
 import * as Struct from "effect/Struct";
 import * as EnvironmentTheme from "../../../environmentTheme.ts";

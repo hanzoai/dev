@@ -3,9 +3,9 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import { HttpClient, HttpClientResponse } from "effect/http";
-import { IssueTrackerKind } from "@hanzodev/contracts";
-import type { StandaloneIssueTrackerApi } from "@hanzodev/source-control-core/server/IssueTracker";
-import * as IssueTrackerHost from "@hanzodev/source-control-core/server/IssueTrackerHost";
+import { IssueTrackerKind } from "@hanzo/dev-contracts";
+import type { StandaloneIssueTrackerApi } from "@hanzo/dev-source-control-core/server/IssueTracker";
+import * as IssueTrackerHost from "@hanzo/dev-source-control-core/server/IssueTrackerHost";
 
 import * as LinearApi from "./LinearApi.ts";
 import * as LinearIssueTracker from "./LinearIssueTracker.ts";

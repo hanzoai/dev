@@ -1,4 +1,4 @@
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 

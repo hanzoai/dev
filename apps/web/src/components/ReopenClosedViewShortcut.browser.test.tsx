@@ -1,5 +1,5 @@
-import type { ResolvedKeybindingsConfig, ScopedThreadRef } from "@hanzodev/contracts";
-import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzodev/shared/keybindings";
+import type { ResolvedKeybindingsConfig, ScopedThreadRef } from "@hanzo/dev-contracts";
+import { DEFAULT_RESOLVED_KEYBINDINGS } from "@hanzo/dev-shared/keybindings";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";

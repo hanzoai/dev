@@ -1,5 +1,5 @@
-import type { ThreadId } from "@hanzodev/contracts";
-import { boundedSnapshotProjection } from "@hanzodev/shared/orchestrationV2BoundedSnapshot";
+import type { ThreadId } from "@hanzo/dev-contracts";
+import { boundedSnapshotProjection } from "@hanzo/dev-shared/orchestrationV2BoundedSnapshot";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

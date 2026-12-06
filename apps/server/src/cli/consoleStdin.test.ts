@@ -23,7 +23,7 @@ vi.mock("node:tty", async () => {
     },
   };
 });
-vi.mock("@hanzodev/shared/HostProcess", () => ({ Platform: { defaultValue: io.platform } }));
+vi.mock("@hanzo/dev-shared/HostProcess", () => ({ Platform: { defaultValue: io.platform } }));
 
 const originalStdin = Object.getOwnPropertyDescriptor(process, "stdin")!;
 

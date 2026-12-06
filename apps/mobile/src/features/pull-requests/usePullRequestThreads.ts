@@ -1,9 +1,9 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { visibleLinkedThreads } from "@hanzodev/client-runtime/state/threads";
+import { visibleLinkedThreads } from "@hanzo/dev-client-runtime/state/threads";
 import { AsyncResult } from "effect/reactivity";
 import { useGT } from "gt-react-native";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import * as Dialog from "../../components/ui/Dialog";
 import {
   StackActions,
@@ -11,18 +11,18 @@ import {
   useNavigationState,
   useRoute,
 } from "@react-navigation/native";
-import { threadPullRequestLinkMode } from "@hanzodev/client-runtime/thread-pull-request-compatibility";
+import { threadPullRequestLinkMode } from "@hanzo/dev-client-runtime/thread-pull-request-compatibility";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
   ThreadId,
   type PullRequestDetail,
   type PullRequestLinkedThreadsResult,
-} from "@hanzodev/contracts";
-import { formatComposerContextReference } from "@hanzodev/shared/composerContextReferences";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-contracts";
+import { formatComposerContextReference } from "@hanzo/dev-shared/composerContextReferences";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../../lib/changeRequestTerm";
-import { normalizeThreadPullRequestKey } from "@hanzodev/client-runtime/thread-pull-requests";
+import { normalizeThreadPullRequestKey } from "@hanzo/dev-client-runtime/thread-pull-requests";
 import { useRef, useState } from "react";
 import { pullRequestComposerContext } from "../../lib/composerContext";
 import { scopedThreadKey } from "../../lib/scopedEntities";

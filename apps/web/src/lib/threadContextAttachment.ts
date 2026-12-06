@@ -1,6 +1,6 @@
-import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@hanzodev/contracts";
-import { toKindScopedComposerContextId } from "@hanzodev/shared/composerContextReferences";
-import { threadTranscriptHeader } from "@hanzodev/shared/threadTranscript";
+import type { EnvironmentId, OrchestrationV2ThreadTranscript } from "@hanzo/dev-contracts";
+import { toKindScopedComposerContextId } from "@hanzo/dev-shared/composerContextReferences";
+import { threadTranscriptHeader } from "@hanzo/dev-shared/threadTranscript";
 import * as DateTime from "effect/DateTime";
 
 export function threadContextAttachment(

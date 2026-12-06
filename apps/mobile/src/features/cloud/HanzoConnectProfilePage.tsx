@@ -1,16 +1,16 @@
-import { errorDisplayMessage, findErrorTraceId } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage, findErrorTraceId } from "@hanzo/dev-client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId } from "@hanzodev/contracts";
-import type { RelayClientEnvironmentRecord } from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import type { RelayClientEnvironmentRecord } from "@hanzo/dev-contracts/relay";
 import {
   buildHanzoSurfaceLaunchUrl,
   HANZO_BILLING_PORTAL_URL,
   HANZO_ECOSYSTEM_SURFACES,
   HANZO_SUBSCRIPTION_PLANS,
-} from "@hanzodev/shared/hanzoIamAuth";
+} from "@hanzo/dev-shared/hanzoIamAuth";
 import type { MenuAction } from "@react-native-menu/menu";
 import { msg, T, useGT, useMessages } from "gt-react-native";
 import { type ReactNode, useRef, useState } from "react";

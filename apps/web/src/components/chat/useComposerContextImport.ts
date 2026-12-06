@@ -3,8 +3,8 @@ import { m } from "~/i18n/messages";
 import {
   ConnectionBlockedError,
   ConnectionTransientError,
-} from "@hanzodev/client-runtime/connection";
-import { EnvironmentRpcUnavailableError } from "@hanzodev/client-runtime/rpc";
+} from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentRpcUnavailableError } from "@hanzo/dev-client-runtime/rpc";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import type { RefObject } from "react";
@@ -14,7 +14,7 @@ import {
   type ComposerContextRecord,
   type EnvironmentId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   type ComposerFileAttachment,
   type ComposerImageAttachment,
@@ -49,7 +49,7 @@ import { readComposerImageBytes } from "./composerAttachmentFiles";
 import { randomUUID } from "~/lib/utils";
 import { readPreparedConnection } from "~/state/session";
 import { resolveAssetUrl } from "~/assets/assetUrls";
-import { toKindScopedComposerContextId } from "@hanzodev/shared/composerContextReferences";
+import { toKindScopedComposerContextId } from "@hanzo/dev-shared/composerContextReferences";
 import { toastManager } from "../ui/toast";
 import {
   type ComposerDraftContextRecords,

@@ -4,11 +4,11 @@ import {
   type ModelSelection,
   type ServerProviderModel,
   TextGenerationError,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { MuseSettings } from "../settings.ts";
-import { sanitizeBranchFragment, sanitizeFeatureBranchName } from "@hanzodev/shared/git";
-import { getModelSelectionStringOptionValue } from "@hanzodev/shared/model";
-import { extractJsonObject } from "@hanzodev/shared/schemaJson";
+import { sanitizeBranchFragment, sanitizeFeatureBranchName } from "@hanzo/dev-shared/git";
+import { getModelSelectionStringOptionValue } from "@hanzo/dev-shared/model";
+import { extractJsonObject } from "@hanzo/dev-shared/schemaJson";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
@@ -22,23 +22,23 @@ import {
 } from "./sdk.ts";
 import { museModelCapabilities, resolveMuseReasoningEffort } from "./modelCatalog.ts";
 import { isMuseUsageLimitFailure } from "./usageLimits.ts";
-import type { ProviderTextGeneration } from "@hanzodev/provider-core/server/textGeneration";
+import type { ProviderTextGeneration } from "@hanzo/dev-provider-core/server/textGeneration";
 import {
   generatedThreadTitle,
   investigationUnsupported,
   TranscriptionPostProcessingOutput,
-} from "@hanzodev/provider-core/server/textGenerationOperations";
+} from "@hanzo/dev-provider-core/server/textGenerationOperations";
 import {
   buildBranchNamePrompt,
   buildCommitMessagePrompt,
   buildPrContentPrompt,
   buildThreadTitlePrompt,
-} from "@hanzodev/provider-core/server/textGenerationPrompts";
+} from "@hanzo/dev-provider-core/server/textGenerationPrompts";
 import {
   sanitizeCommitSubject,
   sanitizePrTitle,
   toJsonSchemaObject,
-} from "@hanzodev/provider-core/server/textGenerationUtils";
+} from "@hanzo/dev-provider-core/server/textGenerationUtils";
 
 const SessionStarted = Schema.Struct({ session: Schema.Struct({ sessionId: Schema.String }) });
 const ItemNotification = Schema.Struct({

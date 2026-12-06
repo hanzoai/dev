@@ -5,20 +5,20 @@ import {
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
   type ChatAttachment,
   type EnvironmentId,
-} from "@hanzodev/contracts";
-import { parseScopedThreadKey } from "@hanzodev/client-runtime/environment";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import { resolveAssetUrl } from "@hanzodev/client-runtime/state/assets";
+} from "@hanzo/dev-contracts";
+import { parseScopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import { resolveAssetUrl } from "@hanzo/dev-client-runtime/state/assets";
 import {
   attachmentUploadError,
   createAttachmentUploadRegistry,
-} from "@hanzodev/client-runtime/state/attachment-uploads";
+} from "@hanzo/dev-client-runtime/state/attachment-uploads";
 import {
   deletePendingAttachmentUpload,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
   type PersistedAttachmentVerification,
-} from "@hanzodev/client-runtime/state/attachments";
+} from "@hanzo/dev-client-runtime/state/attachments";
 import { create } from "zustand";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

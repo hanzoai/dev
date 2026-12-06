@@ -1,7 +1,7 @@
 import {
   createDeviceStreamClient,
   type DeviceScreenSize,
-} from "@hanzodev/client-runtime/device/stream";
+} from "@hanzo/dev-client-runtime/device/stream";
 
 import type { DeviceStreamConfiguration } from "./device-stream-document";
 

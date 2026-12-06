@@ -1,9 +1,9 @@
-import type { EnvironmentCloudLinkStateResult } from "@hanzodev/contracts";
+import type { EnvironmentCloudLinkStateResult } from "@hanzo/dev-contracts";
 import type {
   RelayManagedEndpoint,
   RelayManagedEndpointProviderKind,
-} from "@hanzodev/contracts/relay";
-import { parseUrl } from "@hanzodev/shared/url";
+} from "@hanzo/dev-contracts/relay";
+import { parseUrl } from "@hanzo/dev-shared/url";
 
 // Require managed discovery: stale tunnel config after a publish-only switch causes endpoint_provider_not_managed.
 export function isManagedTunnelActive(

@@ -1,6 +1,6 @@
-import { SourceControlProviderKind, type VcsStatusResult } from "@hanzodev/contracts";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { resolveAutoFeatureBranchName } from "@hanzodev/shared/git";
+import { SourceControlProviderKind, type VcsStatusResult } from "@hanzo/dev-contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { resolveAutoFeatureBranchName } from "@hanzo/dev-shared/git";
 import { assert, describe, it } from "vite-plus/test";
 import {
   buildMenuItems,

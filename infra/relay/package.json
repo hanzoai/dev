@@ -1,5 +1,5 @@
 {
-  "name": "hanzodev-relay",
+  "name": "hanzo-dev-relay",
   "private": true,
   "type": "module",
   "scripts": {
@@ -19,9 +19,9 @@
     "@distilled.cloud/cloudflare": "catalog:",
     "@effect/sql-pg": "catalog:",
     "@effect/sql-sqlite-do": "catalog:",
-    "@hanzodev/client-runtime": "workspace:*",
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/shared": "workspace:*",
+    "@hanzo/dev-client-runtime": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-shared": "workspace:*",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",
     "alchemy": "catalog:",

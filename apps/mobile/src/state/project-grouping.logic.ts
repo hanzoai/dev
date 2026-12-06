@@ -1,5 +1,5 @@
-import type { ProjectGroupingSettings } from "@hanzodev/client-runtime/state/project-grouping";
-import type { SidebarProjectGroupingMode } from "@hanzodev/contracts";
+import type { ProjectGroupingSettings } from "@hanzo/dev-client-runtime/state/project-grouping";
+import type { SidebarProjectGroupingMode } from "@hanzo/dev-contracts";
 
 import type { Preferences } from "../persistence/mobile-preferences";
 

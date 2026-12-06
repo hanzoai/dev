@@ -1,4 +1,4 @@
-import type { VoiceInputState } from "@hanzodev/client-runtime/voice-input";
+import type { VoiceInputState } from "@hanzo/dev-client-runtime/voice-input";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

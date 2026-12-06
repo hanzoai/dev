@@ -1,9 +1,9 @@
-import type { ComposerContextId, ComposerContextKind } from "@hanzodev/contracts";
+import type { ComposerContextId, ComposerContextKind } from "@hanzo/dev-contracts";
 import {
   collectComposerContextReferences,
   formatComposerContextReference,
   replaceComposerContextReferences,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 
 export interface ComposerContextReference {
   kind: ComposerContextKind;

@@ -7,9 +7,9 @@ import {
   TextGeneratorError,
   type TextGeneratorModel,
   textGeneratorForSelection,
-} from "@hanzodev/contracts";
-import * as TextGenerationOperations from "@hanzodev/provider-core/server/textGenerationOperations";
-import * as SecretResolver from "@hanzodev/secret-provider-core/server/SecretResolver";
+} from "@hanzo/dev-contracts";
+import * as TextGenerationOperations from "@hanzo/dev-provider-core/server/textGenerationOperations";
+import * as SecretResolver from "@hanzo/dev-secret-provider-core/server/SecretResolver";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";

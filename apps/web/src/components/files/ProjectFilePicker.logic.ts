@@ -1,5 +1,5 @@
-import type { ProjectEntry } from "@hanzodev/contracts";
-import { normalizeSearchQuery } from "@hanzodev/shared/searchRanking";
+import type { ProjectEntry } from "@hanzo/dev-contracts";
+import { normalizeSearchQuery } from "@hanzo/dev-shared/searchRanking";
 
 export const PROJECT_FILE_PICKER_RESULT_LIMIT = 200;
 

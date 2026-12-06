@@ -1,5 +1,5 @@
-import { providerClients } from "@hanzodev/client-runtime/provider-clients";
-import type { EnvironmentId, UsageLimitsReport } from "@hanzodev/contracts";
+import { providerClients } from "@hanzo/dev-client-runtime/provider-clients";
+import type { EnvironmentId, UsageLimitsReport } from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react-native";
 import { Pressable, ScrollView, View } from "react-native";
 

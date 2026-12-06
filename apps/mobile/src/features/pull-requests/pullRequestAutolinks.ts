@@ -1,4 +1,4 @@
-import type { ReferenceAutolink } from "@hanzodev/client-runtime/source-control-clients";
+import type { ReferenceAutolink } from "@hanzo/dev-client-runtime/source-control-clients";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";

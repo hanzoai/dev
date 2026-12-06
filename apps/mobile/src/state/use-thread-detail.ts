@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { PendingThreadRequests } from "@hanzodev/client-runtime/state/thread-requests";
-import type { EnvironmentThreadStructure } from "@hanzodev/client-runtime/state/models";
-import type { EnvironmentThread } from "@hanzodev/client-runtime/state/shell";
+import type { PendingThreadRequests } from "@hanzo/dev-client-runtime/state/thread-requests";
+import type { EnvironmentThreadStructure } from "@hanzo/dev-client-runtime/state/models";
+import type { EnvironmentThread } from "@hanzo/dev-client-runtime/state/shell";
 import type {
   EnvironmentId,
   OrchestrationV2ThreadProjection,
   ScopedThreadRef,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 
 import { environmentThreadDetails, useEnvironmentThread } from "./threads";

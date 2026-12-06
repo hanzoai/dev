@@ -1,8 +1,8 @@
 // A second Hanzo server for scenarios that need another machine: its own Hanzo home, the replay
 // agent, and a pairing token for Settings > Connections > Add environment.
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as NetService from "@hanzodev/shared/Net";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as NetService from "@hanzo/dev-shared/Net";
 import * as Cause from "effect/Cause";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

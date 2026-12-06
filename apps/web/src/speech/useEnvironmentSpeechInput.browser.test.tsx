@@ -4,8 +4,8 @@ import { page, userEvent } from "vite-plus/test/browser";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import type { PreparedConnection } from "@hanzodev/client-runtime/connection";
-import { getEnvironmentSpeechModels } from "@hanzodev/client-runtime/voice-input";
+import type { PreparedConnection } from "@hanzo/dev-client-runtime/connection";
+import { getEnvironmentSpeechModels } from "@hanzo/dev-client-runtime/voice-input";
 import {
   DEFAULT_CLIENT_SETTINGS,
   DEFAULT_SERVER_SETTINGS,
@@ -15,7 +15,7 @@ import {
   type SpeechCustomWords,
   type SpeechPostProcessingOptions,
   type SpeechTranscriptionOptions,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { act, render, stubGlobal } from "../../test/render";
 import { AppRouteModal } from "../components/AppRouteModal";
@@ -120,8 +120,8 @@ vi.mock("../hooks/useSettings", () => ({
 }));
 vi.mock("./runEnvironmentSpeech", () => ({ runEnvironmentSpeech: Effect.runPromise }));
 vi.mock("../components/ui/toast", () => ({ toastManager: { add: vi.fn() } }));
-vi.mock("@hanzodev/client-runtime/voice-input", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@hanzodev/client-runtime/voice-input")>()),
+vi.mock("@hanzo/dev-client-runtime/voice-input", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@hanzo/dev-client-runtime/voice-input")>()),
   getEnvironmentSpeechStatus: (prepared: PreparedConnection) =>
     Effect.sync(() => {
       mocks.statusRequests.push(prepared.environmentId);

@@ -11,12 +11,12 @@ import {
   type ServerProviderModel,
   type ServerSettings,
   type ServerProviderState,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@hanzodev/client-runtime/state/provider-instance-display";
+} from "@hanzo/dev-client-runtime/state/provider-instance-display";
 
 export { normalizeProviderAccentColor, shouldShowInstanceBadge };
 

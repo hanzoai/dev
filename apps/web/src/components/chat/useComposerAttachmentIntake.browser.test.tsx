@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { EnvironmentId, ProjectId, ThreadId } from "@hanzodev/contracts";
-import { scopeProjectRef, scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { EnvironmentId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
+import { scopeProjectRef, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import { expect, it, vi } from "vite-plus/test";
 import { AsyncResult } from "effect/reactivity";
 

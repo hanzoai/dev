@@ -4,7 +4,7 @@ import {
   type DesktopLinkStatus,
   type DesktopOutbox,
   type ProviderAccount,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";

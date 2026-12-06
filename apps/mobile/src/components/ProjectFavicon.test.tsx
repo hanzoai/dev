@@ -22,7 +22,7 @@ vi.mock("../state/assets", async () => {
   return { projectFaviconUrlAtom: () => url };
 });
 
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 
 import { ProjectFavicon } from "./ProjectFavicon";
 

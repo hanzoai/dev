@@ -1,11 +1,11 @@
-import { ThreadId, TurnItemId } from "@hanzodev/contracts";
+import { ThreadId, TurnItemId } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 import {
   MAX_TOOL_OUTPUT_IMAGES,
   MAX_TOOL_OUTPUT_IMAGE_BASE64_LENGTH,
   toolOutputImages,
-} from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-shared/toolOutput";
 
 import { openCodeToolOutput, openCodeToolTurnItem } from "./toolItems.ts";
 

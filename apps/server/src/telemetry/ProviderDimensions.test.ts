@@ -1,4 +1,4 @@
-import { ProviderInstanceId, ThreadId, type ServerProvider } from "@hanzodev/contracts";
+import { ProviderInstanceId, ThreadId, type ServerProvider } from "@hanzo/dev-contracts";
 import { expect, it } from "@effect/vitest";
 
 import { type AgentThread, agentToolProperties, handoffSettings } from "./ProviderDimensions.ts";

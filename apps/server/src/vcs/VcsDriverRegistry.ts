@@ -7,8 +7,8 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 
-import type { VcsDriverKind, VcsError, VcsRepositoryIdentity } from "@hanzodev/contracts";
-import { VcsUnsupportedOperationError } from "@hanzodev/contracts";
+import type { VcsDriverKind, VcsError, VcsRepositoryIdentity } from "@hanzo/dev-contracts";
+import { VcsUnsupportedOperationError } from "@hanzo/dev-contracts";
 import * as GitVcsDriver from "./GitVcsDriver.ts";
 import * as VcsProjectConfig from "./VcsProjectConfig.ts";
 import * as VcsDriver from "./VcsDriver.ts";

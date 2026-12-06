@@ -1,6 +1,6 @@
-import { EnvironmentId, ProjectId, ThreadId } from "@hanzodev/contracts";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+import { EnvironmentId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import { AsyncResult, type Atom } from "effect/reactivity";
 import { expect, it, vi } from "vite-plus/test";
 

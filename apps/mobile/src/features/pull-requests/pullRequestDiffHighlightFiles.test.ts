@@ -1,6 +1,6 @@
 import { highlightCode } from "../../lib/highlights";
 
-import { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { AsyncResult } from "effect/reactivity";
 
@@ -8,7 +8,7 @@ import { highlightNativeReviewDiffVisibleRows } from "../diffs/nativeReviewDiffH
 import type { NativeReviewDiffFile } from "../diffs/nativeReviewDiffTypes";
 import type { ReviewParsedDiff, ReviewRenderableFile } from "../review/reviewModel";
 import { combinePullRequestDiffPages } from "./pullRequestDiffPages";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   createPullRequestDiffHighlightCache,
   createPullRequestDiffHighlightFiles,

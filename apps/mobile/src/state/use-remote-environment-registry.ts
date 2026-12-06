@@ -1,13 +1,13 @@
 import * as Dialog from "../components/ui/Dialog";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation } from "@react-navigation/native";
-import { Discovery } from "@hanzodev/client-runtime/relay";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { Discovery } from "@hanzo/dev-client-runtime/relay";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import { msg } from "gt-react-native";
 import { AsyncResult, Atom } from "effect/reactivity";
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
 
 import { hasCloudPublicConfig } from "../features/cloud/publicConfig";
 import { m } from "../i18n/messages";

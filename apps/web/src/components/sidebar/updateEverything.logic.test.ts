@@ -1,4 +1,4 @@
-import { EnvironmentId, type ServerSelfUpdateCapability } from "@hanzodev/contracts";
+import { EnvironmentId, type ServerSelfUpdateCapability } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

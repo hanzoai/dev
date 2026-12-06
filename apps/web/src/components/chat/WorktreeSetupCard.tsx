@@ -1,8 +1,8 @@
 import { T, msg, useGT, useMessages } from "gt-react";
 import { type MessageResolver } from "~/i18n/messages";
-import { type WorktreeSetupSnapshot, type WorktreeSetupStage } from "@hanzodev/contracts";
-import { worktreeSetupStageLabel } from "@hanzodev/client-runtime/contract-labels";
-import { formatDuration } from "@hanzodev/shared/orchestrationTimingCopy";
+import { type WorktreeSetupSnapshot, type WorktreeSetupStage } from "@hanzo/dev-contracts";
+import { worktreeSetupStageLabel } from "@hanzo/dev-client-runtime/contract-labels";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTimingCopy";
 import {
   CheckIcon,
   CircleAlertIcon,

@@ -1,4 +1,4 @@
-import { resolveLocale } from "@hanzodev/client-runtime/locales";
+import { resolveLocale } from "@hanzo/dev-client-runtime/locales";
 import { getTranslationsSnapshot } from "gt-react";
 
 import {

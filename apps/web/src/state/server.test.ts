@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
-import { EnvironmentId, type KeybindingRule, type ServerConfig } from "@hanzodev/contracts";
-import { compileResolvedKeybindingsConfig } from "@hanzodev/shared/keybindings";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentId, type KeybindingRule, type ServerConfig } from "@hanzo/dev-contracts";
+import { compileResolvedKeybindingsConfig } from "@hanzo/dev-shared/keybindings";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import { afterEach, describe, expect, it } from "vite-plus/test";
 

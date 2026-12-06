@@ -1,19 +1,19 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
 import {
   ARCHIVE_ENTRY_MAX_BYTES,
   ARCHIVE_MAX_BYTES,
   boundedZip,
-} from "@hanzodev/client-runtime/zip/bounded-zip";
-import { isZipError } from "@hanzodev/client-runtime/zip/error";
-import { zipErrorText } from "@hanzodev/client-runtime/zip/error-messages";
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { filePreviewDelimiter, parseDelimitedPreview } from "@hanzodev/shared/delimitedPreview";
+} from "@hanzo/dev-client-runtime/zip/bounded-zip";
+import { isZipError } from "@hanzo/dev-client-runtime/zip/error";
+import { zipErrorText } from "@hanzo/dev-client-runtime/zip/error-messages";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { filePreviewDelimiter, parseDelimitedPreview } from "@hanzo/dev-shared/delimitedPreview";
 import {
   decodeFilePreviewText,
   filePreviewKind,
   hostPreviewMimeTypeFromExtension,
-} from "@hanzodev/shared/filePreview";
+} from "@hanzo/dev-shared/filePreview";
 import { LegendList } from "@legendapp/list/react-native";
 import * as Schema from "effect/Schema";
 import { fetch } from "expo/fetch";

@@ -1,6 +1,6 @@
 import { pipe } from "effect/Function";
-import type { DesktopBridge } from "@hanzodev/contracts";
-import { safeErrorLogAttributes } from "@hanzodev/client-runtime/errors";
+import type { DesktopBridge } from "@hanzo/dev-contracts";
+import { safeErrorLogAttributes } from "@hanzo/dev-client-runtime/errors";
 import * as Schema from "effect/Schema";
 import { useSyncExternalStore } from "react";
 import { isEmbedded } from "../embed/context";

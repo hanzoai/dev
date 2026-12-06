@@ -1,5 +1,5 @@
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 

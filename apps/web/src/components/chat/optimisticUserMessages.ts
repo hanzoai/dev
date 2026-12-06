@@ -1,5 +1,5 @@
-import type { MessageId, ThreadId } from "@hanzodev/contracts";
-import { parseUrl } from "@hanzodev/shared/url";
+import type { MessageId, ThreadId } from "@hanzo/dev-contracts";
+import { parseUrl } from "@hanzo/dev-shared/url";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";

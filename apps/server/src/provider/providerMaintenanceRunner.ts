@@ -6,8 +6,8 @@ import {
   type ServerProvider,
   type ServerProviderUpdatedPayload,
   type ServerProviderUpdateState,
-} from "@hanzodev/contracts";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-contracts";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -35,10 +35,10 @@ import {
   resolveLatestProviderUpdateAction,
   resolveLatestProviderVersion,
   type ProviderMaintenanceCommandAction,
-} from "@hanzodev/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@hanzodev/provider-core/server/ProviderLatestVersions";
-import type { ProviderMaintenanceCapabilities } from "@hanzodev/provider-core/server/maintenanceResolver";
-import { collectUint8StreamText } from "@hanzodev/provider-core/server/collectStreamText";
+} from "@hanzo/dev-provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@hanzo/dev-provider-core/server/ProviderLatestVersions";
+import type { ProviderMaintenanceCapabilities } from "@hanzo/dev-provider-core/server/maintenanceResolver";
+import { collectUint8StreamText } from "@hanzo/dev-provider-core/server/collectStreamText";
 const isServerProviderUpdateError = Schema.is(ServerProviderUpdateError);
 
 // Native updaters (`claude update`) download a ~300 MB binary without printing

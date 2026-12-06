@@ -11,7 +11,7 @@ export class Connectivity extends Context.Service<
     readonly status: Effect.Effect<NetworkStatus>;
     readonly changes: Stream.Stream<NetworkStatus>;
   }
->()("@hanzodev/client-runtime/connection/connectivity") {}
+>()("@hanzo/dev-client-runtime/connection/connectivity") {}
 
 const make = (service: Connectivity["Service"]) => Connectivity.of(service);
 

@@ -1,14 +1,14 @@
 import {
   applyCommandOutputFrame,
   EMPTY_COMMAND_OUTPUT,
-} from "@hanzodev/client-runtime/state/command-output";
+} from "@hanzo/dev-client-runtime/state/command-output";
 import {
   GUEST_COMMAND_OUTPUT_ROUTE,
   GUEST_ITEM_ROUTE,
   GUEST_SHARE_PARAM,
   OrchestrationV2CommandOutputFrame,
   OrchestrationV2GetTurnItemResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

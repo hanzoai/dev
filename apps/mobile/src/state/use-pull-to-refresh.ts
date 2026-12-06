@@ -1,5 +1,5 @@
 import { RegistryContext } from "@effect/atom-react";
-import { executeAtomQuery } from "@hanzodev/client-runtime/state/runtime";
+import { executeAtomQuery } from "@hanzo/dev-client-runtime/state/runtime";
 import { type AsyncResult, type Atom } from "effect/reactivity";
 import { use, useEffect, useRef, useState } from "react";
 

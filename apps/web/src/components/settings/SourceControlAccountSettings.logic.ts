@@ -1,5 +1,5 @@
-import type { SourceControlProviderAuth } from "@hanzodev/contracts";
-import type { HostCredentialSettings } from "@hanzodev/client-runtime/source-control-clients";
+import type { SourceControlProviderAuth } from "@hanzo/dev-contracts";
+import type { HostCredentialSettings } from "@hanzo/dev-client-runtime/source-control-clients";
 
 export type DiscoveredAccount = NonNullable<SourceControlProviderAuth["accounts"]>[number];
 

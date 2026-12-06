@@ -1,4 +1,4 @@
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 import * as Option from "effect/Option";
 

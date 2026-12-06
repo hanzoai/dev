@@ -1,5 +1,5 @@
-import type { DeviceHubAccess } from "@hanzodev/client-runtime/state/deviceHubAccess";
-import type { DevicePermission, DeviceSummary, DeviceTextSize } from "@hanzodev/contracts";
+import type { DeviceHubAccess } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
+import type { DevicePermission, DeviceSummary, DeviceTextSize } from "@hanzo/dev-contracts";
 import { ChevronDown, X } from "lucide-react";
 import { useAtomValue } from "@effect/atom-react";
 import { msg, T, useGT, useMessages } from "gt-react";

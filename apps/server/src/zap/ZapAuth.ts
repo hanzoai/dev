@@ -1,4 +1,4 @@
-import { AuthSessionId, AuthStandardClientScopes } from "@hanzodev/contracts";
+import { AuthSessionId, AuthStandardClientScopes } from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -10,7 +10,7 @@ import * as Jwks from "effect/jose/Jwks";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as Scope from "effect/Scope";
 import type * as HttpClient from "effect/http/HttpClient";
-import { resolveIamEndpoints } from "@hanzodev/shared/hanzoIamAuth";
+import { resolveIamEndpoints } from "@hanzo/dev-shared/hanzoIamAuth";
 
 import type { AuthenticatedSession } from "../auth/EnvironmentAuth.ts";
 

@@ -1,6 +1,6 @@
 import "./embedded";
 import { formatA2UIActionMessage, type A2UIActionEvent } from "@hanzo/ui/a2ui";
-import { said, type CloudChatAttachment } from "@hanzodev/client-runtime/cloud-chat";
+import { said, type CloudChatAttachment } from "@hanzo/dev-client-runtime/cloud-chat";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import {
   CheckIcon,

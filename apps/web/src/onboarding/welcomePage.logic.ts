@@ -8,7 +8,7 @@ import {
   resolveProjectProviderInstanceEnabled,
   type ServerProvider,
   type ServerSettings,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { getOnboardingProviderState } from "./providerReadiness.logic";
 

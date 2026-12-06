@@ -1,6 +1,6 @@
-import { ModelSelection } from "@hanzodev/contracts";
-import type { UsageSpeed } from "@hanzodev/provider-core/server/usage";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import { ModelSelection } from "@hanzo/dev-contracts";
+import type { UsageSpeed } from "@hanzo/dev-provider-core/server/usage";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

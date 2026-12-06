@@ -1,4 +1,4 @@
-import type { ExecutionEnvironmentPlatformOs } from "@hanzodev/contracts";
+import type { ExecutionEnvironmentPlatformOs } from "@hanzo/dev-contracts";
 
 export type PendingModifier = "ctrl" | "meta";
 export type HostPlatform = "mac" | "linux" | "windows" | "unknown";

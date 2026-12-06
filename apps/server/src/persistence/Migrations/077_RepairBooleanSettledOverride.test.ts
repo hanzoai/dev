@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { OrchestrationV2AppThreadJson } from "@hanzodev/contracts";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import { OrchestrationV2AppThreadJson } from "@hanzo/dev-contracts";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SqlClient from "effect/sql/SqlClient";

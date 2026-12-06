@@ -3,8 +3,8 @@ import {
   EnvironmentId,
   makeProviderSettingsSchema,
   SourceControlProviderKind,
-} from "@hanzodev/contracts";
-import { UNKNOWN_SOURCE_CONTROL_CLIENT } from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-contracts";
+import { UNKNOWN_SOURCE_CONTROL_CLIENT } from "@hanzo/dev-client-runtime/source-control-clients";
 import * as Schema from "effect/Schema";
 import { decodeMsg } from "gt-react";
 

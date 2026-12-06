@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/provider-kiro",
+  "name": "@hanzo/dev-provider-kiro",
   "private": true,
   "type": "module",
   "exports": {
@@ -25,16 +25,16 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/provider-acp": "workspace:*",
-    "@hanzodev/provider-core": "workspace:*",
-    "@hanzodev/shared": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-provider-acp": "workspace:*",
+    "@hanzo/dev-provider-core": "workspace:*",
+    "@hanzo/dev-shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@hanzodev/provider-testing": "workspace:*",
+    "@hanzo/dev-provider-testing": "workspace:*",
     "@types/node": "catalog:",
     "effect-acp": "workspace:*",
     "vite-plus": "catalog:"

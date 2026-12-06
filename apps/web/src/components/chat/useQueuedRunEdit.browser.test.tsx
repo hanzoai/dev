@@ -1,4 +1,4 @@
-import type { ThreadStructure } from "@hanzodev/client-runtime/state/shell";
+import type { ThreadStructure } from "@hanzo/dev-client-runtime/state/shell";
 import {
   EnvironmentId,
   ChatAttachmentId,
@@ -6,13 +6,13 @@ import {
   RunId,
   ThreadId,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useImperativeHandle, type RefObject } from "react";
 import { describe, expect, it, vi } from "vite-plus/test";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   threadContextRecord,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import { toastManager } from "../ui/toast";
 
 import { act, render } from "../../../test/render";

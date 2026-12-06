@@ -1,4 +1,4 @@
-import type { ManagedPolicySummary } from "@hanzodev/contracts";
+import type { ManagedPolicySummary } from "@hanzo/dev-contracts";
 import { T, Var } from "gt-react";
 import { BuildingIcon } from "lucide-react";
 import type { ReactNode } from "react";

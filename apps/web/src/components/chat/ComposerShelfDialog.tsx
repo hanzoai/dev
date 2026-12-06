@@ -1,12 +1,12 @@
-import { pluginAction, pluginSections } from "@hanzodev/client-runtime/composer-commands";
+import { pluginAction, pluginSections } from "@hanzo/dev-client-runtime/composer-commands";
 import {
   CloudChatError,
   listConnectors,
   listDesignSystems,
   shelfDraftText,
   type CloudShelfRow,
-} from "@hanzodev/client-runtime/cloud-chat";
-import type { EnvironmentId, Plugin } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/cloud-chat";
+import type { EnvironmentId, Plugin } from "@hanzo/dev-contracts";
 import { useGT, useMessages } from "gt-react";
 import { useEffect, useRef, useState } from "react";
 

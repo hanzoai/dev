@@ -1,17 +1,17 @@
 import {
   DESKTOP_UPDATE_IN_PROGRESS_MARKER_FILE,
   DESKTOP_UPDATE_IN_PROGRESS_TTL_MS,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type {
   DesktopSshEnvironmentBootstrap,
   DesktopSshEnvironmentTarget,
-} from "@hanzodev/contracts";
-import { waitForHttpReady as waitForHttpReadyShared } from "@hanzodev/shared/httpReadiness";
-import { cliReleaseDownloadBaseUrl } from "@hanzodev/shared/cliRelease";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
-import * as NetService from "@hanzodev/shared/Net";
-import { extractJsonObject, fromLenientJson } from "@hanzodev/shared/schemaJson";
-import { satisfiesSemverRange } from "@hanzodev/shared/semver";
+} from "@hanzo/dev-contracts";
+import { waitForHttpReady as waitForHttpReadyShared } from "@hanzo/dev-shared/httpReadiness";
+import { cliReleaseDownloadBaseUrl } from "@hanzo/dev-shared/cliRelease";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
+import * as NetService from "@hanzo/dev-shared/Net";
+import { extractJsonObject, fromLenientJson } from "@hanzo/dev-shared/schemaJson";
+import { satisfiesSemverRange } from "@hanzo/dev-shared/semver";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
@@ -2114,7 +2114,7 @@ const makeSshEnvironmentManager = Effect.fn("ssh/tunnel.SshEnvironmentManager.ma
 export class SshEnvironmentManager extends Context.Service<
   SshEnvironmentManager,
   SshEnvironmentManagerShape
->()("@hanzodev/ssh/tunnel/SshEnvironmentManager") {
+>()("@hanzo/dev-ssh/tunnel/SshEnvironmentManager") {
   static readonly layer = (options: SshEnvironmentManagerOptions = {}) =>
     Layer.effect(SshEnvironmentManager, makeSshEnvironmentManager(options));
 }

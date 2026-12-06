@@ -1,4 +1,4 @@
-import type { PullRequestDetail } from "@hanzodev/contracts";
+import type { PullRequestDetail } from "@hanzo/dev-contracts";
 import { Menu } from "../../components/ui/Menu";
 import { PullRequestCardRow } from "./PullRequestControls";
 import type { PullRequestAgentTask } from "./pullRequestAgentTasks";

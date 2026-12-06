@@ -1,5 +1,5 @@
-import type { SnoozePresetSetting } from "@hanzodev/contracts/settings";
-import { resolveSnoozePreset } from "@hanzodev/client-runtime/state/thread-settled";
+import type { SnoozePresetSetting } from "@hanzo/dev-contracts/settings";
+import { resolveSnoozePreset } from "@hanzo/dev-client-runtime/state/thread-settled";
 import * as Equal from "effect/Equal";
 
 /**

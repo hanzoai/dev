@@ -2,7 +2,7 @@ import {
   ANOTHER_ADDRESS,
   type LinkableMachine,
   linkDestination,
-} from "@hanzodev/client-runtime/link-request";
+} from "@hanzo/dev-client-runtime/link-request";
 import { T, useGT } from "gt-react";
 import { useId } from "react";
 

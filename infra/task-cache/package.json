@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/task-cache",
+  "name": "@hanzo/dev-task-cache",
   "private": true,
   "type": "module",
   "scripts": {

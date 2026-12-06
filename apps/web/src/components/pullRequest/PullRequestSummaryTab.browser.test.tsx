@@ -2,8 +2,8 @@ import {
   DEFAULT_CLIENT_SETTINGS,
   SourceControlProviderKind,
   type ClientSettings,
-} from "@hanzodev/contracts";
-import { EnvironmentId, ProjectId, type PullRequestDetailView } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import { EnvironmentId, ProjectId, type PullRequestDetailView } from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 

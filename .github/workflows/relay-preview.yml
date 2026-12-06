@@ -66,10 +66,10 @@ jobs:
           cache: true
           run-install: |
             args:
-              - --filter=hanzodev-relay...
+              - --filter=hanzo-dev-relay...
 
       - name: Deploy preview stage
-        run: vp run --filter hanzodev-relay deploy --stage "$STAGE" --yes --no-input
+        run: vp run --filter hanzo-dev-relay deploy --stage "$STAGE" --yes --no-input
         env:
           HANZO_DEV_RELAY_CLIENT_CONFIG_ENV: ${{ runner.temp }}/relay-client-config.env
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

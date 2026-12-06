@@ -12,7 +12,7 @@ import {
   type DevicePlatform,
   type EasDeviceHostConfig,
   type SettingsSecretValue,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
@@ -29,11 +29,11 @@ import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
-import { writeFileStringAtomically } from "@hanzodev/shared/atomicWrite";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { writeFileStringAtomically } from "@hanzo/dev-shared/atomicWrite";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 import * as ServerConfig from "../config.ts";
-import * as SecretResolver from "@hanzodev/secret-provider-core/server/SecretResolver";
+import * as SecretResolver from "@hanzo/dev-secret-provider-core/server/SecretResolver";
 import { requireSettingsSecret } from "../secrets/settingsSecretValue.ts";
 import { releaseAgentDeviceSession } from "./AgentDeviceTarget.ts";
 import * as DeviceHost from "./DeviceHost.ts";

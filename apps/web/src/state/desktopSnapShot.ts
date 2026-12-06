@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import type { DesktopSnapShotState } from "@hanzodev/contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import type { DesktopSnapShotState } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 import { msg } from "gt-react";

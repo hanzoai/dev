@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import type { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 import { useRef, useState } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";

@@ -1,4 +1,4 @@
-import { ThreadId } from "@hanzodev/contracts";
+import { ThreadId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

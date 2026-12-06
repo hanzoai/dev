@@ -12,8 +12,8 @@ import {
   EnvironmentId,
   PreviewAutomationUnavailableError,
   ThreadId,
-} from "@hanzodev/contracts";
-import { projectComposerContextForProvider } from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-contracts";
+import { projectComposerContextForProvider } from "@hanzo/dev-shared/composerContextReferences";
 
 import {
   answerToolCall,

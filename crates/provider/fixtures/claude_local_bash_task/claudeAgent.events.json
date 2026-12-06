@@ -857,7 +857,7 @@
       "completedAt": null,
       "updatedAt": "<time>",
       "type": "command_execution",
-      "input": "vp run --filter @hanzodev/web typecheck 2>&1 | tail -30"
+      "input": "vp run --filter @hanzo/dev-web typecheck 2>&1 | tail -30"
     }
   },
   {
@@ -889,11 +889,11 @@
       "forkedFrom": null,
       "pendingBackgroundTasks": [
         {
-          "command": "vp run --filter @hanzodev/web typecheck 2>&1 | tail -30",
+          "command": "vp run --filter @hanzo/dev-web typecheck 2>&1 | tail -30",
           "itemId": "turn-item:provider:claudeAgent:native-item:toolu_01QHaWEM6vnYqxYPvpqv6Xq4",
           "sourceThreadId": "thread:fixture:claude_local_bash_task:project:project%3Afixture%3Aclaude_local_bash_task%3A<uuid:0>:<uuid:1>",
           "taskId": "bw28jiyac",
-          "description": "vp run --filter @hanzodev/web typecheck 2>&1 | tail -30",
+          "description": "vp run --filter @hanzo/dev-web typecheck 2>&1 | tail -30",
           "nativeItemId": "toolu_01QHaWEM6vnYqxYPvpqv6Xq4",
           "kind": "command"
         }
@@ -1012,7 +1012,7 @@
       "completedAt": "<time>",
       "updatedAt": "<time>",
       "type": "command_execution",
-      "input": "vp run --filter @hanzodev/web typecheck 2>&1 | tail -30",
+      "input": "vp run --filter @hanzo/dev-web typecheck 2>&1 | tail -30",
       "output": "~/apps/web$ tsgo --noEmit cache disabled"
     }
   },

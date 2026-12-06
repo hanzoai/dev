@@ -1,4 +1,4 @@
-import type { ProjectIconColor } from "@hanzodev/contracts";
+import type { ProjectIconColor } from "@hanzo/dev-contracts";
 import { projectIconColorClassName } from "../projectIconColors";
 import { cn } from "~/lib/utils";
 

@@ -1,5 +1,5 @@
 /// <reference lib="dom" />
-import type { IssueComment, IssueCommentsPage, IssueDetail, IssueRef } from "@hanzodev/contracts";
+import type { IssueComment, IssueCommentsPage, IssueDetail, IssueRef } from "@hanzo/dev-contracts";
 import { expect } from "e2e";
 
 import { test, WEB } from "./hanzo.ts";

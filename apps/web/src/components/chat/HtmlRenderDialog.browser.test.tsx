@@ -1,5 +1,5 @@
-import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@hanzodev/shared/htmlRender";
-import { HANZO_DEV_DARK_THEME_COLORS } from "@hanzodev/shared/themePalettes";
+import { HTML_RENDER_DEFAULT_FONTS, htmlRenderTheme } from "@hanzo/dev-shared/htmlRender";
+import { HANZO_DEV_DARK_THEME_COLORS } from "@hanzo/dev-shared/themePalettes";
 import { expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

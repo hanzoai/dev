@@ -1,16 +1,16 @@
-import type { ClaudeSettings, ServerProviderSkill } from "@hanzodev/contracts";
+import type { ClaudeSettings, ServerProviderSkill } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { tokenizeCliArgs } from "@hanzodev/shared/cliArgs";
-import { fromLenientJson } from "@hanzodev/shared/schemaJson";
-import { SKILL_MENTION_PATTERN } from "@hanzodev/shared/composerInlineTokens";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { tokenizeCliArgs } from "@hanzo/dev-shared/cliArgs";
+import { fromLenientJson } from "@hanzo/dev-shared/schemaJson";
+import { SKILL_MENTION_PATTERN } from "@hanzo/dev-shared/composerInlineTokens";
 import { parse as parseYamlDocument } from "yaml";
 
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
 
 import { claudeAccountConfigPath, readClaudeOauthAccount } from "../claudeResetCredits.ts";
 

@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ProviderInstanceId } from "@hanzodev/contracts";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import type { ProviderInstanceId } from "@hanzo/dev-contracts";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";

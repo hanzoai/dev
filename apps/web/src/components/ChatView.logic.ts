@@ -1,24 +1,24 @@
-import { toServerClock } from "@hanzodev/client-runtime/clock";
+import { toServerClock } from "@hanzo/dev-client-runtime/clock";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
-import { type OrchestrationV2ProviderTurn, type RunAttemptId } from "@hanzodev/contracts";
+import { type OrchestrationV2ProviderTurn, type RunAttemptId } from "@hanzo/dev-contracts";
 import {
   deriveLatestThreadRun,
   deriveThreadRuntime,
-} from "@hanzodev/client-runtime/state/thread-execution";
-import { checkpointFileTotals } from "@hanzodev/client-runtime/state/thread-checkpoints";
-import { COMPACT_COMMAND_PATTERN } from "@hanzodev/client-runtime/state/context-window";
-import { derivePendingBackgroundWork } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
+} from "@hanzo/dev-client-runtime/state/thread-execution";
+import { checkpointFileTotals } from "@hanzo/dev-client-runtime/state/thread-checkpoints";
+import { COMPACT_COMMAND_PATTERN } from "@hanzo/dev-client-runtime/state/context-window";
+import { derivePendingBackgroundWork } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
 import {
   latestUnheldRun,
   usageLimitRunPresentedAsLatest,
-} from "@hanzodev/shared/orchestrationV2ThreadError";
+} from "@hanzo/dev-shared/orchestrationV2ThreadError";
 import * as Option from "effect/Option";
 import type { SetStateAction } from "react";
-import { applyClaudePromptEffortPrefix, resolvePromptInjectedEffort } from "@hanzodev/shared/model";
+import { applyClaudePromptEffortPrefix, resolvePromptInjectedEffort } from "@hanzo/dev-shared/model";
 import { getProviderModelCapabilities } from "../providerModels";
-import { sanitizeThreadErrorMessage, thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import type { EnvironmentThread, ThreadStructure } from "@hanzodev/client-runtime/state/shell";
+import { sanitizeThreadErrorMessage, thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import type { EnvironmentThread, ThreadStructure } from "@hanzo/dev-client-runtime/state/shell";
 import {
   ANTIGRAVITY_DEFAULT_MODEL,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -46,22 +46,22 @@ import {
   type ThreadLinkedPullRequest,
   type RunId,
   type WorktreeSetupSnapshot,
-} from "@hanzodev/contracts";
-import { worktreeSetupAgentStarted } from "@hanzodev/client-runtime/worktree-setup";
+} from "@hanzo/dev-contracts";
+import { worktreeSetupAgentStarted } from "@hanzo/dev-client-runtime/worktree-setup";
 import * as DateTime from "effect/DateTime";
-import { resolveAssetUrl } from "@hanzodev/client-runtime/state/assets";
+import { resolveAssetUrl } from "@hanzo/dev-client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { readComposerImageBytes } from "./chat/composerAttachmentFiles";
-import { videoMimeType } from "@hanzodev/shared/video";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import {
   appendCodexArtifactTemplateUsePrompt,
   codexArtifactTemplateUsePrompt,
   type CodexArtifactTemplate,
-} from "@hanzodev/shared/codexArtifactTemplates";
-import { presentThreadShell } from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-shared/codexArtifactTemplates";
+import { presentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import {
   type ChatMessage,
   isImageAttachment,
@@ -93,7 +93,7 @@ import {
   reviewCommentContextLabel,
   terminalContextReference,
 } from "../lib/composerContextRecords";
-import type { ComposerDispatchMode } from "@hanzodev/client-runtime/state/composer-dispatch";
+import type { ComposerDispatchMode } from "@hanzo/dev-client-runtime/state/composer-dispatch";
 import type { DraftThreadEnvMode } from "../composerDraftStore";
 import { type ComposerSubmissionIntent } from "../composer-logic";
 import type { ReviewCommentContext } from "../reviewCommentContext";
@@ -299,7 +299,7 @@ export function shouldReleaseTimelineAnchorForToolActivity(input: {
   });
 }
 
-export { resolveVisibleWorktreeSetup } from "@hanzodev/client-runtime/worktree-setup";
+export { resolveVisibleWorktreeSetup } from "@hanzo/dev-client-runtime/worktree-setup";
 
 export function resolveWorktreeSetupProgress(input: {
   threadId: ThreadId;
@@ -709,7 +709,7 @@ export function collectUserMessageBlobPreviewUrls(message: ChatMessage): string[
 
 export { readFileAsDataUrl } from "../lib/imageCompression";
 
-export { resolveSendEnvMode } from "@hanzodev/shared/projectSettings";
+export { resolveSendEnvMode } from "@hanzo/dev-shared/projectSettings";
 
 export function resolveBackgroundDraftWorkspaceOptions(input: {
   envMode: DraftThreadEnvMode;
@@ -1211,7 +1211,7 @@ export function mergeDirectPreviewAnnotation(input: {
   return { images, previewAnnotations };
 }
 
-export { isThreadWokeUnseen } from "@hanzodev/client-runtime/state/thread-settled";
+export { isThreadWokeUnseen } from "@hanzo/dev-client-runtime/state/thread-settled";
 
 export function formatOutgoingPrompt(params: {
   provider: ProviderDriverKind;

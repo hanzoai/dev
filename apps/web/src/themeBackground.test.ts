@@ -1,9 +1,9 @@
-import { EnvironmentId } from "@hanzodev/contracts";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 const query = vi.hoisted(() => vi.fn());
 vi.mock(
-  import("@hanzodev/client-runtime/state/runtime"),
+  import("@hanzo/dev-client-runtime/state/runtime"),
   () =>
     ({
       executeAtomQuery: query,

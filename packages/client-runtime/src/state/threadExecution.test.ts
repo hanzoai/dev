@@ -14,10 +14,10 @@ import {
   type OrchestrationV2ExecutionNode,
   type OrchestrationV2RunStatus,
   type OrchestrationV2RuntimeRequest,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
-import { createModelCapabilities, createModelSelection } from "@hanzodev/shared/model";
-import { usageLimitBlockedRun } from "@hanzodev/shared/orchestrationV2ThreadError";
+import { createModelCapabilities, createModelSelection } from "@hanzo/dev-shared/model";
+import { usageLimitBlockedRun } from "@hanzo/dev-shared/orchestrationV2ThreadError";
 import { describe, expect, it } from "vite-plus/test";
 
 import { v2Projection } from "./orchestrationV2TestFixtures.ts";

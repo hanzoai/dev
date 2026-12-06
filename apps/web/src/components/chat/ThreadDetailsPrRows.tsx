@@ -5,23 +5,23 @@ import type {
   ScopedThreadRef,
   ThreadPullRequestLink,
   VcsStatusResult,
-} from "@hanzodev/contracts";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-contracts";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import {
   pullRequestListLines,
   resolveThreadPullRequestChains,
   threadPullRequestKeyOf,
   visibleThreadPullRequests,
-} from "@hanzodev/client-runtime/thread-pull-requests";
+} from "@hanzo/dev-client-runtime/thread-pull-requests";
 import { T, useMessages, Var } from "gt-react";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { useState, type ComponentProps, type MouseEvent as ReactMouseEvent } from "react";
 
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   findProjectForChangeRequest,
   findProjectOnChangeRequestHost,
-} from "@hanzodev/client-runtime/change-request-links";
+} from "@hanzo/dev-client-runtime/change-request-links";
 
 import type { ComposerThreadTarget } from "~/composerDraftStore";
 import { useProjects, useQuietThreadShell } from "~/state/entities";

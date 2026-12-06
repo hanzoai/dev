@@ -1,7 +1,7 @@
 import {
   trimOptionalString as trimmed,
   normalizeRefName,
-} from "@hanzodev/source-control-core/server/pullRequestUtils";
+} from "@hanzo/dev-source-control-core/server/pullRequestUtils";
 import * as Cause from "effect/Cause";
 import * as Exit from "effect/Exit";
 import * as Result from "effect/Result";
@@ -14,9 +14,9 @@ import type {
   PullRequestMergeMethod,
   PullRequestMergeability,
   PullRequestState,
-} from "@hanzodev/contracts";
-import { TrimmedNonEmptyString } from "@hanzodev/contracts";
-import { decodeJsonResult } from "@hanzodev/shared/schemaJson";
+} from "@hanzo/dev-contracts";
+import { TrimmedNonEmptyString } from "@hanzo/dev-contracts";
+import { decodeJsonResult } from "@hanzo/dev-shared/schemaJson";
 
 import { azureDevOpsPullRequestWebUrl } from "./azureDevOpsPullRequests.ts";
 

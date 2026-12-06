@@ -2,16 +2,16 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   deriveWorkflowGroups,
   projectedSubagentsToRuntime,
-} from "@hanzodev/client-runtime/state/subagentRuntime";
-import type { ThreadTurnSubagents } from "@hanzodev/client-runtime/state/thread-subagents";
+} from "@hanzo/dev-client-runtime/state/subagentRuntime";
+import type { ThreadTurnSubagents } from "@hanzo/dev-client-runtime/state/thread-subagents";
 import {
   isOrchestrationV2WorkActive,
   type EnvironmentId,
   type OrchestrationV2Subagent,
   type ThreadId,
-} from "@hanzodev/contracts";
-import { deriveSubagentElapsedMs } from "@hanzodev/shared/orchestrationTiming";
-import { formatDuration } from "@hanzodev/shared/orchestrationTimingCopy";
+} from "@hanzo/dev-contracts";
+import { deriveSubagentElapsedMs } from "@hanzo/dev-shared/orchestrationTiming";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTimingCopy";
 import { StackActions, useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import * as DateTime from "effect/DateTime";
 import { Atom } from "effect/reactivity";

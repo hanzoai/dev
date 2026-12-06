@@ -1,4 +1,4 @@
-import { mobileSourceMapKey, type MobilePlatform } from "@hanzodev/shared/mobileSourceMaps";
+import { mobileSourceMapKey, type MobilePlatform } from "@hanzo/dev-shared/mobileSourceMaps";
 
 import { stripBundlePaths, symbolicateStack, type CompactSourceMap } from "./sourceMap.ts";
 

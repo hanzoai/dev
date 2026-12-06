@@ -1,4 +1,4 @@
-import type { DesktopCliCommandState } from "@hanzodev/contracts";
+import type { DesktopCliCommandState } from "@hanzo/dev-contracts";
 import { AtomRegistry } from "effect/reactivity";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { afterAll, describe, expect, it, vi } from "vite-plus/test";

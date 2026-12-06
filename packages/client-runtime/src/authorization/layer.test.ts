@@ -3,10 +3,10 @@ import {
   EnvironmentId,
   ORCHESTRATION_PROTOCOL_VERSION,
   type ExecutionEnvironmentDescriptor,
-} from "@hanzodev/contracts";
-import { type RelayEnvironmentConnectResponse } from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts";
+import { type RelayEnvironmentConnectResponse } from "@hanzo/dev-contracts/relay";
 import { afterEach, describe, expect, it, vi } from "@effect/vitest";
-import { splitMessages, lengthPrefixed, ZAP_DESCRIPTOR_METHOD } from "@hanzodev/shared/zapFrames";
+import { splitMessages, lengthPrefixed, ZAP_DESCRIPTOR_METHOD } from "@hanzo/dev-shared/zapFrames";
 import { buildResponse, parseRequest, Status } from "@zap-proto/zap";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";

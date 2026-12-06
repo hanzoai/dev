@@ -37,10 +37,10 @@ import {
   type VcsStatusInput,
   type VcsStatusResult,
   type WorktreeSubmodules,
-} from "@hanzodev/contracts";
-import { isMissingExecutable } from "@hanzodev/source-control-core/server/discovery";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { quoteGitPatchPath } from "@hanzodev/shared/gitPatchPath";
+} from "@hanzo/dev-contracts";
+import { isMissingExecutable } from "@hanzo/dev-source-control-core/server/discovery";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { quoteGitPatchPath } from "@hanzo/dev-shared/gitPatchPath";
 import {
   makeGitVcsDriverCore,
   PATCH_RENDER_PREFIX_ARGS,

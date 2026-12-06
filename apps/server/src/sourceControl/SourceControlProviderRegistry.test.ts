@@ -1,4 +1,4 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import { assert, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as DateTime from "effect/DateTime";
@@ -16,15 +16,15 @@ import {
   DEFAULT_SERVER_SETTINGS,
   VcsProcessSpawnError,
   VcsProcessTimeoutError,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type {
   SourceControlCliDiscoverySpec,
   SourceControlManagedCliDiscoverySpec,
   SourceControlProviderDiscoverySpec,
-} from "@hanzodev/source-control-core/server/discovery";
-import type * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import { fakeSourceControlProvider } from "@hanzodev/source-control-testing/fakeSourceControlDriver";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+} from "@hanzo/dev-source-control-core/server/discovery";
+import type * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import { fakeSourceControlProvider } from "@hanzo/dev-source-control-testing/fakeSourceControlDriver";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 
 import * as ServerSettings from "../serverSettings.ts";
 import * as ServerConfig from "../config.ts";

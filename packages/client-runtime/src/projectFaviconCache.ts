@@ -1,10 +1,10 @@
-import { EnvironmentId } from "@hanzodev/contracts";
-import { mediaMimeType } from "@hanzodev/shared/mediaPreview";
+import { EnvironmentId } from "@hanzo/dev-contracts";
+import { mediaMimeType } from "@hanzo/dev-shared/mediaPreview";
 import {
   getProjectFaviconCacheKey,
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@hanzodev/shared/projectFavicon";
+} from "@hanzo/dev-shared/projectFavicon";
 import * as Base64 from "effect/encoding/Base64";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent, type Locator } from "vite-plus/test/browser";
 
 import { render } from "../../../test/render";
-import { compileResolvedKeybindingsConfig } from "@hanzodev/shared/keybindings";
+import { compileResolvedKeybindingsConfig } from "@hanzo/dev-shared/keybindings";
 import * as atomCommands from "../../state/use-atom-command";
 
 vi.mock(import("../../state/session"), async (original) => ({

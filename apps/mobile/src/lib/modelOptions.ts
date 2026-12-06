@@ -2,7 +2,7 @@ import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@hanzodev/client-runtime/state/provider-instance-display";
+} from "@hanzo/dev-client-runtime/state/provider-instance-display";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
 
@@ -12,20 +12,20 @@ import type {
   ProjectId,
   RuntimeMode,
   ServerConfig as HanzoServerConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   isManagedDriverAllowed,
   isProviderDriverKind,
   resolveProjectProviderInstanceEnabled,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   buildExplicitProviderOptionSelectionsFromDescriptors,
   getProviderOptionDescriptors,
-} from "@hanzodev/shared/model";
-import { isEnsoModel } from "@hanzodev/client-runtime/enso-ring";
-import { writesReplies } from "@hanzodev/client-runtime/replyModels";
-import { resolveModelShortName } from "@hanzodev/client-runtime/provider-clients";
-import { resolveProvidersForCwd } from "@hanzodev/client-runtime/providerSkills";
+} from "@hanzo/dev-shared/model";
+import { isEnsoModel } from "@hanzo/dev-client-runtime/enso-ring";
+import { writesReplies } from "@hanzo/dev-client-runtime/replyModels";
+import { resolveModelShortName } from "@hanzo/dev-client-runtime/provider-clients";
+import { resolveProvidersForCwd } from "@hanzo/dev-client-runtime/providerSkills";
 
 /** The contracts `disallowedProviderMessage` English, as translatable sentences. */
 function disallowedProviderText(organization: string | undefined, label: string): string {

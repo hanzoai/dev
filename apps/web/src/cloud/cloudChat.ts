@@ -5,7 +5,7 @@ import {
   type CloudChatController,
   type CloudChatState,
   type CloudChatThread,
-} from "@hanzodev/client-runtime/cloud-chat";
+} from "@hanzo/dev-client-runtime/cloud-chat";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { getHanzoWebAuthController, useAuth } from "./hanzoWebAuth";

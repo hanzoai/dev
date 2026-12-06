@@ -1,4 +1,4 @@
-import type { VcsListRefsResult } from "@hanzodev/contracts";
+import type { VcsListRefsResult } from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it } from "vite-plus/test";
 

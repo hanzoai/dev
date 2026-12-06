@@ -1,6 +1,6 @@
 import * as NodeAssert from "node:assert/strict";
 
-import { HANZO_DEV_DEVICE_TOOL_INSTRUCTIONS } from "@hanzodev/provider-core/server/orchestrationInstructions";
+import { HANZO_DEV_DEVICE_TOOL_INSTRUCTIONS } from "@hanzo/dev-provider-core/server/orchestrationInstructions";
 import { describe, it } from "vite-plus/test";
 
 import {

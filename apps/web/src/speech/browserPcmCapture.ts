@@ -4,7 +4,7 @@ import type {
   VoiceStreamingSession,
   VoiceInputErrorCode,
   VoiceTranscriptionOptions,
-} from "@hanzodev/client-runtime/voice-input";
+} from "@hanzo/dev-client-runtime/voice-input";
 import { requestMicrophone } from "./requestMicrophone";
 import workletUrl from "./pcmWorklet.ts?worker&url";
 import { msg } from "gt-react";

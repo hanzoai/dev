@@ -1,4 +1,4 @@
-import { formatDayShort, formatHourShort } from "@hanzodev/shared/usageFormat";
+import { formatDayShort, formatHourShort } from "@hanzo/dev-shared/usageFormat";
 
 import { DEFAULT_LOCALE } from "../../i18n/locales";
 

@@ -1,5 +1,5 @@
-import type { ProviderDriverKind, ProviderOptionDescriptor } from "@hanzodev/contracts";
-import { getProviderOptionCurrentValue } from "@hanzodev/shared/model";
+import type { ProviderDriverKind, ProviderOptionDescriptor } from "@hanzo/dev-contracts";
+import { getProviderOptionCurrentValue } from "@hanzo/dev-shared/model";
 import { msg, T } from "gt-react";
 import { ZapIcon } from "lucide-react";
 import { m, type MessageResolver } from "~/i18n/messages";

@@ -1,4 +1,4 @@
-import type { PreviewViewportSetting, PreviewViewportSize } from "@hanzodev/contracts";
+import type { PreviewViewportSetting, PreviewViewportSize } from "@hanzo/dev-contracts";
 import {
   useEffect,
   useRef,

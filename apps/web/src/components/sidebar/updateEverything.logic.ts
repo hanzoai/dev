@@ -1,16 +1,16 @@
 import {
   managedNightlyDeniedMessage,
   managedUpdatesDenial,
-} from "@hanzodev/client-runtime/contract-labels";
-import type { ServerUpdateState } from "@hanzodev/client-runtime/state/server";
+} from "@hanzo/dev-client-runtime/contract-labels";
+import type { ServerUpdateState } from "@hanzo/dev-client-runtime/state/server";
 import {
   type DesktopUpdateChannel,
   type EnvironmentId,
   type ServerConfig,
   type ServerSelfUpdateCapability,
-} from "@hanzodev/contracts";
-import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@hanzodev/shared/cliRelease";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
+} from "@hanzo/dev-contracts";
+import { cliReleaseChannelOf, desktopUpdateChannelOf } from "@hanzo/dev-shared/cliRelease";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "~/i18n/messages";

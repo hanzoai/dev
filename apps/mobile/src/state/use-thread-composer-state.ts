@@ -1,19 +1,19 @@
 import { useComposerAttachmentActions } from "./use-composer-attachment-actions";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import * as Effect from "effect/Effect";
 import * as Dialog from "../components/ui/Dialog";
-import { AuthOrchestrationOperateScope } from "@hanzodev/contracts";
+import { AuthOrchestrationOperateScope } from "@hanzo/dev-contracts";
 import { readEnvironmentScope } from "./session";
 import { useAtomValue } from "@effect/atom-react";
-import { compactBeforeSendTokens } from "@hanzodev/client-runtime/state/context-window";
-import { threadRuntimeIsActive } from "@hanzodev/client-runtime/state/shell";
-import type { ThreadCheckpointSummary } from "@hanzodev/client-runtime/state/thread-checkpoints";
-import { threadSteersDuringCompaction } from "@hanzodev/client-runtime/state/thread-workflows";
-import { resolvePendingHandoff } from "@hanzodev/client-runtime/handoff";
+import { compactBeforeSendTokens } from "@hanzo/dev-client-runtime/state/context-window";
+import { threadRuntimeIsActive } from "@hanzo/dev-client-runtime/state/shell";
+import type { ThreadCheckpointSummary } from "@hanzo/dev-client-runtime/state/thread-checkpoints";
+import { threadSteersDuringCompaction } from "@hanzo/dev-client-runtime/state/thread-workflows";
+import { resolvePendingHandoff } from "@hanzo/dev-client-runtime/handoff";
 import {
   announcedRun,
   isDetailBehindShell,
-} from "@hanzodev/client-runtime/state/thread-activity-announcement";
+} from "@hanzo/dev-client-runtime/state/thread-activity-announcement";
 import {
   canResumeThread,
   deriveProviderSubagentStatus,
@@ -25,7 +25,7 @@ import {
   deriveThreadActivityRun,
   deriveThreadRuntime,
   threadRuntimeHasInterruptibleRun,
-} from "@hanzodev/client-runtime/state/thread-execution";
+} from "@hanzo/dev-client-runtime/state/thread-execution";
 import { useEffect, useRef, useState } from "react";
 
 import {
@@ -38,17 +38,17 @@ import {
   type RuntimeMode,
   type ScopedThreadRef,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import {
   parseCodexFeedbackCommand,
   submitCodexFeedback,
   type CodexFeedbackSubmission,
-} from "@hanzodev/client-runtime/state/threads";
-import { resolveThreadWorkingStartedAt } from "@hanzodev/client-runtime/state/models";
-import { deriveThreadTitleSeed } from "@hanzodev/client-runtime/operations";
-import { upgradeLegacyContextMessage } from "@hanzodev/shared/composerContextLegacy";
-import { restoreAttachmentOnlyBootstrapPrompt } from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-client-runtime/state/threads";
+import { resolveThreadWorkingStartedAt } from "@hanzo/dev-client-runtime/state/models";
+import { deriveThreadTitleSeed } from "@hanzo/dev-client-runtime/operations";
+import { upgradeLegacyContextMessage } from "@hanzo/dev-shared/composerContextLegacy";
+import { restoreAttachmentOnlyBootstrapPrompt } from "@hanzo/dev-shared/composerContextReferences";
 import {
   composerContextSendBlockReason,
   reidentifyComposerContext,
@@ -104,16 +104,16 @@ import {
   useComposerDraft,
   useComposerDraftSettings,
 } from "./use-composer-drafts";
-import { isClearComposerCommand, parseSideChatCommand } from "@hanzodev/shared/composerTrigger";
-import { orchestrationV2WorktreePending } from "@hanzodev/shared/orchestrationV2ThreadError";
+import { isClearComposerCommand, parseSideChatCommand } from "@hanzo/dev-shared/composerTrigger";
+import { orchestrationV2WorktreePending } from "@hanzo/dev-shared/orchestrationV2ThreadError";
 import {
   compactionBlocksSteering,
   resolveComposerDispatchMode,
   type ActiveTurnComposerAction,
-} from "@hanzodev/client-runtime/state/composer-dispatch";
+} from "@hanzo/dev-client-runtime/state/composer-dispatch";
 import { Atom } from "effect/reactivity";
 import { AsyncResult } from "effect/reactivity";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { prepareTurnAttachments } from "../lib/attachmentUpload";
 import { DEFAULT_FOLLOW_UP_BEHAVIOR } from "../lib/followUpBehavior";
 import { mobilePreferencesAtom } from "./preferences";

@@ -1,9 +1,9 @@
-import { assistantCitationsToPlainText } from "@hanzodev/shared/assistantCitations";
-import { parseThreadLinkHref } from "@hanzodev/shared/threadLinks";
+import { assistantCitationsToPlainText } from "@hanzo/dev-shared/assistantCitations";
+import { parseThreadLinkHref } from "@hanzo/dev-shared/threadLinks";
 import {
   isAttachmentOnlyBootstrapPrompt,
   replaceComposerContextReferences,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import type { Nodes } from "mdast";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";

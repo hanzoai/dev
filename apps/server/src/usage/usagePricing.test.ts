@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 
-import { cursorRateModel } from "@hanzodev/provider-cursor/server/accountUsage";
-import type { UsageSpeed } from "@hanzodev/provider-core/server/usage";
+import { cursorRateModel } from "@hanzo/dev-provider-cursor/server/accountUsage";
+import type { UsageSpeed } from "@hanzo/dev-provider-core/server/usage";
 import {
   cacheSavingsUsd,
   createOverrideRateTable,

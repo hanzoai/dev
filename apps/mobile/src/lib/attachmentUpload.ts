@@ -1,10 +1,10 @@
-import { resolveAssetUrl } from "@hanzodev/client-runtime/state/assets";
+import { resolveAssetUrl } from "@hanzo/dev-client-runtime/state/assets";
 import {
   isAssetAttachmentNotFoundFailure,
   runAttachmentUploadCycle,
   verifyPersistedAttachmentUpload,
-} from "@hanzodev/client-runtime/state/attachments";
-import { runAtomCommand, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/attachments";
+import { runAtomCommand, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
 import type {
@@ -12,11 +12,11 @@ import type {
   ChatImageAttachment,
   EnvironmentId,
   UploadChatImageAttachment,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   AuthOrchestrationOperateScope,
   PROVIDER_SEND_TURN_SUPPORTED_IMAGE_MIME_TYPES,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 
@@ -32,12 +32,12 @@ import {
   type DraftComposerAttachment,
   type DraftComposerImageAttachment,
 } from "./composerImages";
-import { imageMimeType } from "@hanzodev/shared/image";
+import { imageMimeType } from "@hanzo/dev-shared/image";
 import { uuidv4 } from "./uuid";
 import {
   attachmentUploadError,
   type AttachmentUploadError,
-} from "@hanzodev/client-runtime/state/attachment-uploads";
+} from "@hanzo/dev-client-runtime/state/attachment-uploads";
 
 export type UploadedMobileAttachment =
   | UploadChatImageAttachment

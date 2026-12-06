@@ -18,7 +18,7 @@ import {
   type OrchestrationV2ProviderThread,
   OrchestrationV2UserInputQuestion,
   type OrchestrationV2ProviderTurn,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as PlatformError from "effect/PlatformError";
 import * as DateTime from "effect/DateTime";
@@ -39,16 +39,16 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import { handoffBudget } from "@hanzodev/provider-core/server/handoffBudget";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { AgentScope } from "@hanzodev/shared/AgentScope";
-import { toolOutputImages, compactDynamicToolOutput } from "@hanzodev/shared/toolOutput";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import { handoffBudget } from "@hanzo/dev-provider-core/server/handoffBudget";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
+import { toolOutputImages, compactDynamicToolOutput } from "@hanzo/dev-shared/toolOutput";
 import {
   makePiAdapterV2,
   PiAdapterV2Driver,

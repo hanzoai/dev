@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import {
   createLinkedPullRequestSummaryAtomFamily,
   pullRequestDetailToVcsStatus,
-} from "@hanzodev/client-runtime/state/pull-requests";
-import type { EnvironmentId, PullRequestSummary } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/pull-requests";
+import type { EnvironmentId, PullRequestSummary } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import { Atom } from "effect/reactivity";
 import { useMessages } from "gt-react-native";

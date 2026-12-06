@@ -1,5 +1,5 @@
 import { ChildThreadApprovals } from "./ChildThreadApprovals";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useOpenThreadInspector } from "./thread-inspector-navigation";
 import { useSidebarWorkspaceTabs } from "../layout/workspace/useSystemWorkspaceTabBar";
 import { useWorkspaceTabs } from "../layout/workspace/WorkspaceTabsContext";
@@ -7,13 +7,13 @@ import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { AsyncResult, Atom } from "effect/reactivity";
 import * as Dialog from "../../components/ui/Dialog";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
 import { mobilePreferencesAtom } from "../../state/preferences";
-import { parseThreadKey, threadKey } from "@hanzodev/client-runtime/state/entities";
-import { createThreadVisitTracker } from "@hanzodev/client-runtime/state/thread-visits";
+import { parseThreadKey, threadKey } from "@hanzo/dev-client-runtime/state/entities";
+import { createThreadVisitTracker } from "@hanzo/dev-client-runtime/state/thread-visits";
 import { useChildThreadInputs, useThreadReportedModelSelection } from "../../state/entities";
 import { UsageLimitRecoveryCard } from "./UsageLimitRecoveryCard";
 import { useFocusEffect, useNavigation } from "@react-navigation/native";
@@ -22,19 +22,19 @@ import {
   threadWokeAt,
   isThreadWokeUnseen,
   snoozeWakeLabel,
-} from "@hanzodev/client-runtime/state/thread-settled";
+} from "@hanzo/dev-client-runtime/state/thread-settled";
 import type { WorktreeSetupCardProps } from "./worktree-setup-card";
 import type { ComposerTextPaste } from "../../native/HanzoComposerEditor.types";
-import { type EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import type { HandoffEndpoints } from "@hanzodev/client-runtime/handoff";
-import { queuedRunEditBlockedReason } from "@hanzodev/client-runtime/queued-run-edit";
+import { type EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import type { HandoffEndpoints } from "@hanzo/dev-client-runtime/handoff";
+import { queuedRunEditBlockedReason } from "@hanzo/dev-client-runtime/queued-run-edit";
 import {
   childThreadInputsTitle,
   type CodexFeedbackSubmission,
-} from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-client-runtime/state/threads";
 import { useKeyboardScrollToEnd } from "@legendapp/list/keyboard";
-import { resolveProviderSkillsForCwd } from "@hanzodev/client-runtime/providerSkills";
+import { resolveProviderSkillsForCwd } from "@hanzo/dev-client-runtime/providerSkills";
 import type { LegendListRef } from "@legendapp/list/react-native";
 import { NativeLayoutObserver } from "../../native/NativeLayoutObserver";
 import {
@@ -51,17 +51,17 @@ import type {
   ServerConfig as HanzoServerConfig,
   UsageLimitsReport,
   RunId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   appendCodexArtifactTemplateUsePrompt,
   type CodexArtifactTemplate,
-} from "@hanzodev/shared/codexArtifactTemplates";
+} from "@hanzo/dev-shared/codexArtifactTemplates";
 import {
   declinePendingApprovals,
   sendApprovalFeedback,
   type ApprovalResponder,
   type ThreadUserInputQuestion,
-} from "@hanzodev/client-runtime/state/thread-requests";
+} from "@hanzo/dev-client-runtime/state/thread-requests";
 import { useDeadlinePassed } from "../../lib/clock";
 import {
   BACKGROUND_WORK_STOP_RETRY_AFTER_MS,
@@ -71,17 +71,17 @@ import {
   presentHarnessProfileStatus,
   presentPendingBackgroundWork,
   presentProviderGoal,
-} from "@hanzodev/client-runtime/state/thread-execution";
-import { resolveSubagentPillSegment } from "@hanzodev/client-runtime/state/thread-subagents";
+} from "@hanzo/dev-client-runtime/state/thread-execution";
+import { resolveSubagentPillSegment } from "@hanzo/dev-client-runtime/state/thread-subagents";
 import {
   formatModelSelectionEffort,
   type ProviderSubagentStatus,
-} from "@hanzodev/client-runtime/state/thread-execution";
-import { formatModelSlugName, resolveSelectableModel } from "@hanzodev/shared/model";
-import { isProviderNativeSubagentThread } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/thread-execution";
+import { formatModelSlugName, resolveSelectableModel } from "@hanzo/dev-shared/model";
+import { isProviderNativeSubagentThread } from "@hanzo/dev-contracts";
 import type { QueuedRunEdit } from "../../state/queued-run-edit";
 import type { FollowUpBehavior } from "../../lib/followUpBehavior";
-import type { ActiveTurnComposerAction } from "@hanzodev/client-runtime/state/composer-dispatch";
+import type { ActiveTurnComposerAction } from "@hanzo/dev-client-runtime/state/composer-dispatch";
 import * as Haptics from "expo-haptics";
 import {
   useCallback,
@@ -129,7 +129,7 @@ import {
 import { useNativeWorkspaceColumnsSupported } from "../../native/NativeWorkspaceColumns";
 import { useDeviceType, useNativeColumnLayoutMetrics } from "../../native/native-layout-metrics";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
-import { collectProviderUsageLimits } from "@hanzodev/shared/usageLimits";
+import { collectProviderUsageLimits } from "@hanzo/dev-shared/usageLimits";
 import type { ComposerEditorHandle } from "../../components/ComposerEditor";
 import type { StatusTone } from "../../components/StatusPill";
 import {
@@ -139,8 +139,8 @@ import {
   insertComposerDraftText,
 } from "../../state/use-composer-drafts";
 import { assistantCitationDraftWithinLimit } from "../../lib/composerContext";
-import { serializeAssistantCitation } from "@hanzodev/shared/assistantCitations";
-import type { AssistantCitation } from "@hanzodev/contracts";
+import { serializeAssistantCitation } from "@hanzo/dev-shared/assistantCitations";
+import type { AssistantCitation } from "@hanzo/dev-contracts";
 import { RenderErrorBoundary, RenderFailureView } from "../../components/RenderErrorBoundary";
 import {
   ANDROID_READING_MAX_WIDTH,
@@ -174,8 +174,8 @@ import { appAtomRegistry } from "../../state/atom-registry";
 import { threadStreamHaptics } from "./threadStreamHaptics";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { orchestrationEnvironment } from "../../state/orchestration";
-import type { PendingUserInputDraftAnswer } from "@hanzodev/client-runtime/state/pending-user-input";
-import type { RunStopPresentation } from "@hanzodev/client-runtime/state/thread-execution";
+import type { PendingUserInputDraftAnswer } from "@hanzo/dev-client-runtime/state/pending-user-input";
+import type { RunStopPresentation } from "@hanzo/dev-client-runtime/state/thread-execution";
 import type {
   PendingApproval,
   PendingUserInput,
@@ -220,8 +220,8 @@ import type { ThreadContentPresentation } from "./threadContentPresentation";
 import { resolveThreadFeedSubmissionAnchor } from "./thread-feed-scroll-position";
 import { useOpenLinkedThread } from "./useOpenLinkedThread";
 import { useGlobalVoiceInput } from "../voice-input/VoiceInputProvider";
-import type { OrchestrationV2ProviderSession } from "@hanzodev/contracts";
-import { voiceInputBlocksSubmission } from "@hanzodev/client-runtime/voice-input";
+import type { OrchestrationV2ProviderSession } from "@hanzo/dev-contracts";
+import { voiceInputBlocksSubmission } from "@hanzo/dev-client-runtime/voice-input";
 
 export interface ThreadDetailScreenProps {
   readonly header?: React.ReactNode;

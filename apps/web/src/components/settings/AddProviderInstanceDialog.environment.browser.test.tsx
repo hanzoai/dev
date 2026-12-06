@@ -2,7 +2,7 @@ import {
   EnvironmentId,
   ProviderDriverKind,
   type AcpRegistrySearchAgent,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { userEvent } from "vite-plus/test/browser";
 import { describe, expect, it, vi } from "vite-plus/test";
 
@@ -32,7 +32,7 @@ const preparedAgent = vi.hoisted((): AcpRegistrySearchAgent => ({
   integrity: "sha256",
 }));
 
-vi.mock(import("@hanzodev/client-runtime/state/runtime"), async (original) => ({
+vi.mock(import("@hanzo/dev-client-runtime/state/runtime"), async (original) => ({
   ...(await original()),
   squashAtomCommandFailure: () => new Error("The settings update failed."),
 }));

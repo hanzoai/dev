@@ -1,11 +1,11 @@
-import { linkOriginIsFenced, ProjectId, type ProjectScript, ThreadId } from "@hanzodev/contracts";
+import { linkOriginIsFenced, ProjectId, type ProjectScript, ThreadId } from "@hanzo/dev-contracts";
 import {
   projectScriptRuntimeEnv,
   projectScriptTerminalInput,
   resolveProjectScripts,
   settleProjectScript,
   setupProjectScript,
-} from "@hanzodev/shared/projectScripts";
+} from "@hanzo/dev-shared/projectScripts";
 
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

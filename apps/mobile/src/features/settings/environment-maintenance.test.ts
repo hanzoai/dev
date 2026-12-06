@@ -1,4 +1,4 @@
-import { AuthOrchestrationOperateScope } from "@hanzodev/contracts";
+import { AuthOrchestrationOperateScope } from "@hanzo/dev-contracts";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { canMaintainEnvironment, findEnvironmentUpdate } from "./environment-maintenance";

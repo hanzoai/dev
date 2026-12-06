@@ -14,9 +14,9 @@ import {
   OrchestrationV2ThreadTranscript,
   PROVIDER_SEND_TURN_MAX_FILE_BYTES,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { expect, it } from "@effect/vitest";
-import { threadTranscriptHeader } from "@hanzodev/shared/threadTranscript";
+import { threadTranscriptHeader } from "@hanzo/dev-shared/threadTranscript";
 import * as Effect from "effect/Effect";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

@@ -3,14 +3,14 @@ import {
   withFileDiffFold,
   type DiffFoldOverride,
   type FileDiffFoldChoices,
-} from "@hanzodev/client-runtime/pull-request-diff-fold";
+} from "@hanzo/dev-client-runtime/pull-request-diff-fold";
 import {
   parsePullRequestAnchor,
   pullRequestDiffPathMatches,
   pullRequestLinkCommit,
   resolvePullRequestAnchorRange,
-} from "@hanzodev/shared/pullRequestAnchor";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-shared/pullRequestAnchor";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import type {
   CodeViewItem,
   DiffLineAnnotation,
@@ -28,8 +28,8 @@ import type {
   PullRequestReviewPosition,
   PullRequestReviewThread,
   PullRequestThreadCommentsResult,
-} from "@hanzodev/contracts";
-import { SOURCE_CONTROL_MEDIA_ASSET } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import { SOURCE_CONTROL_MEDIA_ASSET } from "@hanzo/dev-contracts";
 import {
   ChevronDownIcon,
   ChevronRightIcon,
@@ -76,10 +76,10 @@ import {
 import {
   canEditPullRequestComment,
   canResolvePullRequestThread,
-} from "@hanzodev/client-runtime/pull-request-editing";
-import { fileDiffRows } from "@hanzodev/client-runtime/review-guide-tour";
-import { isTestChangedFile } from "@hanzodev/shared/changedFileKind";
-import { isWorkspaceImagePreviewPath } from "@hanzodev/shared/mediaPreview";
+} from "@hanzo/dev-client-runtime/pull-request-editing";
+import { fileDiffRows } from "@hanzo/dev-client-runtime/review-guide-tour";
+import { isTestChangedFile } from "@hanzo/dev-shared/changedFileKind";
+import { isWorkspaceImagePreviewPath } from "@hanzo/dev-shared/mediaPreview";
 import { orderDiffFiles } from "./pullRequestFileOrder.logic";
 import {
   buildFileDiffRenderKey,
@@ -143,7 +143,7 @@ import { getFileViewedRange, isLineInFileDiff } from "./pullRequestDiff.logic";
 import { PullRequestDiffStat, PullRequestMetaLine } from "./pullRequestPresentation";
 import { PullRequestDiffUnavailableState } from "./PullRequestDiffUnavailableState";
 import { usePullRequestFilesViewed } from "./usePullRequestFilesViewed";
-import { hasCutLines } from "@hanzodev/shared/diffCutLines";
+import { hasCutLines } from "@hanzo/dev-shared/diffCutLines";
 import { CUT_LINES_CSS, markCutLineNotes } from "./cutLineNotes";
 import {
   nextPendingReviewCommentId,

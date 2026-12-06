@@ -1,9 +1,9 @@
 import { assert, describe, expect, it } from "vite-plus/test";
-import type { ResolvedKeybindingsConfig } from "@hanzodev/contracts";
+import type { ResolvedKeybindingsConfig } from "@hanzo/dev-contracts";
 import {
   compileResolvedKeybindingsConfig,
   parseKeybindingShortcut,
-} from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-shared/keybindings";
 
 import { resolveShortcutCommand } from "../../keybindings";
 

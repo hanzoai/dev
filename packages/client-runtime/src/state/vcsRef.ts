@@ -1,4 +1,4 @@
-import type { EnvironmentId, VcsRef as ContractVcsRef } from "@hanzodev/contracts";
+import type { EnvironmentId, VcsRef as ContractVcsRef } from "@hanzo/dev-contracts";
 
 export interface VcsRefTarget {
   readonly environmentId: EnvironmentId | null;

@@ -1,11 +1,11 @@
-import { managedRuntimeModeDenial } from "@hanzodev/client-runtime/contract-labels";
+import { managedRuntimeModeDenial } from "@hanzo/dev-client-runtime/contract-labels";
 import {
   DEFAULT_SERVER_SETTINGS,
   type ModelSelection,
   type WorktreeSubmodules,
-} from "@hanzodev/contracts";
-import { createModelSelection, pickModelSelection } from "@hanzodev/shared/model";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-contracts";
+import { createModelSelection, pickModelSelection } from "@hanzo/dev-shared/model";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
 import { T, useGT, useMessages } from "gt-react";
 

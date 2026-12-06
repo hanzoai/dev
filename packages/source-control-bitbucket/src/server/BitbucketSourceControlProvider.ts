@@ -1,13 +1,13 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { SourceControlProviderError, type ChangeRequest } from "@hanzodev/contracts";
+import { SourceControlProviderError, type ChangeRequest } from "@hanzo/dev-contracts";
 
 import * as BitbucketApi from "./BitbucketApi.ts";
 import type { NormalizedBitbucketPullRequestRecord } from "./bitbucketPullRequests.ts";
-import * as SourceControlProvider from "@hanzodev/source-control-core/server/SourceControlProvider";
-import type { SourceControlApiDiscoverySpec } from "@hanzodev/source-control-core/server/discovery";
+import * as SourceControlProvider from "@hanzo/dev-source-control-core/server/SourceControlProvider";
+import type { SourceControlApiDiscoverySpec } from "@hanzo/dev-source-control-core/server/discovery";
 
 const isRepositoryLocatorError = Schema.is(BitbucketApi.BitbucketRepositoryLocatorError);
 

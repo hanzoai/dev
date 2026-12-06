@@ -9,7 +9,7 @@ import * as Path from "effect/Path";
 import { Command, Flag } from "effect/cli";
 import { FetchHttpClient } from "effect/http";
 
-import * as NetService from "@hanzodev/shared/Net";
+import * as NetService from "@hanzo/dev-shared/Net";
 import { PackagedServerSmokeError, smokePackagedServer } from "./lib/packaged-server-smoke.ts";
 
 /** Runs the desktop app's own Node and server bundle, as the app does, and dispatches one turn. */

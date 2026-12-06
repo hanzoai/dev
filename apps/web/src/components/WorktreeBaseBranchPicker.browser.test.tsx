@@ -1,4 +1,4 @@
-import { EnvironmentId, type VcsRef } from "@hanzodev/contracts";
+import { EnvironmentId, type VcsRef } from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 

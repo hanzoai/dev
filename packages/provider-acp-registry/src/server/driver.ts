@@ -8,10 +8,10 @@ import {
   type CustomModelSetting,
   type ServerProvider,
   type ServerProviderModel,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AcpRegistrySettings } from "../settings.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { createModelCapabilities } from "@hanzodev/shared/model";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { createModelCapabilities } from "@hanzo/dev-shared/model";
 import * as Clock from "effect/Clock";
 import * as Digest from "effect/crypto/Digest";
 import * as SecureRandom from "effect/crypto/SecureRandom";
@@ -25,27 +25,27 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
 import { AcpRegistryAdapterV2Driver, type AcpRegistryAdapterV2DriverEnv } from "./adapter.ts";
-import type { ProviderTextGeneration } from "@hanzodev/provider-core/server/textGeneration";
-import { ProviderDriverError } from "@hanzodev/provider-core/server/errors";
-import { makeManagedServerProvider } from "@hanzodev/provider-core/server/managedProvider";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
+import type { ProviderTextGeneration } from "@hanzo/dev-provider-core/server/textGeneration";
+import { ProviderDriverError } from "@hanzo/dev-provider-core/server/errors";
+import { makeManagedServerProvider } from "@hanzo/dev-provider-core/server/managedProvider";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
 import {
   defaultProviderContinuationIdentity,
   type ProviderDriver,
   type ProviderInstance,
-} from "@hanzodev/provider-core/server/driver";
+} from "@hanzo/dev-provider-core/server/driver";
 import {
   providerModelsFromSettings,
   providerProbeEnvironment,
-} from "@hanzodev/provider-core/server/snapshotProbe";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@hanzodev/provider-core/server/maintenanceResolver";
+} from "@hanzo/dev-provider-core/server/snapshotProbe";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@hanzo/dev-provider-core/server/maintenanceResolver";
 import {
   haveProviderSnapshotSettingsChanged,
   makeProviderSnapshotSettingsSource,
   type ProviderSnapshotSettings,
-} from "@hanzodev/provider-core/server/snapshotSettings";
+} from "@hanzo/dev-provider-core/server/snapshotSettings";
 import {
   type AcpRegistryAvailableCommands,
   type AcpRegistryConfigurationProbe,

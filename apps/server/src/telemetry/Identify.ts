@@ -8,9 +8,9 @@ import * as PlatformError from "effect/PlatformError";
 import * as Result from "effect/Result";
 import * as Schema from "effect/Schema";
 
-import { writeFileStringAtomically } from "@hanzodev/shared/atomicWrite";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { hashTelemetryId } from "@hanzodev/shared/telemetryId";
+import { writeFileStringAtomically } from "@hanzo/dev-shared/atomicWrite";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { hashTelemetryId } from "@hanzo/dev-shared/telemetryId";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import { CLOUD_LINKED_USER_ID } from "../cloud/config.ts";
 import * as ServerConfig from "../config.ts";

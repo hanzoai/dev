@@ -1,7 +1,7 @@
 import { assert, describe, it } from "@effect/vitest";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import { ProviderDriverKind } from "@hanzodev/contracts";
-import * as ModelCatalog from "@hanzodev/provider-core/server/ModelCatalog";
+import { ProviderDriverKind } from "@hanzo/dev-contracts";
+import * as ModelCatalog from "@hanzo/dev-provider-core/server/ModelCatalog";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";

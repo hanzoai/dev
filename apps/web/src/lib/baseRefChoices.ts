@@ -1,4 +1,4 @@
-import type { VcsRef } from "@hanzodev/contracts";
+import type { VcsRef } from "@hanzo/dev-contracts";
 
 export interface BaseRefChoice {
   readonly id: string;

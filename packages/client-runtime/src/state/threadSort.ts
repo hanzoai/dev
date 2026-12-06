@@ -1,9 +1,9 @@
-import type { ProjectId } from "@hanzodev/contracts";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@hanzodev/contracts/settings";
-import { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@hanzodev/shared/pinOrderKey";
+import type { ProjectId } from "@hanzo/dev-contracts";
+import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@hanzo/dev-contracts/settings";
+import { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@hanzo/dev-shared/pinOrderKey";
 import type { EnvironmentThreadShell } from "./models.ts";
 
-export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@hanzodev/shared/pinOrderKey";
+export { generateSpreadPinOrderKeys, pinOrderKeyBetween } from "@hanzo/dev-shared/pinOrderKey";
 
 export interface ThreadSortInput {
   readonly createdAt: string;

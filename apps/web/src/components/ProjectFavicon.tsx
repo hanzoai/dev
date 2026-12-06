@@ -1,8 +1,8 @@
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import {
   getProjectFaviconResourceKey,
   isProjectFaviconFallbackUrl,
-} from "@hanzodev/shared/projectFavicon";
+} from "@hanzo/dev-shared/projectFavicon";
 import { FolderCodeIcon } from "lucide-react";
 import type { ComponentType } from "react";
 import { createElement, lazy, Suspense, useState } from "react";

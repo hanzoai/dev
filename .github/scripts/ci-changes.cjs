@@ -21,10 +21,10 @@ const RUNS_EVERYTHING = [
 // Includes cross-package reads absent from package.json dependencies.
 const EXTRA_OWNERS = [
   // Vite configs and tsconfigs of these apps import scripts/lib directly.
-  [/^scripts\/lib\//, ["@hanzodev/desktop", "@hanzodev/mobile", "@hanzodev/web", "hanzo"]],
-  [/^native\/browser-secret\//, ["@hanzodev/desktop"]],
-  [/^native\/kde-snap-shot\//, ["@hanzodev/desktop"]],
-  [/^native\/libghostty-vt\//, ["@hanzodev/web"]],
+  [/^scripts\/lib\//, ["@hanzo/dev-desktop", "@hanzo/dev-mobile", "@hanzo/dev-web", "hanzo"]],
+  [/^native\/browser-secret\//, ["@hanzo/dev-desktop"]],
+  [/^native\/kde-snap-shot\//, ["@hanzo/dev-desktop"]],
+  [/^native\/libghostty-vt\//, ["@hanzo/dev-web"]],
   // apps/server/src/cloud/ConnectReachability.test.ts checks the guide's headings.
   [/^docs\/user\/hanzo-connect-troubleshooting\.md$/, ["hanzo"]],
 ];
@@ -33,18 +33,18 @@ const RUST = /^native\/(resource-monitor|kde-snap-shot|hyprland-snap-shot)\//;
 // These tests read other packages without declaring dependencies.
 const TEST_ONLY_DEPS = {
   // Evals import the server's source to test its real model-facing text.
-  "@hanzodev/evals": ["hanzo"],
-  "@hanzodev/provider-pi": ["@hanzodev/client-runtime"],
-  "@hanzodev/scripts": [
-    "@hanzodev/desktop",
-    "@hanzodev/mobile",
-    "@hanzodev/web",
+  "@hanzo/dev-evals": ["hanzo"],
+  "@hanzo/dev-provider-pi": ["@hanzo/dev-client-runtime"],
+  "@hanzo/dev-scripts": [
+    "@hanzo/dev-desktop",
+    "@hanzo/dev-mobile",
+    "@hanzo/dev-web",
     "hanzo",
-    "@hanzodev/provider-cursor",
+    "@hanzo/dev-provider-cursor",
   ],
 };
 // The server bundles the web build without importing it.
-const BUILD_ONLY_DEPS = { hanzo: ["@hanzodev/web"] };
+const BUILD_ONLY_DEPS = { hanzo: ["@hanzo/dev-web"] };
 
 const MOBILE_NATIVE =
   /^apps\/mobile\/.*\.(swift|kt|kts)$|^apps\/mobile\/(\.swiftlint\.yml|detekt\.yml|\.editorconfig|Brewfile)$|^scripts\/mobile-native-static-check\.ts$|^package\.json$|^\.github\/workflows\/ci\.yml$|^\.github\/scripts\/ci-changes\.cjs$|^\.github\/actions\/ci-changes\//;
@@ -62,7 +62,7 @@ const DESKTOP_LAUNCH = [
   /^scripts\/fixtures\/desktop-launch\//,
 ];
 
-const OWN_TEST_JOB = new Set(["hanzo", "@hanzodev/web", "@hanzodev/monorepo"]);
+const OWN_TEST_JOB = new Set(["hanzo", "@hanzo/dev-web", "@hanzo/dev-monorepo"]);
 
 function readWorkspace() {
   const patterns = [];
@@ -111,7 +111,7 @@ function ownersOf(file, packages) {
   if (path.posix.basename(file) === "package.json") return null;
   if (RUNS_EVERYTHING.some((pattern) => pattern.test(file))) return null;
   // Native Rust crates are verified by the Rust job and bundled by scripts/.
-  if (RUST.test(file)) return ["@hanzodev/scripts", ...extra];
+  if (RUST.test(file)) return ["@hanzo/dev-scripts", ...extra];
 
   const owner = packages
     .filter((pkg) => file.startsWith(`${pkg.dir}/`))
@@ -152,7 +152,7 @@ function decide(files, packages, full) {
         }
       }
     }
-    scriptsChanged = affected.has("@hanzodev/scripts");
+    scriptsChanged = affected.has("@hanzo/dev-scripts");
     for (const [name, deps] of Object.entries(TEST_ONLY_DEPS)) {
       if (deps.some((dep) => affected.has(dep))) affected.add(name);
     }
@@ -172,12 +172,12 @@ function decide(files, packages, full) {
     affected: [...affected].sort(),
     outputs: {
       typecheck: affected.size > 0,
-      build: has("@hanzodev/desktop") || has("hanzo") || has("@hanzodev/web") || desktopLaunch,
+      build: has("@hanzo/dev-desktop") || has("hanzo") || has("@hanzo/dev-web") || desktopLaunch,
       desktop_launch: desktopLaunch,
       test: tested.length > 0,
       // Empty means every package the Test job covers.
       test_packages: everything ? "" : tested.map((pkg) => pkg.name).join(" "),
-      test_web: has("@hanzodev/web"),
+      test_web: has("@hanzo/dev-web"),
       test_server: has("hanzo"),
       rust: everything || rust,
       release_smoke: scriptsChanged,

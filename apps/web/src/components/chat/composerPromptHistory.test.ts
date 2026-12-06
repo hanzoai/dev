@@ -1,8 +1,8 @@
-import { EnvironmentId, ScheduledTaskId, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, ScheduledTaskId, ThreadId } from "@hanzo/dev-contracts";
 import {
   formatComposerContextReference,
   threadContextRecord,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

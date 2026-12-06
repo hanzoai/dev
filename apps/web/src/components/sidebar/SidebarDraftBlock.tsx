@@ -1,8 +1,8 @@
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
-import type { ContextMenuSource } from "@hanzodev/contracts";
+import type { ContextMenuSource } from "@hanzo/dev-contracts";
 import { contextMenuSourceOf } from "../../contextMenuSource";
-import { assistantCitationsToPlainText } from "@hanzodev/shared/assistantCitations";
-import { replaceComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
+import { assistantCitationsToPlainText } from "@hanzo/dev-shared/assistantCitations";
+import { replaceComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
 import { T, useGT } from "gt-react";
 import { SquarePenIcon, XIcon } from "lucide-react";
 import {
@@ -11,7 +11,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import { useShallow } from "zustand/react/shallow";
 import { cn } from "~/lib/utils";
 import { resolveSidebarRowAccessibility } from "../Sidebar.logic";

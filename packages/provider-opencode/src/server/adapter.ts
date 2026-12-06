@@ -9,9 +9,9 @@ import type {
   Todo as OpenCodeTodo,
   ToolPart,
 } from "@opencode-ai/sdk/v2";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { getModelSelectionStringOptionValue } from "@hanzodev/shared/model";
-import { causeErrorTag } from "@hanzodev/shared/observability";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { getModelSelectionStringOptionValue } from "@hanzo/dev-shared/model";
+import { causeErrorTag } from "@hanzo/dev-shared/observability";
 import {
   defaultInstanceIdForDriver,
   type ModelSelection,
@@ -36,7 +36,7 @@ import {
   type RuntimeRequestId,
   type ThreadId,
   settingsSecretLiteral,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { OpenCodeSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -54,34 +54,34 @@ import * as Semaphore from "effect/Semaphore";
 import * as Scope from "effect/Scope";
 import * as Stream from "effect/Stream";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import { mcpToolPresentation } from "@hanzodev/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as ProviderEventLoggers from "@hanzodev/provider-core/server/ProviderEventLoggers";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import { mcpToolPresentation } from "@hanzo/dev-provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as ProviderEventLoggers from "@hanzo/dev-provider-core/server/ProviderEventLoggers";
 import {
   structuralProtocolMethod,
   summarizeNativeProtocolPayload,
-} from "@hanzodev/provider-core/server/nativeProtocolLogging";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import { hanzoOrchestrationSystemPrompt } from "@hanzodev/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
+} from "@hanzo/dev-provider-core/server/nativeProtocolLogging";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import { hanzoOrchestrationSystemPrompt } from "@hanzo/dev-provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import { readableProviderErrorMessage } from "./providerErrorMessage.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
-import { makeProviderFailure } from "@hanzodev/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@hanzodev/provider-core/server/selectionTransition";
-import { providerMessageTextWithAttachmentPaths } from "@hanzodev/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
+import { makeProviderFailure } from "@hanzo/dev-provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@hanzo/dev-provider-core/server/selectionTransition";
+import { providerMessageTextWithAttachmentPaths } from "@hanzo/dev-provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@hanzodev/provider-core/server/adapterDriver";
+} from "@hanzo/dev-provider-core/server/adapterDriver";
 import {
   makeSubagentChildThread,
   subagentThreadTitle,
-} from "@hanzodev/provider-core/server/subagentProjection";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
 import { openCodeCommandFailed, openCodeToolOutput, openCodeToolTurnItem } from "./toolItems.ts";
 
 export const OPENCODE_PROVIDER = ProviderDriverKind.make("opencode");

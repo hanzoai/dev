@@ -10,10 +10,10 @@ import type {
   ProjectReadFileResult,
   ProjectWriteFileInput,
   ProjectWriteFileResult,
-} from "@hanzodev/contracts";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { isNetworkPath } from "@hanzodev/shared/path";
+} from "@hanzo/dev-contracts";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { isNetworkPath } from "@hanzo/dev-shared/path";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

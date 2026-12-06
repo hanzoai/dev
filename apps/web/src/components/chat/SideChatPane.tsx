@@ -1,16 +1,16 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { threadRuntimeIsActive } from "@hanzodev/client-runtime/state/shell";
-import { resolveLatestMergeBackRun } from "@hanzodev/client-runtime/state/thread-workflows";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { threadRuntimeIsActive } from "@hanzo/dev-client-runtime/state/shell";
+import { resolveLatestMergeBackRun } from "@hanzo/dev-client-runtime/state/thread-workflows";
 import {
   isAtomCommandInterrupted,
   settlePromise,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   AuthOrchestrationOperateScope,
   type ScopedThreadRef,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react";
 import { Trash2Icon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";

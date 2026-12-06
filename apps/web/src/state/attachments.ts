@@ -1,4 +1,4 @@
-import { createAttachmentEnvironmentAtoms } from "@hanzodev/client-runtime/state/attachments";
+import { createAttachmentEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/attachments";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

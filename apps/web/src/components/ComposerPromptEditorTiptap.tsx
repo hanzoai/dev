@@ -1,9 +1,9 @@
 import { useNativeFileDrag } from "../useNativeFileDrag";
-import { resolvePathLinkTarget } from "@hanzodev/shared/fileLinks";
+import { resolvePathLinkTarget } from "@hanzo/dev-shared/fileLinks";
 import { useAtomValue } from "@effect/atom-react";
 import { documentChipKindForFileName } from "~/pierre-icons";
-import { isProviderSkillUserInvocable } from "@hanzodev/client-runtime/providerSkills";
-import { formatProviderSkillDisplayName } from "@hanzodev/shared/inlineSkills";
+import { isProviderSkillUserInvocable } from "@hanzo/dev-client-runtime/providerSkills";
+import { formatProviderSkillDisplayName } from "@hanzo/dev-shared/inlineSkills";
 import {
   Extension,
   findChildren,
@@ -32,15 +32,15 @@ import type {
   AssistantCitation,
   ComposerContextClipboardFragment,
   ServerProviderSkill,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-shared/assistantCitations";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@hanzodev/shared/composerContextClipboard";
+} from "@hanzo/dev-shared/composerContextClipboard";
 import {
   createContext,
   use,

@@ -87,7 +87,7 @@ export default mergeConfig(
       tasks: {
         build: {
           command: "node scripts/cli.ts build",
-          dependsOn: ["@hanzodev/web#build"],
+          dependsOn: ["@hanzo/dev-web#build"],
           cache: false,
         },
       },

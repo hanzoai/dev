@@ -1,12 +1,12 @@
-import * as NetService from "@hanzodev/shared/Net";
+import * as NetService from "@hanzo/dev-shared/Net";
 import {
   OtlpHeadersFromString,
   OtlpProtocol,
   type SignalExport,
-} from "@hanzodev/shared/observability";
-import * as OtelEnvironment from "@hanzodev/shared/otelEnvironment";
-import { parsePersistedServerObservabilitySettings } from "@hanzodev/shared/serverSettings";
-import { DesktopBackendBootstrap, PortSchema } from "@hanzodev/contracts";
+} from "@hanzo/dev-shared/observability";
+import * as OtelEnvironment from "@hanzo/dev-shared/otelEnvironment";
+import { parsePersistedServerObservabilitySettings } from "@hanzo/dev-shared/serverSettings";
+import { DesktopBackendBootstrap, PortSchema } from "@hanzo/dev-contracts";
 import * as Config from "effect/Config";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

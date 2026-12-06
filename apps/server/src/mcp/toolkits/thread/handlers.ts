@@ -6,10 +6,10 @@ import {
   type RunId,
   OrchestratorMcpFailure,
   type OrchestrationV2Command,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
-import { modelSelectionCommandType } from "@hanzodev/shared/model";
-import { topOfPinnedRunOrderKey } from "@hanzodev/shared/pinOrderKey";
+import { modelSelectionCommandType } from "@hanzo/dev-shared/model";
+import { topOfPinnedRunOrderKey } from "@hanzo/dev-shared/pinOrderKey";
 
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";

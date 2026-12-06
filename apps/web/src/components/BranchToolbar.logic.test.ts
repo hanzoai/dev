@@ -1,6 +1,6 @@
-import { EnvironmentId, ProviderInstanceId, RunId, type VcsRef } from "@hanzodev/contracts";
+import { EnvironmentId, ProviderInstanceId, RunId, type VcsRef } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
-import { dedupeRemoteBranchesWithLocalMatches } from "@hanzodev/shared/git";
+import { dedupeRemoteBranchesWithLocalMatches } from "@hanzo/dev-shared/git";
 import {
   deriveLocalBranchNameFromRemoteRef,
   isWorktreeChangeBlocked,

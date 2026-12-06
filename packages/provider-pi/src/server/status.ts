@@ -1,13 +1,13 @@
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import {
   type CustomModelSetting,
   type ServerProvider,
   type ServerProviderModel,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { PiSettings } from "../settings.ts";
-import { causeErrorTag } from "@hanzodev/shared/observability";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
+import { causeErrorTag } from "@hanzo/dev-shared/observability";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -29,7 +29,7 @@ import {
   piRecordField as recordField,
   piRecordString as recordString,
 } from "./rpc.ts";
-import * as ProviderLatestVersions from "@hanzodev/provider-core/server/ProviderLatestVersions";
+import * as ProviderLatestVersions from "@hanzo/dev-provider-core/server/ProviderLatestVersions";
 import {
   buildServerProvider,
   DEFAULT_TIMEOUT_MS,
@@ -39,11 +39,11 @@ import {
   providerProbeEnvironment,
   spawnAndCollect,
   type ServerProviderDraft,
-} from "@hanzodev/provider-core/server/snapshotProbe";
+} from "@hanzo/dev-provider-core/server/snapshotProbe";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   type ProviderMaintenanceCapabilities,
-} from "@hanzodev/provider-core/server/maintenanceResolver";
+} from "@hanzo/dev-provider-core/server/maintenanceResolver";
 import { EMPTY_PI_MODEL_CAPABILITIES, piModelCapabilities } from "./modelCapabilities.ts";
 import {
   parsePiDiscoveredCommands,

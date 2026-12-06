@@ -1,4 +1,4 @@
-import type { BranchNamingMode } from "@hanzodev/contracts";
+import type { BranchNamingMode } from "@hanzo/dev-contracts";
 import type { ReactNode } from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";

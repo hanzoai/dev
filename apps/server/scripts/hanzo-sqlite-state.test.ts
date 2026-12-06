@@ -5,10 +5,10 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as SqlClient from "effect/sql/SqlClient";
 
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import { runSqliteState } from "./hanzo-sqlite-state.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { symlinksSupported } from "@hanzodev/shared/testing/symlinks";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { symlinksSupported } from "@hanzo/dev-shared/testing/symlinks";
 
 const createFixtureDatabase = Effect.fn("createSqliteStateFixtureDatabase")(function* (
   baseDir: string,

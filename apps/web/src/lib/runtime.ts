@@ -3,8 +3,8 @@ import type * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Socket from "effect/socket/Socket";
 
-import { layerRemoteHttpClient } from "@hanzodev/client-runtime/rpc";
-import * as RelayTracing from "@hanzodev/shared/relayTracing";
+import { layerRemoteHttpClient } from "@hanzo/dev-client-runtime/rpc";
+import * as RelayTracing from "@hanzo/dev-shared/relayTracing";
 import * as PrimaryEnvironmentHttpClient from "../environments/primary/httpClient";
 import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
 

@@ -1,4 +1,4 @@
-import type { OrchestrationV2TurnItem } from "@hanzodev/contracts";
+import type { OrchestrationV2TurnItem } from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

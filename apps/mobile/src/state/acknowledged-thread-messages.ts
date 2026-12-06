@@ -2,7 +2,7 @@ import * as Option from "effect/Option";
 import { Atom } from "effect/reactivity";
 import { scopedThreadKey } from "../lib/scopedEntities";
 import { appAtomRegistry } from "./atom-registry";
-import { threadHasCaughtUpTo } from "@hanzodev/client-runtime/state/threads";
+import { threadHasCaughtUpTo } from "@hanzo/dev-client-runtime/state/threads";
 import type { AcknowledgedThreadMessage, QueuedThreadMessage } from "./thread-outbox-model";
 import { environmentThreadDetails } from "./threads";
 

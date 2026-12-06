@@ -1,5 +1,5 @@
-import { revalidateOnMount } from "@hanzodev/client-runtime/state/runtime";
-import type { DesktopBridge, DesktopWslState } from "@hanzodev/contracts";
+import { revalidateOnMount } from "@hanzo/dev-client-runtime/state/runtime";
+import type { DesktopBridge, DesktopWslState } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import { Atom } from "effect/reactivity";

@@ -2,8 +2,8 @@ import {
   connectionErrorText,
   connectionStatusText,
   type EnvironmentConnectionPresentation,
-} from "@hanzodev/client-runtime/connection";
-import type { MarkedText } from "@hanzodev/client-runtime/errors";
+} from "@hanzo/dev-client-runtime/connection";
+import type { MarkedText } from "@hanzo/dev-client-runtime/errors";
 
 import { m, type MessageResolver } from "../../i18n/messages";
 

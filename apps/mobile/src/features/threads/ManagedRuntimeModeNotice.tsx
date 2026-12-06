@@ -1,9 +1,9 @@
-import { managedRuntimeModeDenial } from "@hanzodev/client-runtime/contract-labels";
+import { managedRuntimeModeDenial } from "@hanzo/dev-client-runtime/contract-labels";
 import {
   clampManagedRuntimeMode,
   type ManagedPolicySummary,
   type RuntimeMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useGT, useMessages } from "gt-react-native";
 import { View } from "react-native";
 

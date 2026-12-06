@@ -1,4 +1,4 @@
-import type { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@hanzodev/contracts";
+import type { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@hanzo/dev-contracts";
 
 /** Tombstones prevent sync from re-adding hidden members. */
 export function visibleThreadPullRequests(

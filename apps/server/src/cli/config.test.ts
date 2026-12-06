@@ -18,12 +18,12 @@ import * as Schema from "effect/Schema";
 import {
   DesktopBackendBootstrap,
   type DesktopBackendBootstrap as DesktopBackendBootstrapValue,
-} from "@hanzodev/contracts";
-import * as NetService from "@hanzodev/shared/Net";
-import { DEFAULT_SIGNAL_EXPORT } from "@hanzodev/shared/observability";
-import * as OtelEnvironment from "@hanzodev/shared/otelEnvironment";
+} from "@hanzo/dev-contracts";
+import * as NetService from "@hanzo/dev-shared/Net";
+import { DEFAULT_SIGNAL_EXPORT } from "@hanzo/dev-shared/observability";
+import * as OtelEnvironment from "@hanzo/dev-shared/otelEnvironment";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import packageJson from "../../package.json" with { type: "json" };
 import { ServiceLauncherHostProcess } from "../cloud/serviceLauncherClient.ts";
 import {

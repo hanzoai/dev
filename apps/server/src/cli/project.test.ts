@@ -1,5 +1,5 @@
-import * as OtelEnvironment from "@hanzodev/shared/otelEnvironment";
-import { DEFAULT_SIGNAL_EXPORT } from "@hanzodev/shared/observability";
+import * as OtelEnvironment from "@hanzo/dev-shared/otelEnvironment";
+import { DEFAULT_SIGNAL_EXPORT } from "@hanzo/dev-shared/observability";
 // @effect-diagnostics nodeBuiltinImport:off - CLI integration uses temporary Node paths.
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
@@ -15,8 +15,8 @@ import {
   ThreadId,
   type OrchestrationV2AppThread,
   type ProjectId,
-} from "@hanzodev/contracts";
-import * as NetService from "@hanzodev/shared/Net";
+} from "@hanzo/dev-contracts";
+import * as NetService from "@hanzo/dev-shared/Net";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

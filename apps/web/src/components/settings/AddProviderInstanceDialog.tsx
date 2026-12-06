@@ -1,4 +1,4 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { m as resolveMessage } from "~/i18n/messages";
 import { ProviderInstanceIcon } from "../chat/ProviderInstanceIcon";
 
@@ -10,9 +10,9 @@ import type { MessageResolver } from "../../i18n/messages";
 import {
   deriveAvailableInstanceId,
   deriveInstanceId,
-} from "@hanzodev/client-runtime/provider-instance-ids";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import type { ProviderClientDefinition } from "@hanzodev/provider-core/client";
+} from "@hanzo/dev-client-runtime/provider-instance-ids";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import type { ProviderClientDefinition } from "@hanzo/dev-provider-core/client";
 import {
   type AcpRegistrySearchAgent,
   AuthProvidersManageScope,
@@ -22,7 +22,7 @@ import {
   type ProviderInstanceConfig,
   type ProviderInstanceEnvironmentVariable,
   isManagedDriverAllowed,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import {
   useEnvironmentSettings,

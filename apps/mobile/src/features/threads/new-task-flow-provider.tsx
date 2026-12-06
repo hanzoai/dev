@@ -1,7 +1,7 @@
 import { ActiveNewTaskContext } from "../../state/active-new-task";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { msg, useMessages } from "gt-react-native";
-import { resolveNewThreadModelSelection } from "@hanzodev/shared/usageLimits";
+import { resolveNewThreadModelSelection } from "@hanzo/dev-shared/usageLimits";
 import { useNowMinuteMs } from "../../lib/clock";
 import { m, type MessageResolver } from "../../i18n/messages";
 import * as Dialog from "../../components/ui/Dialog";
@@ -13,16 +13,16 @@ import type {
   ProviderOptionSelection,
   RuntimeMode,
   ServerProvider,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   CommandId,
   DEFAULT_PROVIDER_INTERACTION_MODE,
   MessageId,
   repositoryGroupingKeyOf,
   ThreadId,
-} from "@hanzodev/contracts";
-import { threadContextsOutsideEnvironment } from "@hanzodev/shared/composerContextReferences";
-import { isTriagePrompt, replaceTriagePlaybookLink } from "@hanzodev/shared/triagePrompt";
+} from "@hanzo/dev-contracts";
+import { threadContextsOutsideEnvironment } from "@hanzo/dev-shared/composerContextReferences";
+import { isTriagePrompt, replaceTriagePlaybookLink } from "@hanzo/dev-shared/triagePrompt";
 import * as Arr from "effect/Array";
 import { pipe } from "effect/Function";
 
@@ -74,13 +74,13 @@ import {
   useRemoteConnectionStatus,
   useSavedRemoteConnections,
 } from "../../state/use-remote-environment-registry";
-import { availableScratchWorkspaceRoot } from "@hanzodev/client-runtime/operations/projects";
+import { availableScratchWorkspaceRoot } from "@hanzo/dev-client-runtime/operations/projects";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
-import { type VcsRef } from "@hanzodev/client-runtime/state/vcs";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
+import { type VcsRef } from "@hanzo/dev-client-runtime/state/vcs";
 import {
   buildHomeProjectScopes,
   sortHomeProjectScopes,

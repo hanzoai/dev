@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/source-control-gitlab",
+  "name": "@hanzo/dev-source-control-gitlab",
   "private": true,
   "type": "module",
   "exports": {
@@ -17,15 +17,15 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/shared": "workspace:*",
-    "@hanzodev/source-control-core": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-shared": "workspace:*",
+    "@hanzo/dev-source-control-core": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@hanzodev/source-control-testing": "workspace:*",
+    "@hanzo/dev-source-control-testing": "workspace:*",
     "@types/node": "catalog:",
     "vite-plus": "catalog:"
   }

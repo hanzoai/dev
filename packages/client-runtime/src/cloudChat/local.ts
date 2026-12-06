@@ -5,7 +5,7 @@
  * `POST /v1/local-ai/chat` (SSE). A local model never reaches api.hanzo.ai, and a missing Mac is an
  * error, never a cloud reply.
  */
-import { buildHanzoApiHeaders } from "@hanzodev/shared/hanzoIamAuth";
+import { buildHanzoApiHeaders } from "@hanzo/dev-shared/hanzoIamAuth";
 
 import type { DiscoveryFetch } from "../discovery/environments.ts";
 import {

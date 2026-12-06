@@ -28,8 +28,8 @@ import {
   type OrchestrationV2Subagent,
   type OrchestrationV2ThreadProjection,
   type OrchestrationV2TurnItem,
-} from "@hanzodev/contracts";
-import { boundedSnapshotProjection } from "@hanzodev/shared/orchestrationV2BoundedSnapshot";
+} from "@hanzo/dev-contracts";
+import { boundedSnapshotProjection } from "@hanzo/dev-shared/orchestrationV2BoundedSnapshot";
 import * as NodeHttpPlatform from "@effect/platform-node/NodeHttpPlatform";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as DateTime from "effect/DateTime";

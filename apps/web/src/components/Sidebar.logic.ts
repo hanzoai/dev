@@ -1,54 +1,54 @@
-import type { EnvironmentServerConfig } from "@hanzodev/client-runtime/connection";
-import { scopeThreadRef, scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import { resolveThreadWorkingStartedAt } from "@hanzodev/client-runtime/state/models";
-import { isShownUnderParent } from "@hanzodev/client-runtime/state/threads";
-import { backgroundWorkHoldsCompletion } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
-import { threadPullRequestSearchTerms } from "@hanzodev/shared/threadPullRequests";
+import type { EnvironmentServerConfig } from "@hanzo/dev-client-runtime/connection";
+import { scopeThreadRef, scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import { resolveThreadWorkingStartedAt } from "@hanzo/dev-client-runtime/state/models";
+import { isShownUnderParent } from "@hanzo/dev-client-runtime/state/threads";
+import { backgroundWorkHoldsCompletion } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
+import { threadPullRequestSearchTerms } from "@hanzo/dev-shared/threadPullRequests";
 import * as React from "react";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import {
   isAtomCommandInterrupted,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { defaultAnimateLayoutChanges, type AnimateLayoutChanges } from "@dnd-kit/sortable";
 import {
   threadSearchMatchKey,
   threadSearchSubject,
   type ThreadSearchShell,
-} from "@hanzodev/client-runtime/state/thread-search";
+} from "@hanzo/dev-client-runtime/state/thread-search";
 import {
   foldSearchQuery,
   rankSearchItems,
   scoreThreadSearch,
-} from "@hanzodev/shared/paletteSearch";
+} from "@hanzo/dev-shared/paletteSearch";
 import {
   type ContextMenuItem,
   type EnvironmentId,
   type ResolvedKeybindingsConfig,
   type ScopedThreadRef,
   type ThreadId,
-} from "@hanzodev/contracts";
-import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts";
+import type { SidebarProjectSortOrder, SidebarThreadSortOrder } from "@hanzo/dev-contracts/settings";
 import type { AsyncResult } from "effect/reactivity";
 import {
   effectiveSnoozed,
   hasUnseenRunFailure,
   type ThreadSnoozeShell,
-} from "@hanzodev/client-runtime/state/thread-settled";
+} from "@hanzo/dev-client-runtime/state/thread-settled";
 import {
   getThreadSortTimestamp,
   planPinnedReorder,
   sortThreads,
   toSortableTimestamp,
   type ThreadSortInput,
-} from "@hanzodev/client-runtime/state/thread-sort";
+} from "@hanzo/dev-client-runtime/state/thread-sort";
 import type { SidebarThreadSummary, Thread } from "../types";
 import { normalizeSearchText } from "../lib/utils";
 import { isLatestRunSettled } from "../session-logic";
-import { THREAD_STATUS_TEXT } from "@hanzodev/client-runtime/state/thread-activity-announcement";
+import { THREAD_STATUS_TEXT } from "@hanzo/dev-client-runtime/state/thread-activity-announcement";
 import { observeIntersection } from "../lib/observeIntersection";
-import { deadlineAfter, deadlineStore, type ClockStore } from "@hanzodev/client-runtime/clock";
+import { deadlineAfter, deadlineStore, type ClockStore } from "@hanzo/dev-client-runtime/clock";
 import { useDeadlinePassed } from "../hooks/useDeadline";
 import { legacyProjectCwdPreferenceKey } from "../uiStateStore";
 import { isElectron } from "../env";
@@ -1091,14 +1091,14 @@ export function firstValidTimestampMs(
   return 0;
 }
 
-export { sortActiveThreadsByOrderKey as sortThreadsForSidebar } from "@hanzodev/client-runtime/state/thread-sort";
+export { sortActiveThreadsByOrderKey as sortThreadsForSidebar } from "@hanzo/dev-client-runtime/state/thread-sort";
 export {
   sortInboxThreadsByReturn,
   sortWorkingThreadsBySend,
-} from "@hanzodev/client-runtime/state/thread-inbox";
+} from "@hanzo/dev-client-runtime/state/thread-inbox";
 
-export { pinOrderKeyBetween } from "@hanzodev/client-runtime/state/thread-sort";
-export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@hanzodev/client-runtime/state/thread-sort";
+export { pinOrderKeyBetween } from "@hanzo/dev-client-runtime/state/thread-sort";
+export { sortPinnedThreadsByOrderKey as sortPinnedThreadsForSidebar } from "@hanzo/dev-client-runtime/state/thread-sort";
 
 const EMPTY_CONTENT_MATCH_KEYS: ReadonlySet<string> = new Set<string>();
 

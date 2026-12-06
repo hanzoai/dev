@@ -3,7 +3,7 @@ import {
   RunAttemptId,
   RunId,
   type ScreenReaderAnnouncements,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";
 

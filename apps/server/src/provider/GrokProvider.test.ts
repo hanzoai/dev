@@ -17,16 +17,16 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import * as TestClock from "effect/testing/TestClock";
-import { GrokSettings } from "@hanzodev/provider-grok/settings";
+import { GrokSettings } from "@hanzo/dev-provider-grok/settings";
 
 import {
   buildGrokModelCapabilities,
   checkGrokProviderStatus,
   grokSlashCommandsFromInitialize,
   parseGrokModelsCliOutput,
-} from "@hanzodev/provider-grok/testing";
-import { execScriptSource, writeFakeCli } from "@hanzodev/provider-testing/fakeCli";
-import { grokUsageResponseToLimits, readGrokAccount } from "@hanzodev/provider-grok/testing";
+} from "@hanzo/dev-provider-grok/testing";
+import { execScriptSource, writeFakeCli } from "@hanzo/dev-provider-testing/fakeCli";
+import { grokUsageResponseToLimits, readGrokAccount } from "@hanzo/dev-provider-grok/testing";
 
 const decodeGrokSettings = Schema.decodeSync(GrokSettings);
 const __dirname = NodePath.dirname(NodeURL.fileURLToPath(import.meta.url));

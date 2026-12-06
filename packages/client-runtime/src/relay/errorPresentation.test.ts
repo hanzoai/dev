@@ -1,4 +1,4 @@
-import { RelayAuthInvalidError } from "@hanzodev/contracts/relay";
+import { RelayAuthInvalidError } from "@hanzo/dev-contracts/relay";
 import { describe, expect, it } from "@effect/vitest";
 
 import {

@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

@@ -1,17 +1,17 @@
-import { availableScratchWorkspaceRoot } from "@hanzodev/client-runtime/operations/projects";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+import { availableScratchWorkspaceRoot } from "@hanzo/dev-client-runtime/operations/projects";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import {
   type EnvironmentId,
   type ProjectId,
   resolveEnvironmentMachineKind,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import type { EnvironmentOption } from "../components/BranchToolbar.logic";
 import {
   deriveLogicalProjectKeyFromSettings,
   selectProjectGroupingSettings,
-} from "@hanzodev/client-runtime/state/project-grouping";
+} from "@hanzo/dev-client-runtime/state/project-grouping";
 import { useProjects } from "../state/entities";
 import { useEnvironments, usePrimaryEnvironmentId } from "../state/environments";
 import { useClientSettings } from "./useSettings";

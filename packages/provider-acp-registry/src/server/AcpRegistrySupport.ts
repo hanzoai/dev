@@ -10,16 +10,16 @@ import {
   type AcpRegistrySearchInput,
   type AcpRegistrySearchResult,
   type AcpRegistryDistribution as AcpRegistryDistributionKind,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { AcpRegistryDistributionPreference } from "../settings.ts";
 import type { AcpRegistrySettings } from "../settings.ts";
-import { cliArchiveTarCommand } from "@hanzodev/shared/cliRelease";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { cliArchiveTarCommand } from "@hanzo/dev-shared/cliRelease";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import {
   mergePathEntries,
   resolveSpawnCommand,
   SpawnExecutableResolution,
-} from "@hanzodev/shared/shell";
+} from "@hanzo/dev-shared/shell";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
@@ -44,9 +44,9 @@ import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { collectUint8StreamText } from "@hanzodev/provider-core/server/collectStreamText";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import type * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
+import { collectUint8StreamText } from "@hanzo/dev-provider-core/server/collectStreamText";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import type * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
 
 const ACP_REGISTRY_URL = "https://cdn.agentclientprotocol.com/registry/v1/latest/registry.json";
 
@@ -536,7 +536,7 @@ export class AcpRegistryCatalog extends Context.Service<
       input: AcpRegistryManagedBinaryUninstallInput,
     ) => Effect.Effect<AcpRegistryManagedBinaryUninstallResult, AcpRegistryError>;
   }
->()("@hanzodev/provider-acp-registry/server/AcpRegistrySupport/AcpRegistryCatalog") {}
+>()("@hanzo/dev-provider-acp-registry/server/AcpRegistrySupport/AcpRegistryCatalog") {}
 
 const layer = (options: AcpRegistryCatalogOptions) =>
   Layer.effect(AcpRegistryCatalog, makeAcpRegistryCatalog(options));

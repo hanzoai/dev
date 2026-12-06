@@ -2,13 +2,13 @@ import type {
   EnvironmentId,
   ScopedProjectRef,
   SidebarProjectGroupingMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   buildProjectGroups,
   derivePhysicalProjectKey,
   resolveScratchProjectScopeKey,
   type ProjectGroupingSettings,
-} from "@hanzodev/client-runtime/state/project-grouping";
+} from "@hanzo/dev-client-runtime/state/project-grouping";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "./i18n/messages";

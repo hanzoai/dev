@@ -10,9 +10,9 @@ import {
   type OrchestrationV2AppThread,
   type ThreadId,
   type TurnItemId,
-} from "@hanzodev/contracts";
-import { mcpAppToolCallableByApp, type McpAppReference } from "@hanzodev/shared/mcpApp";
-import { mcpAppFromToolItem } from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-contracts";
+import { mcpAppToolCallableByApp, type McpAppReference } from "@hanzo/dev-shared/mcpApp";
+import { mcpAppFromToolItem } from "@hanzo/dev-shared/toolOutput";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -21,7 +21,7 @@ import * as Predicate from "effect/Predicate";
 import * as Schema from "effect/Schema";
 
 import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import * as ProviderSessionManager from "../orchestration-v2/ProviderSessionManager.ts";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as McpAppModelContext from "./McpAppModelContext.ts";

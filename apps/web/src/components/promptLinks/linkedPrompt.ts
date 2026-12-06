@@ -1,4 +1,4 @@
-import type { LinkedPrompt } from "@hanzodev/shared/promptLinks";
+import type { LinkedPrompt } from "@hanzo/dev-shared/promptLinks";
 import { msg } from "gt-react";
 
 import { type ComposerThreadTarget, useComposerDraftStore } from "~/composerDraftStore";

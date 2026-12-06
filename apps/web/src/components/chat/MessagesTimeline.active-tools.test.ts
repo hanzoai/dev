@@ -1,4 +1,4 @@
-import { RunId } from "@hanzodev/contracts";
+import { RunId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 import { deriveMessagesTimelineRows, liveWorkEntryLabel } from "./MessagesTimeline.logic";
 

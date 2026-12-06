@@ -1,8 +1,8 @@
-import { classifyMarkdownImageSource } from "@hanzodev/client-runtime/markdown-images";
+import { classifyMarkdownImageSource } from "@hanzo/dev-client-runtime/markdown-images";
 import {
   resolveMediaSource,
   type ResolveMediaSourceInput,
-} from "@hanzodev/client-runtime/media-source";
+} from "@hanzo/dev-client-runtime/media-source";
 
 export function resolveMobileMarkdownMediaSource(href: string, input: ResolveMediaSourceInput) {
   const media = resolveMediaSource(href, input);

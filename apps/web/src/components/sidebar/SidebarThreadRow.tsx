@@ -1,5 +1,5 @@
 import { useAtomMount } from "@effect/atom-react";
-import { asLaunchingThread } from "@hanzodev/client-runtime/state/thread-inbox";
+import { asLaunchingThread } from "@hanzo/dev-client-runtime/state/thread-inbox";
 import { ThreadHoverCard, ThreadHoverCardPopup } from "../ThreadHoverCard";
 import { ThreadTerminalStatusButton } from "../ThreadStatusIndicators";
 import { discardComposerDraft } from "../../lib/discardComposerDraft";
@@ -7,7 +7,7 @@ import { contextMenuSourceOf } from "../../contextMenuSource";
 import { requestCustomSnooze } from "../CustomSnoozeDialog";
 import { useSupportsMultiplePullRequests } from "~/hooks/useSupportsMultiplePullRequests";
 import { useDeadlinePassed } from "~/hooks/useDeadline";
-import { resolveThreadCurrentPullRequestLink } from "@hanzodev/client-runtime/thread-pull-requests";
+import { resolveThreadCurrentPullRequestLink } from "@hanzo/dev-client-runtime/thread-pull-requests";
 import { useDraggable } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -15,28 +15,28 @@ import {
   canSnooze,
   hasQueuedTurnStart,
   QUEUED_TURN_START_GRACE_MS,
-} from "@hanzodev/client-runtime/state/thread-settled";
-import { formatDiffCount } from "@hanzodev/client-runtime/diff-count";
+} from "@hanzo/dev-client-runtime/state/thread-settled";
+import { formatDiffCount } from "@hanzo/dev-client-runtime/diff-count";
 import {
   resolveSettledThreadTimestamp,
   resolveThreadActivityTimestamp,
-} from "@hanzodev/client-runtime/state/thread-sort";
-import { type EnvironmentThreadSearchMatch } from "@hanzodev/client-runtime/state/thread-search";
+} from "@hanzo/dev-client-runtime/state/thread-sort";
+import { type EnvironmentThreadSearchMatch } from "@hanzo/dev-client-runtime/state/thread-search";
 import {
   formatWorkingDurationLabel,
   resolveThreadProviderStack,
-} from "@hanzodev/client-runtime/state/models";
-import { scopeThreadRef, scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import { toServerClock } from "@hanzodev/client-runtime/clock";
+} from "@hanzo/dev-client-runtime/state/models";
+import { scopeThreadRef, scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import { toServerClock } from "@hanzo/dev-client-runtime/clock";
 import {
   AuthOrchestrationOperateScope,
   type ContextMenuSource,
   type EnvironmentId,
   type EnvironmentMachineKind,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
-import type { SidebarThreadRows, TimestampFormat } from "@hanzodev/contracts/settings";
+import type { SidebarThreadRows, TimestampFormat } from "@hanzo/dev-contracts/settings";
 import {
   AlarmClockIcon,
   AlarmClockOffIcon,
@@ -83,7 +83,7 @@ import { useEnvironmentQuery } from "../../state/query";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { formatRelativeTime, parseTimestampDate } from "../../timestampFormat";
 import type { SidebarThreadSummary } from "../../types";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/shell";
 import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";

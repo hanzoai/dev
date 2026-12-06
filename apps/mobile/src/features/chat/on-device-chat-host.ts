@@ -2,7 +2,7 @@ import {
   CloudChatError,
   toWireMessage,
   type LocalChatHost,
-} from "@hanzodev/client-runtime/cloud-chat";
+} from "@hanzo/dev-client-runtime/cloud-chat";
 
 import {
   chatOnDevice,

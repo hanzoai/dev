@@ -1,7 +1,7 @@
-import type { ThreadId } from "@hanzodev/contracts";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { isNetworkPath } from "@hanzodev/shared/path";
+import type { ThreadId } from "@hanzo/dev-contracts";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { isNetworkPath } from "@hanzo/dev-shared/path";
 import {
   clampHtmlRenderHeight,
   HTML_RENDER_COLUMN_WIDTH,
@@ -12,12 +12,12 @@ import {
   htmlRenderThemeFragment,
   injectHtmlRenderBootstrap,
   type HtmlRenderReference,
-} from "@hanzodev/shared/htmlRender";
+} from "@hanzo/dev-shared/htmlRender";
 import {
   HANZO_DEV_DARK_THEME_COLORS,
   HANZO_DEV_LIGHT_THEME_COLORS,
   type ThemeAppearance,
-} from "@hanzodev/shared/themePalettes";
+} from "@hanzo/dev-shared/themePalettes";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

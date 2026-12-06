@@ -6,8 +6,8 @@ import {
   type ServerProvider,
   TextGeneratorConfig,
   type TextGeneratorModel,
-} from "@hanzodev/contracts";
-import { pickModelSelection } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { pickModelSelection } from "@hanzo/dev-shared/model";
 import { AsyncResult } from "effect/reactivity";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

@@ -1,6 +1,6 @@
-import { AuthFilesystemReadScope, EnvironmentId } from "@hanzodev/contracts";
+import { AuthFilesystemReadScope, EnvironmentId } from "@hanzo/dev-contracts";
 import { RegistryContext } from "@effect/atom-react";
-import type { VcsRefTarget } from "@hanzodev/client-runtime/state/vcs";
+import type { VcsRefTarget } from "@hanzo/dev-client-runtime/state/vcs";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { act, useLayoutEffect } from "react";
 import { createRoot } from "react-dom/client";

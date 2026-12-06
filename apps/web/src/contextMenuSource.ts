@@ -1,4 +1,4 @@
-import type { ContextMenuSource } from "@hanzodev/contracts";
+import type { ContextMenuSource } from "@hanzo/dev-contracts";
 
 // Chromium uses no button for keyboard context menus and zero clicks for keyboard activation.
 export function contextMenuSourceOf(

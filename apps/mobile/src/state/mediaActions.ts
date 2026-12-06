@@ -1,5 +1,5 @@
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
 import type { MediaActionsSource } from "../lib/mediaActionsSource";
 import { useNavigation } from "@react-navigation/native";
@@ -8,13 +8,13 @@ import { m } from "../i18n/messages";
 import {
   formatFilePathForClipboard,
   type MediaActionId,
-} from "@hanzodev/client-runtime/media-actions";
+} from "@hanzo/dev-client-runtime/media-actions";
 import {
   AuthFilesystemReadScope,
   type EnvironmentId,
   sessionGrantsScope,
   type SessionGrantInput,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { normalizeNativeMarkdownUrl } from "../lib/markdownLinks";
 import { AsyncResult } from "effect/reactivity";
 import * as Haptics from "expo-haptics";

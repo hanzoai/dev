@@ -1,4 +1,4 @@
-import { PROVIDER_DISPLAY_NAMES, type ProviderDriverKind } from "@hanzodev/contracts";
+import { PROVIDER_DISPLAY_NAMES, type ProviderDriverKind } from "@hanzo/dev-contracts";
 import * as Predicate from "effect/Predicate";
 import * as SqlError from "effect/sql/SqlError";
 

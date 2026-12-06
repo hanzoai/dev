@@ -1,9 +1,9 @@
-import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@hanzodev/contracts";
+import { FILESYSTEM_METADATA_BATCH_LIMIT } from "@hanzo/dev-contracts";
 import {
   isAbsolutePath,
   isWindowsAbsolutePath,
   resolveWorkspaceFilePath,
-} from "@hanzodev/shared/path";
+} from "@hanzo/dev-shared/path";
 
 export const WORKSPACE_BASENAME_LOOKUP_LIMIT = 25;
 

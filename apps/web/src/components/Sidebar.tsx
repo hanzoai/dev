@@ -1,9 +1,9 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { m } from "../i18n/messages";
 import { attachSidebarTree } from "../lib/sidebarTree";
-import { type EnvironmentId, type ScopedProjectRef } from "@hanzodev/contracts";
-import type { EnvironmentServerConfig } from "@hanzodev/client-runtime/connection";
+import { type EnvironmentId, type ScopedProjectRef } from "@hanzo/dev-contracts";
+import type { EnvironmentServerConfig } from "@hanzo/dev-client-runtime/connection";
 import {
   dropThreadContext,
   endThreadContextDrag,
@@ -31,45 +31,45 @@ import {
   canSnooze,
   effectiveSnoozed,
   threadWokeAt,
-} from "@hanzodev/client-runtime/state/thread-settled";
+} from "@hanzo/dev-client-runtime/state/thread-settled";
 import {
   asLaunchingThread,
   createInboxReturnTracker,
   isThreadWorking,
-} from "@hanzodev/client-runtime/state/thread-inbox";
+} from "@hanzo/dev-client-runtime/state/thread-inbox";
 import {
   resolveThreadActivityTimestamp,
   sortSettledThreads,
-} from "@hanzodev/client-runtime/state/thread-sort";
+} from "@hanzo/dev-client-runtime/state/thread-sort";
 import {
   nextShownOrder,
   threadSearchMatchKey,
   threadSearchSubject,
   type ShownOrder,
-} from "@hanzodev/client-runtime/state/thread-search";
-import { foldSearchQuery, rankMessageMatches } from "@hanzodev/shared/paletteSearch";
+} from "@hanzo/dev-client-runtime/state/thread-search";
+import { foldSearchQuery, rankMessageMatches } from "@hanzo/dev-shared/paletteSearch";
 import { findForMessageMatch, openThreadFindOnQuery } from "./chat/threadFindStore";
 import {
   threadRuntimeCanArchive,
   type EnvironmentThreadShell,
-} from "@hanzodev/client-runtime/state/models";
+} from "@hanzo/dev-client-runtime/state/models";
 import {
   parseScopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
   scopedThreadKey,
-} from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-client-runtime/environment";
 import {
   AuthOrchestrationOperateScope,
   type ContextMenuSource,
   ProjectId,
   type ScopedThreadRef,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   resolveListedAncestorThreadRef,
   type OlderSettledScope,
-} from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-client-runtime/state/threads";
 
 import {
   AlignJustifyIcon,
@@ -98,7 +98,7 @@ import {
   settlePromise,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { isElectron } from "../env";
 import {
   resolveShortcutCommand,
@@ -116,7 +116,7 @@ import { SidebarFolderDrop } from "./sidebar/SidebarFolderDrop";
 import {
   pickableProjectGroups,
   selectProjectGroupingSettings,
-} from "@hanzodev/client-runtime/state/project-grouping";
+} from "@hanzo/dev-client-runtime/state/project-grouping";
 import {
   projectGroupsSpanEnvironments,
   resolveSidebarProjectScopeKeys,
@@ -175,7 +175,7 @@ import {
   resolveThreadRouteTarget,
 } from "../threadRoutes";
 import type { SidebarThreadSummary } from "../types";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
 import { cn } from "~/lib/utils";
 import { ProjectEnvironmentBadge } from "./ProjectEnvironmentBadge";
 import { ProjectRowActions } from "./ProjectComboboxRow";
@@ -246,7 +246,7 @@ import {
 import { stackedThreadToast, toastManager } from "./ui/toast";
 import { titleRegenerationToast } from "./threadTitleRegenerationToast";
 import { copyThreadReference } from "../lib/copyThreadReference";
-import { threadChipCopyTarget } from "@hanzodev/client-runtime/thread-reference";
+import { threadChipCopyTarget } from "@hanzo/dev-client-runtime/thread-reference";
 import { Button } from "./ui/button";
 import { isProjectPinShortcut, ProjectPinButton } from "./ProjectPinButton";
 import {

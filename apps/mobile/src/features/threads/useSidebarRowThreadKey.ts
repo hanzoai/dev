@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { parseScopedThreadKey } from "@hanzodev/client-runtime/environment";
-import { resolveListedAncestorThreadRef } from "@hanzodev/client-runtime/state/threads";
+import { parseScopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import { resolveListedAncestorThreadRef } from "@hanzo/dev-client-runtime/state/threads";
 
 import { scopedThreadKey } from "../../lib/scopedEntities";
 import { environmentThreadShells } from "../../state/threads";

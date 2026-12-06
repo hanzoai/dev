@@ -1,12 +1,12 @@
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
-import { NonNegativeInt, settingsSecretLiteral, TextGenerationError } from "@hanzodev/contracts";
+import { NonNegativeInt, settingsSecretLiteral, TextGenerationError } from "@hanzo/dev-contracts";
 import type { OpenCodeSettings } from "../settings.ts";
-import { getModelSelectionStringOptionValue } from "@hanzodev/shared/model";
+import { getModelSelectionStringOptionValue } from "@hanzo/dev-shared/model";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import * as TextGenerationOperations from "@hanzodev/provider-core/server/textGenerationOperations";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import * as TextGenerationOperations from "@hanzo/dev-provider-core/server/textGenerationOperations";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";
 import * as OpenCodeServerOwner from "./OpenCodeServerOwner.ts";
 

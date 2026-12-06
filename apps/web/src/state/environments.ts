@@ -3,9 +3,9 @@ import {
   connectionCatalogDisplayUrl,
   hasRelayRoute,
   type EnvironmentPresentation as BaseEnvironmentPresentation,
-} from "@hanzodev/client-runtime/connection";
-import { Discovery } from "@hanzodev/client-runtime/relay";
-import type { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import { Discovery } from "@hanzo/dev-client-runtime/relay";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 
 import { environmentCatalog } from "../connection/catalog";

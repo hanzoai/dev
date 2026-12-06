@@ -1,1 +1,1 @@
-export { providerClients } from "@hanzodev/client-runtime/provider-clients";
+export { providerClients } from "@hanzo/dev-client-runtime/provider-clients";

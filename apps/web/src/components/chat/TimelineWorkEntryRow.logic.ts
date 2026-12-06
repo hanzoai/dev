@@ -4,8 +4,8 @@ import type { Root, RootContent } from "mdast";
 import {
   resolveWorkEntryToolPresentation,
   toolGroupAction,
-} from "@hanzodev/client-runtime/work-log/presentation";
-import { isJavaScriptReplTool } from "@hanzodev/shared/toolActivity";
+} from "@hanzo/dev-client-runtime/work-log/presentation";
+import { isJavaScriptReplTool } from "@hanzo/dev-shared/toolActivity";
 import { formatWorkspaceRelativePath } from "../../filePathDisplay";
 import { m, type MessageResolver } from "../../i18n/messages";
 import { type TimelineWorkEntry, type TimelineRow } from "./timelineRowContext";

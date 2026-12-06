@@ -35,14 +35,14 @@ import {
   type ReviewDiffFileStat,
   type ReviewDiffPreviewSource,
   type VcsRef,
-} from "@hanzodev/contracts";
-import { dedupeRemoteBranchesWithLocalMatches } from "@hanzodev/shared/git";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { compactTraceAttributes } from "@hanzodev/shared/observability";
-import { decodeJsonResult } from "@hanzodev/shared/schemaJson";
-import { resolveSpawnCommand, runsGitWithoutConsole } from "@hanzodev/shared/shell";
-import { parseHanzoProjectFile } from "@hanzodev/shared/hanzoProjectFile";
-import { resolveProjectFileBackedSetting } from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-contracts";
+import { dedupeRemoteBranchesWithLocalMatches } from "@hanzo/dev-shared/git";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { compactTraceAttributes } from "@hanzo/dev-shared/observability";
+import { decodeJsonResult } from "@hanzo/dev-shared/schemaJson";
+import { resolveSpawnCommand, runsGitWithoutConsole } from "@hanzo/dev-shared/shell";
+import { parseHanzoProjectFile } from "@hanzo/dev-shared/hanzoProjectFile";
+import { resolveProjectFileBackedSetting } from "@hanzo/dev-shared/projectSettings";
 import { gitCommandDuration, gitCommandsTotal, withMetrics } from "../observability/Metrics.ts";
 import * as GitVcsDriver from "./GitVcsDriver.ts";
 import { removeEmptyDirectory, type RemoveEmptyDirectoryError } from "./removeEmptyDirectory.ts";

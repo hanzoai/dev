@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
-import { ProjectId, type PullRequestSummary, type VcsStatusResult } from "@hanzodev/contracts";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
+import { ProjectId, type PullRequestSummary, type VcsStatusResult } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "@effect/vitest";
 
 import {

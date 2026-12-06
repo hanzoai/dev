@@ -7,7 +7,7 @@ import * as NodeURL from "node:url";
 import { describe, expect, it } from "vite-plus/test";
 
 import { isEntrypoint } from "./entrypoint.ts";
-import { symlinksSupported } from "@hanzodev/shared/testing/symlinks";
+import { symlinksSupported } from "@hanzo/dev-shared/testing/symlinks";
 
 const makeTempDir = () =>
   NodeFS.mkdtempSync(NodePath.join(NodeOS.tmpdir(), "hanzo-entrypoint-test-"));

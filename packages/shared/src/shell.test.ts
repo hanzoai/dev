@@ -1,8 +1,8 @@
 // @effect-diagnostics nodeBuiltinImport:off -- The synchronous shell probe runs real commands with isolated config files.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { it as effectIt } from "@effect/vitest";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { DesktopHostTelemetryMessage } from "@hanzodev/contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { DesktopHostTelemetryMessage } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

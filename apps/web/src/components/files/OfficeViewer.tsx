@@ -1,7 +1,7 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 /* oxlint-disable react/no-array-index-key -- Spreadsheet rows and columns retain their source positions. */
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
-import type { OfficePreviewKind } from "@hanzodev/shared/filePreview";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
+import type { OfficePreviewKind } from "@hanzo/dev-shared/filePreview";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";

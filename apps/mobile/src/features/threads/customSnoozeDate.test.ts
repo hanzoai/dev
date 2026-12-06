@@ -1,4 +1,4 @@
-import { resolveLocaleSelection, SYSTEM_LANGUAGE } from "@hanzodev/client-runtime/locales";
+import { resolveLocaleSelection, SYSTEM_LANGUAGE } from "@hanzo/dev-client-runtime/locales";
 import { describe, expect, it } from "vite-plus/test";
 
 import { DEFAULT_LOCALE, SUPPORTED_LOCALES } from "../../i18n/locales";

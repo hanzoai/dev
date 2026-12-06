@@ -7,9 +7,9 @@
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
-import type { IssueTrackerKind } from "@hanzodev/contracts";
-import { IssueTrackerError } from "@hanzodev/source-control-core/server/IssueTracker";
-import * as IssueTrackerHost from "@hanzodev/source-control-core/server/IssueTrackerHost";
+import type { IssueTrackerKind } from "@hanzo/dev-contracts";
+import { IssueTrackerError } from "@hanzo/dev-source-control-core/server/IssueTracker";
+import * as IssueTrackerHost from "@hanzo/dev-source-control-core/server/IssueTrackerHost";
 
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 

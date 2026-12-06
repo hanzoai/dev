@@ -1,5 +1,5 @@
-import type { ThreadId } from "@hanzodev/contracts";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
+import type { ThreadId } from "@hanzo/dev-contracts";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

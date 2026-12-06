@@ -1,4 +1,4 @@
-import type { SnapShotSource } from "@hanzodev/contracts";
+import type { SnapShotSource } from "@hanzo/dev-contracts";
 
 import type { ComposerFileAttachment } from "../../composerDraftStore";
 import { type ChatFileAttachment, type ChatImageAttachment, isVideoAttachment } from "../../types";
@@ -7,16 +7,16 @@ import type {
   AssetResource,
   EnvironmentId,
   ScopedThreadRef,
-} from "@hanzodev/contracts";
-import { videoMimeType } from "@hanzodev/shared/video";
+} from "@hanzo/dev-contracts";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import { msg } from "gt-react";
 import { m } from "~/i18n/messages";
-import { resolveMediaSource } from "@hanzodev/client-runtime/media-source";
-import { resolveAssetUrl } from "@hanzodev/client-runtime/state/assets";
+import { resolveMediaSource } from "@hanzo/dev-client-runtime/media-source";
+import { resolveAssetUrl } from "@hanzo/dev-client-runtime/state/assets";
 import {
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { resolveExternalWebLinkHost } from "./externalLinkContextMenu";
 import type { MediaActionSource } from "../media/MediaActions";
 import { resolveProtocolRelativeMediaUrl } from "../media/mediaContent";

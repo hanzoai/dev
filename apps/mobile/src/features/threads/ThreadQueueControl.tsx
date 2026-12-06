@@ -1,17 +1,17 @@
 import { type StaticScreenProps, useNavigation } from "@react-navigation/native";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import {
   makeQueuedRunsAtom,
   queuedRunEditBlockedReason,
-} from "@hanzodev/client-runtime/queued-run-edit";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-client-runtime/queued-run-edit";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import { resolveUserMessagePresentation } from "@hanzodev/client-runtime/user-message";
-import type { ChatAttachment, EnvironmentId, RunId, ThreadId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { resolveUserMessagePresentation } from "@hanzo/dev-client-runtime/user-message";
+import type { ChatAttachment, EnvironmentId, RunId, ThreadId } from "@hanzo/dev-contracts";
 import { Atom } from "effect/reactivity";
 import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";

@@ -1,19 +1,19 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import * as Dialog from "./ui/Dialog";
-import { ComposerContextId } from "@hanzodev/contracts";
+import { ComposerContextId } from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult } from "effect/reactivity";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import { T, useGT } from "gt-react-native";
 import { useEffect, useState } from "react";
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { encodeComposerContextFragment } from "@hanzodev/shared/composerContextClipboard";
-import { collectComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { encodeComposerContextFragment } from "@hanzo/dev-shared/composerContextClipboard";
+import { collectComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
 import {
   collectAssistantCitations,
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-shared/assistantCitations";
 import { AssistantCitationSheet } from "./AssistantCitationSheet";
 import { ComposerEditor as NativeComposerEditor } from "../native/HanzoComposerEditor";
 import type { ComposerEditorProps as NativeComposerEditorProps } from "../native/HanzoComposerEditor";

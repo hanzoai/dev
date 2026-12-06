@@ -1,7 +1,7 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
-import type { ManagedPolicyDocument } from "@hanzodev/contracts";
-import * as RelayTracing from "@hanzodev/shared/relayTracing";
+import type { ManagedPolicyDocument } from "@hanzo/dev-contracts";
+import * as RelayTracing from "@hanzo/dev-shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

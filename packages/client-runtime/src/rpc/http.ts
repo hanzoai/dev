@@ -10,8 +10,8 @@ import {
   type EnvironmentRequestInvalidError,
   type EnvironmentResourceNotFoundError,
   type EnvironmentScopeRequiredError,
-} from "@hanzodev/contracts";
-import * as HttpObservability from "@hanzodev/shared/httpObservability";
+} from "@hanzo/dev-contracts";
+import * as HttpObservability from "@hanzo/dev-shared/httpObservability";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

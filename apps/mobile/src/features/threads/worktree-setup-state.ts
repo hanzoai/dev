@@ -1,4 +1,4 @@
-import type { ThreadId, WorktreeSetupSnapshot } from "@hanzodev/contracts";
+import type { ThreadId, WorktreeSetupSnapshot } from "@hanzo/dev-contracts";
 
 /** A subscription can close or replay an older value during the setup handoff. */
 export function resolveWorktreeSetupSnapshot(

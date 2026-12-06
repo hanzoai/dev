@@ -1,4 +1,4 @@
-import type { DesktopPreviewPointerEvent } from "@hanzodev/contracts";
+import type { DesktopPreviewPointerEvent } from "@hanzo/dev-contracts";
 import { MousePointer2 } from "lucide-react";
 import { useEffect, useState } from "react";
 

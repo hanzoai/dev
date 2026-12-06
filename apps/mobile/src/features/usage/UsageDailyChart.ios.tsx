@@ -1,7 +1,7 @@
 import { Chart, Host, type ChartDataPoint } from "@expo/ui/swift-ui";
 import { frame } from "@expo/ui/swift-ui/modifiers";
 
-import type { DailyTotals } from "@hanzodev/shared/usageMerge";
+import type { DailyTotals } from "@hanzo/dev-shared/usageMerge";
 
 import { buildChartDays, type UsageChartMetric } from "./usageChartData";
 import { useProviderColors } from "./usageProviders";

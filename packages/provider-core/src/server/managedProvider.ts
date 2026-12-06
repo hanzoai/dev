@@ -2,8 +2,8 @@ import {
   DEFAULT_PROVIDER_HEALTH_REFRESH_INTERVAL,
   type ServerProvider,
   ServerSettingsError,
-} from "@hanzodev/contracts";
-import { resolveServerBackgroundActivitySettings } from "@hanzodev/shared/backgroundActivitySettings";
+} from "@hanzo/dev-contracts";
+import { resolveServerBackgroundActivitySettings } from "@hanzo/dev-shared/backgroundActivitySettings";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Equal from "effect/Equal";

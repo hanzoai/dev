@@ -1,6 +1,6 @@
 import { assert, describe, it } from "@effect/vitest";
-import type { ServerProviderModel } from "@hanzodev/contracts";
-import type * as ModelCatalog from "@hanzodev/provider-core/server/ModelCatalog";
+import type { ServerProviderModel } from "@hanzo/dev-contracts";
+import type * as ModelCatalog from "@hanzo/dev-provider-core/server/ModelCatalog";
 
 import { applyCodexModelCatalog } from "./codexModelCatalog.ts";
 

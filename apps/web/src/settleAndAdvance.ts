@@ -1,4 +1,4 @@
-import type { ScopedThreadRef } from "@hanzodev/contracts";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
 
 type SettleAndAdvance = (threadRef: ScopedThreadRef) => void;
 

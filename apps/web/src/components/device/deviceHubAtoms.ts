@@ -1,4 +1,4 @@
-import type { DeviceHubAccess } from "@hanzodev/client-runtime/state/deviceHubAccess";
+import type { DeviceHubAccess } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
 import * as Effect from "effect/Effect";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";

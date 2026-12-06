@@ -3,8 +3,8 @@
 // base and passes on head. See docs/operations/scenarios.md.
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { fromJsonStringPretty } from "@hanzodev/shared/schemaJson";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { fromJsonStringPretty } from "@hanzo/dev-shared/schemaJson";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

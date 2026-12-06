@@ -8,7 +8,7 @@ import {
   pickWorkspaceBasenameMatch,
   pickWorkspaceLinkMatch,
   workspaceLinkLookupQuery,
-} from "@hanzodev/client-runtime/workspace-basename-lookup";
+} from "@hanzo/dev-client-runtime/workspace-basename-lookup";
 
 describe("pickWorkspaceBasenameMatch", () => {
   const entries = [

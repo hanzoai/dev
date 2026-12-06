@@ -1,5 +1,5 @@
-import type { OrchestrationProjectShell, SourceControlProviderKind } from "@hanzodev/contracts";
-import { canonicalizeGitCafePullRequestUrl } from "@hanzodev/source-control-definitions/registry";
+import type { OrchestrationProjectShell, SourceControlProviderKind } from "@hanzo/dev-contracts";
+import { canonicalizeGitCafePullRequestUrl } from "@hanzo/dev-source-control-definitions/registry";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

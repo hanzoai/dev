@@ -8,7 +8,7 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
@@ -22,9 +22,9 @@ import {
   historicalMessage,
   renderHistory,
   selectHistory,
-} from "@hanzodev/provider-core/server/handoffBudget";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import { createOrchestrationV2TurnItemVisibility } from "@hanzodev/shared/orchestrationV2Timeline";
+} from "@hanzo/dev-provider-core/server/handoffBudget";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import { createOrchestrationV2TurnItemVisibility } from "@hanzo/dev-shared/orchestrationV2Timeline";
 import type { ProjectionStoreV2Shape } from "./ProjectionStore.ts";
 
 export class ContextHandoffPrepareError extends Schema.TaggedError<ContextHandoffPrepareError>()(

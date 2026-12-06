@@ -1,4 +1,4 @@
-import { parseNewThreadLink } from "@hanzodev/shared/promptLinks";
+import { parseNewThreadLink } from "@hanzo/dev-shared/promptLinks";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

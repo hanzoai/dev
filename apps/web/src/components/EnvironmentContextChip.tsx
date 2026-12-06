@@ -1,4 +1,4 @@
-import { type EnvironmentContextRecord, resolveEnvironmentMachineKind } from "@hanzodev/contracts";
+import { type EnvironmentContextRecord, resolveEnvironmentMachineKind } from "@hanzo/dev-contracts";
 
 import { useGT } from "gt-react";
 

@@ -1,7 +1,7 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import type { EnvironmentShellStatus } from "@hanzodev/client-runtime/state/shell";
-import type { EnvironmentThreadState } from "@hanzodev/client-runtime/state/threads";
-import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@hanzodev/contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import type { EnvironmentShellStatus } from "@hanzo/dev-client-runtime/state/shell";
+import type { EnvironmentThreadState } from "@hanzo/dev-client-runtime/state/threads";
+import type { EnvironmentId, ScopedThreadRef, ThreadId } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import type { DraftId } from "./composerDraftStore";
 

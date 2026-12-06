@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@hanzodev/contracts";
+import type { UsageProviderKind } from "@hanzo/dev-contracts";
 import { useAppearancePreferences } from "../settings/appearance/AppearancePreferencesProvider";
 import { providerColors } from "./providerColors";
 

@@ -1,12 +1,12 @@
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 import { expect, it, vi } from "vite-plus/test";
 import { page } from "vite-plus/test/browser";
 
 const state = vi.hoisted(() => ({ detail: "" }));
 
 vi.mock(import("~/state/use-atom-command"), async () => {
-  const { PullRequestOperationError } = await import("@hanzodev/contracts");
+  const { PullRequestOperationError } = await import("@hanzo/dev-contracts");
   const { Cause } = await import("effect");
   const { AsyncResult } = await import("effect/reactivity");
   return {

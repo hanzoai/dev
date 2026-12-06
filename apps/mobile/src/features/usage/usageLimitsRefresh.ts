@@ -1,6 +1,6 @@
-import { EnvironmentId } from "@hanzodev/contracts";
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
-import { refreshUsageLimits } from "@hanzodev/client-runtime/state/usage";
+import { EnvironmentId } from "@hanzo/dev-contracts";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
+import { refreshUsageLimits } from "@hanzo/dev-client-runtime/state/usage";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 
 import { serverEnvironment } from "../../state/server";

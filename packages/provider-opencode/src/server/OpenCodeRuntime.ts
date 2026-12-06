@@ -1,7 +1,7 @@
-import { resolveProviderProbeTimeoutMs } from "@hanzodev/provider-core/server/snapshotProbe";
+import { resolveProviderProbeTimeoutMs } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import * as NodeURL from "node:url";
 
-import type { ChatAttachment, ProviderApprovalDecision } from "@hanzodev/contracts";
+import type { ChatAttachment, ProviderApprovalDecision } from "@hanzo/dev-contracts";
 import {
   createOpencodeClient,
   type Agent,
@@ -30,15 +30,15 @@ import * as Stream from "effect/Stream";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import { signalProcessGroup } from "@hanzodev/provider-core/server/processGroup";
-import { isWindowsCommandNotFound } from "@hanzodev/provider-core/server/snapshotProbe";
+import { signalProcessGroup } from "@hanzo/dev-provider-core/server/processGroup";
+import { isWindowsCommandNotFound } from "@hanzo/dev-provider-core/server/snapshotProbe";
 import * as OpenCodeServerLedger from "./OpenCodeServerLedger.ts";
-import { collectStreamAsString } from "@hanzodev/provider-core/server/snapshotProbe";
-import * as NetService from "@hanzodev/shared/Net";
-import { AgentScope } from "@hanzodev/shared/AgentScope";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { compareSemverVersions, parseSemver } from "@hanzodev/shared/semver";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import { collectStreamAsString } from "@hanzo/dev-provider-core/server/snapshotProbe";
+import * as NetService from "@hanzo/dev-shared/Net";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { compareSemverVersions, parseSemver } from "@hanzo/dev-shared/semver";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 const encodeUnknownJsonStringExit = Schema.encodeUnknownExit(Schema.fromJsonString(Schema.Unknown));
 const OPENCODE_EMPTY_CONFIG_CONTENT = "{}";
 
@@ -366,7 +366,7 @@ export class OpenCodeRuntime extends Context.Service<
       client: OpencodeClient,
     ) => Effect.Effect<ReadonlyArray<OpenCodeSkill>, OpenCodeRuntimeError>;
   }
->()("@hanzodev/provider-opencode/server/OpenCodeRuntime") {}
+>()("@hanzo/dev-provider-opencode/server/OpenCodeRuntime") {}
 
 export function parseServerUrlFromOutput(output: string): string | null {
   // The last element is an unfinished line; a chunk can end mid-URL.

@@ -1,4 +1,4 @@
-import { HANZOCHAT_PLAN_TUNNEL_LIMITS } from "@hanzodev/contracts/relay";
+import { HANZOCHAT_PLAN_TUNNEL_LIMITS } from "@hanzo/dev-contracts/relay";
 import { TriangleAlertIcon } from "lucide-react";
 import { msg, T, useGT } from "gt-react";
 import type { ReactNode } from "react";

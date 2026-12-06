@@ -1,4 +1,4 @@
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
 
 import { cn } from "~/lib/utils";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "~/components/ui/tooltip";

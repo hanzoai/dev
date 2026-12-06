@@ -1,4 +1,4 @@
-import { createOrchestrationEnvironmentAtoms } from "@hanzodev/client-runtime/state/orchestration";
+import { createOrchestrationEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/orchestration";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { environmentShell } from "./shell";

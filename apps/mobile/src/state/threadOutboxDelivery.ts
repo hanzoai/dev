@@ -1,20 +1,20 @@
-import { loadMemoriesSystemContext } from "@hanzodev/client-runtime/cloud-chat";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { loadMemoriesSystemContext } from "@hanzo/dev-client-runtime/cloud-chat";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { changeRequestTermKind } from "../lib/changeRequestTerm";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import * as Dialog from "../components/ui/Dialog";
 import {
   type EnvironmentProject,
   type EnvironmentThreadShell,
-} from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/shell";
 import {
   type AtomCommand,
   type AtomCommandResult,
   runAtomCommand,
-} from "@hanzodev/client-runtime/state/runtime";
-import { threadFamilyRead, type ThreadFamilyRead } from "@hanzodev/client-runtime/state/threads";
-import { deriveThreadTitleSeed } from "@hanzodev/client-runtime/operations";
-import { managedRuntimeModeDenial } from "@hanzodev/client-runtime/contract-labels";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { threadFamilyRead, type ThreadFamilyRead } from "@hanzo/dev-client-runtime/state/threads";
+import { deriveThreadTitleSeed } from "@hanzo/dev-client-runtime/operations";
+import { managedRuntimeModeDenial } from "@hanzo/dev-client-runtime/contract-labels";
 import {
   AuthOrchestrationOperateScope,
   CommandId,
@@ -23,8 +23,8 @@ import {
   MessageId,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
   type EnvironmentId,
-} from "@hanzodev/contracts";
-import { buildTemporaryWorktreeBranchName } from "@hanzodev/shared/git";
+} from "@hanzo/dev-contracts";
+import { buildTemporaryWorktreeBranchName } from "@hanzo/dev-shared/git";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Effect from "effect/Effect";

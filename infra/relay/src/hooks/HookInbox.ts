@@ -31,4 +31,4 @@ export class HookInbox extends Context.Service<
       readonly endpointKey: string;
     }) => Effect.Effect<void, HookInboxError>;
   }
->()("hanzodev-relay/hooks/HookInbox") {}
+>()("hanzo-dev-relay/hooks/HookInbox") {}

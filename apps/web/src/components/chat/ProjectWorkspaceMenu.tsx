@@ -1,7 +1,7 @@
-import { resolveEnvironmentMachineKind, type ScopedProjectRef } from "@hanzodev/contracts";
-import { scopedProjectKey, scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
-import { pickableProjectGroups } from "@hanzodev/client-runtime/state/project-grouping";
+import { resolveEnvironmentMachineKind, type ScopedProjectRef } from "@hanzo/dev-contracts";
+import { scopedProjectKey, scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
+import { pickableProjectGroups } from "@hanzo/dev-client-runtime/state/project-grouping";
 import { useAtomValue } from "@effect/atom-react";
 import { T, useGT, useMessages } from "gt-react";
 import { FolderGit2Icon, FolderGitIcon, FolderIcon, FolderPlusIcon } from "lucide-react";

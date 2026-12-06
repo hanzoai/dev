@@ -1,6 +1,6 @@
-import { isListedThreadLineage, type OrchestrationV2ThreadProjection } from "@hanzodev/contracts";
-import { COMPACTION_SUGGESTION_MIN_TOKENS } from "@hanzodev/shared/claudeCompaction";
-import { derivePendingBackgroundWork } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
+import { isListedThreadLineage, type OrchestrationV2ThreadProjection } from "@hanzo/dev-contracts";
+import { COMPACTION_SUGGESTION_MIN_TOKENS } from "@hanzo/dev-shared/claudeCompaction";
+import { derivePendingBackgroundWork } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
 import * as DateTime from "effect/DateTime";
 
 // Claude Code's idleCompaction defaults to 200K and won't go below 100K. Below

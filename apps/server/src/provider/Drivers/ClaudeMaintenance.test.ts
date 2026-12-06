@@ -5,15 +5,15 @@ import {
   ProviderDriverKind,
   ProviderInstanceId,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import {
   enrichProviderSnapshotWithVersionAdvisory,
   invalidateLatestProviderVersion,
-} from "@hanzodev/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@hanzodev/provider-core/server/ProviderLatestVersions";
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import { makeManagedServerProvider } from "@hanzodev/provider-core/server/managedProvider";
+} from "@hanzo/dev-provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@hanzo/dev-provider-core/server/ProviderLatestVersions";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import { makeManagedServerProvider } from "@hanzo/dev-provider-core/server/managedProvider";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";

@@ -1,4 +1,4 @@
-import type { BrowserSearchEngine } from "@hanzodev/contracts";
+import type { BrowserSearchEngine } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 
 import { isLocalLoopbackHost } from "./hostClassification.ts";

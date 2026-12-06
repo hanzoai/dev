@@ -1,1 +1,1 @@
-export * from "@hanzodev/shared/textDirection";
+export * from "@hanzo/dev-shared/textDirection";

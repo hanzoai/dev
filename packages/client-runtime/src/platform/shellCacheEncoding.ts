@@ -1,4 +1,4 @@
-import { OrchestrationV2ThreadShellJson } from "@hanzodev/contracts";
+import { OrchestrationV2ThreadShellJson } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

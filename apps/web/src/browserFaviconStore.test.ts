@@ -1,5 +1,5 @@
-import { scopedThreadKey, scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import { EnvironmentId, ProjectId, ThreadId } from "@hanzodev/contracts";
+import { scopedThreadKey, scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import { EnvironmentId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const metadata = vi.hoisted(() => ({

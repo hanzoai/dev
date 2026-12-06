@@ -5,19 +5,19 @@ import {
   serializeRenderedMarkdownFragment,
   serializeTableElementToMarkdown,
 } from "./markdown-clipboard";
-import { EnvironmentId, MessageId, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, MessageId, ThreadId } from "@hanzo/dev-contracts";
 import {
   collectAssistantCitations,
   serializeAssistantCitation,
-} from "@hanzodev/shared/assistantCitations";
-import { markdownMathRanges, parseMarkdownWithMath } from "@hanzodev/shared/markdownMath";
+} from "@hanzo/dev-shared/assistantCitations";
+import { markdownMathRanges, parseMarkdownWithMath } from "@hanzo/dev-shared/markdownMath";
 
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import {
   CHAT_MARKDOWN_REMARK_PLUGINS,
   CHAT_USER_MARKDOWN_REMARK_PLUGINS,
-} from "@hanzodev/shared/markdownPipeline";
+} from "@hanzo/dev-shared/markdownPipeline";
 
 const userMarkdown = unified()
   .use(remarkParse)

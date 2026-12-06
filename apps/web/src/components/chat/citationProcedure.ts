@@ -1,6 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import { type AtomCommandSuccess, runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
-import { sentMessageFromToolItem } from "@hanzodev/shared/toolOutput";
+import { type AtomCommandSuccess, runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
+import { sentMessageFromToolItem } from "@hanzo/dev-shared/toolOutput";
 import { Atom, type AtomRegistry } from "effect/reactivity";
 import { msg } from "gt-react";
 import { m } from "../../i18n/messages";

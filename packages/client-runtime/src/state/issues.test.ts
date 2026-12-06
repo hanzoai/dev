@@ -11,7 +11,7 @@ import {
   type IssueDetail,
   type IssueListEntry,
   type IssueListResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";

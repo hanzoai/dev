@@ -7,10 +7,10 @@ import {
   formatConnectReachable,
   type RelayClientInstallProgressEvent,
   type RelayClientInstallProgressStage,
-} from "@hanzodev/contracts";
-import { RelayOkResponse } from "@hanzodev/contracts/relay";
-import * as RelayClient from "@hanzodev/shared/relayClient";
-import { withRelayClientTracing } from "@hanzodev/shared/relayTracing";
+} from "@hanzo/dev-contracts";
+import { RelayOkResponse } from "@hanzo/dev-contracts/relay";
+import * as RelayClient from "@hanzo/dev-shared/relayClient";
+import { withRelayClientTracing } from "@hanzo/dev-shared/relayTracing";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Config from "effect/Config";

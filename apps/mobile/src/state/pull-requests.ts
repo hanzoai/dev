@@ -4,8 +4,8 @@ import {
   createPullRequestStackAtomFamily,
   patchPullRequestListEntries,
   pullRequestPendingEditsAtom,
-} from "@hanzodev/client-runtime/state/pull-requests";
-import type { EnvironmentId, PullRequestListInput, PullRequestRef } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/pull-requests";
+import type { EnvironmentId, PullRequestListInput, PullRequestRef } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { AsyncResult, Atom } from "effect/reactivity";

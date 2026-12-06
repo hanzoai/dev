@@ -13,10 +13,10 @@ import {
   type DesktopUpdateChannel,
   type DesktopUpdateStatusReport,
   type ResourceTelemetrySourceStatus,
-} from "@hanzodev/contracts";
-import { resolveServerBackgroundActivitySettings } from "@hanzodev/shared/backgroundActivitySettings";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { applyShellEnvironment } from "@hanzodev/shared/shell";
+} from "@hanzo/dev-contracts";
+import { resolveServerBackgroundActivitySettings } from "@hanzo/dev-shared/backgroundActivitySettings";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { applyShellEnvironment } from "@hanzo/dev-shared/shell";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

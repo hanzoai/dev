@@ -1,4 +1,4 @@
-import { AuthProvidersManageScope } from "@hanzodev/contracts";
+import { AuthProvidersManageScope } from "@hanzo/dev-contracts";
 import { readEnvironmentScope, useEnvironmentScope } from "../../state/session";
 import { useAtomValue } from "@effect/atom-react";
 import {
@@ -6,10 +6,10 @@ import {
   ProviderInstanceId,
   type EnvironmentId,
   type ServerProvider,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { T, useGT } from "gt-react";
 import { useState, type ReactNode } from "react";
-import { usesChatGptSharing } from "@hanzodev/shared/usageLimits";
+import { usesChatGptSharing } from "@hanzo/dev-shared/usageLimits";
 
 import { useEnvironmentSettings } from "../../hooks/useSettings";
 import { randomUUID } from "../../lib/utils";

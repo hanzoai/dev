@@ -2,10 +2,10 @@ import {
   GUEST_MESSAGE_MAX_ATTACHMENT_BYTES,
   GUEST_MESSAGE_MAX_ATTACHMENTS,
   isProviderSendTurnSupportedImageMimeType,
-} from "@hanzodev/contracts";
-import { markdownDestinationHostPath } from "@hanzodev/shared/markdownLinks";
-import { chatMarkdownImageSources } from "@hanzodev/shared/markdownPipeline";
-import { isAbsolutePath, isNetworkPath } from "@hanzodev/shared/path";
+} from "@hanzo/dev-contracts";
+import { markdownDestinationHostPath } from "@hanzo/dev-shared/markdownLinks";
+import { chatMarkdownImageSources } from "@hanzo/dev-shared/markdownPipeline";
+import { isAbsolutePath, isNetworkPath } from "@hanzo/dev-shared/path";
 
 /** A file from a guest's message request, saved by the multipart parser to a temporary path. */
 export interface GuestUpload {

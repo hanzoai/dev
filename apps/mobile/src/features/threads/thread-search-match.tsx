@@ -1,5 +1,5 @@
-import { findSearchTokenRanges, splitSearchText } from "@hanzodev/shared/paletteSearch";
-import type { EnvironmentThreadSearchMatch } from "@hanzodev/client-runtime/state/thread-search";
+import { findSearchTokenRanges, splitSearchText } from "@hanzo/dev-shared/paletteSearch";
+import type { EnvironmentThreadSearchMatch } from "@hanzo/dev-client-runtime/state/thread-search";
 
 import { useGT } from "gt-react-native";
 

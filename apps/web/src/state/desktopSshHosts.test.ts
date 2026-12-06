@@ -1,4 +1,4 @@
-import type { DesktopDiscoveredSshHost } from "@hanzodev/contracts";
+import type { DesktopDiscoveredSshHost } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { filterDiscoveredSshHosts } from "./desktopSshHosts";

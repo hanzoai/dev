@@ -1,11 +1,11 @@
 import { msg, T, useGT, useMessages } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   threadRuntimeIsActive,
   type EnvironmentThreadShell,
-} from "@hanzodev/client-runtime/state/shell";
+} from "@hanzo/dev-client-runtime/state/shell";
 import {
   useProjects,
   useQuietThreadShell,
@@ -15,7 +15,7 @@ import {
 import {
   threadPullRequestKeysEqual,
   visibleThreadPullRequests,
-} from "@hanzodev/client-runtime/thread-pull-requests";
+} from "@hanzo/dev-client-runtime/thread-pull-requests";
 import type {
   ContextMenuItem,
   EnvironmentId,
@@ -25,8 +25,8 @@ import type {
   PullRequestState,
   ResolvedKeybindingsConfig,
   ThreadId,
-} from "@hanzodev/contracts";
-import { getTerminalLabel } from "@hanzodev/shared/terminalLabelsCopy";
+} from "@hanzo/dev-contracts";
+import { getTerminalLabel } from "@hanzo/dev-shared/terminalLabelsCopy";
 import {
   closestCenter,
   DndContext,
@@ -90,7 +90,7 @@ import {
 import { useBrowserDefaults } from "~/browser/browserDefaults";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { PanelTabCloseButton } from "~/components/ui/panel-tab-close-button";
-import { faviconUrlForOrigin } from "@hanzodev/shared/favicon";
+import { faviconUrlForOrigin } from "@hanzo/dev-shared/favicon";
 import { useTheme } from "~/hooks/useTheme";
 import { useDeviceState } from "~/state/device";
 import type { PreviewPanelInlineSize } from "~/hooks/usePreviewPanelInlineSize";

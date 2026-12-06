@@ -1,4 +1,4 @@
-import { isListedThreadLineage } from "@hanzodev/contracts";
+import { isListedThreadLineage } from "@hanzo/dev-contracts";
 
 import type { EnvironmentProject, EnvironmentThreadShell } from "./models.ts";
 import { mFallback, msg } from "gt-i18n";

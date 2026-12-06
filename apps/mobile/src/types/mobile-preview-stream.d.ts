@@ -1,4 +1,4 @@
-declare module "@hanzodev/mobile-preview-stream" {
+declare module "@hanzo/dev-mobile-preview-stream" {
   const script: string;
   export default script;
 }

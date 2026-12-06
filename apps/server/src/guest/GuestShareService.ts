@@ -19,9 +19,9 @@ import {
   type OrchestrationV2TurnItem,
   ThreadId,
   TurnItemId,
-} from "@hanzodev/contracts";
-import { chatMarkdownImageSources } from "@hanzodev/shared/markdownPipeline";
-import { htmlRenderFromToolItem } from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-contracts";
+import { chatMarkdownImageSources } from "@hanzo/dev-shared/markdownPipeline";
+import { htmlRenderFromToolItem } from "@hanzo/dev-shared/toolOutput";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";

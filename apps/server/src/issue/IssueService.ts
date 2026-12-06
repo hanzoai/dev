@@ -31,8 +31,8 @@ import {
   type IssueUpdateInput,
   type OrchestrationProjectShell,
   type ProjectId,
-} from "@hanzodev/contracts";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+} from "@hanzo/dev-contracts";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 import {
   IssueTrackerError,
   isStandaloneIssueTracker,
@@ -40,8 +40,8 @@ import {
   type IssueTrackerApi,
   type StandaloneIssueTrackerApi,
   type TrackerIssueDetail,
-} from "@hanzodev/source-control-core/server/IssueTracker";
-import { parseUrl } from "@hanzodev/shared/url";
+} from "@hanzo/dev-source-control-core/server/IssueTracker";
+import { parseUrl } from "@hanzo/dev-shared/url";
 
 import * as IssueTrackerBindings from "../persistence/IssueTrackerBindings.ts";
 import * as ProjectService from "../project/ProjectService.ts";

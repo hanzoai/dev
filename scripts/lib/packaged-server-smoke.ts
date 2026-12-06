@@ -8,7 +8,7 @@ import * as Stream from "effect/Stream";
 import { HttpClient, HttpClientRequest } from "effect/http";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
-import * as NetService from "@hanzodev/shared/Net";
+import * as NetService from "@hanzo/dev-shared/Net";
 
 export class PackagedServerSmokeError extends Schema.TaggedError<PackagedServerSmokeError>()(
   "PackagedServerSmokeError",

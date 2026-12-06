@@ -1,5 +1,5 @@
-import { normalizeHost } from "@hanzodev/source-control-core/server/pullRequestUtils";
-import { SourceControlProviderKind } from "@hanzodev/contracts";
+import { normalizeHost } from "@hanzo/dev-source-control-core/server/pullRequestUtils";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
@@ -9,7 +9,7 @@ import * as Layer from "effect/Layer";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 
 import * as Option from "effect/Option";
 import * as Result from "effect/Result";
@@ -29,7 +29,7 @@ export const PinnedGitHubCredential = Context.Reference<{
   readonly token: Redacted.Redacted<string>;
   readonly credentialFingerprint: string;
   readonly source?: GitHubCredentials.GitHubCredentialSource;
-} | null>("@hanzodev/source-control-github/server/GitHubRequestPolicy/PinnedGitHubCredential", {
+} | null>("@hanzo/dev-source-control-github/server/GitHubRequestPolicy/PinnedGitHubCredential", {
   defaultValue: () => null,
 });
 
@@ -237,7 +237,7 @@ export class GitHubRequestPolicy extends Context.Service<
       host: string,
     ) => Effect.Effect<Option.Option<GitHubHeldCredential>, GitHubAppSignIn.GitHubAppSessionError>;
   }
->()("@hanzodev/source-control-github/server/GitHubRequestPolicy") {}
+>()("@hanzo/dev-source-control-github/server/GitHubRequestPolicy") {}
 
 export interface GitHubHeldCredential {
   readonly source?: GitHubCredentials.GitHubCredentialSource;

@@ -3,14 +3,14 @@ import {
   listDesignSystems,
   shelfDraftText,
   type CloudShelfRow,
-} from "@hanzodev/client-runtime/cloud-chat";
-import { pluginAction, pluginSections } from "@hanzodev/client-runtime/composer-commands";
+} from "@hanzo/dev-client-runtime/cloud-chat";
+import { pluginAction, pluginSections } from "@hanzo/dev-client-runtime/composer-commands";
 import {
   plusEntries,
   type PlusEntry,
   type PlusEntryId,
-} from "@hanzodev/client-runtime/composer-plus";
-import type { EnvironmentId, Plugin } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/composer-plus";
+import type { EnvironmentId, Plugin } from "@hanzo/dev-contracts";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, ScrollView, Switch, TextInput, View } from "react-native";

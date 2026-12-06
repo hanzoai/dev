@@ -1,4 +1,4 @@
-import type { DesktopPreviewColorScheme } from "@hanzodev/contracts";
+import type { DesktopPreviewColorScheme } from "@hanzo/dev-contracts";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { Minus, MoreVertical, Plus as PlusIcon, RotateCcw } from "lucide-react";
 

@@ -1,4 +1,4 @@
-import type { EnvironmentId, SshDeviceHostConfig } from "@hanzodev/contracts";
+import type { EnvironmentId, SshDeviceHostConfig } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 import { m } from "../../i18n/messages";

@@ -417,7 +417,7 @@ function printUsage(config: ShowcaseConfig): void {
   NodeProcess.stdout.write(`App screenshot showcase
 
 Usage:
-  pnpm --filter @hanzodev/mobile screenshots [options]
+  pnpm --filter @hanzo/dev-mobile screenshots [options]
 
 Options:
   --platform ios|android|all  Capture one platform (repeatable)

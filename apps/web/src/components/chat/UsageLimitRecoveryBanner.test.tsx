@@ -1,5 +1,5 @@
-import { RunId } from "@hanzodev/contracts";
-import type { TimestampFormat } from "@hanzodev/contracts/settings";
+import { RunId } from "@hanzo/dev-contracts";
+import type { TimestampFormat } from "@hanzo/dev-contracts/settings";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { usageLimitRecoveryBannerItem } from "./UsageLimitRecoveryBanner";

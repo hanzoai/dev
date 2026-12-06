@@ -1,4 +1,4 @@
-import { AuthDiagnosticsReadScope, AuthOrchestrationReadScope } from "@hanzodev/contracts";
+import { AuthDiagnosticsReadScope, AuthOrchestrationReadScope } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { resolveUsageAccess } from "./usageAccess.ts";

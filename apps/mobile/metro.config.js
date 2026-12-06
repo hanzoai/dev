@@ -32,9 +32,9 @@ config.resolver = {
   ],
   extraNodeModules: {
     ...config.resolver?.extraNodeModules,
-    "@hanzodev/mobile-third-party-licenses": generatedLicenseModuleRoot,
-    "@hanzodev/mobile-device-stream": generatedDeviceStreamRoot,
-    "@hanzodev/mobile-preview-stream": generatedPreviewStreamRoot,
+    "@hanzo/dev-mobile-third-party-licenses": generatedLicenseModuleRoot,
+    "@hanzo/dev-mobile-device-stream": generatedDeviceStreamRoot,
+    "@hanzo/dev-mobile-preview-stream": generatedPreviewStreamRoot,
   },
 };
 

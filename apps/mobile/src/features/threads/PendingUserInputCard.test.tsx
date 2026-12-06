@@ -1,4 +1,4 @@
-import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@hanzodev/contracts";
+import type { EnvironmentId, RuntimeRequestId, ThreadId } from "@hanzo/dev-contracts";
 import type { ReactNode } from "react";
 import { act } from "react";
 import { createRoot } from "react-dom/client";

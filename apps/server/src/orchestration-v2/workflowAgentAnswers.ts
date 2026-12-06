@@ -1,4 +1,4 @@
-import type { OrchestrationV2WorkflowAgent } from "@hanzodev/contracts";
+import type { OrchestrationV2WorkflowAgent } from "@hanzo/dev-contracts";
 
 import { field, text } from "./unknownField.ts";
 

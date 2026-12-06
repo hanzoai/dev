@@ -3,7 +3,7 @@ import {
   type PullRequestActivity,
   type PullRequestActor,
   type PullRequestConversationThread,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 export interface ActivityFilter {
   readonly kind: "all" | "comments" | "commits";

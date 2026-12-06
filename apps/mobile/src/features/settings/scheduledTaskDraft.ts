@@ -1,4 +1,4 @@
-import { isWebhookDedupeTemplate, scheduledTaskThreadMode } from "@hanzodev/contracts";
+import { isWebhookDedupeTemplate, scheduledTaskThreadMode } from "@hanzo/dev-contracts";
 import type {
   ModelSelection,
   ServerConfig,
@@ -9,20 +9,20 @@ import type {
   ScheduledTaskUpsertSchedule,
   ScheduledTaskWebhookSignature,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
-import { DEFAULT_SERVER_SETTINGS } from "@hanzodev/contracts";
+import { DEFAULT_SERVER_SETTINGS } from "@hanzo/dev-contracts";
 import {
   parseMaxDeliveryAge,
   parseWebhookFilterDrafts,
   webhookFilterDrafts,
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
-} from "@hanzodev/client-runtime/scheduled-task-webhook";
+} from "@hanzo/dev-client-runtime/scheduled-task-webhook";
 import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
-} from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-shared/projectSettings";
 import {
   buildModelOptions,
   resolveDefaultableModelSelection,

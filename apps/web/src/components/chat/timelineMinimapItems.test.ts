@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, MessageId, ThreadId } from "@hanzodev/contracts";
-import { serializeAssistantCitation } from "@hanzodev/shared/assistantCitations";
+import { EnvironmentId, MessageId, ThreadId } from "@hanzo/dev-contracts";
+import { serializeAssistantCitation } from "@hanzo/dev-shared/assistantCitations";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   formatComposerContextReference,
   toComposerContextId,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 
 import { deriveTimelineMinimapItems, resolveTimelineMinimapPreview } from "./timelineMinimapItems";
 

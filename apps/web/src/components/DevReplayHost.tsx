@@ -1,9 +1,9 @@
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import { ProviderInstanceId, type ThreadId } from "@hanzodev/contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import { ProviderInstanceId, type ThreadId } from "@hanzo/dev-contracts";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { useEffect, useEffectEvent, useState } from "react";
 import { T, useGT, Var } from "gt-react";

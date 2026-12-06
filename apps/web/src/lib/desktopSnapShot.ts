@@ -1,4 +1,4 @@
-import type { DesktopBridge } from "@hanzodev/contracts";
+import type { DesktopBridge } from "@hanzo/dev-contracts";
 
 const SNAP_SHOT_FOCUS_EVENT = "hanzodev:focus-composer";
 

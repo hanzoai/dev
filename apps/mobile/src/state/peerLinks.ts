@@ -3,9 +3,9 @@ import {
   linkableMachines,
   linkedEnvironmentNames,
   offersLinkedEnvironments,
-} from "@hanzodev/client-runtime/link-request";
-import { createPeerLinkEnvironmentAtoms } from "@hanzodev/client-runtime/state/peerLinks";
-import type { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/link-request";
+import { createPeerLinkEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/peerLinks";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { useEffect, useEffectEvent, useMemo } from "react";
 
 import { connectionAtomRuntime } from "../connection/runtime";

@@ -1,8 +1,8 @@
-import type { RepositoryIdentity, SourceControlProviderError } from "@hanzodev/contracts";
-import { parseGitRemoteHost } from "@hanzodev/source-control-core/shared/definition";
-import { repositoryPathFromRemoteUrl } from "@hanzodev/source-control-core/server/SourceControlProvider";
-import { canonicalRepositoryPath, normalizeGitRemoteUrl } from "@hanzodev/shared/git";
-import { isSshRemoteUrl } from "@hanzodev/shared/sourceControl";
+import type { RepositoryIdentity, SourceControlProviderError } from "@hanzo/dev-contracts";
+import { parseGitRemoteHost } from "@hanzo/dev-source-control-core/shared/definition";
+import { repositoryPathFromRemoteUrl } from "@hanzo/dev-source-control-core/server/SourceControlProvider";
+import { canonicalRepositoryPath, normalizeGitRemoteUrl } from "@hanzo/dev-shared/git";
+import { isSshRemoteUrl } from "@hanzo/dev-shared/sourceControl";
 import * as Cache from "effect/Cache";
 import * as Context from "effect/Context";
 import * as Data from "effect/Data";
@@ -16,7 +16,7 @@ import * as Path from "effect/Path";
 import * as ProcessRunner from "../processRunner.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import { explicitBareRepositoryEnv, unsetInheritedRepositoryEnv } from "../vcs/VcsProcess.ts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 const DEFAULT_REPOSITORY_IDENTITY_CACHE_CAPACITY = 512;
 // Minute-by-minute sweeps need cached hits; clone, publish and PR discovery force refresh.

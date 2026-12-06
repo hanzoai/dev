@@ -1,16 +1,16 @@
-import { threadPullRequestKeyOf } from "@hanzodev/client-runtime/thread-pull-requests";
-import { filterComposerPullRequestMatches } from "@hanzodev/shared/composerPullRequestMatches";
-import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@hanzodev/contracts";
+import { threadPullRequestKeyOf } from "@hanzo/dev-client-runtime/thread-pull-requests";
+import { filterComposerPullRequestMatches } from "@hanzo/dev-shared/composerPullRequestMatches";
+import { EnvironmentId, MessageId, ThreadId, type AssistantCitation } from "@hanzo/dev-contracts";
 import {
   collectAssistantCitations,
   expandAssistantCitationsForProvider,
   serializeAssistantCitation,
-} from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-shared/assistantCitations";
 import {
   DEFAULT_RESOLVED_KEYBINDINGS,
   compileResolvedKeybindingsConfig,
   mergeWithDefaultKeybindings,
-} from "@hanzodev/shared/keybindings";
+} from "@hanzo/dev-shared/keybindings";
 import { describe, expect, it } from "vite-plus/test";
 
 import {

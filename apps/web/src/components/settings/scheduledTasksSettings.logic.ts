@@ -1,4 +1,4 @@
-import { isListedThreadLineage, isWebhookDedupeTemplate } from "@hanzodev/contracts";
+import { isListedThreadLineage, isWebhookDedupeTemplate } from "@hanzo/dev-contracts";
 import {
   EnvironmentId,
   MAX_WEBHOOK_DELIVERY_AGE_MINUTES,
@@ -14,22 +14,22 @@ import {
   type ProviderInteractionMode,
   type ServerSettings,
   type ThreadId,
-} from "@hanzodev/contracts";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/models";
+} from "@hanzo/dev-contracts";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/models";
 import {
   parseMaxDeliveryAge,
   parseWebhookFilterDrafts,
   webhookFilterDrafts,
   webhookFilterDraftsChanged,
   type WebhookFilterDraft,
-} from "@hanzodev/client-runtime/scheduled-task-webhook";
-import { scheduleTimeZoneLabel } from "@hanzodev/client-runtime/scheduled-task-time-zone";
+} from "@hanzo/dev-client-runtime/scheduled-task-webhook";
+import { scheduleTimeZoneLabel } from "@hanzo/dev-client-runtime/scheduled-task-time-zone";
 import { msg } from "gt-react";
 
 import {
   resolveProjectSettings,
   type LegacyProjectSettingsFields,
-} from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-shared/projectSettings";
 import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
 import type { ProviderInstanceEntry } from "../../providerInstances";
 

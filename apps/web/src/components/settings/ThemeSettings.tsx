@@ -13,7 +13,7 @@ import { useState, type ReactElement } from "react";
 import { useEnvironmentThemeDefinitions } from "../../hooks/useEnvironmentTheme";
 import { readThemeHalvesRaw } from "../../hooks/useTheme";
 import { cn } from "../../lib/utils";
-import { BUILT_IN_THEMES } from "@hanzodev/shared/themePalettes";
+import { BUILT_IN_THEMES } from "@hanzo/dev-shared/themePalettes";
 import {
   getThemeDefinition,
   singleAppearanceOf,

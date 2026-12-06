@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@hanzodev/contracts";
-import type { RelayClientEnvironmentRecord } from "@hanzodev/contracts/relay";
+import { EnvironmentId } from "@hanzo/dev-contracts";
+import type { RelayClientEnvironmentRecord } from "@hanzo/dev-contracts/relay";
 import { describe, expect, it } from "vite-plus/test";
 import type { ConnectedEnvironmentSummary } from "../../state/remote-runtime-types";
 import { splitEnvironmentSections } from "./environmentSections";

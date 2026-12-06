@@ -1,4 +1,4 @@
-import { createChildThreadApprovalsAtom } from "@hanzodev/client-runtime/state/thread-requests";
+import { createChildThreadApprovalsAtom } from "@hanzo/dev-client-runtime/state/thread-requests";
 import { useAtomValue } from "@effect/atom-react";
 import {
   createEnvironmentThreadDetailAtoms,
@@ -9,9 +9,9 @@ import {
   createOlderSettledThreadAtoms,
   createThreadEnvironmentAtoms,
   createThreadFamilyAtoms,
-} from "@hanzodev/client-runtime/state/threads";
-import { createSteadyShellAtoms } from "@hanzodev/client-runtime/state/shell";
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/threads";
+import { createSteadyShellAtoms } from "@hanzo/dev-client-runtime/state/shell";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 
 import { environmentCatalog } from "../connection/catalog";

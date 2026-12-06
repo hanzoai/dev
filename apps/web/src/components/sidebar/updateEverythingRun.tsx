@@ -1,10 +1,10 @@
 import { useAtomValue } from "@effect/atom-react";
-import { AVAILABLE_CONNECTION_STATE } from "@hanzodev/client-runtime/connection";
+import { AVAILABLE_CONNECTION_STATE } from "@hanzo/dev-client-runtime/connection";
 import {
   nudgeReconnectDuringUpdateRestart,
   serverUpdateStateAtom,
-} from "@hanzodev/client-runtime/state/server";
-import { EnvironmentId, type ServerConfig } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/server";
+import { EnvironmentId, type ServerConfig } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

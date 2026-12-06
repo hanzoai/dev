@@ -1,6 +1,6 @@
-import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@hanzodev/contracts";
+import type { ProviderDriverKind, ProviderInstanceId, ServerProvider } from "@hanzo/dev-contracts";
 import type * as Stream from "effect/Stream";
-import type { ManagedServerProvider } from "@hanzodev/provider-core/server/snapshot";
+import type { ManagedServerProvider } from "@hanzo/dev-provider-core/server/snapshot";
 
 export type ProviderSnapshotSource = {
   readonly instanceId: ProviderInstanceId;

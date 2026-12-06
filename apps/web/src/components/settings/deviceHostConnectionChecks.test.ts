@@ -1,6 +1,6 @@
 import * as Option from "effect/Option";
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, type DeviceHostSummary } from "@hanzodev/contracts";
+import { EnvironmentId, type DeviceHostSummary } from "@hanzo/dev-contracts";
 import {
   checkDeviceHostConnections,
   parseDeviceHostDraft,

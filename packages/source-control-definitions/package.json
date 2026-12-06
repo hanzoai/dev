@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/source-control-definitions",
+  "name": "@hanzo/dev-source-control-definitions",
   "private": true,
   "type": "module",
   "exports": {
@@ -12,13 +12,13 @@
     "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
-    "@hanzodev/source-control-azure-devops": "workspace:*",
-    "@hanzodev/source-control-bitbucket": "workspace:*",
-    "@hanzodev/source-control-core": "workspace:*",
-    "@hanzodev/source-control-cursor-origin": "workspace:*",
-    "@hanzodev/source-control-forgejo": "workspace:*",
-    "@hanzodev/source-control-gitcafe": "workspace:*",
-    "@hanzodev/source-control-github": "workspace:*",
-    "@hanzodev/source-control-gitlab": "workspace:*"
+    "@hanzo/dev-source-control-azure-devops": "workspace:*",
+    "@hanzo/dev-source-control-bitbucket": "workspace:*",
+    "@hanzo/dev-source-control-core": "workspace:*",
+    "@hanzo/dev-source-control-cursor-origin": "workspace:*",
+    "@hanzo/dev-source-control-forgejo": "workspace:*",
+    "@hanzo/dev-source-control-gitcafe": "workspace:*",
+    "@hanzo/dev-source-control-github": "workspace:*",
+    "@hanzo/dev-source-control-gitlab": "workspace:*"
   }
 }

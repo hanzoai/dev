@@ -1,25 +1,25 @@
 import type {
   ThreadPendingApproval,
   ThreadPendingUserInput,
-} from "@hanzodev/client-runtime/state/thread-requests";
-import { linkRequestTargetName } from "@hanzodev/client-runtime/link-request";
-import { turnItemIsWorkspacePreparation } from "@hanzodev/client-runtime/state/turn-item-presentation";
-import type { ThreadCheckpointSummary } from "@hanzodev/client-runtime/state/thread-checkpoints";
-import { formatSubagentDisplayTitle } from "@hanzodev/client-runtime/state/subagent-display";
+} from "@hanzo/dev-client-runtime/state/thread-requests";
+import { linkRequestTargetName } from "@hanzo/dev-client-runtime/link-request";
+import { turnItemIsWorkspacePreparation } from "@hanzo/dev-client-runtime/state/turn-item-presentation";
+import type { ThreadCheckpointSummary } from "@hanzo/dev-client-runtime/state/thread-checkpoints";
+import { formatSubagentDisplayTitle } from "@hanzo/dev-client-runtime/state/subagent-display";
 import {
   isLiveSubagentTurnItem,
   waitingOnSubagentsLabel,
-} from "@hanzodev/client-runtime/state/subagentRuntime";
-import { extractToolActivityPresentation } from "@hanzodev/client-runtime/work-log/tool-presentation";
+} from "@hanzo/dev-client-runtime/state/subagentRuntime";
+import { extractToolActivityPresentation } from "@hanzo/dev-client-runtime/work-log/tool-presentation";
 import {
   turnItemDetailRevision,
   turnItemHasDetail,
   turnItemNeedsDetailFetch,
-} from "@hanzodev/client-runtime/work-log/item-detail";
+} from "@hanzo/dev-client-runtime/work-log/item-detail";
 import {
   commandDisplayText,
   commandProgramName,
-} from "@hanzodev/client-runtime/work-log/command-label";
+} from "@hanzo/dev-client-runtime/work-log/command-label";
 import {
   contextCompactionLabel,
   liveThoughtLine,
@@ -35,14 +35,14 @@ import {
   type WorkLogPresentationEntry,
   type WorkLogToolLifecycleStatus,
   workEntryHiddenByToolCallVisibility,
-} from "@hanzodev/client-runtime/work-log/presentation";
-import type { ToolCallVisibility } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-client-runtime/work-log/presentation";
+import type { ToolCallVisibility } from "@hanzo/dev-contracts/settings";
 import {
   resolveHanzoMcpToolDefinition,
   type HanzoMcpToolLogo,
   type HanzoMcpToolPresentation,
-} from "@hanzodev/shared/hanzoMcpToolPresentation";
-import { resolveHanzoMcpToolPresentation } from "@hanzodev/shared/hanzoMcpToolPresentationCopy";
+} from "@hanzo/dev-shared/hanzoMcpToolPresentation";
+import { resolveHanzoMcpToolPresentation } from "@hanzo/dev-shared/hanzoMcpToolPresentationCopy";
 import type {
   ChatAttachment,
   MessageId,
@@ -58,36 +58,36 @@ import type {
   RunAttemptId,
   ScheduledTaskId,
   TurnItemId,
-} from "@hanzodev/contracts";
-import { idleCompactionOf, isCompactionCommandMessage, RunId, ThreadId } from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
+import { idleCompactionOf, isCompactionCommandMessage, RunId, ThreadId } from "@hanzo/dev-contracts";
 import {
   classifyToolActivity,
   collectToolFilePaths,
   isJavaScriptReplTool,
-} from "@hanzodev/shared/toolActivity";
+} from "@hanzo/dev-shared/toolActivity";
 import {
   dynamicToolTitle,
   formatReadToolLabel,
   formatSearchToolLabel,
-} from "@hanzodev/shared/toolActivityCopy";
-import { claudeResumeCompactionAge } from "@hanzodev/shared/claudeCompaction";
-import { formatDuration } from "@hanzodev/shared/orchestrationTimingCopy";
-import { truncate } from "@hanzodev/shared/String";
-import type { HtmlRenderReference } from "@hanzodev/shared/htmlRender";
-import type { McpAppReference } from "@hanzodev/shared/mcpApp";
+} from "@hanzo/dev-shared/toolActivityCopy";
+import { claudeResumeCompactionAge } from "@hanzo/dev-shared/claudeCompaction";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTimingCopy";
+import { truncate } from "@hanzo/dev-shared/String";
+import type { HtmlRenderReference } from "@hanzo/dev-shared/htmlRender";
+import type { McpAppReference } from "@hanzo/dev-shared/mcpApp";
 import {
   compactDynamicToolOutput,
   htmlRenderFromToolItem,
   sentMessageFromToolItem,
   mcpAppFromToolItem,
-} from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-shared/toolOutput";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react-native";
 import { m, type MessageResolver } from "../i18n/messages";
 import {
   IDLE_COMPACTION_TITLES,
   IDLE_COMPACTING_LABELS,
-} from "@hanzodev/client-runtime/user-message";
+} from "@hanzo/dev-client-runtime/user-message";
 
 export type PendingApproval = ThreadPendingApproval;
 export type PendingUserInput = ThreadPendingUserInput;
@@ -136,7 +136,7 @@ export interface ThreadFeedActivity {
 }
 
 export interface ThreadFeedMessage {
-  readonly context?: import("@hanzodev/contracts").OrchestrationMessageContext | undefined;
+  readonly context?: import("@hanzo/dev-contracts").OrchestrationMessageContext | undefined;
   readonly id: MessageId;
   readonly role: "user" | "assistant";
   readonly text: string;
@@ -148,8 +148,8 @@ export interface ThreadFeedMessage {
   readonly creationSource?: OrchestrationV2CreationSource;
   readonly scheduledTaskId?: ScheduledTaskId;
   readonly senderThreadId?: ThreadId;
-  readonly linkedSender?: import("@hanzodev/contracts").OrchestrationV2LinkedSender;
-  readonly idleCompaction?: import("@hanzodev/contracts").OrchestrationV2IdleCompaction;
+  readonly linkedSender?: import("@hanzo/dev-contracts").OrchestrationV2LinkedSender;
+  readonly idleCompaction?: import("@hanzo/dev-contracts").OrchestrationV2IdleCompaction;
   readonly visibility: OrchestrationV2ProjectedTurnItem["visibility"];
   readonly sourceThreadId: ThreadId;
   readonly createdAt: string;

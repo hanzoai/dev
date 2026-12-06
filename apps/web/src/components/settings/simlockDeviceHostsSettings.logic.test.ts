@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { SecretProviderId, type EnvironmentId } from "@hanzodev/contracts";
+import { SecretProviderId, type EnvironmentId } from "@hanzo/dev-contracts";
 
 import {
   newSimlockDeviceHost,

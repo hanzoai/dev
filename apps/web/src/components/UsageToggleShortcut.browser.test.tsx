@@ -1,4 +1,4 @@
-import { compileResolvedKeybindingsConfig } from "@hanzodev/shared/keybindings";
+import { compileResolvedKeybindingsConfig } from "@hanzo/dev-shared/keybindings";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { userEvent } from "vite-plus/test/browser";
 
@@ -20,7 +20,7 @@ vi.mock(import("../state/server"), async (original) => {
   const actual = await original();
   const { Atom } = await import("effect/reactivity");
   const { compileResolvedKeybindingsConfig: compile } =
-    await import("@hanzodev/shared/keybindings");
+    await import("@hanzo/dev-shared/keybindings");
   // Factories are hoisted above the module's own constants.
   const compiled = compile([
     { key: "mod+u", command: "navigation.back", when: "usagePageOpen" },

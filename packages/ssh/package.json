@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/ssh",
+  "name": "@hanzo/dev-ssh",
   "private": true,
   "type": "module",
   "exports": {
@@ -29,8 +29,8 @@
     "test": "vp test run --config ../../vite.config.ts --dir ."
   },
   "dependencies": {
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/shared": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-shared": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

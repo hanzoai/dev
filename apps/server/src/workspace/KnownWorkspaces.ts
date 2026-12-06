@@ -1,6 +1,6 @@
 // Client-supplied worktrees count only under managed folders or when Git lists them for the project.
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

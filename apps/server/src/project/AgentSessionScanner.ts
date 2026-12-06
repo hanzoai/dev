@@ -14,7 +14,7 @@ import {
   type AgentSessionProjectGit,
   type AgentSessionScanResult,
   type ProviderInstanceConfig,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -29,19 +29,19 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
-import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@hanzodev/shared/git";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { normalizeProjectPathForComparison } from "@hanzodev/shared/path";
-import { repositoryPathFromRemoteUrl } from "@hanzodev/source-control-core/server/SourceControlProvider";
+import { isBareGitConfig, parseOriginUrlFromGitConfig } from "@hanzo/dev-shared/git";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { normalizeProjectPathForComparison } from "@hanzo/dev-shared/path";
+import { repositoryPathFromRemoteUrl } from "@hanzo/dev-source-control-core/server/SourceControlProvider";
 
 import * as ServerConfig from "../config.ts";
 import * as ProcessRunner from "../processRunner.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import * as ProviderSessionRuntime from "../persistence/ProviderSessionRuntime.ts";
 import { resolveCodexHomeLayout } from "../provider/Drivers/CodexHomeLayout.ts";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import { expandHomePath } from "@hanzodev/provider-core/server/pathExpansion";
-import { piHome, resolvePiSessionsDir } from "@hanzodev/provider-pi/server/usage";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import { expandHomePath } from "@hanzo/dev-provider-core/server/pathExpansion";
+import { piHome, resolvePiSessionsDir } from "@hanzo/dev-provider-pi/server/usage";
 import * as ServerSettings from "../serverSettings.ts";
 import { sourceControlDefinitions } from "../sourceControl/sourceControlDefinitions.ts";
 import {

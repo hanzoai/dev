@@ -2,8 +2,8 @@ import * as Context from "effect/Context";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@hanzodev/contracts";
-import { resolveServerBackgroundActivitySettings } from "@hanzodev/shared/backgroundActivitySettings";
+import { DEFAULT_AUTOMATIC_GIT_FETCH_INTERVAL } from "@hanzo/dev-contracts";
+import { resolveServerBackgroundActivitySettings } from "@hanzo/dev-shared/backgroundActivitySettings";
 
 import * as ServerSettings from "../serverSettings.ts";
 

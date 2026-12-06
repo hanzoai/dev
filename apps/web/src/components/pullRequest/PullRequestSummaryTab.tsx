@@ -1,8 +1,8 @@
 import { pullRequestCommentPreview } from "./pullRequestMarkdown.logic";
-import { parsePullRequestAnchor } from "@hanzodev/shared/pullRequestAnchor";
+import { parsePullRequestAnchor } from "@hanzo/dev-shared/pullRequestAnchor";
 import { holdLinkedNodeInView } from "./holdLinkedNodeInView";
 import { useAtomValue } from "@effect/atom-react";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
 import { useAtomCommand } from "~/state/use-atom-command";
 import {
   type EnvironmentId,
@@ -12,7 +12,7 @@ import {
   type PullRequestConversationThread,
   type ScopedThreadRef,
   pullRequestConversationThreads,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   ArrowDownUpIcon,
   ChevronDownIcon,
@@ -86,8 +86,8 @@ import {
   settleDescriptionSave,
   startDescriptionSave,
   type DescriptionDraft,
-} from "@hanzodev/client-runtime/pull-request-editing";
-import { setMarkdownTaskChecked } from "@hanzodev/shared/markdownTaskList";
+} from "@hanzo/dev-client-runtime/pull-request-editing";
+import { setMarkdownTaskChecked } from "@hanzo/dev-shared/markdownTaskList";
 import { PullRequestMarkdown } from "./PullRequestMarkdown";
 import { PullRequestCommentBody } from "./PullRequestCommentBody";
 import { PullRequestMoreReplies } from "./PullRequestMoreReplies";
@@ -97,7 +97,7 @@ import {
   pullRequestCompletionScope,
 } from "./PullRequestMarkdownTextarea";
 import { PullRequestReactionBar } from "./PullRequestReactions";
-import { canReactPullRequestComment } from "@hanzodev/client-runtime/pull-request-reactions";
+import { canReactPullRequestComment } from "@hanzo/dev-client-runtime/pull-request-reactions";
 import { PullRequestResolveThreadButton } from "./PullRequestResolveThreadButton";
 import { PullRequestConversationGhost } from "./PullRequestGhosts";
 import { sectionCollapseAnchorScrollTop } from "./pullRequestSummaryScroll.logic";

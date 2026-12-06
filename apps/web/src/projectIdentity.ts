@@ -1,5 +1,5 @@
 import { PROJECT_ICON_COLORS } from "./projectIconColors";
-import type { ProjectIconColor } from "@hanzodev/contracts";
+import type { ProjectIconColor } from "@hanzo/dev-contracts";
 
 export interface ProjectIdentity {
   readonly monogram: string;

@@ -1,5 +1,5 @@
-import type { ChatGptHandoffInput, ChatGptHandoffState } from "@hanzodev/contracts";
-import { ProviderSetupError } from "@hanzodev/contracts";
+import type { ChatGptHandoffInput, ChatGptHandoffState } from "@hanzo/dev-contracts";
+import { ProviderSetupError } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";

@@ -1,9 +1,9 @@
 import type {
   EnvironmentCloudLinkStateResult,
   EnvironmentConnectReachability,
-} from "@hanzodev/contracts";
-import type { Discovery } from "@hanzodev/client-runtime/relay";
-import type { RelayManagedEndpoint } from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts";
+import type { Discovery } from "@hanzo/dev-client-runtime/relay";
+import type { RelayManagedEndpoint } from "@hanzo/dev-contracts/relay";
 
 import { msg } from "gt-react";
 

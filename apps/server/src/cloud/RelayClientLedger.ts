@@ -1,5 +1,5 @@
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { writeFileStringAtomically } from "@hanzodev/shared/atomicWrite";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { writeFileStringAtomically } from "@hanzo/dev-shared/atomicWrite";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

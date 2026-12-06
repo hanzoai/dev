@@ -7,7 +7,7 @@ import {
   type HanzoAnalyticsEnvelope,
   type HanzoAnalyticsSurface,
   normalizeHanzoAnalyticsPath,
-} from "@hanzodev/shared/hanzoAnalytics";
+} from "@hanzo/dev-shared/hanzoAnalytics";
 
 export const MAX_RECENT_ANALYTICS_EVENTS = 100;
 

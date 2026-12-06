@@ -2,8 +2,8 @@ import { useAtomValue } from "@effect/atom-react";
 import {
   RelayConnectionRegistration,
   RelayConnectionTarget,
-} from "@hanzodev/client-runtime/connection";
-import { managedRelaySessionAtom } from "@hanzodev/client-runtime/relay";
+} from "@hanzo/dev-client-runtime/connection";
+import { managedRelaySessionAtom } from "@hanzo/dev-client-runtime/relay";
 import { useEffect, useRef } from "react";
 import { AppState } from "react-native";
 

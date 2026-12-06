@@ -1,19 +1,19 @@
-import type { ClientSettings } from "@hanzodev/contracts/settings";
+import type { ClientSettings } from "@hanzo/dev-contracts/settings";
 import type {
   AssistantCitation,
   EnvironmentId,
   ResolvedKeybindingsConfig,
-} from "@hanzodev/contracts";
-import type { ComposerPathSearchTarget } from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-contracts";
+import type { ComposerPathSearchTarget } from "@hanzo/dev-client-runtime/state/threads";
 import {
   serializeAssistantCitation,
   withAssistantCitationComment,
-} from "@hanzodev/shared/assistantCitations";
+} from "@hanzo/dev-shared/assistantCitations";
 import {
   detectComposerPullRequestTrigger,
   isCurrencyAmountQuery,
   isPathWord,
-} from "@hanzodev/shared/composerTrigger";
+} from "@hanzo/dev-shared/composerTrigger";
 import {
   splitPromptIntoComposerSegments,
   type ComposerPromptSegment,
@@ -345,4 +345,4 @@ export function extendReplacementRangeForTrailingSpace(
   return text[rangeEnd] === " " ? rangeEnd + 1 : rangeEnd;
 }
 
-export { replaceTextRange } from "@hanzodev/shared/composerTrigger";
+export { replaceTextRange } from "@hanzo/dev-shared/composerTrigger";

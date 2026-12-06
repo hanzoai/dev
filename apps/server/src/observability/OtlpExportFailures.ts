@@ -1,4 +1,4 @@
-import type { OtlpSignal } from "@hanzodev/contracts";
+import type { OtlpSignal } from "@hanzo/dev-contracts";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

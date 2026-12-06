@@ -1,5 +1,5 @@
-import { managedRuntimeModeDenial } from "@hanzodev/client-runtime/contract-labels";
-import type { ManagedPolicySummary, RuntimeMode } from "@hanzodev/contracts";
+import { managedRuntimeModeDenial } from "@hanzo/dev-client-runtime/contract-labels";
+import type { ManagedPolicySummary, RuntimeMode } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 import { m, type MessageResolver } from "~/i18n/messages";
 import {

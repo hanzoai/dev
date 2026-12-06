@@ -1,4 +1,4 @@
-import { CHAT_MARKDOWN_REHYPE_PLUGINS } from "@hanzodev/shared/markdownPipeline";
+import { CHAT_MARKDOWN_REHYPE_PLUGINS } from "@hanzo/dev-shared/markdownPipeline";
 import type { Root } from "mdast";
 import { renderToStaticMarkup } from "react-dom/server";
 import ReactMarkdown from "react-markdown";
@@ -6,10 +6,10 @@ import remarkGfm from "remark-gfm";
 import type { Plugin } from "unified";
 import { describe, expect, it } from "vite-plus/test";
 
-import { remarkCodexDirectives } from "@hanzodev/shared/codexMarkdownDirectives";
-import { remarkGithubAlerts } from "@hanzodev/shared/markdownGithubAlerts";
+import { remarkCodexDirectives } from "@hanzo/dev-shared/codexMarkdownDirectives";
+import { remarkGithubAlerts } from "@hanzo/dev-shared/markdownGithubAlerts";
 import { createIncrementalMarkdownPlugin } from "./markdown-incremental";
-import { remarkNormalizeListItemIndentation } from "@hanzodev/shared/markdownListIndentation";
+import { remarkNormalizeListItemIndentation } from "@hanzo/dev-shared/markdownListIndentation";
 
 function render(source: string, incremental?: Plugin<[], Root>, parsedSources?: string[]) {
   let tree: Root | undefined;

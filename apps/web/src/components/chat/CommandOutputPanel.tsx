@@ -1,6 +1,6 @@
-import type { CommandOutputView } from "@hanzodev/client-runtime/state/command-output";
-import type { EnvironmentId, ThreadId, TurnItemId } from "@hanzodev/contracts";
-import { TERMINAL_PALETTES, terminalOutputSpans } from "@hanzodev/shared/terminalOutput";
+import type { CommandOutputView } from "@hanzo/dev-client-runtime/state/command-output";
+import type { EnvironmentId, ThreadId, TurnItemId } from "@hanzo/dev-contracts";
+import { TERMINAL_PALETTES, terminalOutputSpans } from "@hanzo/dev-shared/terminalOutput";
 import { T, Var } from "gt-react";
 import { useLayoutEffect, useRef } from "react";
 

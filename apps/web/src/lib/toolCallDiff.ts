@@ -1,4 +1,4 @@
-import type { OrchestrationV2TurnItem } from "@hanzodev/contracts";
+import type { OrchestrationV2TurnItem } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 
 import { m, type MessageResolver } from "../i18n/messages";

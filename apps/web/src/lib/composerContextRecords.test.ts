@@ -6,9 +6,9 @@ import {
   ThreadId,
   TurnItemId,
   type PreviewAnnotationPayload,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
-import { upgradeLegacyContextMessage } from "@hanzodev/shared/composerContextLegacy";
+import { upgradeLegacyContextMessage } from "@hanzo/dev-shared/composerContextLegacy";
 
 import {
   formatInlineContextReference,

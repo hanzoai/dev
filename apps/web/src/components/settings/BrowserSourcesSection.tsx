@@ -1,4 +1,4 @@
-import type { BrowserSource, BrowserSourceBrowser } from "@hanzodev/contracts";
+import type { BrowserSource, BrowserSourceBrowser } from "@hanzo/dev-contracts";
 import { useGT, useMessages } from "gt-react";
 
 import { useLiveRefresh } from "~/hooks/useLiveRefresh";

@@ -1,10 +1,10 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { useAtomValue } from "@effect/atom-react";
 import { msg } from "gt-react";
 import {
   type CheckpointDiffTarget,
   type ComposerPathSearchTarget,
-} from "@hanzodev/client-runtime/state/threads";
+} from "@hanzo/dev-client-runtime/state/threads";
 import {
   createThreadSearchResultsAtomFamily,
   makeThreadSearchKey,
@@ -13,14 +13,14 @@ import {
   type SettledThreadSearch,
   type ThreadSearchResultsState,
   type ThreadSearchScope,
-} from "@hanzodev/client-runtime/state/thread-search";
+} from "@hanzo/dev-client-runtime/state/thread-search";
 import {
   ProjectSearchContentsError,
   PROJECT_SEARCH_CONTENTS_QUERY_MAX_LENGTH,
   THREAD_SEARCH_QUERY_MAX_LENGTH,
-} from "@hanzodev/contracts";
-import { messageSearchTokens } from "@hanzodev/shared/paletteSearch";
-import { type VcsRefTarget } from "@hanzodev/client-runtime/state/vcs";
+} from "@hanzo/dev-contracts";
+import { messageSearchTokens } from "@hanzo/dev-shared/paletteSearch";
+import { type VcsRefTarget } from "@hanzo/dev-client-runtime/state/vcs";
 import type {
   EnvironmentId,
   OrchestrationV2GetTurnItemResult,
@@ -31,7 +31,7 @@ import type {
   TurnItemId,
   VcsListRefsResult,
   VcsRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult, Atom } from "effect/reactivity";

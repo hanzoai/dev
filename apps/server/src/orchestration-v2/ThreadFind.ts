@@ -6,17 +6,17 @@ import {
   type OrchestrationV2TurnItem,
   ThreadId,
   TurnItemId,
-} from "@hanzodev/contracts";
-import { searchableMessageSegments, searchablePlanSegments } from "@hanzodev/shared/threadFindText";
-import { countThreadSearchOccurrences } from "@hanzodev/shared/threadSearch";
-import { htmlRenderFromToolItem, mcpAppFromToolItem } from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-contracts";
+import { searchableMessageSegments, searchablePlanSegments } from "@hanzo/dev-shared/threadFindText";
+import { countThreadSearchOccurrences } from "@hanzo/dev-shared/threadSearch";
+import { htmlRenderFromToolItem, mcpAppFromToolItem } from "@hanzo/dev-shared/toolOutput";
 import * as Cache from "effect/Cache";
 import * as Data from "effect/Data";
 import * as Effect from "effect/Effect";
 import * as RcRef from "effect/RcRef";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import {
   ProjectionStoreReadError,

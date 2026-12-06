@@ -1,16 +1,16 @@
 import { useAtomValue } from "@effect/atom-react";
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   AuthPreviewOperateScope,
   type DiscoveredLocalServer,
   type EnvironmentId,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
 import { m } from "~/i18n/messages";
 import { GlobeIcon, SquareIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";

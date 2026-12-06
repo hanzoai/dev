@@ -1,4 +1,4 @@
-import { ThreadId, type DeviceServiceState } from "@hanzodev/contracts";
+import { ThreadId, type DeviceServiceState } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { selectedThreadDevicePreview, threadDevicePreviews } from "./threadDevicePreviews";

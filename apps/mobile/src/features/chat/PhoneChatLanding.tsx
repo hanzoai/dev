@@ -1,4 +1,4 @@
-import type { CloudChatAttachment } from "@hanzodev/client-runtime/cloud-chat";
+import type { CloudChatAttachment } from "@hanzo/dev-client-runtime/cloud-chat";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";

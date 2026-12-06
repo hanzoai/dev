@@ -1,6 +1,6 @@
-import type { EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
-import type { EnvironmentProject } from "@hanzodev/client-runtime/state/models";
-import { EnvironmentId } from "@hanzodev/contracts";
+import type { EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentProject } from "@hanzo/dev-client-runtime/state/models";
+import { EnvironmentId } from "@hanzo/dev-contracts";
 import { act, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, it, vi } from "vite-plus/test";

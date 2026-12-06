@@ -13,7 +13,7 @@ import { ThreadCommandOutput, useCommandOutputStreaming } from "./thread-command
 import {
   getQuestionAnswerPreview,
   hasQuestionAnswer,
-} from "@hanzodev/client-runtime/work-log/user-input";
+} from "@hanzo/dev-client-runtime/work-log/user-input";
 import * as Haptics from "expo-haptics";
 import { T, useGT, useMessages } from "gt-react-native";
 import { Image } from "expo-image";
@@ -49,19 +49,19 @@ import {
   type RunId,
   type ThreadId,
   type ToolActivityIcon,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import { environmentThreadDetails, threadEnvironment } from "../../state/threads";
 import { useAtomCommand } from "../../state/use-atom-command";
-import { toolActivityFaviconUrl } from "@hanzodev/shared/favicon";
-import { isJavaScriptReplTool } from "@hanzodev/shared/toolActivity";
+import { toolActivityFaviconUrl } from "@hanzo/dev-shared/favicon";
+import { isJavaScriptReplTool } from "@hanzo/dev-shared/toolActivity";
 import { useMarkdownCodeHighlight } from "./markdownCodeHighlightState";
 import { highlightCommand, type HighlightedLines } from "../../lib/highlights";
 import {
   commandHighlightLanguage,
   withVisibleControlCharacters,
-} from "@hanzodev/client-runtime/work-log/command-label";
+} from "@hanzo/dev-client-runtime/work-log/command-label";
 
 import { AppText as Text } from "../../components/ui/AppText";
 import { HanzoWordmark } from "../../components/HanzoWordmark";
@@ -79,7 +79,7 @@ import {
   toolCallLines,
   turnItemOutputImages,
   turnItemOutputText,
-} from "@hanzodev/client-runtime/work-log/item-detail";
+} from "@hanzo/dev-client-runtime/work-log/item-detail";
 import { useTurnItemDetail } from "../../state/queries";
 import {
   resolveThreadWorkGroupInitialScroll,
@@ -90,8 +90,8 @@ import {
   toolGroupAction,
   type ToolGroupSummaryKind,
   workEntryViewedImagePath,
-} from "@hanzodev/client-runtime/work-log/presentation";
-import { notificationChildThreadId } from "@hanzodev/client-runtime/state/thread-execution";
+} from "@hanzo/dev-client-runtime/work-log/presentation";
+import { notificationChildThreadId } from "@hanzo/dev-client-runtime/state/thread-execution";
 import type { MarkdownImageRenderer } from "../../native/SelectableMarkdownText";
 import type { FilePreviewSource } from "../../components/ui/FilePreviewModal";
 import { FilePreviewGallery } from "../../components/ui/FilePreviewGallery";
@@ -1347,7 +1347,7 @@ export function ThreadWorkGroupToggle(props: {
   readonly summaryKind: ToolGroupSummaryKind;
   readonly summaryToolIcon?: "browser" | "device" | "hanzo-dev" | "pull-request" | "brain";
   readonly themeAppearance: "light" | "dark";
-  readonly toolSurface?: import("@hanzodev/contracts").ToolActivitySurface;
+  readonly toolSurface?: import("@hanzo/dev-contracts").ToolActivitySurface;
   readonly toolIcon?: ToolActivityIcon;
   readonly hasFailure: boolean;
   readonly shimmer: boolean;

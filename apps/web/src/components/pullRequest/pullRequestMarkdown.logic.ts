@@ -1,15 +1,15 @@
 import {
   changeRequestReferenceAutolinker,
   resolveChangeRequestMediaUrl,
-} from "@hanzodev/client-runtime/pull-request-markdown";
+} from "@hanzo/dev-client-runtime/pull-request-markdown";
 import {
   sourceControlClients,
   type ReferenceAutolink,
-} from "@hanzodev/client-runtime/source-control-clients";
+} from "@hanzo/dev-client-runtime/source-control-clients";
 import {
   CHAT_MARKDOWN_REHYPE_PLUGINS,
   CHAT_MARKDOWN_REMARK_PLUGINS,
-} from "@hanzodev/shared/markdownPipeline";
+} from "@hanzo/dev-shared/markdownPipeline";
 import type { Nodes } from "hast";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
@@ -18,7 +18,7 @@ import { unified, type PluggableList } from "unified";
 export {
   splitPullRequestBody,
   type PullRequestBodySegment,
-} from "@hanzodev/client-runtime/pull-request-markdown";
+} from "@hanzo/dev-client-runtime/pull-request-markdown";
 
 type MarkdownNode = {
   type: string;

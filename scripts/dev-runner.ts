@@ -4,10 +4,10 @@ import * as NodeOS from "node:os";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeServices from "@effect/platform-node/NodeServices";
-import * as NetService from "@hanzodev/shared/Net";
-import { resolveGitWorktreePath, resolveWorktreeHanzoHome } from "@hanzodev/shared/devHome";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { resolveSpawnCommand } from "@hanzodev/shared/shell";
+import * as NetService from "@hanzo/dev-shared/Net";
+import { resolveGitWorktreePath, resolveWorktreeHanzoHome } from "@hanzo/dev-shared/devHome";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveSpawnCommand } from "@hanzo/dev-shared/shell";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -74,22 +74,22 @@ export const DEFAULT_HANZO_HOME = Effect.map(Effect.service(Path.Path), (path) =
 const MODE_ARGS = {
   dev: [
     "run",
-    "--filter=@hanzodev/contracts",
-    "--filter=@hanzodev/web",
+    "--filter=@hanzo/dev-contracts",
+    "--filter=@hanzo/dev-web",
     "--filter=hanzo",
     "--parallel",
     "dev",
   ],
   "dev:server": ["run", "--filter=hanzo", "dev"],
-  "dev:web": ["run", "--filter=@hanzodev/web", "dev"],
-  "dev:desktop": ["run", "--filter=@hanzodev/desktop", "--filter=@hanzodev/web", "dev"],
+  "dev:web": ["run", "--filter=@hanzo/dev-web", "dev"],
+  "dev:desktop": ["run", "--filter=@hanzo/dev-desktop", "--filter=@hanzo/dev-web", "dev"],
 } as const satisfies Record<string, ReadonlyArray<string>>;
 
 // `--built`: the web package rebuilds into apps/web/dist and the backend serves
 // it, so no Vite dev server runs.
 const BUILT_DEV_ARGS = [
   "run",
-  "--filter=@hanzodev/web",
+  "--filter=@hanzo/dev-web",
   "--filter=hanzo",
   "--parallel",
   "dev:built",
@@ -778,7 +778,7 @@ export const runDevRunnerWithInput = Effect.fn("dev-runner.runDevRunnerWithInput
 
   const hostEnvironment = yield* HostProcess.Environment;
   // A dev server started inside a worktree defaults to that worktree's own
-  // (gitignored) `.hanzo-dev` — see @hanzodev/shared/devHome for why this must
+  // (gitignored) `.hanzo-dev` — see @hanzo/dev-shared/devHome for why this must
   // outrank an ambient HANZO_DEV_HOME. `--home-dir` still wins.
   const worktreeHome = yield* resolveWorktreeHanzoHome(yield* HostProcess.WorkingDirectory);
   // Trim before choosing: `--home-dir ""` is not a selection, and treating it

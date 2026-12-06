@@ -1,5 +1,5 @@
 import * as NodeURL from "node:url";
-import { toolOutputImages } from "@hanzodev/shared/toolOutput";
+import { toolOutputImages } from "@hanzo/dev-shared/toolOutput";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";
@@ -25,7 +25,7 @@ import {
   type OrchestrationV2ProviderThread,
   type OrchestrationV2ProviderTurn,
   type ProviderReplayEntry,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -40,23 +40,23 @@ import * as Stream from "effect/Stream";
 import * as Exit from "effect/Exit";
 import { TestClock } from "effect/testing";
 
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
-import { htmlRenderFromToolItem } from "@hanzodev/shared/toolOutput";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
+import { htmlRenderFromToolItem } from "@hanzo/dev-shared/toolOutput";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import {
   OPENCODE_2_STILL_STOPPING,
   OPENCODE_PROVIDER,
   hanzoMcpServerName,
-} from "@hanzodev/provider-opencode/testing";
+} from "@hanzo/dev-provider-opencode/testing";
 import { resolveAttachmentPath } from "../../attachmentStore.ts";
 import { openCode2ReplayRuntime } from "./OpenCode2AdapterV2.testkit.ts";
 import {
   makeProviderReplayGate,
   type ProviderReplayGate,
-} from "@hanzodev/provider-testing/replayGate";
+} from "@hanzo/dev-provider-testing/replayGate";
 
 const SESSION = "ses_f148ca2deffeJcwCnRQtb0YFNX";
 const WORK = "/work/opencode2";
@@ -1047,7 +1047,7 @@ it.layer(McpProviderSessions.layer)("OpenCode2 adapter", (it) => {
           ],
           { replayGate: gate },
         );
-        const items: Array<import("@hanzodev/contracts").OrchestrationV2TurnItem> = [];
+        const items: Array<import("@hanzo/dev-contracts").OrchestrationV2TurnItem> = [];
         const shellStarted = yield* Deferred.make<void>();
         const terminal = yield* runtime.events.pipe(
           Stream.tap((e) =>

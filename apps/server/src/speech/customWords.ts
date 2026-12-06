@@ -1,4 +1,4 @@
-import type { SpeechCustomWords } from "@hanzodev/contracts";
+import type { SpeechCustomWords } from "@hanzo/dev-contracts";
 
 // These scripts are written without spaces, so a neighbor in one of them still ends a word.
 const UNSPACED_SCRIPTS = "\\p{scx=Han}\\p{scx=Hiragana}\\p{scx=Katakana}";

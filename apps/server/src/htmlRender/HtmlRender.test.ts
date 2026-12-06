@@ -1,10 +1,10 @@
 // @effect-diagnostics nodeBuiltinImport:off - plain local servers stand in for LAN services.
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, ProviderInstanceId, ThreadId } from "@hanzodev/contracts";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { symlinksSupported } from "@hanzodev/shared/testing/symlinks";
+import { EnvironmentId, ProviderInstanceId, ThreadId } from "@hanzo/dev-contracts";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { symlinksSupported } from "@hanzo/dev-shared/testing/symlinks";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";

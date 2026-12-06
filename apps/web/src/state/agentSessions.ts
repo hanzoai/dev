@@ -1,8 +1,8 @@
-import { WS_METHODS } from "@hanzodev/contracts";
+import { WS_METHODS } from "@hanzo/dev-contracts";
 import {
   createEnvironmentRpcCommand,
   createEnvironmentRpcQueryAtomFamily,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

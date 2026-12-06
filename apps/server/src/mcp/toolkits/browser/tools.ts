@@ -1,4 +1,4 @@
-import { BrowserSource, BrowserSourceError, OrchestratorMcpFailure } from "@hanzodev/contracts";
+import { BrowserSource, BrowserSourceError, OrchestratorMcpFailure } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 

@@ -1,4 +1,4 @@
-import type { EnvironmentIssueEntry } from "@hanzodev/client-runtime/issue-list";
+import type { EnvironmentIssueEntry } from "@hanzo/dev-client-runtime/issue-list";
 import { useGT } from "gt-react-native";
 import { memo } from "react";
 import { Pressable, View } from "react-native";

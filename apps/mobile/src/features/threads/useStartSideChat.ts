@@ -1,18 +1,18 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import type { StartThreadTurnInput } from "@hanzodev/client-runtime/operations";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import type { StartThreadTurnInput } from "@hanzo/dev-client-runtime/operations";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   MessageId,
   ThreadId,
   type ModelSelection,
   type RuntimeMode,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { msg, useGT } from "gt-react-native";
 import { m } from "../../i18n/messages";
 

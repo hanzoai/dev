@@ -1,6 +1,6 @@
 import { useAtomMount, useAtomSet, useAtomValue } from "@effect/atom-react";
-import type { DeviceHubAccess } from "@hanzodev/client-runtime/state/deviceHubAccess";
-import type { DeviceActionInput, DeviceSummary, EnvironmentId } from "@hanzodev/contracts";
+import type { DeviceHubAccess } from "@hanzo/dev-client-runtime/state/deviceHubAccess";
+import type { DeviceActionInput, DeviceSummary, EnvironmentId } from "@hanzo/dev-contracts";
 import { useRef, useState } from "react";
 import { deviceDetailAtom, deviceDetailReadAtom, deviceEnvironment } from "~/state/device";
 import { formatEnvironmentQueryError } from "~/state/query";

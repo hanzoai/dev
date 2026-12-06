@@ -1,16 +1,16 @@
 import type {
   OrchestrationV2ContextHandoff,
   OrchestrationV2ProviderThread,
-} from "@hanzodev/contracts";
-import type * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import { ContextHandoffBudgetError } from "@hanzodev/provider-core/server/failure";
+} from "@hanzo/dev-contracts";
+import type * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import { ContextHandoffBudgetError } from "@hanzo/dev-provider-core/server/failure";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import {
   historyCost,
   renderHistory,
   selectHistory,
-} from "@hanzodev/provider-core/server/handoffBudget";
+} from "@hanzo/dev-provider-core/server/handoffBudget";
 
 /** The provider prompt for a turn that carries inline context ahead of the user's text. */
 export const withInlineContext = (context: string, userText: string): string =>

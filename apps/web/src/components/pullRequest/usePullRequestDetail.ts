@@ -1,13 +1,13 @@
 import { useAtomValue } from "@effect/atom-react";
-import { resolvePullRequestDetailChecks } from "@hanzodev/client-runtime/pull-request-checks";
-import { pullRequestPendingEditsFor } from "@hanzodev/client-runtime/state/pull-requests";
+import { resolvePullRequestDetailChecks } from "@hanzo/dev-client-runtime/pull-request-checks";
+import { pullRequestPendingEditsFor } from "@hanzo/dev-client-runtime/state/pull-requests";
 import {
   AuthSourceControlWriteScope,
   type EnvironmentId,
   type PullRequestListEntry,
   type PullRequestRef,
   type ProjectId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useState } from "react";
 
 import { usePullRequestChecksRefresh } from "~/hooks/usePullRequestChecksRefresh";

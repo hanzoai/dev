@@ -1,4 +1,4 @@
-import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH } from "@hanzodev/contracts";
+import { ASSISTANT_CITATION_MAX_COMMENT_LENGTH } from "@hanzo/dev-contracts";
 
 type AssistantCitationCommentDismissal =
   | { kind: "commit"; comment: string }

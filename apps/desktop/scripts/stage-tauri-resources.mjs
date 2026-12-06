@@ -89,8 +89,8 @@ if (
   process.env.HANZO_FORCE_WEB_BUILD === "1" ||
   !NodeFS.existsSync(NodePath.join(webDistDir, "index.html"))
 ) {
-  console.log("[stage-tauri-resources] Building @hanzodev/web frontend...");
-  runVp(["run", "--filter", "@hanzodev/web", "build"]);
+  console.log("[stage-tauri-resources] Building @hanzo/dev-web frontend...");
+  runVp(["run", "--filter", "@hanzo/dev-web", "build"]);
 }
 
 // 2. Ensure server bundle dist/bin.mjs exists

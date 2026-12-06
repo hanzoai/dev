@@ -1,8 +1,8 @@
 import {
   clampFileAttachmentUploadBytes,
   fileAttachmentTooLargeMessage,
-} from "@hanzodev/client-runtime/state/attachments";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+} from "@hanzo/dev-client-runtime/state/attachments";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   isProviderSendTurnSupportedImageMimeType,
   PROVIDER_SEND_TURN_MAX_ATTACHMENTS,
@@ -11,8 +11,8 @@ import {
   type EnvironmentId,
   type PastedTextAttachmentSource,
   type UploadChatImageAttachment,
-} from "@hanzodev/contracts";
-import type { AttachmentUploadStatus } from "@hanzodev/client-runtime/state/attachment-uploads";
+} from "@hanzo/dev-contracts";
+import type { AttachmentUploadStatus } from "@hanzo/dev-client-runtime/state/attachment-uploads";
 import type { DocumentPickerResult } from "expo-document-picker";
 import { msg } from "gt-react-native";
 import { m } from "../i18n/messages";
@@ -22,8 +22,8 @@ import {
   isComposerAttachmentFileRetained,
   resolveOwnedComposerAttachmentFileUri,
 } from "./composerAttachmentFiles";
-import { imageMimeType } from "@hanzodev/shared/image";
-import { videoMimeType } from "@hanzodev/shared/video";
+import { imageMimeType } from "@hanzo/dev-shared/image";
+import { videoMimeType } from "@hanzo/dev-shared/video";
 import { fitComposerImage, renderPhoto } from "./composerImageFit";
 import { beginForegroundHandoff } from "./foreground-handoff";
 import { uuidv4 } from "./uuid";

@@ -1,5 +1,5 @@
-import { CommandId, IsoDateTime, NonNegativeInt, ProjectId, ThreadId } from "@hanzodev/contracts";
-import * as NodeSqliteClient from "@hanzodev/shared/nodeSqliteClient";
+import { CommandId, IsoDateTime, NonNegativeInt, ProjectId, ThreadId } from "@hanzo/dev-contracts";
+import * as NodeSqliteClient from "@hanzo/dev-shared/nodeSqliteClient";
 import * as SqlClient from "effect/sql/SqlClient";
 import * as SqlSchema from "effect/sql/SqlSchema";
 import * as Context from "effect/Context";

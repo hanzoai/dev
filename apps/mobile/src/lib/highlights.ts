@@ -2,8 +2,8 @@ import {
   embeddedScripts,
   withEmbeddedScripts,
   type SyntaxToken,
-} from "@hanzodev/client-runtime/work-log/embedded-scripts";
-import type { HanzoHighlights } from "@hanzodev/mobile-highlights-native";
+} from "@hanzo/dev-client-runtime/work-log/embedded-scripts";
+import type { HanzoHighlights } from "@hanzo/dev-mobile-highlights-native";
 import { NitroModules } from "react-native-nitro-modules";
 
 import { highlightLanguageId } from "./highlightLanguage";

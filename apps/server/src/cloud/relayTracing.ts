@@ -1,8 +1,8 @@
 import {
   nodeProcessRuntimeAttributes,
   processServiceInstanceId,
-} from "@hanzodev/shared/observability";
-import * as RelayTracing from "@hanzodev/shared/relayTracing";
+} from "@hanzo/dev-shared/observability";
+import * as RelayTracing from "@hanzo/dev-shared/relayTracing";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 

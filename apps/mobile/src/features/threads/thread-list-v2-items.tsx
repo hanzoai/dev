@@ -19,21 +19,21 @@ import type { ThreadMoveDestination } from "./threadOrder";
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@hanzodev/client-runtime/state/shell";
-import type { EnvironmentThreadSearchMatch } from "@hanzodev/client-runtime/state/thread-search";
+} from "@hanzo/dev-client-runtime/state/shell";
+import type { EnvironmentThreadSearchMatch } from "@hanzo/dev-client-runtime/state/thread-search";
 import {
   formatWorkingDurationLabel,
   resolveThreadWorkingStartedAt,
-} from "@hanzodev/client-runtime/state/models";
+} from "@hanzo/dev-client-runtime/state/models";
 import {
   AuthOrchestrationOperateScope,
   type EnvironmentId,
   type EnvironmentMachineKind,
-} from "@hanzodev/contracts";
-import { toServerClock } from "@hanzodev/client-runtime/clock";
-import type { SnoozePresetSetting } from "@hanzodev/contracts/settings";
-import { canSnooze } from "@hanzodev/client-runtime/state/thread-settled";
-import { threadChipCopyTarget } from "@hanzodev/client-runtime/thread-reference";
+} from "@hanzo/dev-contracts";
+import { toServerClock } from "@hanzo/dev-client-runtime/clock";
+import type { SnoozePresetSetting } from "@hanzo/dev-contracts/settings";
+import { canSnooze } from "@hanzo/dev-client-runtime/state/thread-settled";
+import { threadChipCopyTarget } from "@hanzo/dev-client-runtime/thread-reference";
 import type { MenuAction } from "@react-native-menu/menu";
 import { useNavigation } from "@react-navigation/native";
 import { msg, T, useGT, useMessages } from "gt-react-native";

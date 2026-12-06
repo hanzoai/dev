@@ -1,4 +1,4 @@
-import type { DevicePlatform } from "@hanzodev/contracts";
+import type { DevicePlatform } from "@hanzo/dev-contracts";
 
 export interface DeviceShapeProfile {
   readonly id: "ios-phone" | "ios-tablet" | "android-phone" | "android-tablet";

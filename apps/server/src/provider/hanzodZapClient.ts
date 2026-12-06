@@ -16,8 +16,8 @@ import {
   parseHarnessProfileStatusFromRuntime,
   type HarnessProfile,
   type HarnessProfileStatus,
-} from "@hanzodev/contracts";
-import { sharedIdentityDirectory } from "@hanzodev/shared/hanzoSharedIdentity";
+} from "@hanzo/dev-contracts";
+import { sharedIdentityDirectory } from "@hanzo/dev-shared/hanzoSharedIdentity";
 
 import type { SharedIdentityHost } from "./hanzoSharedIdentityNode.ts";
 

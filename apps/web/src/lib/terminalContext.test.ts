@@ -1,6 +1,6 @@
-import { ThreadId } from "@hanzodev/contracts";
+import { ThreadId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
-import { collectComposerContextReferences } from "@hanzodev/shared/composerContextReferences";
+import { collectComposerContextReferences } from "@hanzo/dev-shared/composerContextReferences";
 import { terminalContextRecord } from "./composerContextRecords";
 
 import {

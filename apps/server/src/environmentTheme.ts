@@ -11,14 +11,14 @@ import {
   EnvironmentThemeId,
   environmentThemeFileHasColors,
   THEME_CSS_MAX_LENGTH,
-} from "@hanzodev/contracts";
-import { fromJsonStringPretty } from "@hanzodev/shared/schemaJson";
-import { themeCssLoadsRemoteFiles } from "@hanzodev/shared/themeCss";
+} from "@hanzo/dev-contracts";
+import { fromJsonStringPretty } from "@hanzo/dev-shared/schemaJson";
+import { themeCssLoadsRemoteFiles } from "@hanzo/dev-shared/themeCss";
 import {
   MOBILE_DEFAULT_THEME_ID,
   MOBILE_THEME_IDS,
   UNPUBLISHABLE_THEME_IDS,
-} from "@hanzodev/shared/themePalettes";
+} from "@hanzo/dev-shared/themePalettes";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";

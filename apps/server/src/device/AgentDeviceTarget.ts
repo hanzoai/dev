@@ -1,4 +1,4 @@
-import { DeviceOperationError } from "@hanzodev/contracts";
+import { DeviceOperationError } from "@hanzo/dev-contracts";
 import * as Digest from "effect/crypto/Digest";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

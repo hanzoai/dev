@@ -1,11 +1,11 @@
-import * as AzureDevOpsDriver from "@hanzodev/source-control-azure-devops/server/driver";
-import * as BitbucketDriver from "@hanzodev/source-control-bitbucket/server/driver";
-import * as CursorOriginDriver from "@hanzodev/source-control-cursor-origin/server/driver";
-import { builtInSourceControlDefinitions } from "@hanzodev/source-control-definitions/registry";
-import * as ForgejoDriver from "@hanzodev/source-control-forgejo/server/driver";
-import * as GitCafeDriver from "@hanzodev/source-control-gitcafe/server/driver";
-import * as GitHubDriver from "@hanzodev/source-control-github/server/driver";
-import * as GitLabDriver from "@hanzodev/source-control-gitlab/server/driver";
+import * as AzureDevOpsDriver from "@hanzo/dev-source-control-azure-devops/server/driver";
+import * as BitbucketDriver from "@hanzo/dev-source-control-bitbucket/server/driver";
+import * as CursorOriginDriver from "@hanzo/dev-source-control-cursor-origin/server/driver";
+import { builtInSourceControlDefinitions } from "@hanzo/dev-source-control-definitions/registry";
+import * as ForgejoDriver from "@hanzo/dev-source-control-forgejo/server/driver";
+import * as GitCafeDriver from "@hanzo/dev-source-control-gitcafe/server/driver";
+import * as GitHubDriver from "@hanzo/dev-source-control-github/server/driver";
+import * as GitLabDriver from "@hanzo/dev-source-control-gitlab/server/driver";
 
 /** In the shared registry's order, which is the order hosts are listed and probed in. */
 export const BUILT_IN_SOURCE_CONTROL_DRIVER_LIST = [

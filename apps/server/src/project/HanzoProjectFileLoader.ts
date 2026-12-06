@@ -6,8 +6,8 @@ import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 
-import { HANZO_PROJECT_FILE_NAME, type HanzoProjectFile } from "@hanzodev/contracts";
-import { HanzoProjectFileFromJson } from "@hanzodev/shared/hanzoProjectFile";
+import { HANZO_PROJECT_FILE_NAME, type HanzoProjectFile } from "@hanzo/dev-contracts";
+import { HanzoProjectFileFromJson } from "@hanzo/dev-shared/hanzoProjectFile";
 
 const decodeHanzoProjectFileJson = Schema.decodeEffect(HanzoProjectFileFromJson);
 

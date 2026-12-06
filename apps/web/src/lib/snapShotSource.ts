@@ -1,4 +1,4 @@
-import type { SnapShotAccessibilityNode, SnapShotSource } from "@hanzodev/contracts";
+import type { SnapShotAccessibilityNode, SnapShotSource } from "@hanzo/dev-contracts";
 
 export function resizeSnapShotSource(
   source: SnapShotSource,

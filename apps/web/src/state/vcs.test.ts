@@ -1,11 +1,11 @@
-import type { VcsStatusResult } from "@hanzodev/contracts";
+import type { VcsStatusResult } from "@hanzo/dev-contracts";
 import { AsyncResult, Atom, AtomRegistry } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { chatGitStatusAtom } from "./vcs";
 
 vi.mock("../connection/runtime", () => ({ connectionAtomRuntime: {} }));
-vi.mock("@hanzodev/client-runtime/state/vcs", () => ({
+vi.mock("@hanzo/dev-client-runtime/state/vcs", () => ({
   createVcsActionManager: () => ({}),
   createVcsEnvironmentAtoms: () => ({}),
   createVcsStatusRevalidationAtomFamily: () => () => null,

@@ -1,11 +1,11 @@
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import type {
   EnvironmentId,
   ModelSelection,
   ProjectId,
   ScopedProjectRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { ComposerThreadDraftState, DraftThreadEnvMode } from "../composerDraftStore";
 
 type ComposerModelSelectionState = Pick<

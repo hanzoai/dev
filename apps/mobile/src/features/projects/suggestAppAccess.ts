@@ -2,9 +2,9 @@ import type {
   EnvironmentId,
   SourceControlAppAccess,
   SourceControlAppAccessInput,
-} from "@hanzodev/contracts";
-import { appSignInTargetForRemote } from "@hanzodev/client-runtime/source-control-clients";
-import type { AtomCommandResult } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-contracts";
+import { appSignInTargetForRemote } from "@hanzo/dev-client-runtime/source-control-clients";
+import type { AtomCommandResult } from "@hanzo/dev-client-runtime/state/runtime";
 import { msg } from "gt-react-native";
 import { Linking } from "react-native";
 

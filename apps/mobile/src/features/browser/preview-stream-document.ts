@@ -1,10 +1,10 @@
-import type { DeviceHubAccess } from "@hanzodev/client-runtime/device/hub-access";
-import type { PreviewStreamHostSetup } from "@hanzodev/contracts";
+import type { DeviceHubAccess } from "@hanzo/dev-client-runtime/device/hub-access";
+import type { PreviewStreamHostSetup } from "@hanzo/dev-contracts";
 import type {
   PreviewStreamControl,
   PreviewStreamDownload,
   PreviewStreamFileChooser,
-} from "@hanzodev/client-runtime/preview/server-browser-stream";
+} from "@hanzo/dev-client-runtime/preview/server-browser-stream";
 
 export interface PreviewStreamConfiguration {
   readonly access: DeviceHubAccess;

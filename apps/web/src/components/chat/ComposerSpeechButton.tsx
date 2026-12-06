@@ -1,4 +1,4 @@
-import type { VoiceInputState } from "@hanzodev/client-runtime/voice-input";
+import type { VoiceInputState } from "@hanzo/dev-client-runtime/voice-input";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { MicIcon, SquareIcon, XIcon } from "lucide-react";
 import { useEffect, useState, type PointerEvent, type ReactElement } from "react";

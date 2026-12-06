@@ -1,4 +1,4 @@
-import "@hanzodev/client-runtime/assembly-highlighting";
+import "@hanzo/dev-client-runtime/assembly-highlighting";
 import {
   getSharedHighlighter,
   setCustomExtension,

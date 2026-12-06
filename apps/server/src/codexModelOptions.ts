@@ -1,8 +1,8 @@
-import type { ModelSelection } from "@hanzodev/contracts";
+import type { ModelSelection } from "@hanzo/dev-contracts";
 import {
   getModelSelectionBooleanOptionValue,
   getModelSelectionStringOptionValue,
-} from "@hanzodev/shared/model";
+} from "@hanzo/dev-shared/model";
 
 export function getCodexServiceTierOptionValue(
   modelSelection: ModelSelection | null | undefined,

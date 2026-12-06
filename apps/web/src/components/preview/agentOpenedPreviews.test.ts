@@ -1,10 +1,10 @@
-import { scopedThreadKey, scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopedThreadKey, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   type DeviceServiceState,
   type EnvironmentId,
   type PreviewSessionSnapshot,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
 
 import { browserMiniPlayerSource, usePreviewMiniPlayerStore } from "../../previewMiniPlayerStore";

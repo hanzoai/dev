@@ -1,4 +1,4 @@
-import type { AuthClientPresentationMetadata } from "@hanzodev/contracts";
+import type { AuthClientPresentationMetadata } from "@hanzo/dev-contracts";
 import * as Device from "expo-device";
 import { Platform } from "react-native";
 

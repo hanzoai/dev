@@ -8,8 +8,8 @@ import type {
   SettingSource,
   ToolCall,
 } from "@cursor/sdk";
-import { formatReadToolLabel, formatSearchToolLabel } from "@hanzodev/shared/toolActivity";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import { formatReadToolLabel, formatSearchToolLabel } from "@hanzo/dev-shared/toolActivity";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import {
   isOrchestrationV2WorkActive,
   defaultInstanceIdForDriver,
@@ -30,7 +30,7 @@ import {
   type ServerProviderModel,
   type ServerProviderSkill,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
@@ -43,10 +43,10 @@ import * as Ref from "effect/Ref";
 import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import { mcpToolPresentation } from "@hanzodev/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as McpProviderSession from "@hanzodev/provider-core/server/mcpSession";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import { mcpToolPresentation } from "@hanzo/dev-provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as McpProviderSession from "@hanzo/dev-provider-core/server/mcpSession";
 import { CursorTransportFailure } from "./transportFailure.ts";
 import { cursorContextWindowTokens, cursorSdkModelSelection } from "./sdkModel.ts";
 import {
@@ -57,21 +57,21 @@ import {
   rewriteCursorSkillMentions,
 } from "./skills.ts";
 import { cursorWorkspaceMcpServers } from "./workspaceMcpServers.ts";
-import { hanzoOrchestrationPrompt } from "@hanzodev/provider-core/server/orchestrationInstructions";
-import { buildRuntimeInstructions } from "@hanzodev/provider-core/server/runtimeInstructions";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import { makeProviderFailure } from "@hanzodev/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@hanzodev/provider-core/server/selectionTransition";
+import { hanzoOrchestrationPrompt } from "@hanzo/dev-provider-core/server/orchestrationInstructions";
+import { buildRuntimeInstructions } from "@hanzo/dev-provider-core/server/runtimeInstructions";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import { makeProviderFailure } from "@hanzo/dev-provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@hanzo/dev-provider-core/server/selectionTransition";
 import {
   isProviderNativeImageAttachment,
   providerMessageTextWithAttachmentPaths,
-} from "@hanzodev/provider-core/server/attachmentPrompt";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-provider-core/server/attachmentPrompt";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import {
   makeSubagentChildThread,
   makeSubagentConversationArtifacts,
   subagentThreadTitle,
-} from "@hanzodev/provider-core/server/subagentProjection";
+} from "@hanzo/dev-provider-core/server/subagentProjection";
 import * as CursorAgentSdk from "./CursorAgentSdk.ts";
 import { isCursorSdkError } from "./sdk.ts";
 export { cursorSdkModelSelection } from "./sdkModel.ts";

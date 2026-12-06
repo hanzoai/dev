@@ -11,8 +11,8 @@ import {
   type ServerConfig,
   type ServerProvider,
   type ServerProviderModel,
-} from "@hanzodev/contracts";
-import { HANZO_REASONING_CAPABILITIES, isEnsoFreeModel } from "@hanzodev/shared/model";
+} from "@hanzo/dev-contracts";
+import { HANZO_REASONING_CAPABILITIES, isEnsoFreeModel } from "@hanzo/dev-shared/model";
 
 import type { CloudChatModel } from "./api.ts";
 import { isLocalChatSlug, LOCAL_CHAT_DRIVER, localChatSlug, type LocalChatModel } from "./local.ts";

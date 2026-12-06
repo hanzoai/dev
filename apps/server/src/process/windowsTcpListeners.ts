@@ -1,4 +1,4 @@
-import { LSOF_LOCAL_HOST_TOKENS } from "@hanzodev/shared/preview";
+import { LSOF_LOCAL_HOST_TOKENS } from "@hanzo/dev-shared/preview";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 

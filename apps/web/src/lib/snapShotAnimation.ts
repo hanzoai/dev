@@ -1,5 +1,5 @@
-import { scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import type { ScopedThreadRef, SnapShotSource } from "@hanzodev/contracts";
+import { scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import type { ScopedThreadRef, SnapShotSource } from "@hanzo/dev-contracts";
 
 import type { DraftId } from "../composerDraftStore";
 import { getDesktopSnapShotBridge } from "./desktopSnapShot";

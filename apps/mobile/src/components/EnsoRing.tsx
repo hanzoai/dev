@@ -1,4 +1,4 @@
-import { ensoRingPath } from "@hanzodev/client-runtime/enso-ring";
+import { ensoRingPath } from "@hanzo/dev-client-runtime/enso-ring";
 import { Circle, Path, Svg } from "react-native-svg";
 
 const BOX = 16;

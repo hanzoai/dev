@@ -1,8 +1,8 @@
 import type {
   SourceControlDriver,
   SourceControlDriverInstance,
-} from "@hanzodev/source-control-core/server/driver";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
+} from "@hanzo/dev-source-control-core/server/driver";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

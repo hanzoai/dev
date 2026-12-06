@@ -1,5 +1,5 @@
-import { MessageId, ProjectId, ThreadId } from "@hanzodev/contracts";
-import { isMacPlatform } from "@hanzodev/shared/keybindings";
+import { MessageId, ProjectId, ThreadId } from "@hanzo/dev-contracts";
+import { isMacPlatform } from "@hanzo/dev-shared/keybindings";
 import { type CxOptions, cx } from "class-variance-authority";
 import * as Hex from "effect/encoding/Hex";
 import { msg } from "gt-react";

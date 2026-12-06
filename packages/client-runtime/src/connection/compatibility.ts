@@ -6,7 +6,7 @@ import {
   ORCHESTRATION_PROTOCOL_VERSION,
   SETTINGS_SECRET_REFERENCES_CAPABILITY,
   type ExecutionEnvironmentDescriptor,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import { ConnectionBlockedError } from "./model.ts";
 

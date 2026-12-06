@@ -1,5 +1,5 @@
-import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@hanzodev/contracts";
-import { recommendSpeechModels } from "@hanzodev/shared/speech";
+import type { EnvironmentSpeechModel, SpeechBenchmarkTier } from "@hanzo/dev-contracts";
+import { recommendSpeechModels } from "@hanzo/dev-shared/speech";
 
 export type SpeechModelSort = "recommended" | "size" | "accuracy" | "speed";
 

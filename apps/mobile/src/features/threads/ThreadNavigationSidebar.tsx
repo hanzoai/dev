@@ -2,7 +2,7 @@ import { useGT, useMessages } from "gt-react-native";
 import { useActiveNewTask } from "../../state/active-new-task";
 import { ThreadUndoNotice } from "../home/ThreadUndoNotice";
 import { useAndroidControlSizing } from "../../components/ui/useAndroidControlSizing";
-import { pickableProjectGroups } from "@hanzodev/client-runtime/state/project-grouping";
+import { pickableProjectGroups } from "@hanzo/dev-client-runtime/state/project-grouping";
 import {
   useAppearancePreferences,
   useAndroidFloatingTabs,
@@ -10,8 +10,8 @@ import {
 import type {
   EnvironmentProject,
   EnvironmentThreadShell,
-} from "@hanzodev/client-runtime/state/shell";
-import { threadSearchMatchKey } from "@hanzodev/client-runtime/state/thread-search";
+} from "@hanzo/dev-client-runtime/state/shell";
+import { threadSearchMatchKey } from "@hanzo/dev-client-runtime/state/thread-search";
 import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { THREAD_LIST_ROW_LAYOUT } from "./threadListAnimations";
 import { useAtomValue } from "@effect/atom-react";

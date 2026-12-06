@@ -8,7 +8,7 @@ import {
   ProviderInstanceId,
   ProviderSetupError,
   type ServerProviderUsageLimits,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -24,8 +24,8 @@ import * as ServerConfig from "../config.ts";
 import * as ServerSettings from "../serverSettings.ts";
 import * as ProviderHostLive from "./ProviderHostLive.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
-import type * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
-import type { ServerProvider } from "@hanzodev/contracts";
+import type * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
+import type { ServerProvider } from "@hanzo/dev-contracts";
 import {
   buildAntigravityModelsFromSession,
   makeAntigravityProvider,

@@ -1,4 +1,4 @@
-import type { ModelTotals } from "@hanzodev/shared/usageMerge";
+import type { ModelTotals } from "@hanzo/dev-shared/usageMerge";
 import { describe, expect, it } from "vite-plus/test";
 
 import { cacheHitRate, costPerMillionTokens } from "./usageBreakdown";

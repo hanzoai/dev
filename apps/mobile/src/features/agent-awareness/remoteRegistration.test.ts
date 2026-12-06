@@ -12,11 +12,11 @@ import * as Exit from "effect/Exit";
 import * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
 import { Cookies, FetchHttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
-import { ManagedRelay } from "@hanzodev/client-runtime/relay";
+import { ManagedRelay } from "@hanzo/dev-client-runtime/relay";
 
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import type { RelayAgentActivityAggregateState } from "@hanzodev/contracts/relay";
-import { verifyDpopProof } from "@hanzodev/shared/dpop";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import type { RelayAgentActivityAggregateState } from "@hanzo/dev-contracts/relay";
+import { verifyDpopProof } from "@hanzo/dev-shared/dpop";
 import * as Dpop from "../cloud/dpop";
 import * as ManagedRelayLayer from "../cloud/managedRelayLayer";
 import {

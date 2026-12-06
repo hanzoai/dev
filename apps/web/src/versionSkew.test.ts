@@ -1,5 +1,5 @@
-import { EnvironmentId } from "@hanzodev/contracts";
-import type { ServerUpdateState } from "@hanzodev/client-runtime/state/server";
+import { EnvironmentId } from "@hanzo/dev-contracts";
+import type { ServerUpdateState } from "@hanzo/dev-client-runtime/state/server";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 const branding = vi.hoisted(() => ({ APP_VERSION: "0.0.34" }));

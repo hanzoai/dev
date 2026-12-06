@@ -1,6 +1,6 @@
-import { findThreadSearchOccurrences } from "@hanzodev/shared/threadSearch";
+import { findThreadSearchOccurrences } from "@hanzo/dev-shared/threadSearch";
 import { useEffect, useEffectEvent, useRef } from "react";
-import { THREAD_FIND_BLOCK_TAGS } from "@hanzodev/shared/threadFindText";
+import { THREAD_FIND_BLOCK_TAGS } from "@hanzo/dev-shared/threadFindText";
 
 import { observeResize } from "~/lib/observeResize";
 

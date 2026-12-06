@@ -4,19 +4,19 @@ import type {
   ReviewCommentContextRecord,
   ThreadContextRecord,
   UserInputQuestion,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   projectComposerContextForProvider,
   replaceComposerContextReferences,
-} from "@hanzodev/shared/composerContextReferences";
-import { formatThreadLink } from "@hanzodev/shared/threadLinks";
+} from "@hanzo/dev-shared/composerContextReferences";
+import { formatThreadLink } from "@hanzo/dev-shared/threadLinks";
 import {
   buildPendingUserInputAnswers,
   normalizeSelectedOptionValues,
   resolvePendingUserInputAnswer,
   type PendingUserInputAnswer,
   type PendingUserInputDraftAnswer,
-} from "@hanzodev/client-runtime/state/pending-user-input";
+} from "@hanzo/dev-client-runtime/state/pending-user-input";
 
 import { collectInlineContextIds } from "./lib/composerContextReferences";
 import {

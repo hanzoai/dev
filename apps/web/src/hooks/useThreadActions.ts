@@ -1,13 +1,13 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   parseScopedThreadKey,
   scopeProjectRef,
   scopeThreadRef,
   scopedThreadKey,
-} from "@hanzodev/client-runtime/environment";
-import { settlePromise, squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
-import { canSnooze, threadWokeAt } from "@hanzodev/client-runtime/state/thread-settled";
-import { threadRuntimeCanArchive } from "@hanzodev/client-runtime/state/models";
+} from "@hanzo/dev-client-runtime/environment";
+import { settlePromise, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import { canSnooze, threadWokeAt } from "@hanzo/dev-client-runtime/state/thread-settled";
+import { threadRuntimeCanArchive } from "@hanzo/dev-client-runtime/state/models";
 import {
   AuthOrchestrationOperateScope,
   AuthSourceControlWriteScope,
@@ -16,8 +16,8 @@ import {
   type ScopedThreadRef,
   ThreadId,
   sessionGrantsScope,
-} from "@hanzodev/contracts";
-import { resolveWorktreeCleanup } from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-contracts";
+import { resolveWorktreeCleanup } from "@hanzo/dev-shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Schema from "effect/Schema";
 import { AsyncResult } from "effect/reactivity";
@@ -29,7 +29,7 @@ import { useComposerDraftStore } from "../composerDraftStore";
 import { environmentSession, readEnvironmentScope } from "../state/session";
 import { appAtomRegistry } from "../rpc/atomRegistry";
 import { environmentServerConfigsAtom } from "../state/server";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
 import { orchestrationEnvironment } from "../state/orchestration";
 import { projectEnvironment } from "../state/projects";
 import { threadEnvironment } from "../state/threads";
@@ -59,7 +59,7 @@ import { buildThreadRouteParams, resolveThreadRouteRef } from "../threadRoutes";
 import { formatWorktreePathForDisplay, getOrphanedWorktreePathForThread } from "../worktreeCleanup";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import { useClientSettings } from "./useSettings";
-import * as ThreadUndo from "@hanzodev/client-runtime/state/thread-undo";
+import * as ThreadUndo from "@hanzo/dev-client-runtime/state/thread-undo";
 import { showThreadUndoNotice } from "./showThreadUndoNotice";
 import { useAtomCommand } from "../state/use-atom-command";
 import { useOrchestrationCommand } from "../state/use-orchestration-command";

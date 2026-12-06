@@ -1,4 +1,4 @@
-import type { VcsListRefsResult } from "@hanzodev/contracts";
+import type { VcsListRefsResult } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { AsyncResult } from "effect/reactivity";
 

@@ -1,4 +1,4 @@
-import { readHostedPairingRequest } from "@hanzodev/shared/remote";
+import { readHostedPairingRequest } from "@hanzo/dev-shared/remote";
 import * as Schema from "effect/Schema";
 import { msg } from "gt-react-native";
 

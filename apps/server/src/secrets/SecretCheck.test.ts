@@ -9,13 +9,13 @@ import {
   type SecretReference,
   SettingsSecretValue,
   type ServerProvider,
-} from "@hanzodev/contracts";
-import type { AnyProviderDriver, ProviderInstance } from "@hanzodev/provider-core/server/driver";
-import { makeManualOnlyProviderMaintenanceCapabilities } from "@hanzodev/provider-core/server/maintenanceResolver";
-import * as ProviderLatestVersions from "@hanzodev/provider-core/server/ProviderLatestVersions";
-import * as SecretResolver from "@hanzodev/secret-provider-core/server/SecretResolver";
-import { defineSecretProviderDriver } from "@hanzodev/secret-provider-core/server/driver";
-import { defineSecretProvider } from "@hanzodev/secret-provider-core/shared/definition";
+} from "@hanzo/dev-contracts";
+import type { AnyProviderDriver, ProviderInstance } from "@hanzo/dev-provider-core/server/driver";
+import { makeManualOnlyProviderMaintenanceCapabilities } from "@hanzo/dev-provider-core/server/maintenanceResolver";
+import * as ProviderLatestVersions from "@hanzo/dev-provider-core/server/ProviderLatestVersions";
+import * as SecretResolver from "@hanzo/dev-secret-provider-core/server/SecretResolver";
+import { defineSecretProviderDriver } from "@hanzo/dev-secret-provider-core/server/driver";
+import { defineSecretProvider } from "@hanzo/dev-secret-provider-core/shared/definition";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";

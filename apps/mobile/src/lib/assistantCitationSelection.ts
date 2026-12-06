@@ -1,9 +1,9 @@
-import { markdownMathRanges } from "@hanzodev/shared/markdownMath";
-import { createAssistantTextSelector } from "@hanzodev/shared/assistantCitations";
+import { markdownMathRanges } from "@hanzo/dev-shared/markdownMath";
+import { createAssistantTextSelector } from "@hanzo/dev-shared/assistantCitations";
 import {
   splitCodexArtifactTemplateMarkdown,
   renderCodexInlineDirectivesAsMarkdown,
-} from "@hanzodev/shared/codexMarkdownDirectives";
+} from "@hanzo/dev-shared/codexMarkdownDirectives";
 import { splitMarkdownDetails } from "./markdownDetails";
 import {
   markdownReferenceDefinitions,

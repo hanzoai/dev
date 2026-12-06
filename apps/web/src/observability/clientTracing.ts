@@ -8,10 +8,10 @@ import { OtlpExporter, OtlpSerialization, OtlpTracer } from "effect/observabilit
 import {
   settleAsyncResult,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import { safeErrorLogAttributes } from "@hanzodev/client-runtime/errors";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import { safeErrorLogAttributes } from "@hanzo/dev-client-runtime/errors";
 import { resolvePrimaryEnvironmentHttpUrl } from "../environments/primary";
-import { releaseChannelOf, releaseResourceAttributes } from "@hanzodev/shared/releaseResource";
+import { releaseChannelOf, releaseResourceAttributes } from "@hanzo/dev-shared/releaseResource";
 import * as ClientTracer from "./clientTracer";
 import * as PrimaryEnvironmentHttpLayer from "../environments/primary/httpLayer";
 import { isElectron } from "../env";

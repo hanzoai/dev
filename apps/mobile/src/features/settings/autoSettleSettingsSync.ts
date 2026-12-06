@@ -1,4 +1,4 @@
-import type { EnvironmentId, ProjectId, ServerSettings } from "@hanzodev/contracts";
+import type { EnvironmentId, ProjectId, ServerSettings } from "@hanzo/dev-contracts";
 
 export type AutoSettleSettings = Pick<
   ServerSettings,

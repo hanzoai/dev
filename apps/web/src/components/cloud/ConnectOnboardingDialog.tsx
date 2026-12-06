@@ -1,13 +1,13 @@
 import { useAuth } from "../../cloud/hanzoWebAuth";
 import { useAtomValue } from "@effect/atom-react";
-import { managedCapabilityDenial } from "@hanzodev/client-runtime/contract-labels";
+import { managedCapabilityDenial } from "@hanzo/dev-client-runtime/contract-labels";
 import {
   AuthAccessWriteScope,
   AuthRelayReadScope,
   AuthRelayWriteScope,
   type AuthSessionState,
   type EnvironmentId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { useState } from "react";

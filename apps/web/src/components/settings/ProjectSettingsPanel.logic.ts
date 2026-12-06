@@ -1,4 +1,4 @@
-import type { ProjectIconOverride } from "@hanzodev/contracts";
+import type { ProjectIconOverride } from "@hanzo/dev-contracts";
 
 import type {
   SidebarProjectGroupMember,

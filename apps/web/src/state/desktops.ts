@@ -1,4 +1,4 @@
-import { createDesktopEnvironmentAtoms } from "@hanzodev/client-runtime/state/desktops";
+import { createDesktopEnvironmentAtoms } from "@hanzo/dev-client-runtime/state/desktops";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 

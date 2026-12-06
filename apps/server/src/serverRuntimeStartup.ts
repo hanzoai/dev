@@ -9,9 +9,9 @@ import {
   ProjectId,
   ProviderInstanceId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { formatHostForUrl, isWildcardHost } from "@hanzodev/shared/hostClassification";
-import { resolveProjectSettings } from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-contracts";
+import { formatHostForUrl, isWildcardHost } from "@hanzo/dev-shared/hostClassification";
+import { resolveProjectSettings } from "@hanzo/dev-shared/projectSettings";
 import * as Cause from "effect/Cause";
 import * as Console from "effect/Console";
 import * as Context from "effect/Context";

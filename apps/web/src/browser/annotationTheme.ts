@@ -1,4 +1,4 @@
-import type { DesktopPreviewAnnotationTheme } from "@hanzodev/contracts";
+import type { DesktopPreviewAnnotationTheme } from "@hanzo/dev-contracts";
 
 const readVariable = (styles: CSSStyleDeclaration, name: string, fallback: string): string =>
   styles.getPropertyValue(name).trim() || fallback;

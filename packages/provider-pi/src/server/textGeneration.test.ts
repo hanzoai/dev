@@ -1,6 +1,6 @@
 import { assert, it } from "@effect/vitest";
-import { ProviderInstanceId } from "@hanzodev/contracts";
-import { createModelSelection } from "@hanzodev/shared/model";
+import { ProviderInstanceId } from "@hanzo/dev-contracts";
+import { createModelSelection } from "@hanzo/dev-shared/model";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Queue from "effect/Queue";

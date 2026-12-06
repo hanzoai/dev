@@ -1,4 +1,4 @@
-import { chunkTerminalWrite } from "@hanzodev/contracts";
+import { chunkTerminalWrite } from "@hanzo/dev-contracts";
 
 /** Sends one chunk of terminal input; resolves false when it failed and the rest should drop. */
 type SendTerminalChunk = (chunk: string) => Promise<boolean | "not-dispatched">;

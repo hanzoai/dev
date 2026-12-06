@@ -1,6 +1,6 @@
-import { threadKey } from "@hanzodev/client-runtime/state/entities";
+import { threadKey } from "@hanzo/dev-client-runtime/state/entities";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { EnvironmentId, ProjectId, ProviderInstanceId, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, ProjectId, ProviderInstanceId, ThreadId } from "@hanzo/dev-contracts";
 import type { Thread } from "../types";
 import { makeThreadFixture } from "../test-fixtures";
 import {

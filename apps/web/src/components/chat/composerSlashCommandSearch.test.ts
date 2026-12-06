@@ -1,5 +1,5 @@
-import { workspaceSlashCommands } from "@hanzodev/client-runtime/composer-commands";
-import type { ServerProviderSkill } from "@hanzodev/contracts";
+import { workspaceSlashCommands } from "@hanzo/dev-client-runtime/composer-commands";
+import type { ServerProviderSkill } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { ComposerCommandItem } from "./ComposerCommandMenu";

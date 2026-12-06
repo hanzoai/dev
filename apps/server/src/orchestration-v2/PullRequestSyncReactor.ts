@@ -8,9 +8,9 @@ import {
   type ThreadPullRequestLink,
   type ThreadPullRequestSnapshot,
   type ThreadPullRequestStack,
-} from "@hanzodev/contracts";
-import { makeDrainableWorker } from "@hanzodev/shared/DrainableWorker";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
+} from "@hanzo/dev-contracts";
+import { makeDrainableWorker } from "@hanzo/dev-shared/DrainableWorker";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
 import {
   threadPullRequestKeyOf,
   normalizeThreadPullRequestKey,
@@ -35,7 +35,7 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 
 import * as GitManager from "../git/GitManager.ts";
-import { PullRequestProviderError } from "@hanzodev/source-control-core/server/PullRequestProvider";
+import { PullRequestProviderError } from "@hanzo/dev-source-control-core/server/PullRequestProvider";
 import * as PullRequestService from "../pullRequest/PullRequestService.ts";
 import { forkParked } from "../serverActivation.ts";
 import * as VcsProcess from "../vcs/VcsProcess.ts";

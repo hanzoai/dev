@@ -1,5 +1,5 @@
-import { imageMimeType } from "@hanzodev/shared/image";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { imageMimeType } from "@hanzo/dev-shared/image";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import type { FilePreviewItem } from "../components/ui/FilePreviewModal.types";
 import { isFileBackedComposerAttachment, type DraftComposerAttachment } from "./composerImages";
 

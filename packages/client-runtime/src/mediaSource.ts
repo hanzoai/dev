@@ -1,18 +1,18 @@
-import type { AssetResource, ThreadId } from "@hanzodev/contracts";
+import type { AssetResource, ThreadId } from "@hanzo/dev-contracts";
 import {
   audioMimeTypeFromExtension,
   mediaMimeType,
   mediaMimeTypeFromExtension,
-} from "@hanzodev/shared/mediaPreview";
+} from "@hanzo/dev-shared/mediaPreview";
 
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
   type MarkdownImageSource,
 } from "./markdownImages.ts";
-import { fileBasename } from "@hanzodev/shared/path";
-import { splitFilePathPosition } from "@hanzodev/shared/fileLinks";
-import { splitMarkdownLinkSearchAndHash } from "@hanzodev/shared/markdownLinks";
+import { fileBasename } from "@hanzo/dev-shared/path";
+import { splitFilePathPosition } from "@hanzo/dev-shared/fileLinks";
+import { splitMarkdownLinkSearchAndHash } from "@hanzo/dev-shared/markdownLinks";
 import {
   mediaFileReference,
   mediaReferenceFileName,

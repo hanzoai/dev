@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@hanzodev/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 
 export class ProviderDriverError extends Schema.TaggedError<ProviderDriverError>()(

@@ -1,6 +1,6 @@
 {
   "name": "@hanzo/dev",
-  "version": "4.2.14",
+  "version": "4.3.0",
   "description": "The unified Hanzo Dev & Builder library (Dev core threads/composer/runtime + Builder workspace, sessions, routes, plans, and host providers).",
   "license": "MIT",
   "repository": {
@@ -35,6 +35,16 @@
       "types": "./dist/keymap.d.ts",
       "import": "./dist/keymap.js",
       "default": "./dist/keymap.js"
+    },
+    "./runtime": {
+      "types": "./dist/runtime.d.ts",
+      "import": "./dist/runtime.js",
+      "default": "./dist/runtime.js"
+    },
+    "./cloud-chat": {
+      "types": "./dist/cloud-chat.d.ts",
+      "import": "./dist/cloud-chat.js",
+      "default": "./dist/cloud-chat.js"
     },
     "./style.css": "./dist/index.css",
     "./plan": {
@@ -75,7 +85,7 @@
   "scripts": {
     "build:builder": "rm -rf dist/builder && tsc -p tsconfig.builder.json",
     "build:assemble": "node scripts/assemble.mjs",
-    "build": "pnpm --filter @hanzodev/web build:embed && pnpm run build:builder && pnpm run build:assemble",
+    "build": "pnpm --filter @hanzo/dev-web build:embed && pnpm run build:builder && pnpm run build:assemble",
     "typecheck": "tsc -p tsconfig.builder.json --noEmit",
     "test": "vp test run --config vitest.config.ts"
   },

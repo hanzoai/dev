@@ -25,12 +25,12 @@ function channelCookie(channel: "latest" | "nightly"): string {
 
 export const config: VercelConfig = {
   buildCommand:
-    'vp run --filter @hanzodev/web build && node ../../scripts/apply-web-brand-assets.ts --channel "${VITE_HOSTED_APP_CHANNEL:-latest}"',
+    'vp run --filter @hanzo/dev-web build && node ../../scripts/apply-web-brand-assets.ts --channel "${VITE_HOSTED_APP_CHANNEL:-latest}"',
   git: {
     deploymentEnabled: false,
   },
   installCommand:
-    "npm install -g vite-plus && vp install --ignore-scripts --filter '@hanzodev/scripts...' --filter '@hanzodev/web...'",
+    "npm install -g vite-plus && vp install --ignore-scripts --filter '@hanzo/dev-scripts...' --filter '@hanzo/dev-web...'",
   routes: [
     {
       src: "/__hanzo/channel",

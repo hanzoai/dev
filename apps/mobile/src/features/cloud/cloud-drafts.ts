@@ -1,5 +1,5 @@
-import { EnvironmentRegistry, removedWithRelay } from "@hanzodev/client-runtime/connection";
-import { createRuntimeCommand } from "@hanzodev/client-runtime/state/runtime";
+import { EnvironmentRegistry, removedWithRelay } from "@hanzo/dev-client-runtime/connection";
+import { createRuntimeCommand } from "@hanzo/dev-client-runtime/state/runtime";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 import * as SubscriptionRef from "effect/SubscriptionRef";

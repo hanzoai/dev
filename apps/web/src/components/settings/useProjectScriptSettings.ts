@@ -1,21 +1,21 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@hanzodev/contracts";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { AuthSettingsWriteScope, EnvironmentAuthorizationError } from "@hanzo/dev-contracts";
 import { readEnvironmentScope } from "../../state/session";
 import {
   isAtomCommandInterrupted,
   mapAtomCommandResult,
   squashAtomCommandFailure,
   type AtomCommandResult,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import {
   type EnvironmentId,
   type ProjectId,
   type ProjectScript,
   type ResolvedKeybindingsConfig,
   type ServerSettings,
-} from "@hanzodev/contracts";
-import { resolveProjectScripts } from "@hanzodev/shared/projectScripts";
-import { clearProjectSettingsOverrides } from "@hanzodev/shared/projectSettings";
+} from "@hanzo/dev-contracts";
+import { resolveProjectScripts } from "@hanzo/dev-shared/projectScripts";
+import { clearProjectSettingsOverrides } from "@hanzo/dev-shared/projectSettings";
 import * as Cause from "effect/Cause";
 import { AsyncResult } from "effect/reactivity";
 import { msg } from "gt-react";

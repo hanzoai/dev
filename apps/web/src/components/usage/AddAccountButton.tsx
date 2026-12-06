@@ -1,5 +1,5 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@hanzodev/contracts";
-import type { ProviderSnapshot } from "@hanzodev/usage/schema";
+import { ProviderDriverKind, ProviderInstanceId } from "@hanzo/dev-contracts";
+import type { ProviderSnapshot } from "@hanzo/dev-usage/schema";
 import { useGT } from "gt-react";
 import { useState } from "react";
 

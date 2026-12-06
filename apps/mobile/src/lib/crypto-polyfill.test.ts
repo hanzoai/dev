@@ -24,7 +24,7 @@ describe("crypto polyfill", () => {
     vi.resetModules();
     await import("./crypto-polyfill");
     const { createOAuthState, createPkceChallengeS256, createPkceVerifier } =
-      await import("@hanzodev/shared/hanzoIamAuth");
+      await import("@hanzo/dev-shared/hanzoIamAuth");
     const verifier = createPkceVerifier();
     expect(verifier.length).toBeGreaterThan(20);
     expect(createPkceChallengeS256(verifier).length).toBeGreaterThan(20);

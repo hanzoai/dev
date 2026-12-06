@@ -1,19 +1,19 @@
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@hanzodev/client-runtime/markdown-images";
+} from "@hanzo/dev-client-runtime/markdown-images";
 import {
   audioMimeTypeFromExtension,
   mediaMimeTypeFromExtension,
-} from "@hanzodev/shared/mediaPreview";
-import { splitFilePathPosition } from "@hanzodev/shared/fileLinks";
-import { parseMarkdownFileLink } from "@hanzodev/shared/markdownLinks";
+} from "@hanzo/dev-shared/mediaPreview";
+import { splitFilePathPosition } from "@hanzo/dev-shared/fileLinks";
+import { parseMarkdownFileLink } from "@hanzo/dev-shared/markdownLinks";
 import {
   mediaFileReference,
   mediaUrlReference,
   mediaReferenceFileName,
-} from "@hanzodev/client-runtime/media-reference";
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/media-reference";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { normalizeNativeMarkdownUrl, resolveMarkdownLinkPresentation } from "./markdownLinks";
 import { resolveMobileMarkdownMediaSource } from "./markdownMediaSource";
 

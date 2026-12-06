@@ -1,5 +1,5 @@
-import { type EnvironmentConnectionPhase } from "@hanzodev/client-runtime/connection";
-import type { EnvironmentThreadStatus } from "@hanzodev/client-runtime/state/threads";
+import { type EnvironmentConnectionPhase } from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentThreadStatus } from "@hanzo/dev-client-runtime/state/threads";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

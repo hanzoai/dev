@@ -4,7 +4,7 @@ import {
   latestUnheldRun,
   threadErrorSummary,
   usageLimitRunPresentedAsLatest,
-} from "@hanzodev/shared/orchestrationV2ThreadError";
+} from "@hanzo/dev-shared/orchestrationV2ThreadError";
 import {
   DEFAULT_HARNESS_PROFILE,
   isOrchestrationV2WorkActive,
@@ -28,19 +28,19 @@ import {
   orchestrationV2RunWorkStartedAt,
   type RunId,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   backgroundWorkHoldsCompletion,
   derivePendingBackgroundWork,
-} from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
+} from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
 import {
   getModelSelectionStringOptionValue,
   getProviderOptionCurrentLabel,
   getProviderOptionStatedValue,
   resolveSelectableModel,
   withLegacyUltracodeEffort,
-} from "@hanzodev/shared/model";
-import { formatDuration } from "@hanzodev/shared/orchestrationTiming";
+} from "@hanzo/dev-shared/model";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTiming";
 import * as DateTime from "effect/DateTime";
 
 import {

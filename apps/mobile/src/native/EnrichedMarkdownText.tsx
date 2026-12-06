@@ -1,9 +1,9 @@
-import { decodeComposerContextFragment } from "@hanzodev/shared/composerContextClipboard";
+import { decodeComposerContextFragment } from "@hanzo/dev-shared/composerContextClipboard";
 import {
   collectComposerContextReferences,
   formatComposerContextHref,
   formatComposerContextReference,
-} from "@hanzodev/shared/composerContextReferences";
+} from "@hanzo/dev-shared/composerContextReferences";
 import {
   markdownForNativeRendering,
   markdownWithFileEmbeds,

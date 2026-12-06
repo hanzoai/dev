@@ -1,6 +1,6 @@
-import type { ChatAttachment } from "@hanzodev/contracts";
-import { assistantCitationsToPlainText } from "@hanzodev/shared/assistantCitations";
-import { isAttachmentOnlyBootstrapPrompt } from "@hanzodev/shared/composerContextReferences";
+import type { ChatAttachment } from "@hanzo/dev-contracts";
+import { assistantCitationsToPlainText } from "@hanzo/dev-shared/assistantCitations";
+import { isAttachmentOnlyBootstrapPrompt } from "@hanzo/dev-shared/composerContextReferences";
 
 export type ThreadTitleMessage = {
   readonly role: "user" | "assistant" | "system" | "reasoning";

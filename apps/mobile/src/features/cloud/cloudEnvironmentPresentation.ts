@@ -1,10 +1,10 @@
-import type { RelayEnvironmentStatusResponse } from "@hanzodev/contracts/relay";
+import type { RelayEnvironmentStatusResponse } from "@hanzo/dev-contracts/relay";
 import {
   orchestrationProtocolCompatibilityError,
   type EnvironmentConnectionPhase,
-} from "@hanzodev/client-runtime/connection";
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import { relayOfflineReasonMessage } from "@hanzodev/client-runtime/relay";
+} from "@hanzo/dev-client-runtime/connection";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import { relayOfflineReasonMessage } from "@hanzo/dev-client-runtime/relay";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

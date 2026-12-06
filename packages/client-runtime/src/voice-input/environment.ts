@@ -1,8 +1,8 @@
-import { encodeSpeechPcmRequest } from "@hanzodev/shared/speech";
+import { encodeSpeechPcmRequest } from "@hanzo/dev-shared/speech";
 import * as Effect from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 import * as Schema from "effect/Schema";
-import { CloudSpeechError, SPEECH_STREAM_PATH } from "@hanzodev/contracts";
+import { CloudSpeechError, SPEECH_STREAM_PATH } from "@hanzo/dev-contracts";
 import type {
   CloudSpeechModelId,
   CloudSpeechProvider,
@@ -11,7 +11,7 @@ import type {
   SpeechModelUnloadTimeout,
   SpeechTranscriptionOptions,
   SpeechPostProcessingOptions,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 import * as RemoteEnvironmentAuthorization from "../authorization/service.ts";
 import type { PreparedConnection } from "../connection/model.ts";

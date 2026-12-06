@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { EnvironmentId, ProviderInstanceId } from "@hanzodev/contracts";
+import { EnvironmentId, ProviderInstanceId } from "@hanzo/dev-contracts";
 import {
   codexAuthorizationRequest,
   codexAuthDeliveryUrl,

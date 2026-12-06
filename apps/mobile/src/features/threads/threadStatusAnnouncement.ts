@@ -1,5 +1,5 @@
-import type { ThreadActivitySnapshot } from "@hanzodev/client-runtime/state/thread-activity-announcement";
-import type { RunId, OrchestrationV2RunStatus } from "@hanzodev/contracts";
+import type { ThreadActivitySnapshot } from "@hanzo/dev-client-runtime/state/thread-activity-announcement";
+import type { RunId, OrchestrationV2RunStatus } from "@hanzo/dev-contracts";
 
 export interface ThreadActivityInput {
   readonly approvalRequestId: string | null;

@@ -5,10 +5,10 @@ import type {
   ProjectScript,
   ResolvedKeybindingsConfig,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
 
 import type { ComposerThreadTarget, DraftId } from "../../composerDraftStore";
 import { useHanzoProjectFileScripts } from "../../hooks/useHanzoProjectFileScripts";

@@ -6,8 +6,8 @@ import * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { unsetInheritedGitRepositoryEnv } from "@hanzodev/shared/testing/gitRepositoryEnv";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { unsetInheritedGitRepositoryEnv } from "@hanzo/dev-shared/testing/gitRepositoryEnv";
 
 class ReplayFixtureGitCommandError extends Schema.TaggedError<ReplayFixtureGitCommandError>()(
   "ReplayFixtureGitCommandError",

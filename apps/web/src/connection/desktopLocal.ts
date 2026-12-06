@@ -1,9 +1,9 @@
-import type { ConnectionTarget } from "@hanzodev/client-runtime/connection";
+import type { ConnectionTarget } from "@hanzo/dev-client-runtime/connection";
 import {
   PRIMARY_LOCAL_ENVIRONMENT_ID,
   type DesktopBridge,
   type DesktopEnvironmentBootstrap,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 const DESKTOP_LOCAL_CONNECTION_ID_PREFIX = "local:";
 

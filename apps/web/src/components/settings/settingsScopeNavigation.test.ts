@@ -1,4 +1,4 @@
-import { EnvironmentId, ProviderInstanceId, ScheduledTaskId } from "@hanzodev/contracts";
+import { EnvironmentId, ProviderInstanceId, ScheduledTaskId } from "@hanzo/dev-contracts";
 import {
   createMemoryHistory,
   createRootRoute,

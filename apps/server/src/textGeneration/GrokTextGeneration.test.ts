@@ -10,15 +10,15 @@ import { it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
-import { createModelSelection } from "@hanzodev/shared/model";
+import { createModelSelection } from "@hanzo/dev-shared/model";
 import { expect } from "vite-plus/test";
-import { ProviderInstanceId } from "@hanzodev/contracts";
-import { GrokSettings } from "@hanzodev/provider-grok/settings";
+import { ProviderInstanceId } from "@hanzo/dev-contracts";
+import { GrokSettings } from "@hanzo/dev-provider-grok/settings";
 
 import * as ServerConfig from "../config.ts";
 import * as TextGeneration from "./TextGeneration.ts";
-import { makeGrokTextGeneration } from "@hanzodev/provider-grok/testing";
-import { execScriptSource, writeFakeCli } from "@hanzodev/provider-testing/fakeCli";
+import { makeGrokTextGeneration } from "@hanzo/dev-provider-grok/testing";
+import { execScriptSource, writeFakeCli } from "@hanzo/dev-provider-testing/fakeCli";
 const decodeGrokSettings = Schema.decodeSync(GrokSettings);
 
 const __dirname = NodePath.dirname(NodeURL.fileURLToPath(import.meta.url));

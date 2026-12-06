@@ -1,4 +1,4 @@
-import type { OrchestrationV2RunStatus, RunId } from "@hanzodev/contracts";
+import type { OrchestrationV2RunStatus, RunId } from "@hanzo/dev-contracts";
 
 import { msg } from "gt-react";
 
@@ -7,7 +7,7 @@ import type { SidebarThreadSummary } from "../types";
 import {
   runOutcomeText,
   THREAD_STATUS_TEXT,
-} from "@hanzodev/client-runtime/state/thread-activity-announcement";
+} from "@hanzo/dev-client-runtime/state/thread-activity-announcement";
 
 export interface BackgroundThreadSnapshot {
   readonly key: string;

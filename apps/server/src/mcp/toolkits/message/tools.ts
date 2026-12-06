@@ -1,5 +1,5 @@
-import { OrchestratorMcpFailure } from "@hanzodev/contracts";
-import { SEND_TO_USER_MAX_LENGTH, SEND_TO_USER_TOOL_NAME } from "@hanzodev/shared/toolOutput";
+import { OrchestratorMcpFailure } from "@hanzo/dev-contracts";
+import { SEND_TO_USER_MAX_LENGTH, SEND_TO_USER_TOOL_NAME } from "@hanzo/dev-shared/toolOutput";
 import * as Schema from "effect/Schema";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 

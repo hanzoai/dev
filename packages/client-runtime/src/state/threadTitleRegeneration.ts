@@ -3,7 +3,7 @@ import type {
   OrchestrationV2ShellSnapshot,
   ThreadId,
   ThreadTitleRegenerationOutcome,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { Atom, AtomRegistry } from "effect/reactivity";
 
 export interface TitleRegenerationRequest {

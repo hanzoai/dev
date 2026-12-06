@@ -6,14 +6,14 @@ import * as NodePath from "node:path";
 import {
   buildHanzoIamAccountFromTokens,
   DEFAULT_HANZO_IAM_ISSUER,
-} from "@hanzodev/shared/hanzoIamAuth";
+} from "@hanzo/dev-shared/hanzoIamAuth";
 import {
   EMPTY_SHARED_IDENTITY,
   isSharedTokenUsable,
   parseSharedIdentity,
   sharedIdentityDirectory,
   type SharedIdentitySnapshot,
-} from "@hanzodev/shared/hanzoSharedIdentity";
+} from "@hanzo/dev-shared/hanzoSharedIdentity";
 
 import {
   readHanzodIdentity,

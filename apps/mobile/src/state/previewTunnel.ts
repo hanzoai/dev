@@ -1,4 +1,4 @@
-import { createPreviewTunnelUrlReader } from "@hanzodev/client-runtime/state/previewTunnel";
+import { createPreviewTunnelUrlReader } from "@hanzo/dev-client-runtime/state/previewTunnel";
 
 import { connectionAtomRuntime } from "../connection/runtime";
 import { appAtomRegistry } from "./atom-registry";

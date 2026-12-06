@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test";
 import { converter } from "culori/fn";
-import { BUILT_IN_THEMES, RESERVED_THEME_IDS } from "@hanzodev/shared/themePalettes";
+import { BUILT_IN_THEMES, RESERVED_THEME_IDS } from "@hanzo/dev-shared/themePalettes";
 
 import { CONTEXT_CHIP_ACCENTS, contextChipColorVariable } from "./lib/contextChipAccents";
 import { appAtomRegistry } from "./rpc/atomRegistry";

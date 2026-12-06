@@ -63,10 +63,10 @@ jobs:
           cache: true
           run-install: |
             args:
-              - --filter=hanzodev-relay...
+              - --filter=hanzo-dev-relay...
 
       - name: Deploy production relay stage
-        run: vp run --filter hanzodev-relay deploy --stage prod --yes --no-input ${{ inputs.force && '--force' || '' }}
+        run: vp run --filter hanzo-dev-relay deploy --stage prod --yes --no-input ${{ inputs.force && '--force' || '' }}
         env:
           # The PublishClientConfig action writes the client env here instead
           # of the repo-root .env; nothing on the runner reads it.

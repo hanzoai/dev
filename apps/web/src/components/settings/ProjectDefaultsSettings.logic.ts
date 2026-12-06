@@ -1,5 +1,5 @@
-import type { ModelSelection, ProjectId, ServerProvider } from "@hanzodev/contracts";
-import type { UnifiedSettings } from "@hanzodev/contracts/settings";
+import type { ModelSelection, ProjectId, ServerProvider } from "@hanzo/dev-contracts";
+import type { UnifiedSettings } from "@hanzo/dev-contracts/settings";
 import { msg } from "gt-react";
 
 import { resolveEffectiveDefaultModelSelection } from "../../modelSelection";

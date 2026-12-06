@@ -1,4 +1,4 @@
-import type { FilePreviewKind } from "@hanzodev/shared/filePreview";
+import type { FilePreviewKind } from "@hanzo/dev-shared/filePreview";
 
 export function attachmentDocumentPresentation(input: {
   kind: FilePreviewKind;

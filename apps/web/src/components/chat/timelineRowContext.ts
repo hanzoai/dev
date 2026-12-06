@@ -5,7 +5,7 @@ import type {
   ResponseContextRecord,
   RuntimeRequestId,
   WorktreeSetupSnapshot,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   type EnvironmentId,
   type MessageId,
@@ -16,19 +16,19 @@ import {
   type RunId,
   ThreadId,
   type TurnItemId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import type { AsyncResult, Atom } from "effect/reactivity";
-import type { CommandOutputView } from "@hanzodev/client-runtime/state/command-output";
-import type { WorkflowOpening } from "@hanzodev/client-runtime/state/subagentRuntime";
+import type { CommandOutputView } from "@hanzo/dev-client-runtime/state/command-output";
+import type { WorkflowOpening } from "@hanzo/dev-client-runtime/state/subagentRuntime";
 import { useEffect, useRef, createContext, type MouseEvent, type ReactNode } from "react";
 import { type LegendListRef } from "@legendapp/list/react";
-import type { CodexArtifactTemplate } from "@hanzodev/shared/codexArtifactTemplates";
+import type { CodexArtifactTemplate } from "@hanzo/dev-shared/codexArtifactTemplates";
 import type { PendingApproval } from "../../session-logic";
 import { type ChatFileAttachment } from "../../types";
 import { type ExpandedImageItem, ExpandedImagePreview } from "./ExpandedImagePreview";
 import { type AssistantCitationTarget } from "./AssistantCitationSource";
 import { type MessagesTimelineRow, type WorkGroupScrollAnchor } from "./MessagesTimeline.logic";
-import { type TimestampFormat } from "@hanzodev/contracts/settings";
+import { type TimestampFormat } from "@hanzo/dev-contracts/settings";
 import type { TurnItemDetailSource } from "../../state/queries";
 import { type HandoffTimelineRun } from "./V2LifecycleRow";
 

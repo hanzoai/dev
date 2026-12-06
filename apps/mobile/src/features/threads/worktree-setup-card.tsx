@@ -7,9 +7,9 @@ import {
   WORKTREE_SETUP_STAGE_ORDER,
   type WorktreeSetupSnapshot,
   type WorktreeSetupStage,
-} from "@hanzodev/contracts";
-import { worktreeSetupAgentStarted } from "@hanzodev/client-runtime/worktree-setup";
-import { formatDuration } from "@hanzodev/shared/orchestrationTimingCopy";
+} from "@hanzo/dev-contracts";
+import { worktreeSetupAgentStarted } from "@hanzo/dev-client-runtime/worktree-setup";
+import { formatDuration } from "@hanzo/dev-shared/orchestrationTimingCopy";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppActivityIndicator } from "../../components/ui/AppActivityIndicator";

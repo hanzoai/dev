@@ -11,9 +11,9 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { resolveSelfInvocation } from "@hanzodev/shared/nodeRuntime";
-import { htmlRenderFromToolItem } from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-contracts";
+import { resolveSelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
+import { htmlRenderFromToolItem } from "@hanzo/dev-shared/toolOutput";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -31,17 +31,17 @@ import * as TestClock from "effect/testing/TestClock";
 import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import type * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import type * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
 import { makeAntigravityAcpRuntime } from "../../provider/acp/AntigravityAcpSupport.ts";
 import { normalizeAntigravitySessionUpdate } from "../../provider/acp/AntigravityProtocol.ts";
 import { ANTIGRAVITY_SIGN_IN_REQUIRED_MESSAGE } from "../../provider/antigravityAuthSupport.ts";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import { makeTurnInput } from "./AcpAdapterV2.testkit.ts";
-import type * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+import type * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import {
   type AntigravityAdapterV2RuntimeInput,
   makeAntigravityAcpAdapterFlavor,

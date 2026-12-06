@@ -1,13 +1,13 @@
-import * as AzureDevOps from "@hanzodev/source-control-azure-devops/shared/definition";
-import * as Bitbucket from "@hanzodev/source-control-bitbucket/shared/definition";
-import { makeSourceControlDefinitionRegistry } from "@hanzodev/source-control-core/shared/definition";
-import * as CursorOrigin from "@hanzodev/source-control-cursor-origin/shared/definition";
-import * as Forgejo from "@hanzodev/source-control-forgejo/shared/definition";
-import * as GitCafe from "@hanzodev/source-control-gitcafe/shared/definition";
-import * as GitHub from "@hanzodev/source-control-github/shared/definition";
-import * as GitLab from "@hanzodev/source-control-gitlab/shared/definition";
+import * as AzureDevOps from "@hanzo/dev-source-control-azure-devops/shared/definition";
+import * as Bitbucket from "@hanzo/dev-source-control-bitbucket/shared/definition";
+import { makeSourceControlDefinitionRegistry } from "@hanzo/dev-source-control-core/shared/definition";
+import * as CursorOrigin from "@hanzo/dev-source-control-cursor-origin/shared/definition";
+import * as Forgejo from "@hanzo/dev-source-control-forgejo/shared/definition";
+import * as GitCafe from "@hanzo/dev-source-control-gitcafe/shared/definition";
+import * as GitHub from "@hanzo/dev-source-control-github/shared/definition";
+import * as GitLab from "@hanzo/dev-source-control-gitlab/shared/definition";
 
-export { canonicalizePullRequestUrl as canonicalizeGitCafePullRequestUrl } from "@hanzodev/source-control-gitcafe/shared/definition";
+export { canonicalizePullRequestUrl as canonicalizeGitCafePullRequestUrl } from "@hanzo/dev-source-control-gitcafe/shared/definition";
 
 /**
  * GitHub comes first to preserve the client default for repositories with an unknown host.

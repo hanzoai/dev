@@ -1,5 +1,5 @@
 {
-  "name": "@hanzodev/scripts",
+  "name": "@hanzo/dev-scripts",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,9 +11,9 @@
     "@e2e-dev/mobile": "0.12.6",
     "@e2e-dev/web": "0.15.5",
     "@effect/platform-node": "catalog:",
-    "@hanzodev/contracts": "workspace:*",
-    "@hanzodev/shared": "workspace:*",
-    "@hanzodev/tailscale": "workspace:*",
+    "@hanzo/dev-contracts": "workspace:*",
+    "@hanzo/dev-shared": "workspace:*",
+    "@hanzo/dev-tailscale": "workspace:*",
     "agent-device": "0.21.36",
     "e2e": "0.23.0",
     "effect": "catalog:",

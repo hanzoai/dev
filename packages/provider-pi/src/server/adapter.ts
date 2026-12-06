@@ -1,9 +1,9 @@
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as NodeUtil from "node:util";
-import { AgentScope } from "@hanzodev/shared/AgentScope";
-import { getModelSelectionStringOptionValue } from "@hanzodev/shared/model";
-import { readToolOutputImage } from "@hanzodev/shared/toolOutput";
-import { isWorkspaceImagePreviewPath } from "@hanzodev/shared/filePreview";
+import { AgentScope } from "@hanzo/dev-shared/AgentScope";
+import { getModelSelectionStringOptionValue } from "@hanzo/dev-shared/model";
+import { readToolOutputImage } from "@hanzo/dev-shared/toolOutput";
+import { isWorkspaceImagePreviewPath } from "@hanzo/dev-shared/filePreview";
 import * as Predicate from "effect/Predicate";
 import {
   ProviderDriverKind,
@@ -25,7 +25,7 @@ import {
   type ProviderInstanceId,
   type MessageId,
   type OrchestrationV2ProviderTurnTokenUsage,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { PiSettings } from "../settings.ts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -44,25 +44,25 @@ import * as Semaphore from "effect/Semaphore";
 import * as Stream from "effect/Stream";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
-import * as ProviderHost from "@hanzodev/provider-core/server/ProviderHost";
-import { providerMessageTextWithAttachmentPaths } from "@hanzodev/provider-core/server/attachmentPrompt";
-import { mcpToolPresentation } from "@hanzodev/provider-core/server/mcpToolPresentation";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
+import * as ProviderHost from "@hanzo/dev-provider-core/server/ProviderHost";
+import { providerMessageTextWithAttachmentPaths } from "@hanzo/dev-provider-core/server/attachmentPrompt";
+import { mcpToolPresentation } from "@hanzo/dev-provider-core/server/mcpToolPresentation";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
 import { parsePiCompactCommand, type PiCompactCommand } from "./commands.ts";
-import { mergeProviderInstanceEnvironment } from "@hanzodev/provider-core/server/instanceEnvironment";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@hanzodev/provider-core/server/ProviderContinuationRequests";
+import { mergeProviderInstanceEnvironment } from "@hanzo/dev-provider-core/server/instanceEnvironment";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@hanzo/dev-provider-core/server/ProviderContinuationRequests";
 import {
   ProviderAdapterDriverCreateError,
   type ProviderAdapterDriver,
   type ProviderAdapterDriverCreateInput,
-} from "@hanzodev/provider-core/server/adapterDriver";
+} from "@hanzo/dev-provider-core/server/adapterDriver";
 import {
   makeProviderFailure,
   makeProviderRetryTurnItem,
-} from "@hanzodev/provider-core/server/failure";
-import { turnScopedSelectionTransition } from "@hanzodev/provider-core/server/selectionTransition";
+} from "@hanzo/dev-provider-core/server/failure";
+import { turnScopedSelectionTransition } from "@hanzo/dev-provider-core/server/selectionTransition";
 import {
   findReportedPiModel,
   makePiRpcConnection,

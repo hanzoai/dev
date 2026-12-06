@@ -1,4 +1,4 @@
-import type { ThreadTitleMessage } from "@hanzodev/provider-core/server/threadTitleContext";
+import type { ThreadTitleMessage } from "@hanzo/dev-provider-core/server/threadTitleContext";
 
 export const threadTitleEvaluationCases = [
   {

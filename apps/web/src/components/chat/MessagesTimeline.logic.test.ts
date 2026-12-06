@@ -1,4 +1,4 @@
-import { ThreadId, type WorktreeSetupSnapshot } from "@hanzodev/contracts";
+import { ThreadId, type WorktreeSetupSnapshot } from "@hanzo/dev-contracts";
 import {
   CheckpointRef,
   NodeId,
@@ -10,7 +10,7 @@ import {
   RuntimeRequestId,
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2TurnItem,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import {
   deriveTimelineEntriesFromVisibleTurnItems,
@@ -25,7 +25,7 @@ import {
 } from "../../test-fixtures";
 import type { TurnDiffSummary } from "../../types";
 import { describe, expect, it } from "vite-plus/test";
-import { MessageId, RunId } from "@hanzodev/contracts";
+import { MessageId, RunId } from "@hanzo/dev-contracts";
 import {
   computeStableMessagesTimelineRows,
   deriveMessagesTimelineRows,

@@ -8,9 +8,9 @@ import {
   WsRpcGroup,
   type OrchestrationProjectShell,
   type OrchestrationV2ThreadShell,
-} from "@hanzodev/contracts";
-import type { RelayAgentActivityState } from "@hanzodev/contracts/relay";
-import { projectThreadAwarenessV2 } from "@hanzodev/shared/agentAwareness";
+} from "@hanzo/dev-contracts";
+import type { RelayAgentActivityState } from "@hanzo/dev-contracts/relay";
+import { projectThreadAwarenessV2 } from "@hanzo/dev-shared/agentAwareness";
 import * as Cause from "effect/Cause";
 import * as Option from "effect/Option";
 import * as Clock from "effect/Clock";

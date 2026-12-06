@@ -1,5 +1,5 @@
-import { TrimmedNonEmptyString } from "@hanzodev/contracts";
-import { compareSemverVersions, parseSemver } from "@hanzodev/shared/semver";
+import { TrimmedNonEmptyString } from "@hanzo/dev-contracts";
+import { compareSemverVersions, parseSemver } from "@hanzo/dev-shared/semver";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

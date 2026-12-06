@@ -6,13 +6,13 @@ import {
   type ClientConnectionMethod,
   EnvironmentId,
   ExecutionEnvironmentDescriptor,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   RelayEnvironmentConnectScope,
   type RelayEnvironmentConnectResponse,
-} from "@hanzodev/contracts/relay";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
-import { withRelayClientTracing } from "@hanzodev/shared/relayTracing";
+} from "@hanzo/dev-contracts/relay";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
+import { withRelayClientTracing } from "@hanzo/dev-shared/relayTracing";
 import {
   exchangeRemoteDpopAccessToken,
   type RemoteEnvironmentAuthError,
@@ -129,7 +129,7 @@ export class RemoteEnvironmentAuthorization extends Context.Service<
       readonly directConnection?: DirectDpopConnection;
     }) => Effect.Effect<void, ConnectionAttemptError>;
   }
->()("@hanzodev/client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
+>()("@hanzo/dev-client-runtime/authorization/service/RemoteEnvironmentAuthorization") {}
 
 const CACHED_ENDPOINT_SOCKET_TIMEOUT_MS = 3_000;
 const ZAP_DESCRIPTOR_TIMEOUT_MS = 10_000;

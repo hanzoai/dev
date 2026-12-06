@@ -1,12 +1,12 @@
-import type { ThreadStructure } from "@hanzodev/client-runtime/state/shell";
+import type { ThreadStructure } from "@hanzo/dev-client-runtime/state/shell";
 import type {
   EnvironmentId,
   RunId,
   ScopedThreadRef,
   ThreadId,
   WorktreeSetupSnapshot,
-} from "@hanzodev/contracts";
-import { workspacePreparationRetryRunIds } from "@hanzodev/client-runtime/state/turn-item-presentation";
+} from "@hanzo/dev-contracts";
+import { workspacePreparationRetryRunIds } from "@hanzo/dev-client-runtime/state/turn-item-presentation";
 import { useState } from "react";
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { useEnvironmentQuery } from "../../state/query";
@@ -17,7 +17,7 @@ import { useTerminalUiStateStore } from "../../terminalUiStateStore";
 import type { Thread } from "../../types";
 import { focusTerminal } from "../../lib/terminalFocus";
 import { resolveVisibleWorktreeSetup, resolveWorktreeSetupProgress } from "../ChatView.logic";
-import { worktreeSetupAgentStarted } from "@hanzodev/client-runtime/worktree-setup";
+import { worktreeSetupAgentStarted } from "@hanzo/dev-client-runtime/worktree-setup";
 
 // Share in-flight preparation retries across ChatView instances.
 const retryingWorkspacePreparationRunIds = new Set<RunId>();

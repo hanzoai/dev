@@ -1,10 +1,10 @@
-import { findErrorTraceId, thrownErrorMessage } from "@hanzodev/client-runtime/errors";
+import { findErrorTraceId, thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
-import type { EnvironmentId } from "@hanzodev/contracts";
-import type { RelayClientEnvironmentRecord } from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-client-runtime/state/runtime";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import type { RelayClientEnvironmentRecord } from "@hanzo/dev-contracts/relay";
 import { ServerIcon } from "lucide-react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { useRef, useState } from "react";

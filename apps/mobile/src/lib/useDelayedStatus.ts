@@ -2,7 +2,7 @@ import {
   delayedStatusDeadline,
   shownDelayedStatus,
   stepDelayedStatus,
-} from "@hanzodev/client-runtime/delayed-status";
+} from "@hanzo/dev-client-runtime/delayed-status";
 import { useState } from "react";
 
 import { useDeadlinePassed } from "./clock";

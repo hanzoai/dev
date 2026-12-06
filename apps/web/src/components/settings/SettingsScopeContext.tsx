@@ -2,8 +2,8 @@ import {
   type EnvironmentId,
   HANZO_PROJECT_FILE_NAME,
   type HanzoProjectFile,
-} from "@hanzodev/contracts";
-import { parseHanzoProjectFile } from "@hanzodev/shared/hanzoProjectFile";
+} from "@hanzo/dev-contracts";
+import { parseHanzoProjectFile } from "@hanzo/dev-shared/hanzoProjectFile";
 import { useAtomValue } from "@effect/atom-react";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useMessages } from "gt-react";

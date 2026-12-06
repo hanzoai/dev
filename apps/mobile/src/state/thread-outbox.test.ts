@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentNotRegisteredError } from "@hanzodev/client-runtime/connection";
-import { isTransportConnectionErrorMessage } from "@hanzodev/client-runtime/errors";
-import { EnvironmentRpcUnavailableError } from "@hanzodev/client-runtime/rpc";
+import { EnvironmentNotRegisteredError } from "@hanzo/dev-client-runtime/connection";
+import { isTransportConnectionErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { EnvironmentRpcUnavailableError } from "@hanzo/dev-client-runtime/rpc";
 import {
   CommandId,
   ComposerContextId,
@@ -12,7 +12,7 @@ import {
   ProjectId,
   ProviderInstanceId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { AtomRegistry } from "effect/reactivity";
 import * as RpcClientError from "effect/rpc/RpcClientError";
 import * as Socket from "effect/socket/Socket";

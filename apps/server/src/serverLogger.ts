@@ -1,5 +1,5 @@
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as SharedObservability from "@hanzodev/shared/observability";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as SharedObservability from "@hanzo/dev-shared/observability";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

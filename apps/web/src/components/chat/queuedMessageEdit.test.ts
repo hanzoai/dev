@@ -1,6 +1,6 @@
-import { EnvironmentId, MessageId, ThreadId, TurnItemId } from "@hanzodev/contracts";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { threadContextRecord } from "@hanzodev/shared/composerContextReferences";
+import { EnvironmentId, MessageId, ThreadId, TurnItemId } from "@hanzo/dev-contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { threadContextRecord } from "@hanzo/dev-shared/composerContextReferences";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import {
   DraftId,

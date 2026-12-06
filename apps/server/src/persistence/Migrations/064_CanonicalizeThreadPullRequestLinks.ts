@@ -1,4 +1,4 @@
-import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@hanzodev/contracts";
+import { ThreadLinkedPullRequest, ThreadPullRequestLink } from "@hanzo/dev-contracts";
 import { legacyThreadPullRequestKey } from "./legacyThreadPullRequestKey.ts";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";

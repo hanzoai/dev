@@ -4,8 +4,8 @@ import type {
   EnvironmentId,
   ScopedThreadRef,
   SnapShotSource,
-} from "@hanzodev/contracts";
-import { formatAttachmentSize } from "@hanzodev/client-runtime/state/attachments";
+} from "@hanzo/dev-contracts";
+import { formatAttachmentSize } from "@hanzo/dev-client-runtime/state/attachments";
 import { T, useGT, useMessages } from "gt-react";
 import { CircleAlertIcon, ImageIcon, PlayIcon, XIcon } from "lucide-react";
 import { type ComponentProps, useLayoutEffect, useRef } from "react";

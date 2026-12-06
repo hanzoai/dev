@@ -1,5 +1,5 @@
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import { threadContextRecord } from "@hanzodev/shared/composerContextReferences";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import { threadContextRecord } from "@hanzo/dev-shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 import { droppedThreadContextRecord } from "./threadContextDrop.logic";
 

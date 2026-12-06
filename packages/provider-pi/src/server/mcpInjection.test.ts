@@ -1,5 +1,5 @@
 import { assert, describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, ProviderInstanceId, ThreadId } from "@hanzodev/contracts";
+import { EnvironmentId, ProviderInstanceId, ThreadId } from "@hanzo/dev-contracts";
 
 import {
   HANZO_MCP_BEARER_ENV,

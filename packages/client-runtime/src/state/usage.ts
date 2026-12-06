@@ -1,4 +1,4 @@
-import type { EnvironmentId, UsageModelFilter, UsageSummaryInput } from "@hanzodev/contracts";
+import type { EnvironmentId, UsageModelFilter, UsageSummaryInput } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import type { AtomRegistry } from "effect/reactivity";
 

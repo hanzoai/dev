@@ -1,5 +1,5 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { sourceControlInstallHintText } from "@hanzodev/client-runtime/contract-labels";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { sourceControlInstallHintText } from "@hanzo/dev-client-runtime/contract-labels";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { m, type MessageResolver } from "../i18n/messages";
 import { changeRequestTermKind } from "./pullRequest/changeRequestTerm";
@@ -10,11 +10,11 @@ import {
   AuthSourceControlWriteScope,
   SourceControlProviderKind,
   type ScopedThreadRef,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   GitRunStackedActionResult,
   GitStackedAction,
@@ -23,7 +23,7 @@ import type {
   SourceControlPublishRepositoryResult,
   SourceControlRepositoryVisibility,
   VcsStatusResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { useNavigate } from "@tanstack/react-router";
 import * as Option from "effect/Option";
 import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
@@ -116,7 +116,7 @@ import { threadEnvironment } from "~/state/threads";
 import { useAtomCommand } from "~/state/use-atom-command";
 import { vcsActionManager, vcsEnvironment, vcsStatusRevalidation } from "~/state/vcs";
 import { randomUUID } from "~/lib/utils";
-import { resolvePathLinkTarget } from "@hanzodev/shared/fileLinks";
+import { resolvePathLinkTarget } from "@hanzo/dev-shared/fileLinks";
 import { type DraftId, useComposerDraftStore } from "~/composerDraftStore";
 import {
   THREAD_DETAILS_PANEL_CHEVRON_CLASS,
@@ -129,10 +129,10 @@ import { getSourceControlPresentation, sourceControlIcon } from "~/sourceControl
 import {
   isSourceControlProviderOffered,
   type OfferedSourceControlProviders,
-} from "@hanzodev/client-runtime/operations/projects";
-import { sourceControlClients } from "@hanzodev/client-runtime/source-control-clients";
-import { scopeProjectRef } from "@hanzodev/client-runtime/environment";
-import { formatDiffCount } from "@hanzodev/client-runtime/diff-count";
+} from "@hanzo/dev-client-runtime/operations/projects";
+import { sourceControlClients } from "@hanzo/dev-client-runtime/source-control-clients";
+import { scopeProjectRef } from "@hanzo/dev-client-runtime/environment";
+import { formatDiffCount } from "@hanzo/dev-client-runtime/diff-count";
 import { ChangeBreakdownGrid } from "./pullRequest/ChangeBreakdownGrid";
 import { useOpenLink } from "~/browser/useOpenLink";
 

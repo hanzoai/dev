@@ -1,5 +1,5 @@
 import { T, useGT } from "gt-react";
-import type { PullRequestReviewGuideNote } from "@hanzodev/contracts";
+import type { PullRequestReviewGuideNote } from "@hanzo/dev-contracts";
 
 import { cn } from "~/lib/utils";
 

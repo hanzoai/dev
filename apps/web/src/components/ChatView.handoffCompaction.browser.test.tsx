@@ -4,8 +4,8 @@ import {
   ProviderInstanceId,
   ProviderThreadId,
   type OrchestrationV2ProviderThread,
-} from "@hanzodev/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@hanzodev/contracts/settings";
+} from "@hanzo/dev-contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@hanzo/dev-contracts/settings";
 import type * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import { expect, it, vi } from "vite-plus/test";

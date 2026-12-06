@@ -1,5 +1,5 @@
-import { ProviderDriverKind } from "@hanzodev/contracts";
-import { defineProviderClient } from "@hanzodev/provider-core/client";
+import { ProviderDriverKind } from "@hanzo/dev-contracts";
+import { defineProviderClient } from "@hanzo/dev-provider-core/client";
 
 import { MuseSettings } from "./settings.ts";
 

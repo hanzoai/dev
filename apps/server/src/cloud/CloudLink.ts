@@ -2,7 +2,7 @@ import {
   type EnvironmentCloudLinkStateResult,
   type EnvironmentCloudPreferencesRequest,
   type EnvironmentCloudRelayConfigResult,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   RelayCloudEnvironmentHealthProofPayload,
   type RelayCloudEnvironmentHealthRequest,
@@ -24,8 +24,8 @@ import {
   RelayManagedEndpointRecoveryResponse,
   type RelayManagedEndpointRuntimeConfig,
   RelayOkResponse,
-} from "@hanzodev/contracts/relay";
-import { withRelayClientTracing } from "@hanzodev/shared/relayTracing";
+} from "@hanzo/dev-contracts/relay";
+import { withRelayClientTracing } from "@hanzo/dev-shared/relayTracing";
 import {
   decodeRelayJwt,
   normalizeRelayIssuer,
@@ -36,8 +36,8 @@ import {
   RELAY_MINT_REQUEST_TYP,
   RELAY_MINT_RESPONSE_TYP,
   verifyRelayJwt,
-} from "@hanzodev/shared/relayJwt";
-import { isSecureRelayUrl, normalizeSecureRelayUrl } from "@hanzodev/shared/relayUrl";
+} from "@hanzo/dev-shared/relayJwt";
+import { isSecureRelayUrl, normalizeSecureRelayUrl } from "@hanzo/dev-shared/relayUrl";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Signature from "effect/crypto/Signature";

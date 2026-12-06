@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import { checkZipDirectory } from "@hanzodev/client-runtime/zip/directory";
+import { checkZipDirectory } from "@hanzo/dev-client-runtime/zip/directory";
 import { SaxesParser } from "saxes";
 import { externalUrl } from "./office/links";
 

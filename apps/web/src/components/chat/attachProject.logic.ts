@@ -1,5 +1,5 @@
-import { isScratchProject } from "@hanzodev/client-runtime/state/projects";
-import type { EnvironmentId, ProjectId } from "@hanzodev/contracts";
+import { isScratchProject } from "@hanzo/dev-client-runtime/state/projects";
+import type { EnvironmentId, ProjectId } from "@hanzo/dev-contracts";
 
 interface ProjectOption {
   readonly id: ProjectId;

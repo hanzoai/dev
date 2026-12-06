@@ -1,4 +1,4 @@
-import { ProviderDriverKind, ProviderInstanceId } from "@hanzodev/contracts";
+import { ProviderDriverKind, ProviderInstanceId } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { nextTextGeneratorId, textGeneratorBrand } from "./textGenerators";

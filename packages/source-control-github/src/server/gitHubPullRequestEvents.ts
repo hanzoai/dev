@@ -1,4 +1,4 @@
-import { normalizeHost } from "@hanzodev/source-control-core/server/pullRequestUtils";
+import { normalizeHost } from "@hanzo/dev-source-control-core/server/pullRequestUtils";
 import * as Clock from "effect/Clock";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";

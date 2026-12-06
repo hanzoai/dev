@@ -1,17 +1,17 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
 import { NativeScrollView } from "../../native/NativeScrollViewMarker";
 import { LegendList } from "@legendapp/list/react-native";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
-import { squashAtomCommandFailure } from "@hanzodev/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
 import {
   emptySelection,
   isSelected,
   changeBatches,
   selectionChanges,
   toggleSelection,
-} from "@hanzodev/client-runtime/pull-request-selection";
-import type { PullRequestLabelCandidate } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/pull-request-selection";
+import type { PullRequestLabelCandidate } from "@hanzo/dev-contracts";
 import { AsyncResult } from "effect/reactivity";
 import { T, useGT } from "gt-react-native";
 import { useEffect, useState } from "react";

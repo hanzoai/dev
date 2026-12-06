@@ -36,9 +36,9 @@ const RESTRICTED_IMPORT_PATHS = [
       "Use LegendList from @legendapp/list/react-native, with renderScrollComponent={NativeScrollView} in a screen. Pass whatever renderItem reads through extraData: rows only re-render when their item or extraData changes.",
   },
   {
-    name: "@hanzodev/client-runtime",
+    name: "@hanzo/dev-client-runtime",
     message:
-      "Import from an explicit @hanzodev/client-runtime/* subpath. The package has no root export.",
+      "Import from an explicit @hanzo/dev-client-runtime/* subpath. The package has no root export.",
   },
   {
     name: "@pierre/diffs/react",
@@ -445,16 +445,16 @@ export default defineConfig({
                     "expo",
                     "expo-*",
                     "lucide-react",
-                    "@hanzodev/client-runtime",
-                    "@hanzodev/client-runtime/*",
+                    "@hanzo/dev-client-runtime",
+                    "@hanzo/dev-client-runtime/*",
                     "../client/*",
                     "../server/*",
                     "../../client/*",
                     "../../server/*",
                     "../../../client/*",
                     "../../../server/*",
-                    "@hanzodev/source-control-*/client/*",
-                    "@hanzodev/source-control-*/server/*",
+                    "@hanzo/dev-source-control-*/client/*",
+                    "@hanzo/dev-source-control-*/server/*",
                   ],
                   message:
                     "Shared forge definitions load on the server and every client; keep UI and server code out.",
@@ -474,7 +474,7 @@ export default defineConfig({
               patterns: [
                 {
                   group: [
-                    "@hanzodev/source-control-*/client/*",
+                    "@hanzo/dev-source-control-*/client/*",
                     "../client/*",
                     "../../client/*",
                     "../../../client/*",
@@ -618,7 +618,7 @@ export default defineConfig({
           "react/jsx-no-constructed-context-values": "off",
           "react/memo-dependencies": "error",
           "react/preserve-manual-memoization": "error",
-          // Render-time clock reads use @hanzodev/client-runtime/clock or state seeded with the
+          // Render-time clock reads use @hanzo/dev-client-runtime/clock or state seeded with the
           // time; any other read carries a suppression that says why. oxlint also flags time reads
           // inside event handlers (oxc#27309); those suppressions cite it.
           "react/purity": "error",

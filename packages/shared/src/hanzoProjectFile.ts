@@ -1,7 +1,7 @@
 import * as Exit from "effect/Exit";
 import * as Schema from "effect/Schema";
 
-import { HanzoProjectFile, HANZO_PROJECT_FILE_SCHEMA_URL } from "@hanzodev/contracts";
+import { HanzoProjectFile, HANZO_PROJECT_FILE_SCHEMA_URL } from "@hanzo/dev-contracts";
 
 import { fromLenientJson } from "./schemaJson.ts";
 

@@ -17,9 +17,9 @@ import {
   mcpClientScopes,
   parseMcpApprovalCode,
   type RuntimeMode,
-} from "@hanzodev/contracts";
-import { DEFAULT_HOSTED_APP_URL } from "@hanzodev/shared/connectAuth";
-import { encodeOAuthScope } from "@hanzodev/shared/oauthScope";
+} from "@hanzo/dev-contracts";
+import { DEFAULT_HOSTED_APP_URL } from "@hanzo/dev-shared/connectAuth";
+import { encodeOAuthScope } from "@hanzo/dev-shared/oauthScope";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Digest from "effect/crypto/Digest";

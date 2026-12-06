@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { upgradeLegacyContextMessage } from "@hanzodev/shared/composerContextLegacy";
-import { formatComposerContextReference } from "@hanzodev/shared/composerContextReferences";
+import { upgradeLegacyContextMessage } from "@hanzo/dev-shared/composerContextLegacy";
+import { formatComposerContextReference } from "@hanzo/dev-shared/composerContextReferences";
 
 import { pullRequestComposerContext } from "../../lib/composerContext";
 

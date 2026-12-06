@@ -1,4 +1,4 @@
-import { splitPullRequestBody } from "@hanzodev/client-runtime/pull-request-markdown";
+import { splitPullRequestBody } from "@hanzo/dev-client-runtime/pull-request-markdown";
 import {
   PullRequestImageAttachment,
   PullRequestMedia,

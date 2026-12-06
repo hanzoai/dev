@@ -2,8 +2,8 @@ import {
   resolveDeviceModelId,
   type DeviceAccessorySource,
   type DeviceModelSource,
-} from "@hanzodev/client-runtime/device/model";
-import type { DevicePlatform } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/device/model";
+import type { DevicePlatform } from "@hanzo/dev-contracts";
 import iphoneDuo from "./models/iphone-duo.glb?url";
 import iphone18Pro from "./models/iphone-18-pro.glb?url";
 import iphone18ProMax from "./models/iphone-18-pro-max.glb?url";

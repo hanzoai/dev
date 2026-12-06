@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { DesktopUpdateState } from "@hanzodev/contracts";
+import type { DesktopUpdateState } from "@hanzo/dev-contracts";
 
 import {
   canCheckForUpdate,

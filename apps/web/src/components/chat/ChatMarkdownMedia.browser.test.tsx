@@ -1,5 +1,5 @@
-import type { PreparedConnection } from "@hanzodev/client-runtime/connection";
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import type { PreparedConnection } from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
 import { describe, expect, it, vi } from "vite-plus/test";
@@ -32,8 +32,8 @@ vi.mock(import("~/state/assets"), async (original) => {
 });
 vi.mock(import("~/state/session"), async (original) => {
   const { Option } = await import("effect");
-  const { PrimaryConnectionTarget } = await import("@hanzodev/client-runtime/connection");
-  const { EnvironmentId } = await import("@hanzodev/contracts");
+  const { PrimaryConnectionTarget } = await import("@hanzo/dev-client-runtime/connection");
+  const { EnvironmentId } = await import("@hanzo/dev-contracts");
   const target = new PrimaryConnectionTarget({
     environmentId: EnvironmentId.make("environment-1"),
     label: "Local",

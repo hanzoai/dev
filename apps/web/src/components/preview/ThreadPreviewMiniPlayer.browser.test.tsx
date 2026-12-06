@@ -1,8 +1,8 @@
 import "~/index.css";
 
 import { RegistryContext } from "@effect/atom-react";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { type DeviceServiceState, type EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { type DeviceServiceState, type EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useState } from "react";
 import { expect, it, vi } from "vite-plus/test";

@@ -10,12 +10,12 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 import { ChildProcessSpawner } from "effect/process";
 import * as TestClock from "effect/testing/TestClock";
 
-import { DEFAULT_SERVER_SETTINGS, ServerSettingsError } from "@hanzodev/contracts";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import * as SourceControlRateLimit from "@hanzodev/source-control-core/server/SourceControlRateLimit";
-import { readSourceControlHostSettings } from "@hanzodev/source-control-core/shared/definition";
-import { applyServerSettingsPatch } from "@hanzodev/shared/serverSettings";
-import * as TestSourceControlHost from "@hanzodev/source-control-testing/TestSourceControlHost";
+import { DEFAULT_SERVER_SETTINGS, ServerSettingsError } from "@hanzo/dev-contracts";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import * as SourceControlRateLimit from "@hanzo/dev-source-control-core/server/SourceControlRateLimit";
+import { readSourceControlHostSettings } from "@hanzo/dev-source-control-core/shared/definition";
+import { applyServerSettingsPatch } from "@hanzo/dev-shared/serverSettings";
+import * as TestSourceControlHost from "@hanzo/dev-source-control-testing/TestSourceControlHost";
 
 import * as GitHubClient from "../shared/definition.ts";
 import * as GitHubAppAccess from "./GitHubAppAccess.ts";

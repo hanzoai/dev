@@ -1,4 +1,4 @@
-import type { PickedElementPayload } from "@hanzodev/contracts";
+import type { PickedElementPayload } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { normalizeElementContextSelection } from "./elementContext";

@@ -2,9 +2,9 @@ import {
   HANZO_PROJECT_FILE_NAME,
   type EnvironmentId,
   type HanzoProjectFile,
-} from "@hanzodev/contracts";
-import { parseHanzoProjectFile } from "@hanzodev/shared/hanzoProjectFile";
-import { executeAtomQuery } from "@hanzodev/client-runtime/state/runtime";
+} from "@hanzo/dev-contracts";
+import { parseHanzoProjectFile } from "@hanzo/dev-shared/hanzoProjectFile";
+import { executeAtomQuery } from "@hanzo/dev-client-runtime/state/runtime";
 
 import {
   getProjectFileQueryAtom,

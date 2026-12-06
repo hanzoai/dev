@@ -1,4 +1,4 @@
-import type { IssueListEntry } from "@hanzodev/contracts";
+import type { IssueListEntry } from "@hanzo/dev-contracts";
 import { T, useGT, useMessages, Var } from "gt-react";
 import { ExternalLinkIcon } from "lucide-react";
 

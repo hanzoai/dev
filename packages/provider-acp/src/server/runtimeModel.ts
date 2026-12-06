@@ -9,13 +9,13 @@ import * as EffectAcpSchemaV1 from "effect-acp/schema-v1";
 import {
   deriveToolActivityPresentation,
   mergeToolActivityData,
-} from "@hanzodev/shared/toolActivity";
-import { HANZO_MCP_TOOL_NAMES } from "@hanzodev/shared/hanzoMcpToolPresentation";
+} from "@hanzo/dev-shared/toolActivity";
+import { HANZO_MCP_TOOL_NAMES } from "@hanzo/dev-shared/hanzoMcpToolPresentation";
 import type {
   OrchestrationV2ProviderThreadNativeMetadata,
   ThreadTokenUsageSnapshot,
   ToolLifecycleItemType,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);

@@ -3,9 +3,9 @@ import {
   SourceControlSignInError,
   type SourceControlSignInFailure,
   type SourceControlSignInPrompt,
-} from "@hanzodev/contracts";
-import * as SourceControlHost from "@hanzodev/source-control-core/server/SourceControlHost";
-import { readSourceControlHostSettings } from "@hanzodev/source-control-core/shared/definition";
+} from "@hanzo/dev-contracts";
+import * as SourceControlHost from "@hanzo/dev-source-control-core/server/SourceControlHost";
+import { readSourceControlHostSettings } from "@hanzo/dev-source-control-core/shared/definition";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Deferred from "effect/Deferred";
@@ -19,7 +19,7 @@ import * as Schema from "effect/Schema";
 import * as Schedule from "effect/Schedule";
 import * as Semaphore from "effect/Semaphore";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 
 import * as GitHubClient from "../shared/definition.ts";
 
@@ -93,7 +93,7 @@ export class GitHubAppSignIn extends Context.Service<
     readonly wait: (host: string) => Effect.Effect<void, SourceControlSignInError>;
     readonly cancel: (host: string) => Effect.Effect<void>;
   }
->()("@hanzodev/source-control-github/server/GitHubAppSignIn") {}
+>()("@hanzo/dev-source-control-github/server/GitHubAppSignIn") {}
 
 interface PendingSignIn {
   readonly deferred: Deferred.Deferred<void, SourceControlSignInError>;

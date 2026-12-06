@@ -3,16 +3,16 @@ import {
   PrimaryConnectionTarget,
   type EnvironmentPresentation,
   type NetworkStatus,
-} from "@hanzodev/client-runtime/connection";
-import type { EnvironmentCatalogState } from "@hanzodev/client-runtime/state/connections";
-import type { EnvironmentShellSummary } from "@hanzodev/client-runtime/state/shell";
-import { EnvironmentId, type ServerConfig } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/connection";
+import type { EnvironmentCatalogState } from "@hanzo/dev-client-runtime/state/connections";
+import type { EnvironmentShellSummary } from "@hanzo/dev-client-runtime/state/shell";
+import { EnvironmentId, type ServerConfig } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { Atom, AtomRegistry } from "effect/reactivity";
 
 import { createWorkspaceConnectionAtoms } from "./workspace-connection-atoms";
 import { projectWorkspaceState } from "./workspaceModel";
-import { projectEnvironmentConnectionSummary as projectWorkspaceEnvironment } from "@hanzodev/client-runtime/state/presentation";
+import { projectEnvironmentConnectionSummary as projectWorkspaceEnvironment } from "@hanzo/dev-client-runtime/state/presentation";
 
 const ID = EnvironmentId.make("environment-1");
 function presentation(): EnvironmentPresentation {

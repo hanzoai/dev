@@ -1,15 +1,15 @@
-import { scopeProjectRef, scopeThreadRef } from "@hanzodev/client-runtime/environment";
+import { scopeProjectRef, scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import {
   normalizeProviderAccentColor,
   resolveProviderInstanceDisplayName,
   shouldShowInstanceBadge,
-} from "@hanzodev/client-runtime/state/provider-instance-display";
+} from "@hanzo/dev-client-runtime/state/provider-instance-display";
 import {
   resolveSubagentMetadata,
   subagentCardDetail,
-} from "@hanzodev/client-runtime/state/subagent-display";
-import { formatSubagentEffort } from "@hanzodev/client-runtime/state/thread-execution";
-import type { EnvironmentId, OrchestrationV2Subagent } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/subagent-display";
+import { formatSubagentEffort } from "@hanzo/dev-client-runtime/state/thread-execution";
+import type { EnvironmentId, OrchestrationV2Subagent } from "@hanzo/dev-contracts";
 import { msg, T, useMessages, Var } from "gt-react-native";
 import type { ReactNode } from "react";
 import { View } from "react-native";

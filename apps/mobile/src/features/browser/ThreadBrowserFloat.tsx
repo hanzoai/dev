@@ -1,6 +1,6 @@
 import { useIsFocused } from "@react-navigation/native";
-import type { EnvironmentId, PreviewSessionSnapshot, ThreadId } from "@hanzodev/contracts";
-import { previewPdfAssetUrl } from "@hanzodev/shared/preview";
+import type { EnvironmentId, PreviewSessionSnapshot, ThreadId } from "@hanzo/dev-contracts";
+import { previewPdfAssetUrl } from "@hanzo/dev-shared/preview";
 import * as Option from "effect/Option";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";

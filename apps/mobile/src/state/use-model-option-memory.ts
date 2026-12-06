@@ -1,4 +1,4 @@
-import type { ProviderOptionSelection } from "@hanzodev/contracts";
+import type { ProviderOptionSelection } from "@hanzo/dev-contracts";
 import { appAtomRegistry } from "./atom-registry";
 import {
   modelOptionMemoryAtom,

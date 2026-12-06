@@ -1,4 +1,4 @@
-import { sessionHasLegacyPermissions, type EnvironmentId } from "@hanzodev/contracts";
+import { sessionHasLegacyPermissions, type EnvironmentId } from "@hanzo/dev-contracts";
 import type { AnyRouter } from "@tanstack/react-router";
 import { msg } from "gt-react";
 import * as Schema from "effect/Schema";

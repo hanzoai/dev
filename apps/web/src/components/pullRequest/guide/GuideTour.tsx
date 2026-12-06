@@ -1,4 +1,4 @@
-import type { EnvironmentId, PullRequestRef, PullRequestReviewGuide } from "@hanzodev/contracts";
+import type { EnvironmentId, PullRequestRef, PullRequestReviewGuide } from "@hanzo/dev-contracts";
 import { T, Var } from "gt-react";
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 
@@ -19,7 +19,7 @@ import {
   useGuideRunStore,
   type GuideProgress,
 } from "./guideRunStore";
-import { stepTourPosition, stopFilePaths } from "@hanzodev/client-runtime/review-guide-tour";
+import { stepTourPosition, stopFilePaths } from "@hanzo/dev-client-runtime/review-guide-tour";
 import { useGuideDiffFiles } from "./useGuideDiffFiles";
 
 export function GuideTour({

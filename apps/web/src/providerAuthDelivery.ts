@@ -1,5 +1,5 @@
-import { runAtomCommand } from "@hanzodev/client-runtime/state/runtime";
-import { readCodexAuthDelivery } from "@hanzodev/shared/codexAuthHandoff";
+import { runAtomCommand } from "@hanzo/dev-client-runtime/state/runtime";
+import { readCodexAuthDelivery } from "@hanzo/dev-shared/codexAuthHandoff";
 import { msg } from "gt-react";
 
 import { toastManager } from "./components/ui/toast";

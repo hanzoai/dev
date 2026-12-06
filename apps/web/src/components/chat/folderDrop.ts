@@ -1,5 +1,5 @@
-import type { PreparedConnection } from "@hanzodev/client-runtime/connection";
-import { PRIMARY_LOCAL_ENVIRONMENT_ID, type EnvironmentId } from "@hanzodev/contracts";
+import type { PreparedConnection } from "@hanzo/dev-client-runtime/connection";
+import { PRIMARY_LOCAL_ENVIRONMENT_ID, type EnvironmentId } from "@hanzo/dev-contracts";
 
 import { desktopLocalBackendId, isDesktopLocalConnectionTarget } from "~/connection/desktopLocal";
 import { isLoopbackHostname } from "~/environments/primary/target";

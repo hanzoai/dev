@@ -1,13 +1,13 @@
 import { TimelinePendingApprovalRow } from "./TimelinePendingApprovalRow";
 import { WorkLogButton, WorkLogList, WorkLogRow } from "./WorkLog";
-import type { WorktreeSetupSnapshot } from "@hanzodev/contracts";
-import { type ToolActivityIcon } from "@hanzodev/contracts";
+import type { WorktreeSetupSnapshot } from "@hanzo/dev-contracts";
+import { type ToolActivityIcon } from "@hanzo/dev-contracts";
 import {
   liveThoughtLine,
   resolveViewedImageAsset,
   workEntriesViewedImagePaths,
-} from "@hanzodev/client-runtime/work-log/presentation";
-import { resolveWorkGroupScrollAnchor } from "@hanzodev/client-runtime/work-log/scroll-anchor";
+} from "@hanzo/dev-client-runtime/work-log/presentation";
+import { resolveWorkGroupScrollAnchor } from "@hanzo/dev-client-runtime/work-log/scroll-anchor";
 import { useAssetUrls } from "~/assets/assetUrls";
 import { observeResize } from "~/lib/observeResize";
 import { tickTextContent } from "~/lib/tickTextContent";
@@ -32,7 +32,7 @@ import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { Spinner } from "../ui/spinner";
 import { WorktreeSetupCard } from "./WorktreeSetupCard";
 import { cn } from "~/lib/utils";
-import { type TimestampFormat } from "@hanzodev/contracts/settings";
+import { type TimestampFormat } from "@hanzo/dev-contracts/settings";
 import {
   TimelineRowCtx,
   TimelineRowActivityCtx,

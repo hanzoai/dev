@@ -1,4 +1,4 @@
-import { presentThreadShell } from "@hanzodev/client-runtime/state/shell";
+import { presentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import type {
   EnvironmentId,
   ThreadId,
@@ -6,7 +6,7 @@ import type {
   ModelSelection,
   RuntimeMode,
   ProviderInteractionMode,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as DateTime from "effect/DateTime";
 import { msg } from "gt-react-native";
 

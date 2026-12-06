@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
-import { MessageId, ProviderDriverKind, ProviderTurnId, ThreadId } from "@hanzodev/contracts";
-import * as KeyedLock from "@hanzodev/shared/KeyedLock";
-import * as ProviderAdapter from "@hanzodev/provider-core/server/ProviderAdapter";
+import { MessageId, ProviderDriverKind, ProviderTurnId, ThreadId } from "@hanzo/dev-contracts";
+import * as KeyedLock from "@hanzo/dev-shared/KeyedLock";
+import * as ProviderAdapter from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";

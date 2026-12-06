@@ -1,5 +1,5 @@
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { isWindowsDrivePath } from "@hanzodev/shared/path";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { isWindowsDrivePath } from "@hanzo/dev-shared/path";
 import * as Effect from "effect/Effect";
 import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";

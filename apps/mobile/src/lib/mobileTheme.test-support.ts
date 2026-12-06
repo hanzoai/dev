@@ -7,7 +7,7 @@ import {
   type MobileThemeVariables,
 } from "./mobileTheme";
 
-import { ZEN_THEME } from "@hanzodev/shared/themePalettes";
+import { ZEN_THEME } from "@hanzo/dev-shared/themePalettes";
 
 const MOBILE_THEME_VARIABLE_NAMES = Object.keys(
   createMobileThemeVariables(ZEN_THEME.colors, "light"),

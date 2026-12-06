@@ -1,4 +1,4 @@
-import type { RelayAgentActivityAggregateState } from "@hanzodev/contracts/relay";
+import type { RelayAgentActivityAggregateState } from "@hanzo/dev-contracts/relay";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../i18n/messages";

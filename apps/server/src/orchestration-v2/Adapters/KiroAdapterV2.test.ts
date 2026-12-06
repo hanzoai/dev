@@ -15,9 +15,9 @@ import {
   type RuntimeMode,
   type RuntimeRequestId,
   ThreadId,
-} from "@hanzodev/contracts";
-import { resolveSelfInvocation } from "@hanzodev/shared/nodeRuntime";
-import { htmlRenderFromToolItem } from "@hanzodev/shared/toolOutput";
+} from "@hanzo/dev-contracts";
+import { resolveSelfInvocation } from "@hanzo/dev-shared/nodeRuntime";
+import { htmlRenderFromToolItem } from "@hanzo/dev-shared/toolOutput";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -34,10 +34,10 @@ import * as TestClock from "effect/testing/TestClock";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import type * as EffectAcpSchema from "effect-acp/compat";
 
-import * as TestProviderHost from "@hanzodev/provider-testing/TestProviderHost";
-import type * as AcpSessionRuntime from "@hanzodev/provider-acp/server/AcpSessionRuntime";
-import * as IdAllocator from "@hanzodev/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@hanzodev/provider-core/server/McpProviderSessions";
+import * as TestProviderHost from "@hanzo/dev-provider-testing/TestProviderHost";
+import type * as AcpSessionRuntime from "@hanzo/dev-provider-acp/server/AcpSessionRuntime";
+import * as IdAllocator from "@hanzo/dev-provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@hanzo/dev-provider-core/server/McpProviderSessions";
 import {
   ProviderAdapterTurnStartError,
   type ProviderAdapterV2Error,
@@ -45,7 +45,7 @@ import {
   type ProviderAdapterV2TurnInput,
   ProviderCompactionUnsupportedError,
   ProviderAdapterV2RuntimePolicy,
-} from "@hanzodev/provider-core/server/ProviderAdapter";
+} from "@hanzo/dev-provider-core/server/ProviderAdapter";
 import {
   decodeAcpReplayTranscript,
   makeAcpReplayCompletenessAssertion,
@@ -54,16 +54,16 @@ import {
 import {
   makeProviderReplayGate,
   type ProviderReplayGate,
-} from "@hanzodev/provider-testing/replayGate";
-import { readProviderReplayTranscript } from "@hanzodev/provider-testing/replayTranscript";
-import { KiroSettings } from "@hanzodev/provider-kiro/settings";
+} from "@hanzo/dev-provider-testing/replayGate";
+import { readProviderReplayTranscript } from "@hanzo/dev-provider-testing/replayTranscript";
+import { KiroSettings } from "@hanzo/dev-provider-kiro/settings";
 import {
   KIRO_PROVIDER,
   kiroApprovalOptions,
   kiroAutopilotValue,
   kiroPermissionDisposition,
   makeKiroAdapterV2,
-} from "@hanzodev/provider-kiro/testing";
+} from "@hanzo/dev-provider-kiro/testing";
 
 const testLayer = Layer.mergeAll(
   NodeServices.layer,

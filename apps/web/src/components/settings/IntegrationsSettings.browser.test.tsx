@@ -1,6 +1,6 @@
-import { PrimaryConnectionTarget } from "@hanzodev/client-runtime/connection";
-import { EnvironmentId, ProjectId, ServerConfig } from "@hanzodev/contracts";
-import { DEFAULT_CLIENT_SETTINGS } from "@hanzodev/contracts/settings";
+import { PrimaryConnectionTarget } from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentId, ProjectId, ServerConfig } from "@hanzo/dev-contracts";
+import { DEFAULT_CLIENT_SETTINGS } from "@hanzo/dev-contracts/settings";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { expect, it, vi } from "vite-plus/test";

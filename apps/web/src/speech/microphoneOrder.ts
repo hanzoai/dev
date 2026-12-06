@@ -1,4 +1,4 @@
-import type { ClientSettings, VoiceMicrophoneEntry } from "@hanzodev/contracts";
+import type { ClientSettings, VoiceMicrophoneEntry } from "@hanzo/dev-contracts";
 
 import type { BrowserMicrophone } from "./browserMicrophones";
 

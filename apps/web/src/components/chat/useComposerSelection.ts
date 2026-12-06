@@ -1,5 +1,5 @@
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
-import type { UnifiedSettings } from "@hanzodev/contracts";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
+import type { UnifiedSettings } from "@hanzo/dev-contracts";
 import { useMessages } from "gt-react";
 import type { Dispatch } from "react";
 import type { ComposerThreadTarget, DraftSessionState } from "../../composerDraftStore";
@@ -12,9 +12,9 @@ import {
   type ServerProvider,
   type ThreadId,
   RuntimeMode,
-} from "@hanzodev/contracts";
-import type { deriveThreadStructureRuntime } from "@hanzodev/client-runtime/state/thread-execution";
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
+} from "@hanzo/dev-contracts";
+import type { deriveThreadStructureRuntime } from "@hanzo/dev-client-runtime/state/thread-execution";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
 import { type SetStateAction } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { toastManager } from "../ui/toast";

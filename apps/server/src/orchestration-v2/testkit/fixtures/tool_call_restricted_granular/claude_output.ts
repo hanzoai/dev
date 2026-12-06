@@ -1,4 +1,4 @@
-import type { ProviderReplayTranscript } from "@hanzodev/contracts";
+import type { ProviderReplayTranscript } from "@hanzo/dev-contracts";
 
 import type { OrchestratorV2ScenarioResult } from "../../OrchestratorScenario.ts";
 import {

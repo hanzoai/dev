@@ -16,8 +16,8 @@ import * as TestClock from "effect/testing/TestClock";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 import { beforeEach } from "vite-plus/test";
-import { buildProviderOptionSelectionsFromDescriptors } from "@hanzodev/shared/model";
-import { settingsSecretLiteral } from "@hanzodev/contracts";
+import { buildProviderOptionSelectionsFromDescriptors } from "@hanzo/dev-shared/model";
+import { settingsSecretLiteral } from "@hanzo/dev-contracts";
 
 import { OpenCodeSettings } from "../settings.ts";
 import * as OpenCodeRuntime from "./OpenCodeRuntime.ts";

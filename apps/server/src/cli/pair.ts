@@ -4,20 +4,20 @@ import {
   ExecutionEnvironmentDescriptor,
   ORCHESTRATION_PROTOCOL_VERSION,
   PortSchema,
-} from "@hanzodev/contracts";
-import { resolveWorktreeHanzoHome } from "@hanzodev/shared/devHome";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import { formatHostForUrl, isWildcardHost } from "@hanzodev/shared/hostClassification";
-import { DEFAULT_SIGNAL_EXPORT } from "@hanzodev/shared/observability";
-import { buildPairingAppLink } from "@hanzodev/shared/remote";
-import * as OtelEnvironment from "@hanzodev/shared/otelEnvironment";
+} from "@hanzo/dev-contracts";
+import { resolveWorktreeHanzoHome } from "@hanzo/dev-shared/devHome";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { formatHostForUrl, isWildcardHost } from "@hanzo/dev-shared/hostClassification";
+import { DEFAULT_SIGNAL_EXPORT } from "@hanzo/dev-shared/observability";
+import { buildPairingAppLink } from "@hanzo/dev-shared/remote";
+import * as OtelEnvironment from "@hanzo/dev-shared/otelEnvironment";
 import {
   buildTailscaleHttpsBaseUrl,
   DEFAULT_TAILSCALE_SERVE_PORT,
   ensureTailscaleServe,
   readTailscaleServeRootHolder,
   readTailscaleStatus,
-} from "@hanzodev/tailscale";
+} from "@hanzo/dev-tailscale";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";

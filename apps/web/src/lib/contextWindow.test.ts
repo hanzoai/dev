@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { ThreadStructureTurnItem } from "@hanzodev/client-runtime/state/shell";
-import { OrchestrationV2ProviderTurnTokenUsage } from "@hanzodev/contracts";
+import type { ThreadStructureTurnItem } from "@hanzo/dev-client-runtime/state/shell";
+import { OrchestrationV2ProviderTurnTokenUsage } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { formatContextWindowCompactionMessage } from "../components/chat/compaction.logic";
 import * as DateTime from "effect/DateTime";
@@ -11,13 +11,13 @@ import {
   ProviderThreadId,
   RunId,
   ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { makeThreadProjectionFixture } from "../test-fixtures";
 import {
   deriveLatestContextWindowSnapshot,
   latestProviderTurnTokenUsage,
   shouldOfferResumeCompaction,
-} from "@hanzodev/client-runtime/state/context-window";
+} from "@hanzo/dev-client-runtime/state/context-window";
 
 const decodeTokenUsage = Schema.decodeSync(OrchestrationV2ProviderTurnTokenUsage);
 

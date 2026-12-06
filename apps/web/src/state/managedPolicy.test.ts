@@ -1,4 +1,4 @@
-import { ProviderDriverKind, type ManagedPolicySummary } from "@hanzodev/contracts";
+import { ProviderDriverKind, type ManagedPolicySummary } from "@hanzo/dev-contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { managedInstanceLocks } from "./managedPolicy";

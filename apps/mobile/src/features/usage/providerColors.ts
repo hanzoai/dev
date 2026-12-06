@@ -1,4 +1,4 @@
-import type { UsageProviderKind } from "@hanzodev/contracts";
+import type { UsageProviderKind } from "@hanzo/dev-contracts";
 
 export function providerColors(scheme: "light" | "dark"): Record<UsageProviderKind, string> {
   return {

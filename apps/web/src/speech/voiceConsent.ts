@@ -1,4 +1,4 @@
-import { VoiceTranscriptionDestination } from "@hanzodev/contracts";
+import { VoiceTranscriptionDestination } from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { useSyncExternalStore } from "react";
 import { randomUUID } from "../lib/utils";

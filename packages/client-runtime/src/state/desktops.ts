@@ -1,4 +1,4 @@
-import { WS_METHODS, type EnvironmentId } from "@hanzodev/contracts";
+import { WS_METHODS, type EnvironmentId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import { Atom } from "effect/reactivity";
 import type { AtomRegistry } from "effect/reactivity";

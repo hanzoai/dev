@@ -1,4 +1,4 @@
-import type { DesktopWslState } from "@hanzodev/contracts";
+import type { DesktopWslState } from "@hanzo/dev-contracts";
 import { useGT } from "gt-react";
 import {
   ChartNoAxesColumnIcon,

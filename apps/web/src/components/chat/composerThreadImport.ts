@@ -1,4 +1,4 @@
-import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@hanzodev/contracts";
+import { PROVIDER_SEND_TURN_MAX_ATTACHMENTS } from "@hanzo/dev-contracts";
 
 export function remainingComposerAttachmentSlots(
   attachmentCount: number,

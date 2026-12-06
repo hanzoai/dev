@@ -1,5 +1,5 @@
-import type { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import type { ClientSettings } from "@hanzodev/contracts/settings";
+import type { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import type { ClientSettings } from "@hanzo/dev-contracts/settings";
 import { msg } from "gt-react";
 
 import completionUrl from "./assets/notification-completion.mp3";

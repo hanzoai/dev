@@ -1,5 +1,5 @@
-import { SourceControlProviderKind } from "@hanzodev/contracts";
-import { canonicalRepositoryPath } from "@hanzodev/shared/git";
+import { SourceControlProviderKind } from "@hanzo/dev-contracts";
+import { canonicalRepositoryPath } from "@hanzo/dev-shared/git";
 import {
   buildCommitUrl,
   changeRequestUrlBelow,
@@ -14,7 +14,7 @@ import {
   repositoryUrlFromPagePath,
   projectChangeRequestHost,
   remoteWebOrigin,
-} from "@hanzodev/source-control-core/shared/definition";
+} from "@hanzo/dev-source-control-core/shared/definition";
 import { icon } from "./icon.ts";
 
 const CHECKOUT_COMMAND = /^tea\s+(?:pr|pulls?)\s+(?:checkout|co)\s+(.+)$/i;

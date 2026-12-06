@@ -1,4 +1,4 @@
-import { DEFAULT_UNIFIED_SETTINGS } from "@hanzodev/contracts/settings";
+import { DEFAULT_UNIFIED_SETTINGS } from "@hanzo/dev-contracts/settings";
 import { useGT } from "gt-react";
 
 import { AdvancedSettings } from "./AdvancedSettings";

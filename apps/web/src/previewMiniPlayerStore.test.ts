@@ -1,5 +1,5 @@
-import { scopeThreadRef } from "@hanzodev/client-runtime/environment";
-import { type EnvironmentId, ThreadId } from "@hanzodev/contracts";
+import { scopeThreadRef } from "@hanzo/dev-client-runtime/environment";
+import { type EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 
 import {

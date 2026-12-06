@@ -1,5 +1,5 @@
-import { PullRequestContextMetadata } from "@hanzodev/contracts";
-import { serializeComposerFileLink } from "@hanzodev/shared/composerTrigger";
+import { PullRequestContextMetadata } from "@hanzo/dev-contracts";
+import { serializeComposerFileLink } from "@hanzo/dev-shared/composerTrigger";
 import { Option, Schema } from "effect";
 
 export const COMPOSER_MENTION_DRAG_TYPE = "application/x-hanzodev-composer-mention";

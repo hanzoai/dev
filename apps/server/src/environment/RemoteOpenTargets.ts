@@ -1,7 +1,7 @@
-import { type RemoteOpenTarget } from "@hanzodev/contracts";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
-import * as NetService from "@hanzodev/shared/Net";
-import { readTailscaleSshEnabled, readTailscaleStatus } from "@hanzodev/tailscale";
+import { type RemoteOpenTarget } from "@hanzo/dev-contracts";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import * as NetService from "@hanzo/dev-shared/Net";
+import { readTailscaleSshEnabled, readTailscaleStatus } from "@hanzo/dev-tailscale";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";

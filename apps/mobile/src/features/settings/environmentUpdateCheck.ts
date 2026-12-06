@@ -1,5 +1,5 @@
-import { errorDisplayMessage } from "@hanzodev/client-runtime/errors";
-import type { EnvironmentId } from "@hanzodev/contracts";
+import { errorDisplayMessage } from "@hanzo/dev-client-runtime/errors";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";

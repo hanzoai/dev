@@ -1,8 +1,8 @@
-import { thrownErrorMessage } from "@hanzodev/client-runtime/errors";
-import { splitFilePathPosition } from "@hanzodev/shared/fileLinks";
+import { thrownErrorMessage } from "@hanzo/dev-client-runtime/errors";
+import { splitFilePathPosition } from "@hanzo/dev-shared/fileLinks";
 import { isMacPlatform, isWindowsPlatform } from "./lib/utils";
 import { useAtomValue } from "@effect/atom-react";
-import { AuthOrchestrationOperateScope, type EnvironmentId } from "@hanzodev/contracts";
+import { AuthOrchestrationOperateScope, type EnvironmentId } from "@hanzo/dev-contracts";
 import { msg } from "gt-react";
 import type { DragEvent } from "react";
 

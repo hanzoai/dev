@@ -10,8 +10,8 @@ import {
   type SecretReference,
   type SecretRequestAnswerInput,
   type ThreadId,
-} from "@hanzodev/contracts";
-import * as SecretResolver from "@hanzodev/secret-provider-core/server/SecretResolver";
+} from "@hanzo/dev-contracts";
+import * as SecretResolver from "@hanzo/dev-secret-provider-core/server/SecretResolver";
 
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";

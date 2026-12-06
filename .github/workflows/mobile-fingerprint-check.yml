@@ -67,7 +67,7 @@ jobs:
           cache: true
           run-install: |
             args:
-              - --filter=@hanzodev/mobile...
+              - --filter=@hanzo/dev-mobile...
 
       - name: Expose pnpm
         if: steps.changes.outputs.relevant == 'true'
@@ -95,7 +95,7 @@ jobs:
           # Re-sync node_modules to the base commit's lockfile before
           # fingerprinting — a dep-changing PR must not fingerprint the base
           # against head's installed packages.
-          pnpm install --filter=@hanzodev/mobile...
+          pnpm install --filter=@hanzo/dev-mobile...
           cd apps/mobile
           for platform in ios android; do
             npx expo-updates fingerprint:generate --platform "$platform" > "$RUNNER_TEMP/fp/base/$platform.json"

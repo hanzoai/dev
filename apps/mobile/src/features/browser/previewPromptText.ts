@@ -1,4 +1,4 @@
-import type { PreviewStreamControl } from "@hanzodev/client-runtime/preview/server-browser-stream";
+import type { PreviewStreamControl } from "@hanzo/dev-client-runtime/preview/server-browser-stream";
 
 type Dialog = PreviewStreamControl["dialog"];
 

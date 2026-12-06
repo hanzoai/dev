@@ -8,7 +8,7 @@ describe("hanzo/no-global-process-runtime", () => {
   rule.valid(
     "allows injected host process references",
     `
-      import * as HostProcess from "@hanzodev/shared/HostProcess";
+      import * as HostProcess from "@hanzo/dev-shared/HostProcess";
       import * as Effect from "effect/Effect";
 
       export const isWindows = Effect.map(HostProcess.Platform, (platform) => platform === "win32");

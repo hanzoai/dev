@@ -1,4 +1,4 @@
-import type { ThreadSummary } from "@hanzodev/client-runtime/cloud-chat";
+import type { ThreadSummary } from "@hanzo/dev-client-runtime/cloud-chat";
 
 /** Pinned first, then newest: the order every surface lists conversations in. */
 export function orderThreads(threads: ReadonlyArray<ThreadSummary>): ReadonlyArray<ThreadSummary> {

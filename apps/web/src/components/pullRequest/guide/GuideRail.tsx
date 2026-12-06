@@ -1,11 +1,11 @@
-import type { PullRequestReviewGuideStop } from "@hanzodev/contracts";
+import type { PullRequestReviewGuideStop } from "@hanzo/dev-contracts";
 import { T, useGT, useMessages } from "gt-react";
 import { CheckIcon } from "lucide-react";
 
 import { cn } from "~/lib/utils";
 
 import { Badge } from "../../ui/badge";
-import { stopSubline } from "@hanzodev/client-runtime/review-guide-tour";
+import { stopSubline } from "@hanzo/dev-client-runtime/review-guide-tour";
 
 export function GuideRail({
   stops,

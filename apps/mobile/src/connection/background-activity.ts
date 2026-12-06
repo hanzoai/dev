@@ -1,11 +1,11 @@
-import { EnvironmentRegistry } from "@hanzodev/client-runtime/connection";
-import { EnvironmentRpcSubscriptionObserver, request } from "@hanzodev/client-runtime/rpc";
+import { EnvironmentRegistry } from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentRpcSubscriptionObserver, request } from "@hanzo/dev-client-runtime/rpc";
 import {
   type BackgroundScope,
   type ClientActivityReportInput,
   type EnvironmentId,
   WS_METHODS,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Clock from "effect/Clock";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

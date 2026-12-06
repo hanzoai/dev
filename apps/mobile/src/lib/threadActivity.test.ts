@@ -16,9 +16,9 @@ import {
   type OrchestrationV2RunAttempt,
   type OrchestrationV2ProjectedTurnItem,
   type OrchestrationV2TurnItem,
-} from "@hanzodev/contracts";
-import { deriveThreadCheckpointSummaries } from "@hanzodev/client-runtime/state/thread-checkpoints";
-import { summarizeToolGroup } from "@hanzodev/client-runtime/work-log/presentation";
+} from "@hanzo/dev-contracts";
+import { deriveThreadCheckpointSummaries } from "@hanzo/dev-client-runtime/state/thread-checkpoints";
+import { summarizeToolGroup } from "@hanzo/dev-client-runtime/work-log/presentation";
 import { getReviewSectionIdForCheckpoint } from "../features/review/reviewModel";
 import * as DateTime from "effect/DateTime";
 import { describe, expect, it } from "vite-plus/test";

@@ -1,11 +1,11 @@
-import type { EnvironmentThreadShell } from "@hanzodev/client-runtime/state/shell";
+import type { EnvironmentThreadShell } from "@hanzo/dev-client-runtime/state/shell";
 import {
   generateSpreadPinOrderKeys,
   pinOrderKeyBetween,
   planPinnedReorder,
-} from "@hanzodev/client-runtime/state/thread-sort";
-import { effectiveSnoozed } from "@hanzodev/client-runtime/state/thread-settled";
-import type { EnvironmentId } from "@hanzodev/contracts";
+} from "@hanzo/dev-client-runtime/state/thread-sort";
+import { effectiveSnoozed } from "@hanzo/dev-client-runtime/state/thread-settled";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../../i18n/messages";

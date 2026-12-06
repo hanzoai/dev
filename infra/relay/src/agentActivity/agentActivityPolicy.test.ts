@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import type { RelayAgentActivityState } from "@hanzodev/contracts/relay";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import type { RelayAgentActivityState } from "@hanzo/dev-contracts/relay";
 import { makeAggregateState } from "./agentActivityAggregate.ts";
 import {
   attentionTransitionRows,

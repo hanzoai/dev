@@ -1,5 +1,5 @@
 // @effect-diagnostics nodeBuiltinImport:off - the fake socket waits on Node timers.
-import { AuthSessionId } from "@hanzodev/contracts";
+import { AuthSessionId } from "@hanzo/dev-contracts";
 import {
   lengthPrefixed,
   splitMessages,
@@ -9,7 +9,7 @@ import {
   ZAP_HARNESS_STATUS_METHOD,
   ZAP_SESSION_METHOD,
   ZAP_SHELL_METHOD,
-} from "@hanzodev/shared/zapFrames";
+} from "@hanzo/dev-shared/zapFrames";
 import * as NodeTimersPromises from "node:timers/promises";
 import { assert, it } from "@effect/vitest";
 import { buildRequest, parseResponse, Status } from "@zap-proto/zap";

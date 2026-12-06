@@ -7,22 +7,22 @@ import {
   type Project,
   type RuntimeRequestId,
   type ThreadId,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   RelayApi,
   type RelayAgentActivityPublishProofPayload,
   type RelayAgentActivityState,
-} from "@hanzodev/contracts/relay";
+} from "@hanzo/dev-contracts/relay";
 import {
   type SubagentRequestAwareness,
   projectThreadAwarenessV2,
   subagentAwaitsUser,
   turnItemCanChangeUserWait,
-} from "@hanzodev/shared/agentAwareness";
-import { turnItemUpdateCanEndBackgroundWork } from "@hanzodev/shared/orchestrationV2PendingBackgroundWork";
-import { makeDrainableWorker } from "@hanzodev/shared/DrainableWorker";
-import { withRelayClientTracing } from "@hanzodev/shared/relayTracing";
-import { normalizeRelayIssuer, RELAY_ACTIVITY_PUBLISH_TYP } from "@hanzodev/shared/relayJwt";
+} from "@hanzo/dev-shared/agentAwareness";
+import { turnItemUpdateCanEndBackgroundWork } from "@hanzo/dev-shared/orchestrationV2PendingBackgroundWork";
+import { makeDrainableWorker } from "@hanzo/dev-shared/DrainableWorker";
+import { withRelayClientTracing } from "@hanzo/dev-shared/relayTracing";
+import { normalizeRelayIssuer, RELAY_ACTIVITY_PUBLISH_TYP } from "@hanzo/dev-shared/relayJwt";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";

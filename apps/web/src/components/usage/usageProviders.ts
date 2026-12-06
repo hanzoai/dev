@@ -1,6 +1,6 @@
-import type { UsageProviderKind } from "@hanzodev/contracts";
+import type { UsageProviderKind } from "@hanzo/dev-contracts";
 
-import { ProviderDriverKind } from "@hanzodev/contracts";
+import { ProviderDriverKind } from "@hanzo/dev-contracts";
 
 import type { UsageMetric } from "./usageShortcuts";
 

@@ -4,14 +4,14 @@ import {
   type AuthSessionState,
   type ExecutionEnvironmentCapabilities,
   type ServerProvider,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   CLI_RELEASES_PAGE_URL,
   cliReleaseChannelOf,
   cliReleaseIndexPageUrl,
   newestCliReleaseVersion,
-} from "@hanzodev/shared/cliRelease";
-import { compareSemverVersions } from "@hanzodev/shared/semver";
+} from "@hanzo/dev-shared/cliRelease";
+import { compareSemverVersions } from "@hanzo/dev-shared/semver";
 import { msg } from "gt-react-native";
 import * as Schema from "effect/Schema";
 

@@ -1,5 +1,5 @@
-import type { EnvironmentId } from "@hanzodev/contracts";
-import { buildProjectGroups } from "@hanzodev/client-runtime/state/project-grouping";
+import type { EnvironmentId } from "@hanzo/dev-contracts";
+import { buildProjectGroups } from "@hanzo/dev-client-runtime/state/project-grouping";
 import { useLocale, useMessages } from "gt-react-native";
 import {
   createContext,

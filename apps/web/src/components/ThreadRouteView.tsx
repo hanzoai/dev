@@ -1,8 +1,8 @@
 import { useAtomValue } from "@effect/atom-react";
-import { parseScopedThreadKey, scopedThreadKey } from "@hanzodev/client-runtime/environment";
-import { parseThreadKey, threadKey } from "@hanzodev/client-runtime/state/entities";
-import { visibilityParentKey } from "@hanzodev/client-runtime/state/threads";
-import type { ScopedThreadRef } from "@hanzodev/contracts";
+import { parseScopedThreadKey, scopedThreadKey } from "@hanzo/dev-client-runtime/environment";
+import { parseThreadKey, threadKey } from "@hanzo/dev-client-runtime/state/entities";
+import { visibilityParentKey } from "@hanzo/dev-client-runtime/state/threads";
+import type { ScopedThreadRef } from "@hanzo/dev-contracts";
 import * as Option from "effect/Option";
 import { Navigate, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";

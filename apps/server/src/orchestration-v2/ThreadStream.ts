@@ -1,10 +1,10 @@
 import type {
   OrchestrationV2ThreadProjection,
   OrchestrationV2ThreadStreamItem,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 
-import { omitLocalVisibleTurnItems } from "@hanzodev/shared/orchestrationV2BoundedSnapshot";
-import { dedupeSnapshotBodies } from "@hanzodev/shared/orchestrationV2DedupedBodies";
+import { omitLocalVisibleTurnItems } from "@hanzo/dev-shared/orchestrationV2BoundedSnapshot";
+import { dedupeSnapshotBodies } from "@hanzo/dev-shared/orchestrationV2DedupedBodies";
 
 import {
   buildBoundedThreadProjection,

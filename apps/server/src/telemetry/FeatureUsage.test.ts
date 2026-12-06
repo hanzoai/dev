@@ -2,7 +2,7 @@ import {
   ORCHESTRATION_V2_WS_METHODS,
   OrchestrationV2Command,
   WS_METHODS,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import { expect, it } from "@effect/vitest";
 import * as Schema from "effect/Schema";
 

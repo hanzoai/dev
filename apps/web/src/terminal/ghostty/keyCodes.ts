@@ -1,4 +1,4 @@
-import { isMacPlatform, US_SHIFTED_TO_UNSHIFTED_KEYS } from "@hanzodev/shared/keybindings";
+import { isMacPlatform, US_SHIFTED_TO_UNSHIFTED_KEYS } from "@hanzo/dev-shared/keybindings";
 
 // This order mirrors GhosttyKey in ghostty/vt/key/event.h. The values are
 // intentionally derived from the official W3C-aligned enum instead of

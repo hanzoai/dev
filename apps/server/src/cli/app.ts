@@ -10,12 +10,12 @@ import {
   DesktopAppActivationResponse,
   type DesktopAppActivationPlatform,
   type DesktopAppActivationRequest,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import {
   resolveDesktopAppControlAddress,
   type DesktopAppControlAddress,
-} from "@hanzodev/shared/desktopAppControl";
-import * as HostProcess from "@hanzodev/shared/HostProcess";
+} from "@hanzo/dev-shared/desktopAppControl";
+import * as HostProcess from "@hanzo/dev-shared/HostProcess";
 import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as SecureRandom from "effect/crypto/SecureRandom";

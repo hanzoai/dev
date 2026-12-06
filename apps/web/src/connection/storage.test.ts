@@ -1,9 +1,9 @@
 import {
   ConnectionTransientError,
   PrimaryConnectionTarget,
-} from "@hanzodev/client-runtime/connection";
-import { EnvironmentId, ThreadId } from "@hanzodev/contracts";
-import { ConnectionCatalogDocument, Persistence } from "@hanzodev/client-runtime/platform";
+} from "@hanzo/dev-client-runtime/connection";
+import { EnvironmentId, ThreadId } from "@hanzo/dev-contracts";
+import { ConnectionCatalogDocument, Persistence } from "@hanzo/dev-client-runtime/platform";
 import { describe, expect, it } from "@effect/vitest";
 import * as Effect from "effect/Effect";
 import * as Deferred from "effect/Deferred";

@@ -1,11 +1,11 @@
-import { BearerConnectionTarget } from "@hanzodev/client-runtime/connection";
-import { VoiceInputController } from "@hanzodev/client-runtime/voice-input";
+import { BearerConnectionTarget } from "@hanzo/dev-client-runtime/connection";
+import { VoiceInputController } from "@hanzo/dev-client-runtime/voice-input";
 import {
   DEFAULT_SPEECH_TRANSCRIPTION_OPTIONS,
   EnvironmentId,
   type EnvironmentSpeechStatus,
-} from "@hanzodev/contracts";
-import { decodeSpeechPcmRequest } from "@hanzodev/shared/speech";
+} from "@hanzo/dev-contracts";
+import { decodeSpeechPcmRequest } from "@hanzo/dev-shared/speech";
 import { expect, it, vi } from "vite-plus/test";
 
 import { stubGlobal } from "../../test/render";
@@ -14,7 +14,7 @@ import { createBrowserVoiceInputPlatform } from "./browserVoiceInput";
 vi.mock("../connection/runtime", async () => {
   const [{ Atom }, { layerRemoteHttpClient }] = await Promise.all([
     import("effect/reactivity"),
-    import("@hanzodev/client-runtime/rpc"),
+    import("@hanzo/dev-client-runtime/rpc"),
   ]);
   return {
     connectionAtomRuntime: Atom.runtime(

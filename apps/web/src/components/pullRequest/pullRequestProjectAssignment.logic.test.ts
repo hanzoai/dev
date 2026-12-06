@@ -4,7 +4,7 @@ import {
   type EnvironmentId,
   type ProjectId,
   type PullRequestProviderSummary,
-} from "@hanzodev/contracts";
+} from "@hanzo/dev-contracts";
 import * as Schema from "effect/Schema";
 import { describe, expect, it } from "vite-plus/test";
 
