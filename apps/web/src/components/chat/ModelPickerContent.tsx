@@ -25,7 +25,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { ChevronRightIcon } from "lucide-react";
+import { ChevronRightIcon, DownloadIcon } from "lucide-react";
 import { ModelListRow } from "./ModelListRow";
 import { isLocalEngineInstanceId } from "@hanzo/dev-shared/localAi";
 import { ModelPickerSidebar } from "./ModelPickerSidebar";
@@ -704,6 +704,21 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
     return [...available, ...disabled];
   })();
   const showSidebar = !isSearching && sidebarInstanceEntries.length > 0;
+  // Hide redundant Hanzo tabs when Enso already surfaces all of their models (no H logo clutter).
+  const hiddenSidebarInstanceIds = (() => {
+    if (ensoTabAnchor(sidebarInstanceEntries) === null) return undefined;
+    const hidden = new Set<ProviderInstanceId>();
+    for (const entry of sidebarInstanceEntries) {
+      if (entry.driverKind !== "hanzo") continue;
+      const hasNonEnsoModel = flatModels.some(
+        (m) => m.instanceId === entry.instanceId && !isEnsoModel(m.slug),
+      );
+      if (!hasNonEnsoModel) {
+        hidden.add(entry.instanceId);
+      }
+    }
+    return hidden.size > 0 ? hidden : undefined;
+  })();
   const instanceOrder = instanceEntries.map((entry) => entry.instanceId);
 
   const filteredModels = (() => {
@@ -921,7 +936,9 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
       event.preventDefault();
       event.stopPropagation();
       const next = adjacentModelPickerProvider({
-        entries: sidebarInstanceEntries,
+        entries: hiddenSidebarInstanceIds
+          ? sidebarInstanceEntries.filter((entry) => !hiddenSidebarInstanceIds.has(entry.instanceId))
+          : sidebarInstanceEntries,
         selectedInstanceId,
         direction: command === "modelPicker.nextProvider" ? 1 : -1,
         disabledInstanceIds: lockedDisabledInstanceIds,
@@ -991,6 +1008,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
             onFocusSearch={focusSearchInput}
             instanceEntries={sidebarInstanceEntries}
             showFavorites
+            {...(hiddenSidebarInstanceIds ? { hiddenInstanceIds: hiddenSidebarInstanceIds } : {})}
             {...(props.onOpenProviderSetup
               ? {
                   onAddProvider: () => {
@@ -1314,6 +1332,28 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
               onRequestClose={onRequestClose}
               onOpenProviderSetup={onOpenProviderSetup}
             />
+            {!isSearching &&
+            (selectedInstanceId === "local" ||
+              selectedEntry?.driverKind === "local" ||
+              selectedEntry?.driverKind === "hanzo-local" ||
+              (selectedEntry !== undefined && isLocalEngineInstanceId(selectedEntry.instanceId))) ? (
+              <div className="shrink-0 border-t border-border/70 p-1.5">
+                <button
+                  type="button"
+                  data-testid="explore-install-local-ai"
+                  onClick={() => {
+                    onRequestClose?.();
+                    if (typeof window !== "undefined") {
+                      window.dispatchEvent(new CustomEvent("hanzo:open-local-ai"));
+                    }
+                  }}
+                  className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-foreground/10 hover:text-foreground"
+                >
+                  <DownloadIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                  <span>{gt("Explore & install local private AI")}</span>
+                </button>
+              </div>
+            ) : null}
             {props.listFooter}
           </div>
         </Combobox>

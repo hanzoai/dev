@@ -53,6 +53,8 @@ export interface ConnectedMachineRuntime {
 }
 
 export function parseDeviceModelId(id: string | null | undefined): ParsedDeviceModel | null;
+export function readWebBearerToken(headers?: HeadersInit): string | null;
+export function readWebOrgId(headers?: HeadersInit): string | null;
 export function synthesizeWebDeviceModels(
   devices: readonly WebTeamDevice[],
 ): Array<Record<string, unknown>>;
@@ -69,23 +71,22 @@ export function mergeTeamAndConnectedModels(
   opts: {
     apiBase: string;
     fetcher: typeof fetch;
-    token: string;
+    token: string | null;
     org: string | null;
   },
 ): Promise<unknown>;
-export function probeCloudLinkedDeviceRuntime(opts: {
-  apiBase: string;
-  fetcher: typeof fetch;
-  token: () => Promise<string>;
-  org?: string | null;
-  onEnvironments?: (envs: ConnectedEnvironmentInfo[]) => void;
-}): Promise<ConnectedMachineRuntime | null>;
+export function probeCloudLinkedDeviceRuntime(
+  apiBase: string,
+  getToken: () => string | null,
+  getOrg: () => string | null,
+  fetcher?: typeof fetch,
+): Promise<ConnectedMachineRuntime | null>;
 export function dispatchDeviceChatCompletion(
-  rawBody: string | null | undefined,
+  rawBody: string,
   opts: {
     apiBase: string;
     fetcher: typeof fetch;
-    token: string;
+    token: string | null;
     org: string | null;
     signal?: AbortSignal | null;
   },

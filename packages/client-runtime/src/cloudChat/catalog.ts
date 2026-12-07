@@ -33,6 +33,9 @@ const OWNERS: Readonly<Record<string, string>> = {
   openrouter: "openrouter",
   hanzo: "hanzo",
   hanzoai: "hanzo",
+  qwen: "qwen",
+  alibaba: "qwen",
+  dashscope: "qwen",
   zoo: "zoo",
   "zoo-labs": "zoo",
   zoolabs: "zoo",
@@ -42,6 +45,7 @@ const OWNERS: Readonly<Record<string, string>> = {
 
 const FAMILIES: ReadonlyArray<{ readonly driver: string; readonly pattern: RegExp }> = [
   { driver: "zoo", pattern: /^(zoo\/|zooai\/|zenlm\/)?zen(\d|[-_]|$)/i },
+  { driver: "qwen", pattern: /^(alibaba\/|qwen\/)?qwen/i },
   { driver: "claudeAgent", pattern: /^(anthropic\/)?claude/i },
   { driver: "codex", pattern: /^(openai\/)?(gpt|o\d|codex)/i },
   { driver: "grok", pattern: /^(xai\/)?grok/i },
@@ -59,23 +63,40 @@ const slug = (value: string) =>
  * from the model id. Hanzo's families and unknown models are Hanzo's.
  */
 export function cloudChatDriver(model: CloudChatModel): string {
-  const owner = model.provider === undefined ? "" : slug(model.provider);
+  const rawId = model.id.trim();
+  if (
+    rawId.startsWith("local:") ||
+    rawId.startsWith("device:") ||
+    rawId.startsWith("team:")
+  ) {
+    return LOCAL_CHAT_DRIVER;
+  }
+  const rawProvider = model.provider?.trim() ?? "";
+  if (/^(my devices|team\s*·|local\b|hanzo-local|lm\s*studio|lmstudio)/i.test(rawProvider)) {
+    return LOCAL_CHAT_DRIVER;
+  }
+  const owner = rawProvider === "" ? "" : slug(rawProvider);
   const resolvedOwner = owner !== "" ? (OWNERS[owner] ?? owner) : "";
   if (resolvedOwner === LOCAL_CHAT_DRIVER) return LOCAL_CHAT_DRIVER;
   // Zen / Zoo Labs models always group under Zoo Labs (even when catalog tags owned_by: "hanzo").
   if (
     (resolvedOwner === "" || resolvedOwner === "hanzo") &&
-    /^(zoo\/|zooai\/|zenlm\/|hanzo\/)?zen(\d|[-_]|$)/i.test(model.id)
+    /^(zoo\/|zooai\/|zenlm\/|hanzo\/)?zen(\d|[-_]|$)/i.test(rawId)
   ) {
     return "zoo";
   }
+  // Qwen models group under Qwen (even when catalog tags owned_by: "hanzo" or omits owner).
+  if ((resolvedOwner === "" || resolvedOwner === "hanzo") && /^(alibaba\/|qwen\/)?qwen/i.test(rawId)) {
+    return "qwen";
+  }
   if (resolvedOwner !== "") return resolvedOwner;
-  return FAMILIES.find((family) => family.pattern.test(model.id))?.driver ?? "hanzo";
+  return FAMILIES.find((family) => family.pattern.test(rawId))?.driver ?? "hanzo";
 }
 
 const KNOWN_DRIVERS: Readonly<Record<string, true>> = {
   hanzo: true,
   zoo: true,
+  qwen: true,
   claudeAgent: true,
   codex: true,
   grok: true,
@@ -134,12 +155,12 @@ function localProvider(
           },
         ];
   const hasDetectedQwen = combined.some(
-    (item) => /\bqwen/i.test(item.slug) || /\bqwen/i.test(item.name),
+    (item) => /qwen/i.test(item.slug) || /qwen/i.test(item.name),
   );
   return {
     instanceId: ProviderInstanceId.make(LOCAL_CHAT_DRIVER),
     driver: ProviderDriverKind.make(LOCAL_CHAT_DRIVER),
-    displayName: hasDetectedQwen ? "Local Private AI (Qwen)" : "Local Private AI",
+    displayName: hasDetectedQwen ? "Devices · Local Private AI (Qwen)" : "Devices · Local Private AI",
     enabled: true,
     installed: true,
     version: null,
@@ -239,9 +260,14 @@ export function cloudChatProviders(
 
   const byDriver = new Map<string, ServerProviderModel[]>();
   const owners = new Map<string, string>();
+  const catalogLocalModels: CloudChatModel[] = [];
   for (const [index, model] of models.entries()) {
     if (isEnsoFreeModel(model.id, model.label)) continue;
     const driver = cloudChatDriver(model);
+    if (driver === LOCAL_CHAT_DRIVER) {
+      catalogLocalModels.push(model);
+      continue;
+    }
     const list = byDriver.get(driver) ?? [];
     if (!owners.has(driver) && model.provider !== undefined) owners.set(driver, model.provider);
     list.push({
@@ -271,7 +297,9 @@ export function cloudChatProviders(
     slashCommands: [],
     skills,
   }));
-  return local === undefined ? cloud : [...cloud, localProvider(local, skills)];
+  const showLocal =
+    options?.includeLocal || catalogLocalModels.length > 0 || local !== undefined;
+  return showLocal ? [...cloud, localProvider(local ?? [], skills, catalogLocalModels)] : cloud;
 }
 
 /**
