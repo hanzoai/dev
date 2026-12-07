@@ -163,9 +163,8 @@ export function FreehandEvalsPage() {
       }
     } catch (err) {
       setRunError(err instanceof Error ? err.message : String(err));
-    } finally {
-      setRunning(false);
     }
+    setRunning(false);
   };
 
   return (
