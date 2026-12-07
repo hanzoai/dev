@@ -26,6 +26,8 @@ export const FALLBACK_MODELS: ReadonlyArray<CloudChatModel> = [
   { id: "zen6", label: "Zen 6", provider: "zoo" },
   { id: "zen6-flash", label: "Zen 6 Flash", provider: "zoo" },
   { id: "zen6-coder", label: "Zen 6 Coder", provider: "zoo" },
+  { id: "qwen/qwen4-35b-a3b", label: "Qwen4 35B A3B", provider: "qwen" },
+  { id: "qwen/qwen4-max", label: "Qwen4 Max", provider: "qwen" },
   { id: "claude-opus-4-6", label: "Claude Opus 4.6", provider: "anthropic" },
   { id: "claude-sonnet-4-6", label: "Claude Sonnet 4.6", provider: "anthropic" },
   { id: "claude-haiku-4-5", label: "Claude Haiku 4.5", provider: "anthropic" },

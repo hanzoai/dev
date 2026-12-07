@@ -74,6 +74,7 @@ export const ModelPickerSidebar = memo(function ModelPickerSidebar(props: {
   onFocusSearch: () => void;
   instanceEntries: ReadonlyArray<ProviderInstanceEntry>;
   showFavorites?: boolean;
+  hiddenInstanceIds?: ReadonlySet<ProviderInstanceId>;
   disabledInstanceIds?: ReadonlySet<ProviderInstanceId>;
   selectableUnavailableInstanceIds?: ReadonlySet<ProviderInstanceId>;
   getDisabledInstanceTooltip?: (entry: ProviderInstanceEntry) => string;
@@ -192,7 +193,9 @@ export const ModelPickerSidebar = memo(function ModelPickerSidebar(props: {
             </div>
           ) : null}
 
-          {props.instanceEntries.map((entry) => {
+          {props.instanceEntries
+            .filter((entry) => !props.hiddenInstanceIds?.has(entry.instanceId))
+            .map((entry) => {
             const isUnavailable = !isProviderInstancePickerReady(entry);
             const isContextDisabled = props.disabledInstanceIds?.has(entry.instanceId) ?? false;
             const unavailableSelectionIsReachable =
@@ -240,6 +243,7 @@ export const ModelPickerSidebar = memo(function ModelPickerSidebar(props: {
                   acpRegistryAgentId={entry.acpRegistryAgentId}
                   acpRegistryIconUrl={entry.acpRegistryIconUrl}
                   showBadge={showInstanceBadge}
+                  hideHanzoWordmark
                   className="size-6 z-30"
                   iconClassName="size-5"
                   indicatorBackground={

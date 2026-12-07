@@ -20,25 +20,32 @@ import {
   ZooIcon,
 } from "../Icons";
 
+function normalizeModelSlugForBrand(slug: string): string {
+  let bare = slug.trim().toLowerCase();
+  const deviceMatch = bare.match(/^(?:device|team):[^:]+:[^:]+:(.+)$/);
+  if (deviceMatch?.[1]) {
+    bare = deviceMatch[1];
+  } else {
+    bare = bare.replace(/^(local|device|team):/, "");
+  }
+  // Strip filesystem directory prefixes like /Users/a/.hanzo/models/Qwen4-35B-A3B-3bit-text
+  if (bare.startsWith("/") || bare.includes("/models/")) {
+    bare = bare.split("/").pop() ?? bare;
+  }
+  return bare;
+}
+
 /** True for Zoo Labs / ZenLM models (cloud `zen7*`, `zen6*`, `zoo/*`, or local `local:zen-*`). */
 export function isZooZenModel(slug: string, subProvider?: string | null): boolean {
-  const bare = slug
-    .trim()
-    .toLowerCase()
-    .replace(/^(local|device|team):/, "")
-    .replace(/^(zoo|zooai|zenlm|hanzo)\//, "");
+  const bare = normalizeModelSlugForBrand(slug).replace(/^(zoo|zooai|zenlm|hanzo)\//, "");
   if (/^(zen(\d|[-_:]|$)|zoo(\d|[-_:]|$))/.test(bare)) return true;
   if (subProvider && /^(zoo|zenlm|zen\b)/i.test(subProvider.trim())) return true;
   return false;
 }
 
-/** True for Qwen models (local `qwen4*`, `qwen3*`, `local:qwen*`, or cloud `qwen/*`). */
+/** True for Qwen models (local `qwen4*`, `qwen3*`, filesystem paths, `local:qwen*`, or cloud `qwen/*`). */
 export function isQwenModel(slug: string, subProvider?: string | null): boolean {
-  const bare = slug
-    .trim()
-    .toLowerCase()
-    .replace(/^(local|device|team):/, "")
-    .replace(/^(alibaba|qwen|ollama|lmstudio)\//, "");
+  const bare = normalizeModelSlugForBrand(slug).replace(/^(alibaba|qwen|ollama|lmstudio|dashscope)\//, "");
   if (/^qwen(\d|[-_.:/]|$)/.test(bare)) return true;
   if (subProvider && /^qwen\b/i.test(subProvider.trim())) return true;
   return false;
@@ -137,17 +144,21 @@ export const ProviderInstanceIcon = memo(function ProviderInstanceIcon(props: {
   iconClassName?: string;
   badgeClassName?: string;
   indicatorBackground?: string;
+  hideHanzoWordmark?: boolean;
 }) {
   const isZooLabs = props.driverKind === "zoo" || /^zoo\b/i.test(props.displayName);
   const isQwenLocal =
     props.driverKind === "qwen" ||
     ((props.driverKind === "local" || props.driverKind === "hanzo-local") &&
       /qwen/i.test(props.displayName));
-  const isHanzoCloud = props.driverKind === "hanzo" && props.displayName === "Hanzo Cloud";
+  const isHanzoCloud =
+    (props.driverKind === "hanzo" &&
+      (props.displayName === "Hanzo Cloud" || props.hideHanzoWordmark === true)) ||
+    (props.driverKind === "hanzoGen" && props.hideHanzoWordmark === true);
   const isLocalHanzoNode =
     props.driverKind === "local" ||
     props.driverKind === "hanzo-local" ||
-    /local\s+(zen|device|node|private)|hanzo\s+engine/i.test(props.displayName);
+    /local\s+(zen|device|node|private)|devices\s*·\s*local|hanzo\s+engine/i.test(props.displayName);
   const Icon = isZooLabs
     ? ZooIcon
     : isQwenLocal

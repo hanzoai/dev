@@ -121,7 +121,7 @@ describe("cloud chat catalog", () => {
     );
     expect(providers.map((p) => [p.driver, p.displayName])).toEqual([
       ["zoo", "Zoo Labs"],
-      ["local", "Local Private AI (Qwen)"],
+      ["local", "Devices · Local Private AI (Qwen)"],
       ["hanzo", "Hanzo Cloud"],
     ]);
     expect(providers[1]?.models.map((m) => m.slug)).toEqual(["qwen4:35b-a3b"]);
@@ -185,7 +185,7 @@ describe("cloud chat catalog", () => {
     );
     expect(providers.map((p) => [p.driver, p.displayName])).toEqual([
       ["zoo", "Zoo Labs"],
-      ["local", "Local Private AI"],
+      ["local", "Devices · Local Private AI"],
       ["hanzo", "Hanzo Cloud"],
     ]);
     expect(providers[0]?.models.map((m) => m.slug)).toEqual(["zen5"]);
@@ -203,6 +203,38 @@ describe("cloud chat catalog", () => {
         { unifiedCloud: true },
       ).instanceId,
     ).toBe("hanzo");
+  });
+
+  it("routes linked-device models, path-based Qwen4 local models, and cloud Qwen4 models cleanly", () => {
+    const providers = cloudChatProviders(
+      [
+        { id: "enso-auto", label: "Enso", provider: "hanzo" },
+        { id: "zen7", label: "Zen 7", provider: "zenlm" },
+        {
+          id: "/Users/a/.hanzo/models/Qwen4-35B-A3B-3bit-text",
+          label: "Qwen4 35B A3B (Local)",
+          provider: "local",
+        },
+        {
+          id: "device:mac-1:lmstudio:zenlm/zen-nano-0.6b",
+          label: "Zen Nano 0.6B",
+          provider: "My Devices · Antje's MacBook",
+        },
+        { id: "qwen/qwen4-35b-a3b", label: "Qwen4 35B A3B", provider: "qwen" },
+      ],
+      [],
+      { unifiedCloud: true, includeLocal: true },
+    );
+    expect(providers.map((p) => [p.driver, p.displayName])).toEqual([
+      ["zoo", "Zoo Labs"],
+      ["local", "Devices · Local Private AI (Qwen)"],
+      ["hanzo", "Hanzo Cloud"],
+    ]);
+    expect(providers[1]?.models.map((m) => m.slug)).toEqual([
+      "/Users/a/.hanzo/models/Qwen4-35B-A3B-3bit-text",
+      "device:mac-1:lmstudio:zenlm/zen-nano-0.6b",
+    ]);
+    expect(cloudChatDriver({ id: "qwen/qwen4-35b-a3b", label: "Qwen4 35B A3B" })).toBe("qwen");
   });
 
   it("sends attachments in the request body, and only text to the thread store", async () => {
