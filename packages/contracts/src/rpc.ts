@@ -465,6 +465,14 @@ import {
   SourceControlSignInResult,
 } from "./sourceControl.ts";
 import { VcsError } from "./vcs.ts";
+import {
+  FreehandCloudResultsInput,
+  FreehandCloudResultsReport,
+  FreehandEvalError,
+  FreehandEvalReceipt,
+  FreehandEvalRunInput,
+  FreehandSuitesResult,
+} from "./freehandEval.ts";
 import { Project, ProjectMutation, ProjectMutationError } from "./project.ts";
 
 export const WS_METHODS = {
@@ -608,6 +616,9 @@ export const WS_METHODS = {
   serverReportClientActivity: "server.reportClientActivity",
   serverGetUsageSummary: "server.getUsageSummary",
   serverRefreshUsageRates: "server.refreshUsageRates",
+  harnessFreehandSuites: "harness.freehandSuites",
+  harnessFreehandRun: "harness.freehandRun",
+  harnessFreehandCloudResults: "harness.freehandCloudResults",
 
   scheduledTasksSubscribe: "scheduledTasks.subscribe",
   scheduledTasksUpsert: "scheduledTasks.upsert",
@@ -1137,6 +1148,24 @@ const WsServerRefreshUsageRatesRpc = Rpc.make(WS_METHODS.serverRefreshUsageRates
   payload: Schema.Struct({}),
   success: UsagePricing,
   error: EnvironmentAuthorizationError,
+});
+
+const WsHarnessFreehandSuitesRpc = Rpc.make(WS_METHODS.harnessFreehandSuites, {
+  payload: Schema.Struct({}),
+  success: FreehandSuitesResult,
+  error: Schema.Union([FreehandEvalError, EnvironmentAuthorizationError]),
+});
+
+const WsHarnessFreehandRunRpc = Rpc.make(WS_METHODS.harnessFreehandRun, {
+  payload: FreehandEvalRunInput,
+  success: FreehandEvalReceipt,
+  error: Schema.Union([FreehandEvalError, EnvironmentAuthorizationError]),
+});
+
+const WsHarnessFreehandCloudResultsRpc = Rpc.make(WS_METHODS.harnessFreehandCloudResults, {
+  payload: FreehandCloudResultsInput,
+  success: FreehandCloudResultsReport,
+  error: Schema.Union([FreehandEvalError, EnvironmentAuthorizationError]),
 });
 
 const WsServerSignalProcessRpc = Rpc.make(WS_METHODS.serverSignalProcess, {
@@ -2661,4 +2690,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsOrchestrationV2SubscribeThreadRpc,
   WsOrchestrationV2SubscribeCommandOutputRpc,
   WsOrchestrationV2SubscribePromptSuggestionRpc,
+  WsHarnessFreehandSuitesRpc,
+  WsHarnessFreehandRunRpc,
+  WsHarnessFreehandCloudResultsRpc,
 ).middleware(RpcScopeAuthorization);
