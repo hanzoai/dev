@@ -907,7 +907,139 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:24>",
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:command:provider-continuation%3Amessage%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:24>:<uuid:25>",
+    "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
+    "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
+    "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+    "providerInstanceId": "claudeAgent",
+    "occurredAt": "<time>",
+    "type": "run.created",
+    "payload": {
+      "id": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
+      "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
+      "ordinal": 2,
+      "providerInstanceId": "claudeAgent",
+      "modelSelection": {
+        "instanceId": "claudeAgent",
+        "model": "claude-sonnet-4-6"
+      },
+      "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
+      "userMessageId": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:24>",
+      "rootNodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+      "activeAttemptId": "run-attempt:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:attempt:1",
+      "status": "queued",
+      "queuePosition": 1,
+      "requestedAt": "<time>",
+      "startedAt": null,
+      "completedAt": null,
+      "checkpointId": null,
+      "contextHandoffId": null
+    }
+  },
+  {
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:command:provider-continuation%3Amessage%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:24>:<uuid:26>",
+    "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
+    "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
+    "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+    "providerInstanceId": "claudeAgent",
+    "occurredAt": "<time>",
+    "type": "run-attempt.created",
+    "payload": {
+      "id": "run-attempt:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:attempt:1",
+      "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
+      "attemptOrdinal": 1,
+      "rootNodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+      "providerInstanceId": "claudeAgent",
+      "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
+      "providerTurnId": null,
+      "reason": "initial",
+      "status": "pending",
+      "startedAt": null,
+      "completedAt": null
+    }
+  },
+  {
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:command:provider-continuation%3Amessage%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:24>:<uuid:27>",
+    "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
+    "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
+    "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+    "providerInstanceId": "claudeAgent",
+    "occurredAt": "<time>",
+    "type": "node.updated",
+    "payload": {
+      "id": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+      "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
+      "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
+      "parentNodeId": null,
+      "rootNodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+      "kind": "root_turn",
+      "status": "pending",
+      "countsForRun": true,
+      "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
+      "providerTurnId": null,
+      "nativeItemRef": null,
+      "runtimeRequestId": null,
+      "checkpointScopeId": "checkpoint-scope:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:name:root",
+      "startedAt": null,
+      "completedAt": null
+    }
+  },
+  {
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:command:provider-continuation%3Amessage%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:24>:<uuid:28>",
+    "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
+    "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
+    "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+    "providerInstanceId": "claudeAgent",
+    "occurredAt": "<time>",
+    "type": "checkpoint-scope.created",
+    "payload": {
+      "id": "checkpoint-scope:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:name:root",
+      "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
+      "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
+      "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+      "parentScopeId": null,
+      "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
+      "kind": "root_run",
+      "ordinalWithinParent": 0,
+      "advancesAppRunCount": true,
+      "cwd": "<workspace>",
+      "createdAt": "<time>"
+    }
+  },
+  {
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:command:provider-continuation%3Amessage%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:24>:<uuid:29>",
+    "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
+    "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
+    "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+    "providerInstanceId": "claudeAgent",
+    "occurredAt": "<time>",
+    "type": "message.updated",
+    "payload": {
+      "notification": {
+        "source": {
+          "kind": "background_task",
+          "work": "subagent",
+          "childThreadId": "thread:subagent:d9e7848ce876cae9"
+        },
+        "outcome": "completed",
+        "summary": "Subagent \"Agent A\" finished"
+      },
+      "createdBy": "agent",
+      "creationSource": "provider",
+      "id": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:24>",
+      "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
+      "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
+      "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
+      "role": "user",
+      "text": "Background task completed.",
+      "attachments": [],
+      "streaming": false,
+      "createdAt": "<time>",
+      "updatedAt": "<time>"
+    }
+  },
+  {
+    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:30>",
     "threadId": "thread:subagent:d9e7848ce876cae9",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aadf8739e67a7332fd%3Athread-root",
@@ -938,7 +1070,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:25>",
+    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:31>",
     "threadId": "thread:subagent:d9e7848ce876cae9",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aadf8739e67a7332fd%3Athread-root",
@@ -964,7 +1096,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:26>",
+    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:32>",
     "threadId": "thread:subagent:d9e7848ce876cae9",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aadf8739e67a7332fd%3Athread-root",
@@ -1003,7 +1135,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:27>",
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:33>",
     "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aadf8739e67a7332fd",
@@ -1041,7 +1173,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:28>",
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:34>",
     "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1:root",
@@ -1082,7 +1214,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3A6b29b01d1061fce8:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:29>",
+    "id": "event:thread:thread%3Asubagent%3A6b29b01d1061fce8:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:35>",
     "threadId": "thread:subagent:6b29b01d1061fce8",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1:root",
@@ -1135,7 +1267,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:30>",
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:36>",
     "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aaf966f58256a42913",
@@ -1166,7 +1298,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:31>",
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:37>",
     "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aaf966f58256a42913",
@@ -1205,7 +1337,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3A6b29b01d1061fce8:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:32>",
+    "id": "event:thread:thread%3Asubagent%3A6b29b01d1061fce8:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:38>",
     "threadId": "thread:subagent:6b29b01d1061fce8",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aaf966f58256a42913%3Athread-root",
@@ -1236,7 +1368,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3A6b29b01d1061fce8:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:33>",
+    "id": "event:thread:thread%3Asubagent%3A6b29b01d1061fce8:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:39>",
     "threadId": "thread:subagent:6b29b01d1061fce8",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aaf966f58256a42913%3Athread-root",
@@ -1262,7 +1394,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3A6b29b01d1061fce8:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:34>",
+    "id": "event:thread:thread%3Asubagent%3A6b29b01d1061fce8:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:40>",
     "threadId": "thread:subagent:6b29b01d1061fce8",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aaf966f58256a42913%3Athread-root",
@@ -1301,7 +1433,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:35>",
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:41>",
     "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aaf966f58256a42913",
@@ -1339,7 +1471,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:36>",
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:42>",
     "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1:root",
@@ -1376,7 +1508,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:37>",
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:43>",
     "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aadf8739e67a7332fd",
@@ -1415,7 +1547,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:38>",
+    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:44>",
     "threadId": "thread:subagent:d9e7848ce876cae9",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1:root",
@@ -1468,7 +1600,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:39>",
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:45>",
     "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aadf8739e67a7332fd",
@@ -1506,7 +1638,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:40>",
+    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:46>",
     "threadId": "thread:subagent:d9e7848ce876cae9",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aadf8739e67a7332fd%3Athread-root",
@@ -1539,7 +1671,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:41>",
+    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:47>",
     "threadId": "thread:subagent:d9e7848ce876cae9",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aadf8739e67a7332fd%3Athread-root",
@@ -1563,7 +1695,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:42>",
+    "id": "event:thread:thread%3Asubagent%3Ad9e7848ce876cae9:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:48>",
     "threadId": "thread:subagent:d9e7848ce876cae9",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:provider:claudeAgent:native-item:task%3Aadf8739e67a7332fd%3Athread-root",
@@ -1597,7 +1729,7 @@
     }
   },
   {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:43>",
+    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:provider-session:provider-session%3Aprovider-instance%3AclaudeAgent%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3A<uuid:2>:<uuid:49>",
     "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
     "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1",
     "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1:root",
@@ -1633,138 +1765,6 @@
         }
       },
       "goal": null,
-      "createdAt": "<time>",
-      "updatedAt": "<time>"
-    }
-  },
-  {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:command:provider-continuation%3Amessage%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:44>:<uuid:45>",
-    "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
-    "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
-    "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-    "providerInstanceId": "claudeAgent",
-    "occurredAt": "<time>",
-    "type": "run.created",
-    "payload": {
-      "id": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
-      "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
-      "ordinal": 2,
-      "providerInstanceId": "claudeAgent",
-      "modelSelection": {
-        "instanceId": "claudeAgent",
-        "model": "claude-sonnet-4-6"
-      },
-      "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
-      "userMessageId": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:44>",
-      "rootNodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-      "activeAttemptId": "run-attempt:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:attempt:1",
-      "status": "queued",
-      "queuePosition": 1,
-      "requestedAt": "<time>",
-      "startedAt": null,
-      "completedAt": null,
-      "checkpointId": null,
-      "contextHandoffId": null
-    }
-  },
-  {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:command:provider-continuation%3Amessage%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:44>:<uuid:46>",
-    "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
-    "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
-    "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-    "providerInstanceId": "claudeAgent",
-    "occurredAt": "<time>",
-    "type": "run-attempt.created",
-    "payload": {
-      "id": "run-attempt:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:attempt:1",
-      "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
-      "attemptOrdinal": 1,
-      "rootNodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-      "providerInstanceId": "claudeAgent",
-      "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
-      "providerTurnId": null,
-      "reason": "initial",
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null
-    }
-  },
-  {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:command:provider-continuation%3Amessage%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:44>:<uuid:47>",
-    "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
-    "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
-    "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-    "providerInstanceId": "claudeAgent",
-    "occurredAt": "<time>",
-    "type": "node.updated",
-    "payload": {
-      "id": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-      "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
-      "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
-      "parentNodeId": null,
-      "rootNodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-      "kind": "root_turn",
-      "status": "pending",
-      "countsForRun": true,
-      "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
-      "providerTurnId": null,
-      "nativeItemRef": null,
-      "runtimeRequestId": null,
-      "checkpointScopeId": "checkpoint-scope:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:name:root",
-      "startedAt": null,
-      "completedAt": null
-    }
-  },
-  {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:command:provider-continuation%3Amessage%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:44>:<uuid:48>",
-    "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
-    "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
-    "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-    "providerInstanceId": "claudeAgent",
-    "occurredAt": "<time>",
-    "type": "checkpoint-scope.created",
-    "payload": {
-      "id": "checkpoint-scope:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:name:root",
-      "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
-      "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
-      "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-      "parentScopeId": null,
-      "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
-      "kind": "root_run",
-      "ordinalWithinParent": 0,
-      "advancesAppRunCount": true,
-      "cwd": "<workspace>",
-      "createdAt": "<time>"
-    }
-  },
-  {
-    "id": "event:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:command:provider-continuation%3Amessage%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:44>:<uuid:49>",
-    "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
-    "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
-    "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-    "providerInstanceId": "claudeAgent",
-    "occurredAt": "<time>",
-    "type": "message.updated",
-    "payload": {
-      "notification": {
-        "source": {
-          "kind": "background_task",
-          "work": "subagent",
-          "childThreadId": "thread:subagent:d9e7848ce876cae9"
-        },
-        "outcome": "completed",
-        "summary": "Subagent \"Agent A\" finished"
-      },
-      "createdBy": "agent",
-      "creationSource": "provider",
-      "id": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:44>",
-      "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
-      "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
-      "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
-      "role": "user",
-      "text": "Background task completed.",
-      "attachments": [],
-      "streaming": false,
       "createdAt": "<time>",
       "updatedAt": "<time>"
     }
@@ -2805,7 +2805,7 @@
     "occurredAt": "<time>",
     "type": "turn-item.updated",
     "payload": {
-      "id": "turn-item:message:message%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:44>",
+      "id": "turn-item:message:message%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1%3A<uuid:24>",
       "threadId": "thread:fixture:claude_background_wake_before_queued_prompt:project:project%3Afixture%3Aclaude_background_wake_before_queued_prompt%3A<uuid:0>:<uuid:1>",
       "runId": "run:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:2",
       "nodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
@@ -2847,7 +2847,7 @@
         "model": "claude-sonnet-4-6"
       },
       "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
-      "userMessageId": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:44>",
+      "userMessageId": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:24>",
       "rootNodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
       "activeAttemptId": "run-attempt:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:attempt:1",
       "status": "starting",
@@ -3035,7 +3035,7 @@
         "model": "claude-sonnet-4-6"
       },
       "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
-      "userMessageId": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:44>",
+      "userMessageId": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:24>",
       "rootNodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
       "activeAttemptId": "run-attempt:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:attempt:1",
       "status": "running",
@@ -3375,7 +3375,7 @@
         "model": "claude-sonnet-4-6"
       },
       "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
-      "userMessageId": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:44>",
+      "userMessageId": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:24>",
       "rootNodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
       "activeAttemptId": "run-attempt:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:attempt:1",
       "status": "waiting",
@@ -3527,7 +3527,7 @@
         "model": "claude-sonnet-4-6"
       },
       "providerThreadId": "provider-thread:provider:claudeAgent:native-thread:pending%3Arun%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A1",
-      "userMessageId": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:44>",
+      "userMessageId": "message:thread:thread%3Afixture%3Aclaude_background_wake_before_queued_prompt%3Aproject%3Aproject%253Afixture%253Aclaude_background_wake_before_queued_prompt%253A<uuid:0>%3A<uuid:1>:ordinal:1:<uuid:24>",
       "rootNodeId": "node:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:root",
       "activeAttemptId": "run-attempt:run:run%3Athread%3Athread%253Afixture%253Aclaude_background_wake_before_queued_prompt%253Aproject%253Aproject%25253Afixture%25253Aclaude_background_wake_before_queued_prompt%25253A<uuid:0>%253A<uuid:1>%3Aordinal%3A2:attempt:1",
       "status": "completed",
