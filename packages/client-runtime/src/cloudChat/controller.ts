@@ -175,13 +175,32 @@ export function createCloudChatController(input: {
     (() => `t-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`);
   const now = input.now ?? Date.now;
 
+  const hasLocalFetchBridge = () =>
+    typeof window !== "undefined" &&
+    Boolean(
+      (window as unknown as { __HANZO_LOCAL_FETCH_INSTALLED__?: boolean })
+        .__HANZO_LOCAL_FETCH_INSTALLED__,
+    );
+
+  const readStoredString = (key: string): string | null => {
+    try {
+      if (typeof window === "undefined" || !window.localStorage) return null;
+      return window.localStorage.getItem(key)?.trim() || null;
+    } catch {
+      return null;
+    }
+  };
+
+  const persistedModel = readStoredString("hanzo.chat.lastModel");
+  const persistedEffort = readStoredString("hanzo.chat.effort");
+
   let models: ReadonlyArray<CloudChatModel> = FALLBACK_MODELS;
   let localModels: ReadonlyArray<LocalChatModel> = [];
   let macOnline = false;
-  let model = DEFAULT_MODEL_ID;
-  let effort: string | null = null;
+  let model = persistedModel ?? DEFAULT_MODEL_ID;
+  let effort: string | null = persistedEffort;
   let threads: ReadonlyArray<ThreadSummary> = [];
-  let modelChosen = false;
+  let modelChosen = persistedModel !== null;
 
   /** Currently viewed thread key; null represents a fresh unsent draft. */
   let selectedKey: string | null = null;
@@ -462,17 +481,30 @@ export function createCloudChatController(input: {
       persistSession(session, auth);
       if (onLocal) {
         const host = input.local?.() ?? null;
-        if (host === null) {
+        if (host !== null) {
+          reply = await host.stream({
+            model: localChatModelId(resolvedModel),
+            messages: request,
+            onDelta,
+            signal: abortController.signal,
+          });
+        } else if (hasLocalFetchBridge()) {
+          reply = await streamChatReply({
+            auth,
+            model: resolvedModel,
+            effort: resolvedEffort,
+            system: turn.system,
+            webSearch: "off",
+            messages: request,
+            signal: abortController.signal,
+            options: input.options,
+            onDelta,
+          });
+        } else {
           macOnline = false;
           emit();
           throw new CloudChatError("offline", "The Mac is not connected");
         }
-        reply = await host.stream({
-          model: localChatModelId(resolvedModel),
-          messages: request,
-          onDelta,
-          signal: abortController.signal,
-        });
       } else {
         reply = await streamChatReply({
           auth,
@@ -574,11 +606,23 @@ export function createCloudChatController(input: {
       }
     },
     selectModel(id, nextEffort = null) {
-      // A local model is chosen only while the Mac is there; the choice never falls back to cloud.
-      if (isLocalChatSlug(id) && input.local?.() == null) return;
+      // A local model is chosen only while the Mac or desktop local bridge is there; the choice never falls back to cloud.
+      if (isLocalChatSlug(id) && input.local?.() == null && !hasLocalFetchBridge()) return;
       modelChosen = true;
       model = id;
       effort = nextEffort;
+      try {
+        if (typeof window !== "undefined" && window.localStorage) {
+          window.localStorage.setItem("hanzo.chat.lastModel", id);
+          if (nextEffort) {
+            window.localStorage.setItem("hanzo.chat.effort", String(nextEffort));
+          } else {
+            window.localStorage.removeItem("hanzo.chat.effort");
+          }
+        }
+      } catch {
+        // ignore storage errors
+      }
       emit();
     },
     async send(prompt, attachments = [], turn = {}) {

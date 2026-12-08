@@ -494,6 +494,7 @@ export interface ChatComposerProps {
   onExpandImage: (preview: ExpandedImagePreview) => void;
   onFileOpen: (attachment: ChatFileAttachment) => void;
   extraPrimaryActions?: ReactNode;
+  isPrivate?: boolean;
   onTogglePrivate?: () => void;
   onOpenPersona?: () => void;
   onToggleWebSearch?: () => void;
@@ -3486,6 +3487,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
       }}
       {...(props.onOpenPersona ? { onOpenPersona: props.onOpenPersona } : {})}
       {...(props.onToggleWebSearch ? { onToggleWebSearch: props.onToggleWebSearch } : {})}
+      {...(props.onTogglePrivate
+        ? { onTogglePrivate: props.onTogglePrivate, isPrivate: Boolean(props.isPrivate) }
+        : {})}
       shelf={plusShelf}
       onShelfChange={setPlusShelf}
     />
@@ -3635,7 +3639,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   <button
                     type="button"
                     data-chat-composer-transition-actions="true"
-                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-message-action text-message-action-foreground outline-none hover:bg-message-action-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:bg-foreground/12 disabled:text-muted-foreground disabled:opacity-64"
+                    className="flex size-7 shrink-0 items-center justify-center rounded-full bg-message-action text-message-action-foreground outline-none hover:bg-message-action-hover focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:bg-foreground/12 disabled:text-muted-foreground disabled:opacity-64"
                     disabled={collapsedComposerPrimaryActionDisabled}
                     aria-label={collapsedComposerPrimaryActionLabel}
                     onPointerDown={(event) => event.preventDefault()}

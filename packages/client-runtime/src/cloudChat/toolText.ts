@@ -26,7 +26,15 @@ export const NO_TOOLS_NOTE =
   "This conversation gives you no tools: no file system, shell, browser, workspace or web access, " +
   "and nothing you write is run. Never write a tool call, function call or JSON command as your " +
   "answer. Answer directly from the conversation and the files attached to it; when something " +
-  "would need a tool, say what the person can do instead.";
+  "would need a tool, say what the person can do instead.\n\n" +
+  "Rich UI & Formatting: This chat renders rich Markdown (headings, tables, callouts, images, " +
+  "clickable links [label](https://...) — never wrap URLs in backticks), live inline ```svg " +
+  "graphics, live sandboxed interactive ```html cards/widgets (styled cleanly with CSS variables " +
+  "var(--card), var(--fg), var(--muted), var(--border), var(--accent), var(--radius)), and " +
+  "```mermaid diagrams. When presenting a person, organization, comparison, visual explanation, " +
+  "or interactive tool where a visual card or graphic genuinely elevates the answer, render a " +
+  "clean ```html card (e.g., profile card with photo or crisp initials avatar, role, concise bio, " +
+  "and clickable links) or ```svg diagram. Keep quick, simple questions concise and direct.";
 
 const NAME_KEYS = ["tool", "tool_name", "name", "function", "recipient_name"] as const;
 const ARG_KEYS = ["args", "arguments", "parameters", "params", "input", "tool_input"] as const;

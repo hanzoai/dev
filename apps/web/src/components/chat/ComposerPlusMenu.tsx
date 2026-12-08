@@ -14,6 +14,7 @@ import {
   FolderIcon,
   GlobeIcon,
   ImageIcon,
+  LockIcon,
   MonitorIcon,
   PaletteIcon,
   PenToolIcon,
@@ -51,7 +52,7 @@ const ICONS: Record<PlusEntryId, ComponentType<{ className?: string }>> = {
   design: PaletteIcon,
   plugins: PlugIcon,
   devices: MonitorIcon,
-  memory: BrainIcon,
+  memory: LockIcon,
 };
 
 /**
@@ -69,6 +70,8 @@ export function ComposerPlusMenu({
   onInsertText,
   onOpenPersona,
   onToggleWebSearch,
+  isPrivate,
+  onTogglePrivate,
   shelf,
   onShelfChange,
 }: {
@@ -81,6 +84,8 @@ export function ComposerPlusMenu({
   readonly onInsertText: (text: string) => void;
   readonly onOpenPersona?: () => void;
   readonly onToggleWebSearch?: () => void;
+  readonly isPrivate?: boolean;
+  readonly onTogglePrivate?: () => void;
   /** The open list, held by the composer so `/plugins` opens it too. */
   readonly shelf: ComposerShelf | null;
   readonly onShelfChange: (shelf: ComposerShelf | null) => void;
@@ -91,6 +96,7 @@ export function ComposerPlusMenu({
   const [sketching, setSketching] = useState(false);
   const memoryEnabled = useMemorySwitchStore((store) => store.isMemoryEnabled(memoryTarget));
   const toggleMemoryEnabled = useMemorySwitchStore((store) => store.toggleMemoryEnabled);
+  const privateActive = onTogglePrivate ? Boolean(isPrivate) : !memoryEnabled;
 
   const entries = plusEntries(m, new Set<PlusEntryId>(canCaptureScreen() ? [] : ["screenshot"]));
 
@@ -167,7 +173,12 @@ export function ComposerPlusMenu({
         onShelfChange(effect.shelf);
         return;
       case "toggle":
-        toggleMemoryEnabled(memoryTarget);
+        if (onTogglePrivate) {
+          onTogglePrivate();
+          useMemorySwitchStore.getState().setMemoryEnabled(memoryTarget, Boolean(isPrivate));
+        } else {
+          toggleMemoryEnabled(memoryTarget);
+        }
         return;
     }
   };
@@ -197,6 +208,7 @@ export function ComposerPlusMenu({
               type="button"
               variant="ghost"
               size="icon-sm"
+              className="size-7 rounded-full bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.12] hover:text-foreground"
               data-slot="composer-plus-trigger"
               aria-label={gt("Add files, agents, skills and more")}
             />
@@ -223,7 +235,7 @@ export function ComposerPlusMenu({
                     ? {
                         closeOnClick: false,
                         role: "menuitemcheckbox",
-                        "aria-checked": memoryEnabled,
+                        "aria-checked": privateActive,
                       }
                     : {})}
                   onClick={() => run(entry)}
@@ -235,7 +247,7 @@ export function ComposerPlusMenu({
                   </span>
                   {isMemoryToggle ? (
                     <Switch
-                      checked={memoryEnabled}
+                      checked={privateActive}
                       tabIndex={-1}
                       aria-hidden="true"
                       className="pointer-events-none shrink-0"

@@ -189,7 +189,9 @@ export function HomeComposer(props: {
   onStop?: () => void;
   /** Optional voice conversation control placed inside the composer footer beside the mic. */
   voiceControl?: ReactNode;
-  /** Triggered when `/private` is chosen from the slash menu. */
+  /** Whether private/incognito mode is currently active on this conversation. */
+  isPrivate?: boolean;
+  /** Triggered when `/private` is chosen from the slash menu or `+` Private chat toggle is flipped. */
   onTogglePrivate?: () => void;
   /** Triggered when `/persona` is chosen from the slash menu. */
   onOpenPersona?: () => void;
@@ -682,7 +684,7 @@ export function HomeComposer(props: {
             pendingUserInputs={[]}
             activePendingIsResponding={false}
             respondingRequestIds={[]}
-            runtimeMode={"approval-required" as never}
+            runtimeMode={"auto" as never}
             lockedProvider={null}
             providerStatuses={providers as never}
             providerCatalogKnown
@@ -739,7 +741,9 @@ export function HomeComposer(props: {
             onExpandImage={noop}
             onFileOpen={noop}
             extraPrimaryActions={props.voiceControl}
-            {...(props.onTogglePrivate ? { onTogglePrivate: props.onTogglePrivate } : {})}
+            {...(props.onTogglePrivate
+              ? { onTogglePrivate: props.onTogglePrivate, isPrivate: Boolean(props.isPrivate) }
+              : {})}
             {...(props.onOpenPersona ? { onOpenPersona: props.onOpenPersona } : {})}
             {...(props.onToggleWebSearch ? { onToggleWebSearch: props.onToggleWebSearch } : {})}
           />
