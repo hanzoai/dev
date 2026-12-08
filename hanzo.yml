@@ -1,9 +1,9 @@
 # Read by hanzoai/ci (.github/workflows/cicd.yml). Each push to main builds the
 # marketing site (apps/marketing), which carries the curl | sh installers, and
-# publishes it to the Sites plane as project `dev`. dev.hanzo.ai routes there.
+# publishes it to the Sites plane as project `hanzo-dev` (hanzo-dev.hanzo.app).
 # Nothing else in this repo ships through hanzoai/ci: release.yml owns the app.
 sites:
-  - slug: dev
+  - slug: hanzo-dev
     dir: apps/marketing/dist
     on: [main]
     smoke: [/, /install.sh, /install.ps1]
