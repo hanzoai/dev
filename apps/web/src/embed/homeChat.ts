@@ -108,7 +108,15 @@ export function useHomeChat(
               });
             },
           })
-        : null;
+        : typeof window !== "undefined" &&
+            (window as unknown as { __HANZO_LOCAL_FETCH_INSTALLED__?: boolean })
+              .__HANZO_LOCAL_FETCH_INSTALLED__
+          ? createLocalChatHost({
+              baseUrl: window.location.origin,
+              bearer: null,
+              fetch: (input, init) => fetch(input, init),
+            })
+          : null;
     }
     void controller.loadLocalModels();
   }, [cloudApi, controller, runtime]);

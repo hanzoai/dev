@@ -248,8 +248,19 @@ function CloudShelf({
         }
         if (!accessToken && typeof window !== "undefined") {
           try {
-            accessToken = window.localStorage.getItem("hanzo_iam_access_token") ?? "";
-            orgId = window.localStorage.getItem("hanzo_iam_org") || orgId;
+            const win = window as unknown as {
+              __hanzoGetAccessToken?: () => string | null | Promise<string | null>;
+            };
+            accessToken =
+              (await win.__hanzoGetAccessToken?.()) ||
+              window.localStorage.getItem("hanzo_iam_access_token") ||
+              window.sessionStorage.getItem("hanzo_iam_access_token") ||
+              window.localStorage.getItem("hanzo_access_token") ||
+              "";
+            orgId =
+              window.localStorage.getItem("hanzo_iam_org") ||
+              window.sessionStorage.getItem("hanzo_iam_org") ||
+              orgId;
           } catch {
             // ignore storage errors
           }

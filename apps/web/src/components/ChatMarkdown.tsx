@@ -215,6 +215,7 @@ import { MarkdownCodeBlock, SuspenseShikiCodeBlock } from "./chat/MarkdownCodeBl
 import { createMarkdownRenderer } from "./chat/markdownRenderer";
 import { splitMarkdownBlocks } from "./chat/markdownStreamBlocks";
 import { MarkdownMermaidCodeBlock } from "./chat/MarkdownMermaidCodeBlock";
+import { MarkdownHtmlCodeBlock, MarkdownSvgCodeBlock } from "./chat/MarkdownVisualCodeBlock";
 import { MarkdownTable } from "./chat/MarkdownTable";
 import { MarkdownDetails } from "./chat/MarkdownDetails";
 import {
@@ -1857,6 +1858,36 @@ const CHAT_MARKDOWN_COMPONENTS = {
         >
           {highlightedCode}
         </MarkdownMermaidCodeBlock>
+      );
+    }
+    if (language === "svg") {
+      return (
+        <MarkdownSvgCodeBlock
+          code={codeBlock.code}
+          fenceTitle={fenceTitle}
+          theme={resolvedTheme}
+          isStreaming={isStreaming && !isClosedCodeFence(node, text, codeBlock.code)}
+          onExpand={(src) =>
+            expandMedia({
+              images: [{ src, name: gt("SVG graphic"), mimeType: "image/svg+xml" }],
+              index: 0,
+            })
+          }
+        >
+          {highlightedCode}
+        </MarkdownSvgCodeBlock>
+      );
+    }
+    if (language === "html" || language === "htm") {
+      return (
+        <MarkdownHtmlCodeBlock
+          code={codeBlock.code}
+          fenceTitle={fenceTitle}
+          theme={resolvedTheme}
+          isStreaming={isStreaming && !isClosedCodeFence(node, text, codeBlock.code)}
+        >
+          {highlightedCode}
+        </MarkdownHtmlCodeBlock>
       );
     }
     return (

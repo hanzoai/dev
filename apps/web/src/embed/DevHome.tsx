@@ -669,13 +669,14 @@ function Home(props: DevHomeProps): ReactNode {
               data-testid="web-search-toggle"
               disabled={chat.isSelectedSending}
               onClick={() => setWebSearchOn((on) => !on)}
-              className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-pressed:bg-accent aria-pressed:text-foreground"
+              className="inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-pressed:bg-accent aria-pressed:text-foreground"
             >
               <GlobeIcon className="size-4" />
             </button>
             <TalkMode cloud={props.cloud} />
           </div>
         }
+        isPrivate={state.ghost}
         onTogglePrivate={() => controller.setGhost(!state.ghost)}
         onOpenPersona={() => setPersonaMenuOpen((open) => !open)}
         onToggleWebSearch={() => setWebSearchOn((on) => !on)}

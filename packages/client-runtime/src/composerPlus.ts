@@ -75,7 +75,11 @@ const SOURCES: ReadonlyArray<Source> = [
     label: msg("Add photos & files"),
     note: msg("Upload from computer"),
     effect: { kind: "attach" },
-    shortcut: "Ctrl+U",
+    shortcut:
+      typeof navigator !== "undefined" &&
+      /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "")
+        ? "⌘U"
+        : "Ctrl+U",
   },
   {
     id: "library",
@@ -181,8 +185,8 @@ const SOURCES: ReadonlyArray<Source> = [
   {
     id: "memory",
     group: "keep",
-    label: msg("Memory"),
-    note: msg("Remember context across chats"),
+    label: msg("Private chat"),
+    note: msg("Don't save or use memory"),
     effect: { kind: "toggle", setting: "memory" },
   },
 ];

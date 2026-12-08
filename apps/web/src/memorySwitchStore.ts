@@ -6,7 +6,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 import type { DraftId } from "./composerDraftStore";
 import { createMemoryStorage } from "./lib/storage";
 
-const MEMORY_SWITCH_STORAGE_KEY = "hanzodev:thread-memory:v1";
+const MEMORY_SWITCH_STORAGE_KEY = "hanzodev:thread-memory:v2";
 
 export type MemorySwitchTarget = ScopedThreadRef | DraftId | string;
 
@@ -15,33 +15,36 @@ function memorySwitchKey(target: MemorySwitchTarget): string {
 }
 
 interface MemorySwitchState {
-  readonly enabledByKey: Readonly<Record<string, boolean>>;
+  /** Thread keys where memory has been explicitly disabled (Private chat enabled). */
+  readonly disabledByKey: Readonly<Record<string, boolean>>;
+  /** Memory is enabled by default unless the user opts the thread into Private chat. */
   readonly isMemoryEnabled: (target: MemorySwitchTarget) => boolean;
   readonly setMemoryEnabled: (target: MemorySwitchTarget, enabled: boolean) => void;
   readonly toggleMemoryEnabled: (target: MemorySwitchTarget) => boolean;
   readonly transferMemorySetting: (from: MemorySwitchTarget, to: MemorySwitchTarget) => void;
 }
 
-const memorySwitchStorage = createJSONStorage<Pick<MemorySwitchState, "enabledByKey">>(() =>
+const memorySwitchStorage = createJSONStorage<Pick<MemorySwitchState, "disabledByKey">>(() =>
   typeof localStorage !== "undefined" ? localStorage : createMemoryStorage(),
 );
 
 export const useMemorySwitchStore = create<MemorySwitchState>()(
   persist(
     (set, get) => ({
-      enabledByKey: {},
-      isMemoryEnabled: (target) => get().enabledByKey[memorySwitchKey(target)] === true,
+      disabledByKey: {},
+      isMemoryEnabled: (target) => get().disabledByKey[memorySwitchKey(target)] !== true,
       setMemoryEnabled: (target, enabled) => {
         const key = memorySwitchKey(target);
         set((state) => {
-          if ((state.enabledByKey[key] === true) === enabled) return state;
-          const next = { ...state.enabledByKey };
+          const currentlyEnabled = state.disabledByKey[key] !== true;
+          if (currentlyEnabled === enabled) return state;
+          const next = { ...state.disabledByKey };
           if (enabled) {
-            next[key] = true;
-          } else {
             delete next[key];
+          } else {
+            next[key] = true;
           }
-          return { enabledByKey: next };
+          return { disabledByKey: next };
         });
       },
       toggleMemoryEnabled: (target) => {
@@ -53,20 +56,20 @@ export const useMemorySwitchStore = create<MemorySwitchState>()(
         const fromKey = memorySwitchKey(from);
         const toKey = memorySwitchKey(to);
         if (fromKey === toKey) return;
-        const enabled = get().enabledByKey[fromKey] === true;
-        if (!enabled) return;
+        const disabled = get().disabledByKey[fromKey] === true;
+        if (!disabled) return;
         set((state) => {
-          const next = { ...state.enabledByKey };
+          const next = { ...state.disabledByKey };
           delete next[fromKey];
           next[toKey] = true;
-          return { enabledByKey: next };
+          return { disabledByKey: next };
         });
       },
     }),
     {
       name: MEMORY_SWITCH_STORAGE_KEY,
       storage: memorySwitchStorage,
-      partialize: (state) => ({ enabledByKey: state.enabledByKey }),
+      partialize: (state) => ({ disabledByKey: state.disabledByKey }),
     },
   ),
 );

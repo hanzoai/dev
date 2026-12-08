@@ -15,7 +15,7 @@ export const runtimeModeConfig: Record<
   { label: string; description: string; icon: LucideIcon }
 > = {
   "approval-required": {
-    label: msg("Supervised", { $context: "permission mode, agent asks before acting" }),
+    label: msg("Manual", { $context: "permission mode, agent asks before acting" }),
     description: msg("Ask before commands and file changes."),
     icon: LockIcon,
   },
