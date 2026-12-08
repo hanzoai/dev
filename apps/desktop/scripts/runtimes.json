@@ -11,8 +11,14 @@
     }
   },
   "hanzod": {
-    "version": "0.2.7",
-    "targets": {}
+    "version": "0.6.1",
+    "targets": {
+      "darwin-amd64": "662e94226f3c1fdff57c6d9256da2c11a13da0852d20c403fbc8a339dbe62282",
+      "darwin-arm64": "0408ca06beed10870357695038c9b069ae8a3910fde2dce5fb2cc006f29e8c17",
+      "linux-amd64": "09da137a9819a2d674fd4546c912832fd97f601b7d6ab1a8dc2316d26468412f",
+      "linux-arm64": "243ee167d3df500fda3f27a3a4712639d8e27825557d6d7726b635bc4f40a5ae",
+      "windows-amd64": "213909a3b2d995b502cd44c48ca4b17f3ad46d137a96dd23927e596d91ebde38"
+    }
   },
   "hanzo-engine": {
     "version": "1.7.107",
