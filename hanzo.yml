@@ -7,7 +7,7 @@ sites:
     dir: apps/marketing/dist
     on: [main]
     smoke: [/, /install.sh, /install.ps1]
-site-build: npm install -g vite-plus && vp install --filter '@hanzo/dev-marketing...' && vp run --filter @hanzo/dev-marketing build
+site-build: sh apps/marketing/scripts/site-build.sh
 
 # The KMS tenant that holds the Sites plane deploy token.
 kms:
