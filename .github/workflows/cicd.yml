@@ -1,0 +1,17 @@
+# Publishes the marketing site per /hanzo.yml; the build and publish are hanzoai/ci's.
+name: Site
+on:
+  push:
+    branches: [main]
+    paths: ["apps/marketing/**", "scripts/install.sh", "scripts/install.ps1", "packages/shared/**", "hanzo.yml", ".github/workflows/cicd.yml"]
+  pull_request:
+    paths: ["apps/marketing/**", "scripts/install.sh", "scripts/install.ps1", "hanzo.yml", ".github/workflows/cicd.yml"]
+  workflow_dispatch:
+jobs:
+  cicd:
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+    uses: hanzoai/ci/.github/workflows/build.yml@v2
+    secrets: inherit

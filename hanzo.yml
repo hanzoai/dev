@@ -1,0 +1,14 @@
+# Read by hanzoai/ci (.github/workflows/cicd.yml). Each push to main builds the
+# marketing site (apps/marketing), which carries the curl | sh installers, and
+# publishes it to the Sites plane as project `dev`. dev.hanzo.ai routes there.
+# Nothing else in this repo ships through hanzoai/ci: release.yml owns the app.
+sites:
+  - slug: dev
+    dir: apps/marketing/dist
+    on: [main]
+    smoke: [/, /install.sh, /install.ps1]
+site-build: npm install -g vite-plus && vp install --filter '@hanzo/dev-marketing...' && vp run --filter @hanzo/dev-marketing build
+
+# The KMS tenant that holds the Sites plane deploy token.
+kms:
+  org: hanzo
