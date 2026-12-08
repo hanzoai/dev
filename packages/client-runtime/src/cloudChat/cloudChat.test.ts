@@ -395,25 +395,43 @@ describe("thread actions", () => {
       messages: [{ role: "user", content: "a" }],
     });
     const calls: string[] = [];
+    const bodies: unknown[] = [];
+    // The backend keeps what a PATCH sets and lists it, as /v1/agents/chat/conversations does.
+    const server = new Map<string, { title: string; updatedAt: number; pinned: boolean }>([
+      ["c1", { title: "Server title", updatedAt: 5000, pinned: false }],
+      ["c2", { title: "Other", updatedAt: 3000, pinned: false }],
+    ]);
+    const state = { online: true };
     const chat = createCloudChatController({
       getAuth: async () => auth,
       store,
       options: {
         fetch: async (url, init) => {
-          calls.push(`${init?.method ?? "GET"} ${url.replace("https://api.hanzo.ai", "")}`);
-          return url.endsWith("/conversations")
-            ? json(200, {
-                conversations: [
-                  { id: "c1", title: "Server title", updatedAt: new Date(5000).toISOString() },
-                  { id: "c2", title: "Other", updatedAt: new Date(3000).toISOString() },
-                ],
-              })
-            : json(200, {});
+          const method = init?.method ?? "GET";
+          calls.push(`${method} ${url.replace("https://api.hanzo.ai", "")}`);
+          if (!state.online) throw new TypeError("offline");
+          if (url.endsWith("/conversations"))
+            return json(200, {
+              conversations: [...server].map(([id, c]) => ({
+                id,
+                title: c.title,
+                pinned: c.pinned,
+                updatedAt: new Date(c.updatedAt).toISOString(),
+              })),
+            });
+          const id = decodeURIComponent(url.split("/").pop() ?? "");
+          const row = server.get(id);
+          if (method === "PATCH" && row) {
+            const change = JSON.parse(String(init?.body)) as { title?: string; pinned?: boolean };
+            bodies.push(change);
+            server.set(id, { ...row, ...change });
+          }
+          return json(200, {});
         },
       },
     });
     await chat.loadThreads();
-    return { store, chat, calls };
+    return { store, chat, calls, bodies, server, state };
   };
 
   it("renames locally and the remote title no longer replaces it", async () => {
@@ -432,6 +450,70 @@ describe("thread actions", () => {
     expect(store.rows.get("c2")).toMatchObject({ pinned: true, remoteId: "c2", messages: [] });
     await chat.loadThreads();
     expect(chat.getState().threads[0]?.key).toBe("c2");
+  });
+
+  it("sends a rename and a pin to the backend, so other devices see them", async () => {
+    const { store, chat, calls, bodies, server } = await seeded();
+    await chat.renameThread("k1", "Launch plan");
+    await chat.pinThread("c2", true);
+    expect(calls).toContain("PATCH /v1/agents/chat/conversations/c1");
+    expect(bodies).toEqual([{ title: "Launch plan", pinned: false }, { pinned: true }]);
+    expect(server.get("c1")?.title).toBe("Launch plan");
+    expect(server.get("c2")?.pinned).toBe(true);
+    expect(store.rows.get("k1")).toMatchObject({ flagsSynced: true });
+    expect(chat.getState().threads.every((t) => t.flagsPending !== true)).toBe(true);
+  });
+
+  it("shows a rename and pin made on another device", async () => {
+    const { chat, server } = await seeded();
+    server.set("c1", { title: "Renamed elsewhere", updatedAt: 5000, pinned: false });
+    server.set("c2", { title: "Other", updatedAt: 3000, pinned: true });
+    await chat.loadThreads();
+    const threads = chat.getState().threads;
+    expect(threads[0]).toMatchObject({ key: "c2", pinned: true });
+    expect(threads.find((t) => t.key === "k1")?.title).toBe("Renamed elsewhere");
+  });
+
+  it("keeps an edit made offline and sends it on the next load", async () => {
+    const { store, chat, server, state } = await seeded();
+    state.online = false;
+    await chat.pinThread("k1", true);
+    expect(store.rows.get("k1")).toMatchObject({ pinned: true, flagsSynced: false });
+    state.online = true;
+    // The backend still says unpinned; the unsent pin wins, then reaches it.
+    await chat.loadThreads();
+    expect(chat.getState().threads[0]).toMatchObject({ key: "k1", pinned: true });
+    expect(server.get("c1")?.pinned).toBe(true);
+    expect(store.rows.get("k1")).toMatchObject({ flagsSynced: true });
+  });
+
+  it("sends a rename stored before edits were sent", async () => {
+    const store = memoryStore();
+    await store.save("u", {
+      key: "k1",
+      remoteId: "c1",
+      title: "Old rename",
+      renamed: true,
+      updatedAt: 1000,
+      synced: 1,
+      messages: [{ role: "user", content: "a" }],
+    });
+    const sent: unknown[] = [];
+    const chat = createCloudChatController({
+      getAuth: async () => auth,
+      store,
+      options: {
+        fetch: async (url, init) => {
+          if (init?.method === "PATCH") sent.push(JSON.parse(String(init.body)));
+          return url.endsWith("/conversations")
+            ? json(200, { conversations: [{ id: "c1", title: "Server title", pinned: false }] })
+            : json(200, {});
+        },
+      },
+    });
+    await chat.loadThreads();
+    expect(chat.getState().threads[0]?.title).toBe("Old rename");
+    expect(sent).toEqual([{ title: "Old rename", pinned: false }]);
   });
 
   it("deletes: hides it, asks the backend, and stays hidden when the backend still lists it", async () => {

@@ -26,6 +26,7 @@ import {
   deleteRemoteThread,
   listRemoteThreads,
   mergeThreads,
+  patchRemoteThread,
   readRemoteThread,
   summaryOf,
   threadTitle,
@@ -310,6 +311,7 @@ export function createCloudChatController(input: {
       synced: session.synced,
       pinned: current?.pinned === true,
       renamed: current?.renamed === true,
+      flagsSynced: current?.flagsPending !== true,
       ...(current?.renamed === true ? { title: current.title } : {}),
     };
     const others = threads.filter((entry) => entry.key !== session.key);
@@ -348,17 +350,41 @@ export function createCloudChatController(input: {
     await writes;
   };
 
+  /** Marks a thread's rename/pin as sent, on screen and on the device copy. */
+  const markFlagsSynced = async (auth: CloudChatAuth, key: string) => {
+    const entry = threads.find((thread) => thread.key === key);
+    if (entry === undefined) return;
+    threads = threads.map((thread) =>
+      thread.key === key ? { ...thread, flagsPending: false } : thread,
+    );
+    emit();
+    await save(auth, key, entry, { flagsSynced: true });
+  };
+
+  /** Sends a thread's current title (if the user renamed it) and pin to the remote store. */
+  const sendFlags = async (auth: CloudChatAuth, entry: ThreadSummary) => {
+    if (entry.remoteId === null) return;
+    const sent = await patchRemoteThread(
+      auth,
+      entry.remoteId,
+      { ...(entry.renamed ? { title: entry.title } : {}), pinned: entry.pinned },
+      input.options,
+    );
+    if (sent) await markFlagsSynced(auth, entry.key);
+  };
+
   const patch = async (
     key: string,
     flags: { title?: string; pinned?: boolean; renamed?: boolean },
   ) => {
     const entry = threads.find((thread) => thread.key === key);
     if (entry === undefined) return;
-    const next = { ...entry, ...flags };
+    const next = { ...entry, ...flags, flagsPending: true };
     threads = sortThreads(threads.map((thread) => (thread.key === key ? next : thread)));
     emit();
     const auth = await input.getAuth().catch(() => ({ accessToken: null }) as CloudChatAuth);
-    await save(auth, key, entry, flags);
+    await save(auth, key, entry, { ...flags, flagsSynced: false });
+    await sendFlags(auth, next);
   };
 
   const pruneMessageModels = (
@@ -757,6 +783,13 @@ export function createCloudChatController(input: {
       );
       threads = mergeThreads(threads, remote);
       emit();
+      // A rename or pin that never reached the remote store (offline, or made before edits were
+      // sent) goes now; until it lands it keeps winning over the remote copy.
+      await Promise.all(
+        threads
+          .filter((entry) => entry.flagsPending === true && entry.remoteId !== null)
+          .map((entry) => sendFlags(auth, entry)),
+      );
     },
     async open(threadId) {
       const nav = ++navigationSeq;
