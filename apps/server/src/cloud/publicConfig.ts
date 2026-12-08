@@ -179,11 +179,24 @@ const loginUrlConfig = makePublicValueConfig("HANZO_DEV_LOGIN_URL", DEFAULT_HANZ
   Config.mapEffect(validateOriginUrl),
 );
 
+/** Hanzo's public device-grant client, the one `hanzo auth login --device` signs in with. */
+export const DEFAULT_HANZO_IAM_DEVICE_CLIENT_ID = "hanzo-cli";
+
+const deviceClientIdConfig = makePublicValueConfig(
+  "HANZO_DEV_IAM_DEVICE_CLIENT_ID",
+  DEFAULT_HANZO_IAM_DEVICE_CLIENT_ID,
+);
+
 export interface CloudCliOAuthConfig {
   readonly authorizationEndpoint: string;
   readonly tokenEndpoint: string;
   readonly deviceAuthorizationEndpoint: string | null;
   readonly clientId: string;
+  /**
+   * The client the device-code grant names. It must be public: IAM has no device flow for a
+   * client that holds a secret, and the app client (`hanzo-app`) holds one.
+   */
+  readonly deviceClientId: string;
   readonly loopbackPort: number;
   readonly redirectUri: string;
   readonly scopes: typeof CLOUD_CLI_OAUTH_SCOPES;
@@ -211,6 +224,7 @@ export const makeCloudCliOAuthConfig = Effect.fn("cloud.cli_oauth.config")(funct
   options: Parameters<typeof makeHanzoIamConfig>[0] = {},
 ) {
   const { iamClientId } = yield* makeHanzoIamConfig(options);
+  const deviceClientId = yield* deviceClientIdConfig;
   const loginUrl = yield* loginUrlConfig;
   const endpoints = yield* discoverIamEndpoints(loginUrl);
   return {
@@ -218,6 +232,7 @@ export const makeCloudCliOAuthConfig = Effect.fn("cloud.cli_oauth.config")(funct
     tokenEndpoint: endpoints.tokenEndpoint,
     deviceAuthorizationEndpoint: endpoints.deviceAuthorizationEndpoint,
     clientId: iamClientId,
+    deviceClientId,
     loopbackPort: CLOUD_CLI_OAUTH_LOOPBACK_PORT,
     redirectUri: connectLoopbackRedirectUri(CLOUD_CLI_OAUTH_LOOPBACK_PORT),
     scopes: CLOUD_CLI_OAUTH_SCOPES,
