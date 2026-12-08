@@ -1,8 +1,7 @@
 /**
- * Cloud chat threads. Remote store (shared with hanzo.app Chat):
- *   list  GET /v1/agents/chat/conversations       -> {conversations: [{id, title, updatedAt}]}
- *   read  GET /v1/agents/chat/conversations/<id>  -> {id, messages: [{id, role, content}]}
- * A local copy (injected `ThreadStore`) keeps a thread across restarts when sync fails.
+ * Cloud chat threads, in the remote store hanzo.app Chat shares: GET, PATCH {title?, pinned?}
+ * and DELETE on /v1/agents/chat/conversations[/<id>]. A local copy (injected `ThreadStore`)
+ * keeps a thread across restarts when sync fails.
  */
 import { buildHanzoApiHeaders } from "@hanzo/dev-shared/hanzoIamAuth";
 
@@ -27,6 +26,12 @@ export interface StoredThread {
   readonly renamed?: boolean;
   /** Hidden on this device (and from the remote list) after Delete. */
   readonly deleted?: boolean;
+  /**
+   * Whether the title and pin set here have reached the remote store. False while an edit is
+   * unsent; absent on copies written before edits were sent, which count as unsent if they
+   * carry a rename or a pin.
+   */
+  readonly flagsSynced?: boolean;
 }
 
 export interface ThreadSummary {
@@ -38,6 +43,10 @@ export interface ThreadSummary {
   readonly local: boolean;
   readonly pinned: boolean;
   readonly renamed: boolean;
+  /** A rename or pin made here has not reached the remote store yet, so it wins over the remote copy. */
+  readonly flagsPending?: boolean;
+  /** The remote list said whether it is pinned (older backends do not). */
+  readonly remotePinned?: boolean;
 }
 
 export interface ThreadStore {
@@ -63,12 +72,21 @@ export function summaryOf(thread: StoredThread): ThreadSummary {
     local: true,
     pinned: thread.pinned === true,
     renamed: thread.renamed === true,
+    flagsPending: hasPendingFlags(thread),
   };
 }
 
+/** Whether a stored thread holds a rename or pin the remote store has not been told about. */
+export function hasPendingFlags(thread: StoredThread): boolean {
+  if (thread.flagsSynced !== undefined) return !thread.flagsSynced;
+  return thread.renamed === true || thread.pinned === true;
+}
+
 /**
- * Local and remote threads as one list, newest first. A remote thread a local copy already
- * names collapses into it (the newer title and time win); the rest are remote only.
+ * Local and remote threads as one list, pinned first, then newest. A remote thread a local copy
+ * already names collapses into it. Title and pin are the remote store's, so a rename or pin made
+ * on another device shows here, unless this copy holds an edit not yet sent; then the newer
+ * title wins only if the user never renamed it. The rest are remote only.
  */
 export function mergeThreads(
   local: ReadonlyArray<ThreadSummary>,
@@ -87,7 +105,14 @@ export function mergeThreads(
       out.push(thread);
       continue;
     }
-    if (thread.updatedAt > mine.updatedAt) {
+    if (mine.flagsPending !== true) {
+      out[out.indexOf(mine)] = {
+        ...mine,
+        title: thread.title !== "" ? thread.title : mine.title,
+        pinned: thread.remotePinned ?? mine.pinned,
+        updatedAt: Math.max(mine.updatedAt, thread.updatedAt),
+      };
+    } else if (thread.updatedAt > mine.updatedAt) {
       out[out.indexOf(mine)] = {
         ...mine,
         title: !mine.renamed && thread.title !== "" ? thread.title : mine.title,
@@ -124,8 +149,9 @@ function parseThreadList(body: unknown): ReadonlyArray<ThreadSummary> {
       title: typeof entry.title === "string" ? entry.title : "",
       updatedAt: toMillis(entry.updatedAt),
       local: false,
-      pinned: false,
+      pinned: entry.pinned === true,
       renamed: false,
+      ...(typeof entry.pinned === "boolean" ? { remotePinned: entry.pinned } : {}),
     });
   }
   return out;
@@ -183,6 +209,35 @@ export async function readRemoteThread(
   );
   const messages = parseThreadMessages(body);
   return messages.length > 0 ? messages : null;
+}
+
+/** Sends a rename or pin to the remote store. False when it was not accepted (offline, refused). */
+export async function patchRemoteThread(
+  auth: CloudChatAuth,
+  remoteId: string,
+  change: { readonly title?: string; readonly pinned?: boolean },
+  options: CloudChatOptions = {},
+): Promise<boolean> {
+  const token = auth.accessToken?.trim();
+  if (!token) return false;
+  const { fetch, baseUrl } = resolveCloudChatOptions(options);
+  try {
+    const response = await fetch(
+      `${baseUrl}/v1/agents/chat/conversations/${encodeURIComponent(remoteId)}`,
+      {
+        method: "PATCH",
+        headers: buildHanzoApiHeaders({
+          accessToken: token,
+          orgId: auth.orgId,
+          extra: { "Content-Type": "application/json" },
+        }),
+        body: JSON.stringify(change),
+      },
+    );
+    return response.ok;
+  } catch {
+    return false;
+  }
 }
 
 /** Best-effort remote delete. False when the backend has no such route or refuses. */
