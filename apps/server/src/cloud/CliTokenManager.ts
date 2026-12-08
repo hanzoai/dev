@@ -129,6 +129,8 @@ const PersistedToken = Schema.Struct({
   refreshToken: Schema.String,
   expiresAtEpochMs: Schema.Number,
   identity: Schema.optional(Schema.String),
+  /** The client that issued it; a refresh must name the same one. Absent: the configured client. */
+  clientId: Schema.optional(Schema.String),
 });
 export type PersistedToken = typeof PersistedToken.Type;
 
@@ -325,6 +327,7 @@ const readTokenResponse = Effect.fn("cloud.cli_token.read_token_response")(funct
       refreshToken: body.refresh_token ?? params.refresh_token ?? "",
       expiresAtEpochMs: now + body.expires_in * 1_000,
       ...(identity === null ? {} : { identity }),
+      ...(params.client_id === undefined ? {} : { clientId: params.client_id }),
     } satisfies PersistedToken,
     identity,
   };
@@ -406,7 +409,7 @@ const isTransportError = (error: unknown) =>
   HttpClientError.isHttpClientError(error) && error.reason._tag === "TransportError";
 
 const pollDeviceToken = Effect.fn("cloud.cli_token.poll_device_token")(function* (
-  metadata: Pick<CloudCliOAuthConfig, "tokenEndpoint" | "clientId">,
+  metadata: Pick<CloudCliOAuthConfig, "tokenEndpoint" | "deviceClientId">,
   deviceCode: string,
   initialInterval: Duration.Duration,
 ) {
@@ -414,7 +417,7 @@ const pollDeviceToken = Effect.fn("cloud.cli_token.poll_device_token")(function*
   const params = {
     grant_type: DEVICE_CODE_GRANT_TYPE,
     device_code: deviceCode,
-    client_id: metadata.clientId,
+    client_id: metadata.deviceClientId,
   };
   let interval = initialInterval;
   while (true) {
@@ -464,7 +467,7 @@ export const deviceAuthorizationLogin = Effect.fn("cloud.cli_token.device_author
     const httpClient = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
     const authorization = yield* HttpClientRequest.post(metadata.deviceAuthorizationEndpoint).pipe(
       HttpClientRequest.bodyUrlParams({
-        client_id: metadata.clientId,
+        client_id: metadata.deviceClientId,
         scope: metadata.scopes.join(" "),
       }),
       httpClient.execute,
@@ -526,7 +529,7 @@ export const make = Effect.gen(function* () {
     const { token: refreshed } = yield* exchangeToken(metadata, {
       grant_type: "refresh_token",
       refresh_token: token.refreshToken,
-      client_id: metadata.clientId,
+      client_id: token.clientId ?? metadata.clientId,
     });
     return refreshed.identity === undefined && token.identity !== undefined
       ? { ...refreshed, identity: token.identity }

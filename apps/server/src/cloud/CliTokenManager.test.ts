@@ -297,12 +297,13 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
         ]);
         assert.equal(token.accessToken, "access-token-1");
         assert.equal(token.refreshToken, "refresh-token-1");
+        assert.equal(token.clientId, "hanzo-cli");
         assert.equal(token.identity, "theo@example.test");
         assert.equal(identity, "theo@example.test");
 
         const authorization = server.requests[0]!;
         assert.equal(authorization.url, "https://iam.example.test/oauth/device");
-        assert.equal(authorization.params.get("client_id"), "oauth_client_test");
+        assert.equal(authorization.params.get("client_id"), "hanzo-cli");
         assert.equal(authorization.params.get("scope"), "openid profile email offline_access");
 
         const polls = tokenRequests(server.requests);
@@ -314,7 +315,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer))(
             "urn:ietf:params:oauth:grant-type:device_code",
           );
           assert.equal(poll.params.get("device_code"), "device-code-1");
-          assert.equal(poll.params.get("client_id"), "oauth_client_test");
+          assert.equal(poll.params.get("client_id"), "hanzo-cli");
         }
       }),
     );
