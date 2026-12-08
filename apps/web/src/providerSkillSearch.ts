@@ -78,7 +78,7 @@ export function searchProviderSkills(
   const normalizedQuery = normalizeSearchQuery(query, { trimLeadingPattern: /^\p{Sc}+/u });
 
   if (!normalizedQuery) {
-    return enabledSkills;
+    return Number.isFinite(limit) ? enabledSkills.slice(0, limit) : enabledSkills;
   }
 
   const ranked: Array<{

@@ -39,11 +39,7 @@ export function ComposerCommandMenuLayer(props: {
       const rect = (mainSurface ?? form ?? anchor).getBoundingClientRect();
       const rootFontSizePx =
         Number.parseFloat(window.getComputedStyle(document.documentElement).fontSize) || 16;
-      const drawerInsetRem = Number.parseFloat(
-        window.getComputedStyle(form ?? anchor).getPropertyValue("--chat-composer-drawer-inset"),
-      );
-      const drawerInset = drawerInsetRem * rootFontSizePx;
-      const width = rect.width - drawerInset * 2;
+      const width = rect.width;
       if (width <= 0) {
         setPosition(null);
         return;
@@ -56,7 +52,7 @@ export function ComposerCommandMenuLayer(props: {
       const next = {
         // With too little room above, the menu slides down over the composer instead of past the window top.
         bottom: canOverflowTop ? bottom : Math.min(bottom, window.innerHeight - maxHeight),
-        left: rect.left + drawerInset,
+        left: rect.left,
         maxHeight,
         width,
       };
