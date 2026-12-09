@@ -230,6 +230,66 @@
   ],
   "packageOverrides": [
     {
+      "name": "@hanzo/theme",
+      "version": "0.6.10",
+      "sourceUrl": "https://www.npmjs.com/package/@hanzo/theme/v/0.6.10",
+      "generatedNotice": {
+        "licenseId": "EPL-2.0"
+      }
+    },
+    {
+      "name": "@hanzo/analytics",
+      "version": "0.6.4",
+      "sourceUrl": "https://www.npmjs.com/package/@hanzo/analytics/v/0.6.4",
+      "generatedNotice": {
+        "licenseId": "EPL-2.0"
+      }
+    },
+    {
+      "name": "@hanzo/platform",
+      "version": "0.6.16",
+      "sourceUrl": "https://www.npmjs.com/package/@hanzo/platform/v/0.6.16",
+      "generatedNotice": {
+        "licenseId": "EPL-2.0"
+      }
+    },
+    {
+      "name": "is-reference",
+      "version": "3.0.3",
+      "sourceUrl": "https://www.npmjs.com/package/is-reference/v/3.0.3",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Rich Harris"]
+      }
+    },
+    {
+      "name": "locate-character",
+      "version": "3.0.0",
+      "sourceUrl": "https://gitlab.com/Rich-Harris/locate-character",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Rich Harris"]
+      }
+    },
+    {
+      "name": "@react-native/normalize-colors",
+      "version": "0.74.89",
+      "sourceUrl": "https://github.com/facebook/react-native/blob/a2066d730d933126bbf7055f4e47c575936e62f3/LICENSE",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Meta Platforms, Inc. and affiliates."]
+      }
+    },
+    {
+      "name": "tr46",
+      "version": "0.0.3",
+      "sourceUrl": "https://github.com/jsdom/tr46/blob/main/LICENSE.md",
+      "generatedNotice": {
+        "licenseId": "MIT",
+        "copyrights": ["Copyright (c) Sebastian Mayr"]
+      }
+    },
+    {
       "name": "entities",
       "version": "8.1.0",
       "license": "BSD-2-Clause",

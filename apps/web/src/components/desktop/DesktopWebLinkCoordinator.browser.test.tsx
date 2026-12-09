@@ -15,6 +15,7 @@ const state = vi.hoisted(() => ({
   openScratchProject: vi.fn(async () => null),
   confirm: vi.fn(async (_message: string) => true),
   connectPairing: vi.fn(async (_input: { pairingUrl: string }) => ({ _tag: "Success" })),
+  handleOAuthCallback: vi.fn(async (_url: string) => true),
   localEnvironmentDisabled: false,
 }));
 
@@ -42,6 +43,12 @@ vi.mock(import("../../state/environments"), async (original) => ({
 }));
 vi.mock(import("../../localEnvironment"), () => ({
   isLocalEnvironmentDisabled: () => state.localEnvironmentDisabled,
+}));
+vi.mock(import("../../cloud/hanzoWebAuth"), async (original) => ({
+  ...(await original()),
+  getHanzoWebAuthController: (() => ({
+    handleDeepLinkCallback: state.handleOAuthCallback,
+  })) as never,
 }));
 vi.mock(import("../../state/server"), async (original) => {
   const { Atom } = await import("effect/reactivity");
@@ -184,6 +191,36 @@ async function mount(...urls: string[]) {
   );
   return stack.move();
 }
+
+it("handles an OAuth callback before the workspace opens and defers other links", async () => {
+  setup();
+  const oauthCallback = "hanzodev://oauth/callback?error=access_denied";
+  const pending = [pairLink, oauthCallback];
+  let deliver: ((url: string) => void) | undefined;
+  using _bridge = stubGlobal("desktopBridge", {
+    getClientSettings: async () => null,
+    webLinks: {
+      onOpen: (listener: (url: string) => void) => {
+        deliver = listener;
+        return () => undefined;
+      },
+      setReady: async (ready: boolean) => {
+        if (ready) for (const url of pending.splice(0)) deliver?.(url);
+      },
+    },
+  });
+  const ui = (workspaceReady: boolean) => (
+    <AppAtomRegistryProvider>
+      <DesktopWebLinkCoordinator workspaceReady={workspaceReady} />
+    </AppAtomRegistryProvider>
+  );
+  await using screen = await render(ui(false));
+  expect(state.handleOAuthCallback).toHaveBeenCalledExactlyOnceWith(oauthCallback);
+  expect(state.confirm).not.toHaveBeenCalled();
+
+  await screen.rerender(ui(true));
+  expect(state.connectPairing).toHaveBeenCalledExactlyOnceWith({ pairingUrl });
+});
 
 it("holds a launch PR link until project discovery settles, then opens the PR view", async () => {
   setup();
