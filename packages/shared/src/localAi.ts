@@ -27,6 +27,7 @@ export interface LocalEngineStatus {
 export type LocalEngineAction = "pull" | null;
 
 export const HANZOD_ENGINE_BASE_URL = "http://127.0.0.1:3690/v1/engine";
+export const HANZOD_AI_CATALOG_URL = "http://127.0.0.1:3690/v1/ai/catalog";
 const HANZOD_ENGINE_CATALOG_URL = `${HANZOD_ENGINE_BASE_URL}/catalog`;
 
 /** The picker group every Hanzo Engine model sits under: weights on this machine, nothing sent out. */
@@ -176,14 +177,20 @@ export function parseEngineCatalog(body: unknown): EngineCatalog | null {
 export async function fetchEngineCatalog(
   fetchImpl: typeof globalThis.fetch = globalThis.fetch,
 ): Promise<EngineCatalog | null> {
-  try {
-    const response = await fetchImpl(HANZOD_ENGINE_CATALOG_URL, {
-      signal: AbortSignal.timeout(3_000),
-    });
-    return response.ok ? parseEngineCatalog(await response.json().catch(() => null)) : null;
-  } catch {
-    return null;
+  for (const url of [HANZOD_AI_CATALOG_URL, HANZOD_ENGINE_CATALOG_URL]) {
+    try {
+      const response = await fetchImpl(url, {
+        signal: AbortSignal.timeout(3_000),
+      });
+      if (response.ok) {
+        return parseEngineCatalog(await response.json().catch(() => null));
+      }
+      if (response.status !== 404) return null;
+    } catch {
+      return null;
+    }
   }
+  return null;
 }
 
 /** `pull` downloads a model into the shared cache; `select` serves it. Resolves with an error message, or null. */
@@ -192,18 +199,23 @@ export async function engineCatalogAction(
   id: string,
   fetchImpl: typeof globalThis.fetch = globalThis.fetch,
 ): Promise<string | null> {
-  try {
-    const response = await fetchImpl(`${HANZOD_ENGINE_CATALOG_URL}/${action}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
-    if (response.ok) return null;
-    const body = (await response.json().catch(() => null)) as { error?: unknown } | null;
-    return typeof body?.error === "string" ? body.error : `HTTP ${response.status}`;
-  } catch (error) {
-    return error instanceof Error ? error.message : String(error);
+  let lastError: string | null = null;
+  for (const base of [HANZOD_AI_CATALOG_URL, HANZOD_ENGINE_CATALOG_URL]) {
+    try {
+      const response = await fetchImpl(`${base}/${action}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      if (response.ok) return null;
+      const body = (await response.json().catch(() => null)) as { error?: unknown } | null;
+      lastError = typeof body?.error === "string" ? body.error : `HTTP ${response.status}`;
+      if (response.status !== 404) return lastError;
+    } catch (error) {
+      return error instanceof Error ? error.message : String(error);
+    }
   }
+  return lastError;
 }
 
 export function localEngineAction(kind: LocalEngineKind): LocalEngineAction {

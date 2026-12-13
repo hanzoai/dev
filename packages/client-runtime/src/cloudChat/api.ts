@@ -21,6 +21,7 @@ export const FALLBACK_MODELS: ReadonlyArray<CloudChatModel> = [
   { id: "enso-max", label: "Enso Max", provider: "hanzo" },
   { id: "enso-ultra", label: "Enso Ultra", provider: "hanzo" },
   { id: "zen7", label: "Zen 7", provider: "zoo" },
+  { id: "zen7-mini", label: "Zen 7 Mini", provider: "zoo" },
   { id: "zen7-coder", label: "Zen 7 Coder", provider: "zoo" },
   { id: "zen7-cyber", label: "Zen 7 Cyber", provider: "zoo" },
   { id: "zen6", label: "Zen 6", provider: "zoo" },

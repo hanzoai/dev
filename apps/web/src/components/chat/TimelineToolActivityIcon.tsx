@@ -6,7 +6,6 @@ import { use, useState } from "react";
 import { Wordmark } from "../Wordmark";
 import {
   BotIcon,
-  BrainIcon,
   CheckIcon,
   CircleAlertIcon,
   EyeIcon,
@@ -35,7 +34,6 @@ export function toolIconAcceptsTint(toolIcon: ToolActivityIcon | undefined): boo
 
 export type WorkEntryIconName =
   | "bot"
-  | "brain"
   | "browser"
   | "check"
   | "list-todo"
@@ -78,14 +76,16 @@ function BrowserAppIcon({ className }: { className: string }) {
 
 export function ToolActivityIconView(props: {
   icon: ToolActivityIcon | undefined;
-  fallbackName: WorkEntryIconName;
+  fallbackName: WorkEntryIconName | undefined;
   className: string;
   muted: boolean;
 }) {
   const { resolvedTheme } = use(TimelineRowCtx);
   const fallbackClassName = cn(props.className, props.muted && "opacity-70 light:brightness-60");
   if (!props.icon) {
-    return <WorkEntryIcon name={props.fallbackName} className={fallbackClassName} />;
+    return props.fallbackName ? (
+      <WorkEntryIcon name={props.fallbackName} className={fallbackClassName} />
+    ) : null;
   }
   if (props.icon._tag === "website") {
     const src = toolActivityFaviconUrl(props.icon, resolvedTheme, 32);
@@ -98,9 +98,9 @@ export function ToolActivityIconView(props: {
         className={props.className}
         muted={props.muted}
       />
-    ) : (
+    ) : props.fallbackName ? (
       <WorkEntryIcon name={props.fallbackName} className={fallbackClassName} />
-    );
+    ) : null;
   }
   if (props.icon._tag === "themed-logo") {
     const src =
@@ -130,7 +130,7 @@ export function ToolActivityIconView(props: {
 
 function NativeAppToolActivityIcon(props: {
   app: Extract<ToolActivityIcon, { readonly _tag: "native-app" }>["app"];
-  fallbackName: WorkEntryIconName;
+  fallbackName: WorkEntryIconName | undefined;
   className: string;
   muted: boolean;
 }) {
@@ -140,12 +140,12 @@ function NativeAppToolActivityIcon(props: {
     app: props.app,
   });
   if (asset._tag !== "Success") {
-    return (
+    return props.fallbackName ? (
       <WorkEntryIcon
         name={props.fallbackName}
         className={cn(props.className, props.muted && "opacity-70 light:brightness-60")}
       />
-    );
+    ) : null;
   }
   const cacheKey = getProjectFaviconCacheKey(
     activeThreadEnvironmentId,
@@ -169,7 +169,7 @@ const loadedToolActivityIconSrcs = new Map<string, string>();
 function ToolActivityImageIcon(props: {
   cacheKey: string;
   src: string;
-  fallbackName: WorkEntryIconName;
+  fallbackName: WorkEntryIconName | undefined;
   className: string;
   muted: boolean;
 }) {
@@ -185,7 +185,7 @@ function ToolActivityImageIcon(props: {
   };
   return (
     <>
-      {displayedSrc === null ? (
+      {displayedSrc === null && props.fallbackName ? (
         <WorkEntryIcon
           name={props.fallbackName}
           className={cn(props.className, props.muted && "opacity-70 light:brightness-60")}
@@ -235,8 +235,6 @@ function WorkEntryIcon({ name, className }: { name: WorkEntryIconName; className
       return <PullRequestGlyph.pullRequest className={className} aria-hidden />;
     case "bot":
       return <BotIcon className={className} aria-hidden />;
-    case "brain":
-      return <BrainIcon className={className} aria-hidden />;
     case "browser":
     case "computer":
       return <BrowserAppIcon className={className} />;

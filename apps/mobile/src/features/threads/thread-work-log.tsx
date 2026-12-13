@@ -213,7 +213,7 @@ function ShimmerWorkContent(props: {
   readonly compact?: boolean;
   readonly environmentId?: EnvironmentId;
   readonly highlighted: boolean;
-  readonly icon: WorkContentIcon;
+  readonly icon?: WorkContentIcon | undefined;
   readonly iconSubtleColor: ColorValue;
   readonly label: string;
   readonly onTextLayout?: ComponentProps<typeof Text>["onTextLayout"];
@@ -221,9 +221,10 @@ function ShimmerWorkContent(props: {
   readonly themeAppearance?: "light" | "dark";
   readonly toolIcon?: ToolActivityIcon;
 }) {
+  const hasIcon = props.showIcon && (props.icon !== undefined || props.toolIcon !== undefined);
   return (
     <View className="flex-row items-center gap-1.5">
-      {props.showIcon ? (
+      {hasIcon ? (
         <View className="h-6 w-6 shrink-0 items-center justify-center">
           {props.toolIcon && props.environmentId ? (
             <ToolActivityIconView
@@ -233,13 +234,13 @@ function ShimmerWorkContent(props: {
               fallbackColor={props.iconSubtleColor}
               themeAppearance={props.themeAppearance ?? "light"}
             />
-          ) : (
+          ) : props.icon !== undefined ? (
             <WorkLogIcon
               icon={props.icon}
               color={props.iconSubtleColor}
               highlighted={props.highlighted}
             />
-          )}
+          ) : null}
         </View>
       ) : null}
       <Text
@@ -263,7 +264,7 @@ export function ShimmeringWorkContent(props: {
   readonly textClassName?: string;
   readonly compact?: boolean;
   readonly environmentId?: EnvironmentId;
-  readonly icon: WorkContentIcon;
+  readonly icon?: WorkContentIcon | undefined;
   readonly iconSubtleColor: ColorValue;
   readonly label: string;
   readonly showIcon: boolean;
@@ -278,9 +279,10 @@ export function ShimmeringWorkContent(props: {
   // Native from creation, so each setValue updates the view without a React render.
   const progress = useAnimatedValue(0, { useNativeDriver: true });
   const gradientId = `work-shimmer-${useId().replaceAll(":", "")}`;
+  const hasIcon = props.showIcon && (props.icon !== undefined || props.toolIcon !== undefined);
   const contentWidth = Math.min(
     availableWidth,
-    (props.showIcon ? SHIMMER_ICON_AND_GAP_WIDTH : 0) + Math.ceil(textWidth),
+    (hasIcon ? SHIMMER_ICON_AND_GAP_WIDTH : 0) + Math.ceil(textWidth),
   );
 
   // Uses a native Animated value instead of Reanimated, whose per-frame commits
@@ -1050,7 +1052,7 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
     !isSystemNotice && !isUsageLimit && (row.icon === "alert" || row.icon === "warning");
   const failed = row.status === "failure";
   const toolIcon = row.workEntry.toolIcon ?? row.workEntry.toolSource?.icon;
-  const icon = reasoning ? "brain" : (toolPresentation?.icon ?? workRowSymbolName(row.icon));
+  const icon = reasoning ? undefined : (toolPresentation?.icon ?? workRowSymbolName(row.icon));
 
   return (
     <Animated.View
@@ -1098,37 +1100,39 @@ const ThreadWorkLogRow = function ThreadWorkLogRow(
             icon={icon}
             iconSubtleColor={props.iconSubtleColor}
             label={displayText}
-            showIcon
+            showIcon={icon !== undefined || toolIcon !== undefined}
             themeAppearance={props.themeAppearance}
             toolIcon={toolIcon}
           />
         ) : (
           <>
-            <WorkLogIconSlot>
-              {toolIcon ? (
-                <ToolActivityIconView
-                  environmentId={props.environmentId}
-                  icon={toolIcon}
-                  fallback={icon}
-                  fallbackColor={props.iconSubtleColor}
-                  themeAppearance={props.themeAppearance}
-                />
-              ) : (
-                <WorkLogIcon
-                  icon={icon}
-                  color={props.iconSubtleColor}
-                  colorClassName={
-                    isUsageLimit
-                      ? "accent-warning-foreground"
-                      : iconIsDestructive
-                        ? "accent-adaptive-rose-600-400"
-                        : failed
-                          ? "accent-danger-foreground/40"
-                          : undefined
-                  }
-                />
-              )}
-            </WorkLogIconSlot>
+            {toolIcon || icon !== undefined ? (
+              <WorkLogIconSlot>
+                {toolIcon ? (
+                  <ToolActivityIconView
+                    environmentId={props.environmentId}
+                    icon={toolIcon}
+                    fallback={icon}
+                    fallbackColor={props.iconSubtleColor}
+                    themeAppearance={props.themeAppearance}
+                  />
+                ) : icon !== undefined ? (
+                  <WorkLogIcon
+                    icon={icon}
+                    color={props.iconSubtleColor}
+                    colorClassName={
+                      isUsageLimit
+                        ? "accent-warning-foreground"
+                        : iconIsDestructive
+                          ? "accent-adaptive-rose-600-400"
+                          : failed
+                            ? "accent-danger-foreground/40"
+                            : undefined
+                    }
+                  />
+                ) : null}
+              </WorkLogIconSlot>
+            ) : null}
             <WorkLogLabel
               tone={isUsageLimit ? "warning" : iconIsDestructive ? "danger" : "default"}
             >
@@ -1345,7 +1349,7 @@ export function ThreadWorkGroupToggle(props: {
   readonly iconSubtleColor: import("react-native").ColorValue;
   readonly summary: string;
   readonly summaryKind: ToolGroupSummaryKind;
-  readonly summaryToolIcon?: "browser" | "device" | "hanzo-dev" | "pull-request" | "brain";
+  readonly summaryToolIcon?: "browser" | "device" | "hanzo-dev" | "pull-request";
   readonly themeAppearance: "light" | "dark";
   readonly toolSurface?: import("@hanzo/dev-contracts").ToolActivitySurface;
   readonly toolIcon?: ToolActivityIcon;
@@ -1372,11 +1376,8 @@ export function ThreadWorkGroupToggle(props: {
         <Pressable
           accessible={false}
           onPress={props.onToggle}
-          className="flex-row items-start gap-1.5 rounded-md px-0.5 active:bg-subtle"
+          className="flex-row items-start gap-1.5 rounded-md px-1 active:bg-subtle"
         >
-          <WorkLogIconSlot>
-            <WorkLogIcon icon="brain" color={props.iconSubtleColor} />
-          </WorkLogIconSlot>
           <Text
             selectable={false}
             numberOfLines={4}
@@ -1416,21 +1417,23 @@ export function ThreadWorkGroupToggle(props: {
                 icon={icon}
                 iconSubtleColor={props.iconSubtleColor}
                 label={props.summary}
-                showIcon
+                showIcon={icon !== undefined || props.toolIcon !== undefined}
                 themeAppearance={props.themeAppearance}
                 toolIcon={props.toolIcon}
               />
             ) : (
               <>
-                <WorkLogIconSlot>
-                  <ToolActivityIconView
-                    environmentId={props.environmentId}
-                    icon={props.toolIcon}
-                    fallback={icon}
-                    fallbackColor={props.iconSubtleColor}
-                    themeAppearance={props.themeAppearance}
-                  />
-                </WorkLogIconSlot>
+                {props.toolIcon || icon !== undefined ? (
+                  <WorkLogIconSlot>
+                    <ToolActivityIconView
+                      environmentId={props.environmentId}
+                      icon={props.toolIcon}
+                      fallback={icon}
+                      fallbackColor={props.iconSubtleColor}
+                      themeAppearance={props.themeAppearance}
+                    />
+                  </WorkLogIconSlot>
+                ) : null}
                 <WorkLogLabel>{props.summary}</WorkLogLabel>
               </>
             )}
@@ -1465,10 +1468,9 @@ export function ThreadThinkingRow(props: {
       style={{ minHeight: props.rowSizing.estimatedRowHeight }}
     >
       <ShimmeringWorkContent
-        icon="brain"
         iconSubtleColor={props.iconSubtleColor}
         label={label}
-        showIcon
+        showIcon={false}
       />
     </View>
   );
@@ -1477,12 +1479,14 @@ export function ThreadThinkingRow(props: {
 function ToolActivityIconView(props: {
   readonly environmentId: EnvironmentId;
   readonly icon?: ToolActivityIcon;
-  readonly fallback: WorkContentIcon;
+  readonly fallback?: WorkContentIcon | undefined;
   readonly fallbackColor: ColorValue;
   readonly themeAppearance: "light" | "dark";
 }) {
   if (!props.icon) {
-    return <WorkLogIcon icon={props.fallback} color={props.fallbackColor} />;
+    return props.fallback !== undefined ? (
+      <WorkLogIcon icon={props.fallback} color={props.fallbackColor} />
+    ) : null;
   }
   if (props.icon._tag === "website") {
     const source = toolActivityFaviconUrl(props.icon, props.themeAppearance, 32);
@@ -1494,9 +1498,9 @@ function ToolActivityIconView(props: {
         color={props.fallbackColor}
         themeAppearance={props.themeAppearance}
       />
-    ) : (
+    ) : props.fallback !== undefined ? (
       <WorkLogIcon icon={props.fallback} color={props.fallbackColor} />
-    );
+    ) : null;
   }
   if (props.icon._tag === "themed-logo") {
     const source =
@@ -1527,7 +1531,7 @@ function ToolActivityIconView(props: {
 function NativeAppToolActivityIcon(props: {
   readonly environmentId: EnvironmentId;
   readonly app: Extract<ToolActivityIcon, { readonly _tag: "native-app" }>["app"];
-  readonly fallback: WorkContentIcon;
+  readonly fallback?: WorkContentIcon | undefined;
   readonly color: ColorValue;
   readonly themeAppearance: "light" | "dark";
 }) {
@@ -1543,14 +1547,14 @@ function NativeAppToolActivityIcon(props: {
       color={props.color}
       themeAppearance={props.themeAppearance}
     />
-  ) : (
+  ) : props.fallback !== undefined ? (
     <WorkLogIcon icon={props.fallback} color={props.color} />
-  );
+  ) : null;
 }
 
 function ToolActivityImage(props: {
   readonly source: string;
-  readonly fallback: WorkContentIcon;
+  readonly fallback?: WorkContentIcon | undefined;
   readonly color: ColorValue;
   readonly themeAppearance: "light" | "dark";
 }) {
@@ -1558,7 +1562,9 @@ function ToolActivityImage(props: {
   const [failed, setFailed] = useState(false);
   return (
     <View className="h-4 w-4 items-center justify-center overflow-hidden rounded-[3px] bg-screen">
-      {!loaded || failed ? <WorkLogIcon icon={props.fallback} color={props.color} /> : null}
+      {(!loaded || failed) && props.fallback !== undefined ? (
+        <WorkLogIcon icon={props.fallback} color={props.color} />
+      ) : null}
       {!failed ? (
         <View
           style={[
@@ -1583,7 +1589,7 @@ function ToolActivityImage(props: {
   );
 }
 
-function toolGroupSummarySymbolName(kind: ToolGroupSummaryKind): AppSymbolName {
+function toolGroupSummarySymbolName(kind: ToolGroupSummaryKind): AppSymbolName | undefined {
   switch (kind) {
     case "pull-request":
     case "link-pr":
@@ -1610,7 +1616,7 @@ function toolGroupSummarySymbolName(kind: ToolGroupSummaryKind): AppSymbolName {
     case "other":
       return { ios: "wrench", android: "build" };
     case "reasoning":
-      return { ios: "brain", android: "psychology" };
+      return undefined;
     case "agent-tool":
       return "robot";
     case "tone-tool":

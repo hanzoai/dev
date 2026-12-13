@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from "vite-plus/test";
 import { tokenizeCliArgs } from "./cliArgs.ts";
 import {
   BUILT_IN_LOCAL_ENGINES,
+  engineCatalogAction,
+  fetchEngineCatalog,
+  HANZOD_AI_CATALOG_URL,
   HANZOD_ENGINE_BASE_URL,
   isLocalEngineInstanceId,
   LOCAL_PRIVATE_GROUP,
@@ -287,6 +290,55 @@ describe("the engine catalog", () => {
       models: [{ id: "zen-eco-3b-agent", zen: true }],
     };
     expect(localEngineProviderInstance(status).displayName).toBe(LOCAL_PRIVATE_GROUP);
+  });
+
+  it("reads and acts on canonical /v1/ai/catalog first and falls back to /v1/engine/catalog on 404", async () => {
+    const seen: string[] = [];
+    const primaryFetch = asFetch(async (url) => {
+      seen.push(url);
+      if (url === HANZOD_AI_CATALOG_URL) {
+        return json({
+          memory_bytes: 32 * 1024 ** 3,
+          recommended: "zen7-mini",
+          selected: "zen7-mini",
+          models: [
+            {
+              id: "zen7-mini",
+              name: "Zen 7 Mini",
+              bytes: 23_790_613_024,
+              memory_gb: 24,
+              installed: true,
+              selected: true,
+              pull: { state: "idle", done: 0, total: 0, error: null },
+            },
+          ],
+        });
+      }
+      if (url === `${HANZOD_AI_CATALOG_URL}/select`) return json({ ok: true });
+      return json({}, 404);
+    });
+    const catalog = await fetchEngineCatalog(primaryFetch);
+    expect(catalog?.recommended).toBe("zen7-mini");
+    expect(await engineCatalogAction("select", "zen7-mini", primaryFetch)).toBeNull();
+    expect(seen).toEqual([HANZOD_AI_CATALOG_URL, `${HANZOD_AI_CATALOG_URL}/select`]);
+
+    const fallbackSeen: string[] = [];
+    const fallbackFetch = asFetch(async (url) => {
+      fallbackSeen.push(url);
+      if (url === `${HANZOD_ENGINE_BASE_URL}/catalog`) {
+        return json({ memory_bytes: 0, recommended: "zen7-mini", models: [] });
+      }
+      if (url === `${HANZOD_ENGINE_BASE_URL}/catalog/pull`) return json({ ok: true });
+      return json({}, 404);
+    });
+    expect((await fetchEngineCatalog(fallbackFetch))?.recommended).toBe("zen7-mini");
+    expect(await engineCatalogAction("pull", "zen7-mini", fallbackFetch)).toBeNull();
+    expect(fallbackSeen).toEqual([
+      HANZOD_AI_CATALOG_URL,
+      `${HANZOD_ENGINE_BASE_URL}/catalog`,
+      `${HANZOD_AI_CATALOG_URL}/pull`,
+      `${HANZOD_ENGINE_BASE_URL}/catalog/pull`,
+    ]);
   });
 });
 
