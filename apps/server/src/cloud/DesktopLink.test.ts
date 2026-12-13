@@ -318,6 +318,28 @@ it.effect("a 410 on the next heartbeat unlinks and clears the local state", () =
   }).pipe(Effect.provide(NodeServices.layer)),
 );
 
+it.effect("a 404 on a heartbeat registers the desktop again and keeps the link", () =>
+  Effect.gen(function* () {
+    const { requests, secrets, replies, layer } = yield* harness;
+    yield* Effect.gen(function* () {
+      const desktopLink = yield* DesktopLink.DesktopLink;
+      yield* Effect.yieldNow;
+      yield* desktopLink.link({});
+      yield* Queue.take(requests);
+      yield* Queue.take(requests);
+      replies.heartbeat = 404;
+      yield* TestClock.adjust("30 seconds");
+      const heartbeat = yield* Queue.take(requests);
+      assert.equal(heartbeat.path, "/v1/machines/src_1/heartbeat");
+      const register = yield* Queue.take(requests);
+      assert.equal(register.path, "/v1/machines");
+      const status = yield* desktopLink.status;
+      assert.notEqual(status.desktop, null);
+      assert.equal(secrets.has("desktop-link"), true);
+    }).pipe(Effect.provide(layer));
+  }).pipe(Effect.provide(NodeServices.layer)),
+);
+
 it.effect("unlinking revokes the desktop at Hanzo and forgets the link", () =>
   Effect.gen(function* () {
     const { requests, secrets, layer } = yield* harness;

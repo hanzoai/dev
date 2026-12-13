@@ -514,6 +514,8 @@ const make = Effect.gen(function* () {
       yield* clearLocal;
       return;
     }
+    // 404: Hanzo no longer knows this id. Registering again is idempotent on the device key.
+    if (response.status === 404) return yield* relink;
     // 409 and 429 mean this beat was not newer or came too soon; the next one is fine.
     if (response.status === 409 || response.status === 429) return;
     if (response.status !== 200) return yield* reject(response.status);
@@ -555,6 +557,16 @@ const make = Effect.gen(function* () {
     );
     return reply;
   });
+
+  // The stored id is gone from Hanzo: register this device again and keep the new id.
+  const relink = Effect.gen(function* () {
+    const record = yield* readRecord;
+    if (Option.isNone(record)) return;
+    const stored = yield* tokens.getExisting.pipe(Effect.orElseSucceed(() => Option.none()));
+    if (Option.isNone(stored)) return;
+    const reply = yield* register(record.value.name, stored.value.accessToken);
+    yield* writeRecord({ ...record.value, id: reply.id });
+  }).pipe(Effect.withSpan("DesktopLink.relink"));
 
   const link = Effect.fn("DesktopLink.link")(function* (input: DesktopLinkInput) {
     return yield* lock.withPermits(1)(
@@ -782,6 +794,7 @@ const make = Effect.gen(function* () {
       yield* clearLocal;
       return;
     }
+    if (response.status === 404) return yield* relink;
     if (response.status === 200) {
       const sent = setState(outbox, batch.seq, "sent");
       yield* writeOutbox({
