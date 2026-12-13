@@ -23,7 +23,7 @@ import (
 	"math"
 	"sync/atomic"
 
-	"github.com/hanzoai/wasm"
+	"hanzo.ai/wasm"
 	"github.com/tetratelabs/wazero/sys"
 )
 

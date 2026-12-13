@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	dev "github.com/hanzoai/dev/go"
+	dev "hanzo.ai/dev/go"
 )
 
 // corpus writes every frame of TestChat, in the form of testdata/chat.jsonl,

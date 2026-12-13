@@ -5,7 +5,7 @@ import (
 	"errors"
 	"strings"
 
-	dev "github.com/hanzoai/dev/go"
+	dev "hanzo.ai/dev/go"
 )
 
 // prelude is what the loop is told a chat session is. There is no workspace,
