@@ -32,7 +32,7 @@ describe("local model rows", () => {
 
   it("lists the Mac's models in a Local group after the cloud ones", () => {
     const groups = groupByProvider(markLocalOptions(options(), true, "Mac offline"));
-    expect(groups.map((group) => group.providerLabel)).toEqual(["Enso", "Local device"]);
+    expect(groups.map((group) => group.providerLabel)).toEqual(["Enso", "Devices · Local Private AI"]);
     expect(groups[1]?.models.map((model) => model.selection.model)).toEqual(["local:zen4"]);
     expect(groups[1]?.models[0]?.isUnavailable).toBeUndefined();
   });
