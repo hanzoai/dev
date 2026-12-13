@@ -163,6 +163,18 @@ function snapshotFingerprint(
   return `${draftKey}|${prompt}|${imageSig}|${fileSig}`;
 }
 
+/** Points the caller's ref at the composer's seed callback; returns the unbind. */
+function bindSeedPrompt(
+  ref: { current: ((prompt: string) => void) | null } | undefined,
+  seed: (prompt: string) => void,
+): (() => void) | undefined {
+  if (!ref) return undefined;
+  ref.current = seed;
+  return () => {
+    ref.current = null;
+  };
+}
+
 /**
  * Dev's own composer (ChatComposer: the model picker with the Enso ring, the "+" menu, voice,
  * attachments, @ $ / ) over no environment: the providers are the cloud catalog (text-output
@@ -493,11 +505,7 @@ export function HomeComposer(props: {
 
   // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- exposes an imperative composer seed callback for starter prefix chips
   useLayoutEffect(() => {
-    if (!props.seedPromptRef) return;
-    props.seedPromptRef.current = seedPrompt;
-    return () => {
-      if (props.seedPromptRef) props.seedPromptRef.current = null;
-    };
+    return bindSeedPrompt(props.seedPromptRef, seedPrompt);
   }, [props.seedPromptRef, seedPrompt]);
 
   const queuedTurns = props.queuedTurns ?? NONE;

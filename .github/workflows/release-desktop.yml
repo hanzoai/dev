@@ -340,7 +340,17 @@ jobs:
           dest="$cache/node/v$VERSION/win-${{ inputs.arch }}"
           mkdir -p "$dest"
           (cd "$dir" && grep " $name.zip\$" SHASUMS256.txt | sha256sum -c -)
-          unzip -p "$dir/$name.zip" "$name/node.exe" > "$dest/node.exe"
+          # Git Bash on the Windows runners ships no unzip; PowerShell reads the archive.
+          ZIP="$(cygpath -w "$dir/$name.zip")" ENTRY="$name/node.exe" OUT="$(cygpath -w "$dest/node.exe")" \
+            powershell -NoProfile -Command '
+              Add-Type -AssemblyName System.IO.Compression.FileSystem
+              $zip = [IO.Compression.ZipFile]::OpenRead($env:ZIP)
+              try {
+                $entry = $zip.GetEntry($env:ENTRY)
+                if ($null -eq $entry) { throw "no $($env:ENTRY) in $($env:ZIP)" }
+                [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $env:OUT, $true)
+              } finally { $zip.Dispose() }'
+          test -s "$dest/node.exe"
 
       # Setup Vite+ selects the exact engines.node version from package.json.
       # Native builds embed that executable; cross-target builds download the
