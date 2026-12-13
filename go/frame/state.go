@@ -8,7 +8,7 @@ import (
 	"strings"
 	"sync"
 
-	dev "github.com/hanzoai/dev/go"
+	dev "hanzo.ai/dev/go"
 )
 
 // tpl holds one recorded frame or entity for every shape the Adapter writes.

@@ -25,8 +25,8 @@ import (
 	"strings"
 	"sync"
 
-	dev "github.com/hanzoai/dev/go"
-	"github.com/hanzoai/dev/go/frame"
+	dev "hanzo.ai/dev/go"
+	"hanzo.ai/dev/go/frame"
 )
 
 func main() {

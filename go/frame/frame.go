@@ -32,7 +32,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	dev "github.com/hanzoai/dev/go"
+	dev "hanzo.ai/dev/go"
 )
 
 // Effects is what the Adapter asks of the session layer.
