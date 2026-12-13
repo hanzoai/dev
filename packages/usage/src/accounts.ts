@@ -9,6 +9,7 @@
  */
 import * as NodeCrypto from "node:crypto";
 
+import { SIGNED_OUT } from "./account.ts";
 import type { UsageEnv } from "./env.ts";
 import {
   base,
@@ -26,8 +27,6 @@ import {
   type Instance,
 } from "./fetchers.ts";
 import type { ProviderSnapshot, UsageWindow } from "./schema.ts";
-
-const SIGN_IN_AGAIN = "Sign in again.";
 
 const failed = (
   env: UsageEnv,
@@ -262,7 +261,7 @@ export const claude: Fetcher = async (env, instances) =>
       }
       const expiresAt = num(oauth.expiresAt);
       if (expiresAt !== undefined && expiresAt <= env.now().getTime()) {
-        return localFallback(SIGN_IN_AGAIN);
+        return localFallback(SIGNED_OUT);
       }
       const res = await env.fetch("https://api.anthropic.com/api/oauth/usage", {
         headers: {
@@ -272,7 +271,7 @@ export const claude: Fetcher = async (env, instances) =>
         },
       });
       if (res.status === 401 || res.status === 403) {
-        return localFallback(isFree ? undefined : SIGN_IN_AGAIN);
+        return localFallback(isFree ? undefined : SIGNED_OUT);
       }
       if (res.status === 429) {
         return localFallback("Rate limited by Anthropic; will retry.");
@@ -346,7 +345,7 @@ export const codex: Fetcher = async (env, instances) =>
       const who = identityOf(dir, instance, idEmail);
       if (!token)
         return failed(env, "codex", who, "Not signed in. Run `codex login` for this account.");
-      if (expired(env, token)) return failed(env, "codex", who, SIGN_IN_AGAIN);
+      if (expired(env, token)) return failed(env, "codex", who, SIGNED_OUT);
       const res = await env.fetch("https://chatgpt.com/backend-api/wham/usage", {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -354,7 +353,7 @@ export const codex: Fetcher = async (env, instances) =>
           ...(str(tokens.account_id) ? { "ChatGPT-Account-Id": str(tokens.account_id)! } : {}),
         },
       });
-      if (res.status === 401 || res.status === 403) return failed(env, "codex", who, SIGN_IN_AGAIN);
+      if (res.status === 401 || res.status === 403) return failed(env, "codex", who, SIGNED_OUT);
       if (!res.ok) return failed(env, "codex", who, `HTTP ${res.status}`);
       const parsed = parseCodex(obj(await res.json()));
       return { ...base(env, "codex", "oauth"), ...who, ...parsed };
@@ -384,27 +383,6 @@ export const parseHanzo = (
   };
 };
 
-/** The CLI keeps `{ "hanzo/<owner>/<name>": <TokenSet> }` and names the active identity in config.toml. */
-const hanzoIdentities = async (
-  env: UsageEnv,
-): Promise<ReadonlyArray<{ key: string; token: string; active: boolean }>> => {
-  const dir =
-    env.env.HANZO_CONFIG_DIR ??
-    (env.platform === "darwin"
-      ? `${env.home}/Library/Application Support/hanzo`
-      : `${env.env.XDG_DATA_HOME ?? `${env.home}/.local/share`}/hanzo`);
-  const store = parseJson(await env.readText(`${dir}/credentials`));
-  const toml = (await env.readText(`${dir}/config.toml`)) ?? "";
-  const active = /\[auth\.active\]\s*\n\s*hanzo\s*=\s*"([^"]+)"/.exec(toml)?.[1];
-  return Object.entries(store)
-    .flatMap(([key, value]) => {
-      const set = typeof value === "string" ? parseJson(value) : obj(value);
-      const token = str(set.access_token);
-      return token ? [{ key, token, active: key === `hanzo/${active}` }] : [];
-    })
-    .toSorted((a, b) => Number(b.active) - Number(a.active) || a.key.localeCompare(b.key));
-};
-
 /** The issuer Hanzo's own discovery document names; a token is sent to api.hanzo.ai only when it was issued by it. */
 const hanzoIssuer = async (env: UsageEnv): Promise<string | undefined> => {
   const res = await env.fetch("https://hanzo.ai/.well-known/openid-configuration", {
@@ -415,15 +393,9 @@ const hanzoIssuer = async (env: UsageEnv): Promise<string | undefined> => {
 
 export const hanzo: Fetcher = async (env) => {
   const key = firstEnv(env, ["HANZO_API_KEY"]);
-  const [identities, hanzodToken] = await Promise.all([
-    hanzoIdentities(env),
-    env.readHanzoToken ? env.readHanzoToken().catch(() => undefined) : Promise.resolve(undefined),
-  ]);
-  if (!key && !hanzodToken && identities.length === 0) throw new NotConfigured("Sign in to Hanzo.");
-  const issuer =
-    identities.length > 0 || hanzodToken
-      ? await hanzoIssuer(env).catch(() => undefined)
-      : undefined;
+  const identities = (await env.readHanzoIdentities?.().catch(() => undefined)) ?? [];
+  if (!key && identities.length === 0) throw new NotConfigured(SIGNED_OUT);
+  const issuer = identities.length > 0 ? await hanzoIssuer(env).catch(() => undefined) : undefined;
   const read = async (
     who: Identity,
     token: string,
@@ -436,7 +408,7 @@ export const hanzo: Fetcher = async (env) => {
       get("/v1/billing/tier"),
     ]);
     if (balance.status === 401 || balance.status === 403)
-      return failed(env, "hanzo", who, SIGN_IN_AGAIN);
+      return failed(env, "hanzo", who, SIGNED_OUT);
     if (!balance.ok) return failed(env, "hanzo", who, `HTTP ${balance.status}`);
     return {
       ...base(env, "hanzo", source),
@@ -446,36 +418,20 @@ export const hanzo: Fetcher = async (env) => {
   };
   const out: ProviderSnapshot[] = [];
   if (key) out.push(await read({ instance: "api-key", label: "API key" }, key, "api"));
-  let usedHanzodToken = false;
   for (const id of identities) {
-    const token = id.active && hanzodToken ? hanzodToken : id.token;
-    if (id.active && hanzodToken) usedHanzodToken = true;
-    const claims = jwtClaims(token);
+    const claims = jwtClaims(id.token ?? "");
     const who: Identity = {
-      instance: id.key,
-      label: `${id.key.split("/").slice(1).join("/")}${id.active ? " · active" : ""}`,
-      ...(str(claims.email) ? { account: str(claims.email)! } : {}),
+      instance: `hanzo/${id.id}`,
+      label: `${id.id}${id.active ? " · active" : ""}`,
+      ...(id.email ? { account: id.email } : {}),
     };
-    if (expired(env, token)) out.push(failed(env, "hanzo", who, SIGN_IN_AGAIN));
-    else if (issuer && claims.iss && claims.iss !== issuer)
-      out.push(failed(env, "hanzo", who, "This sign-in was not issued by Hanzo; sign in again."));
-    else out.push(await read(who, token, "oauth"));
+    // A token is sent to api.hanzo.ai only when Hanzo's own issuer issued it.
+    if (!id.token || (issuer && claims.iss && claims.iss !== issuer))
+      out.push(failed(env, "hanzo", who, SIGNED_OUT));
+    else out.push(await read(who, id.token, "oauth"));
   }
-  if (hanzodToken && !usedHanzodToken) {
-    const claims = jwtClaims(hanzodToken);
-    const owner = str(claims.owner);
-    const name = str(claims.name);
-    const slug = owner && name ? `${owner}/${name}` : "hanzod";
-    const who: Identity = {
-      instance: `hanzo/${slug}`,
-      label: `${slug} · active`,
-      ...(str(claims.email) ? { account: str(claims.email)! } : {}),
-    };
-    if (expired(env, hanzodToken)) out.push(failed(env, "hanzo", who, SIGN_IN_AGAIN));
-    else if (issuer && claims.iss && claims.iss !== issuer)
-      out.push(failed(env, "hanzo", who, "This sign-in was not issued by Hanzo; sign in again."));
-    else out.push(await read(who, hanzodToken, "oauth"));
-  }
+  // Identities that all refuse are one signed-out machine, not a row apiece.
+  if (out.every((row) => row.error === SIGNED_OUT)) throw new NotConfigured(SIGNED_OUT);
   return out;
 };
 
@@ -631,7 +587,7 @@ export const cursor: Fetcher = async (env, instances) => {
     };
     const user = str(jwtClaims(token).sub)?.split("|").pop();
     if (!user || !/^[\w.-]+$/.test(user) || expired(env, token)) {
-      out.push(failed(env, "cursor", who, SIGN_IN_AGAIN));
+      out.push(failed(env, "cursor", who, SIGNED_OUT));
     } else {
       const res = await env.fetch("https://cursor.com/api/usage-summary", {
         headers: {
@@ -640,7 +596,7 @@ export const cursor: Fetcher = async (env, instances) => {
         },
       });
       if (res.status === 401 || res.status === 403)
-        out.push(failed(env, "cursor", who, SIGN_IN_AGAIN));
+        out.push(failed(env, "cursor", who, SIGNED_OUT));
       else if (!res.ok) out.push(failed(env, "cursor", who, `HTTP ${res.status}`));
       else
         out.push({
@@ -927,7 +883,7 @@ export const grok: Fetcher = async (env, instances) => {
         ...who,
         ...(team ? { plan: title(team) } : {}),
         windows: [],
-        ...(isExpired ? { error: SIGN_IN_AGAIN } : {}),
+        ...(isExpired ? { error: SIGNED_OUT } : {}),
       };
     });
   }
@@ -1015,7 +971,7 @@ export const opencode: Fetcher = async (env, instances) => {
         { ...base(env, "opencode", "api"), ...who, ...parseOpenCodeGo(obj(await res.json())) },
       ];
     }
-    if (res.status === 401) return [failed(env, "opencode", who, SIGN_IN_AGAIN)];
+    if (res.status === 401) return [failed(env, "opencode", who, SIGNED_OUT)];
     // HTTP 403 means a valid Zen key without a Go subscription; surface local presence cleanly.
     return [{ ...base(env, "opencode", "local"), ...who, plan: "Zen", windows: [] }];
   }
@@ -1030,7 +986,7 @@ export const opencode: Fetcher = async (env, instances) => {
         ...who,
         ...(orgName ? { plan: orgName === "Default" ? "Console" : orgName } : {}),
         windows: [],
-        ...(isExpired ? { error: SIGN_IN_AGAIN } : {}),
+        ...(isExpired ? { error: SIGNED_OUT } : {}),
       },
     ];
   }

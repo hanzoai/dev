@@ -37,6 +37,8 @@ import {
   type ComposerFileAttachment,
   type ComposerImageAttachment,
 } from "../composerDraftStore";
+import { readCloudAuth } from "../cloud/cloudAuth";
+import { mergeComposerSkills } from "../lib/composerSkills";
 import { useHanzoSkillsCatalog } from "../lib/hanzoSkillsCatalog";
 import { readAttachmentsWithFailures } from "./homeAttachments";
 import { primaryServerKeybindingsAtom } from "../state/server";
@@ -252,101 +254,29 @@ export function HomeComposer(props: {
   const [remoteSkills, setRemoteSkills] = useState<ReadonlyArray<ProviderSkill>>([]);
   // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- loads account skills once for the composer `/` and `$` skill menus
   useEffect(() => {
-    if (typeof window === "undefined") return;
     let live = true;
-    void (async () => {
-      const token = await (async () => {
-        try {
-          const win = window as unknown as {
-            __hanzoGetAccessToken?: () => string | null | Promise<string | null>;
-          };
-          return (
-            (await win.__hanzoGetAccessToken?.()) ||
-            window.localStorage.getItem("hanzo_iam_access_token") ||
-            window.sessionStorage.getItem("hanzo_iam_access_token") ||
-            ""
-          );
-        } catch {
-          return "";
-        }
-      })();
-      if (!token || !live) return;
-      const apiBase = (() => {
-        try {
-          return (
-            window.localStorage.getItem("hanzo.desktop.cloudApi") || "https://api.hanzo.ai"
-          ).replace(/\/+$/, "");
-        } catch {
-          return "https://api.hanzo.ai";
-        }
-      })();
-      const res = await fetch(`${apiBase}/v1/tool/skills`, {
-        headers: { Authorization: `Bearer ${token}` },
+    void readCloudAuth()
+      .then((auth) => listOrgSkills(auth))
+      .then((skills) => {
+        if (live) setRemoteSkills(skills);
       });
-      if (!res.ok || !live) return;
-      const body = (await res.json()) as unknown;
-      if (!live || !body || typeof body !== "object") return;
-      const rows = Array.isArray(body)
-        ? body
-        : Array.isArray((body as { skills?: unknown }).skills)
-          ? (body as { skills: unknown[] }).skills
-          : Array.isArray((body as { data?: unknown }).data)
-            ? (body as { data: unknown[] }).data
-            : [];
-      const parsed: ProviderSkill[] = [];
-      for (const row of rows) {
-        if (!row || typeof row !== "object") continue;
-        const r = row as {
-          name?: unknown;
-          description?: unknown;
-          shortDescription?: unknown;
-          path?: unknown;
-        };
-        if (typeof r.name !== "string" || !r.name.trim()) continue;
-        const name = r.name.trim();
-        parsed.push({
-          name,
-          ...(typeof r.shortDescription === "string" && r.shortDescription.trim()
-            ? { shortDescription: r.shortDescription.trim() }
-            : {}),
-          ...(typeof r.description === "string" && r.description.trim()
-            ? { description: r.description.trim() }
-            : {}),
-          path: typeof r.path === "string" && r.path.trim() ? r.path.trim() : `cloud:${name}`,
-          scope: "user",
-          enabled: true,
-        });
-      }
-      if (parsed.length > 0 && live) setRemoteSkills(parsed);
-    })().catch(() => {});
     return () => {
       live = false;
     };
   }, []);
 
-  const availableSkills: ReadonlyArray<ProviderSkill> = (() => {
-    const seen = new Set<string>();
-    const out: ProviderSkill[] = [];
-    const builtins: ReadonlyArray<ProviderSkill> = BUILTIN_HANZO_SKILLS.map((skill) => ({
+  const availableSkills: ReadonlyArray<ProviderSkill> = mergeComposerSkills([
+    readLocalEnabledSkills(),
+    remoteSkills,
+    catalogSkills,
+    BUILTIN_HANZO_SKILLS.map((skill) => ({
       name: skill.name,
       description: resolve(skill.description),
       path: `builtin:${skill.name}`,
       scope: "user",
       enabled: true,
-    }));
-    for (const skill of [
-      ...readLocalEnabledSkills(),
-      ...remoteSkills,
-      ...catalogSkills,
-      ...builtins,
-    ]) {
-      const key = skill.name.trim().toLowerCase();
-      if (!key || seen.has(key)) continue;
-      seen.add(key);
-      out.push(skill);
-    }
-    return out;
-  })();
+    })),
+  ]);
 
   const providers = cloudChatProviders(props.models, props.localModels, {
     unifiedCloud: true,

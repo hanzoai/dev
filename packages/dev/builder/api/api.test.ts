@@ -136,12 +136,12 @@ describe('call', () => {
     expect(res.data).toEqual([{ name: 'site' }])
   })
 
-  it('surfaces the 401 refusal when refresh returns no new token', async () => {
+  it('surfaces the 401 refusal as the one sentence, not the platform’s words, when refresh returns no new token', async () => {
     const seen = answer(401, { detail: 'a validated principal is required: send Authorization: Bearer <API key>' }, 'application/problem+json')
     const refresh = vi.fn(async () => null)
     await expect(
       call({ api: 'https://api.hanzo.ai', token: () => 'stale-tok', refresh, org: 'mvee85560' }, 'GET', '/v1/git/repos'),
-    ).rejects.toMatchObject({ status: 401, message: 'a validated principal is required: send Authorization: Bearer <API key>' })
+    ).rejects.toMatchObject({ status: 401, message: 'signed out — sign in' })
     expect(seen).toHaveLength(1)
     expect(refresh).toHaveBeenCalledWith(true)
   })

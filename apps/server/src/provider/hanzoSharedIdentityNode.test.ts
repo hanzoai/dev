@@ -6,6 +6,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import {
   hanzoAccessToken,
+  hanzoIdentityTokens,
   readFreshSharedIdentity,
   readSharedIdentity,
 } from "./hanzoSharedIdentityNode.ts";
@@ -28,7 +29,12 @@ async function machine(exp: number) {
     NodePath.join(dir, "credentials"),
     JSON.stringify({ "hanzo/hanzo/z": tokenSet(exp) }),
   );
-  await NodeFSP.writeFile(NodePath.join(dir, "config.toml"), '[auth.active]\nhanzo = "hanzo/z"\n');
+  const config = NodePath.join(home, ".config", "hanzo");
+  await NodeFSP.mkdir(config, { recursive: true });
+  await NodeFSP.writeFile(
+    NodePath.join(config, "config.toml"),
+    '[auth.active]\nhanzo = "hanzo/z"\n',
+  );
   return { home, dir, bin, host: { platform: "linux", home, env: {} } };
 }
 
@@ -69,5 +75,67 @@ describe("machine Hanzo identity", () => {
       mode: 0o755,
     });
     expect(await hanzoAccessToken(m.host)).toBeUndefined();
+  });
+
+  it("lists only live identities, and names the CLI's active one from the CLI's own config", async () => {
+    const m = await machine(FRESH_EXP);
+    const other = JSON.stringify({
+      access_token: jwt({ owner: "admin", name: "a", exp: FRESH_EXP }),
+      refresh_token: "r",
+    });
+    const dead = JSON.stringify({
+      // oxlint-disable-next-line hanzo/no-wall-clock-in-tests -- readSharedIdentity judges expiry against the real clock, so fixtures must be relative to it.
+      access_token: jwt({ owner: "hanzo", name: "a", exp: Math.floor(Date.now() / 1000) - 600 }),
+    });
+    await NodeFSP.writeFile(
+      NodePath.join(m.dir, "credentials"),
+      JSON.stringify({
+        "hanzo/hanzo/z": tokenSet(FRESH_EXP),
+        "hanzo/admin/a": other,
+        "hanzo/hanzo/a": dead,
+      }),
+    );
+    const snapshot = await readFreshSharedIdentity(m.host);
+    expect(snapshot.accounts.map((a) => a.id).toSorted()).toEqual(["admin/a", "hanzo/z"]);
+    expect(snapshot.activeAccountId).toBe("hanzo/z");
+  });
+
+  it("hands usage a token for each live identity: the vault's while usable, the CLI's renewal when expired", async () => {
+    const m = await machine(FRESH_EXP);
+    const expired = JSON.stringify({
+      // oxlint-disable-next-line hanzo/no-wall-clock-in-tests -- readSharedIdentity judges expiry against the real clock, so fixtures must be relative to it.
+      access_token: jwt({ owner: "admin", name: "a", exp: Math.floor(Date.now() / 1000) - 600 }),
+      refresh_token: "r",
+    });
+    await NodeFSP.writeFile(
+      NodePath.join(m.dir, "credentials"),
+      JSON.stringify({ "hanzo/hanzo/z": tokenSet(FRESH_EXP), "hanzo/admin/a": expired }),
+    );
+    await NodeFSP.writeFile(
+      NodePath.join(m.bin, "hanzo"),
+      `#!/bin/sh\n[ "$4" = "admin/a" ] && printf 'renewed-admin-a' && exit 0\nexit 1\n`,
+      { mode: 0o755 },
+    );
+    const rows = await hanzoIdentityTokens(m.host);
+    const byId = new Map(rows.map((row) => [row.id, row]));
+    expect([...byId.keys()].toSorted()).toEqual(["admin/a", "hanzo/z"]);
+    expect(byId.get("hanzo/z")?.active).toBe(true);
+    const held = (await readSharedIdentity(m.host)).accounts.find((a) => a.id === "hanzo/z");
+    expect(byId.get("hanzo/z")?.token).toBe(held?.accessToken);
+    expect(byId.get("admin/a")?.active).toBe(false);
+    expect(byId.get("admin/a")?.token).toBe("renewed-admin-a");
+  });
+
+  it("gives a live identity the CLI cannot renew no token, and an empty machine no identities", async () => {
+    // oxlint-disable-next-line hanzo/no-wall-clock-in-tests -- readSharedIdentity judges expiry against the real clock, so fixtures must be relative to it.
+    const m = await machine(Math.floor(Date.now() / 1000) - 600);
+    await NodeFSP.writeFile(NodePath.join(m.bin, "hanzo"), "#!/bin/sh\necho denied >&2\nexit 1\n", {
+      mode: 0o755,
+    });
+    expect(await hanzoIdentityTokens(m.host)).toEqual([
+      { id: "hanzo/z", active: true, email: "z@hanzo.ai", token: undefined },
+    ]);
+    const empty = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "hanzo-identity-"));
+    expect(await hanzoIdentityTokens({ platform: "linux", home: empty, env: {} })).toEqual([]);
   });
 });

@@ -15,6 +15,7 @@ import { Check, MoreHorizontal, Plus, X } from '@hanzogui/lucide-icons-2'
 import { Button, Dialog, DialogContent, DialogTitle, Skeleton } from '@hanzo/ui'
 import { useEffect, useId, useState, type ReactNode } from 'react'
 
+import { isSignedOut } from '../api/call.ts'
 import { RING } from '../pane.ts'
 import { useHost } from '../host.tsx'
 import { say } from './say.ts'
@@ -277,13 +278,16 @@ export function Soft({ children, action }: { children: string; action?: ReactNod
 /** A read that failed: what went wrong in plain words, and the one control that asks again. */
 export function Failed({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   const { t } = useI18n()
+  const host = useHost()
+  // Signed out, the one action is signing in; a retry would only be refused again.
+  const signIn = isSignedOut(error) ? host.signIn : undefined
   return (
     <YStack py="$6" items="center" gap="$3" role="alert">
       <SizableText size="$2" color="$soft" text="center">
         {say(error, t)}
       </SizableText>
-      <Button size="sm" variant="outline" onPress={onRetry}>
-        {t('Try again')}
+      <Button size="sm" variant="outline" onPress={signIn ?? onRetry}>
+        {signIn ? t('Sign in') : t('Try again')}
       </Button>
     </YStack>
   )

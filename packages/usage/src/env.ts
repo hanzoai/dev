@@ -39,8 +39,17 @@ export interface UsageEnv {
   ) => Promise<T>;
   /** macOS keychain generic password, read through the user's own `security` tool. */
   readonly keychain: (service: string) => Promise<string | undefined>;
-  /** Active Hanzo IAM access token from hanzod's ZAP socket (refreshed via CLI on 401 spent). */
-  readonly readHanzoToken?: () => Promise<string | undefined>;
+  /** The machine's live Hanzo identities, each with the token to send for it, from the host's one reader. */
+  readonly readHanzoIdentities?: () => Promise<ReadonlyArray<HanzoIdentityReading>>;
+}
+
+/** One live Hanzo identity of this machine. `token` is undefined when the CLI could not renew it. */
+export interface HanzoIdentityReading {
+  /** `owner/name`. */
+  readonly id: string;
+  readonly active: boolean;
+  readonly email: string | null;
+  readonly token: string | undefined;
 }
 
 export interface HostFacts {

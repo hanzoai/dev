@@ -121,7 +121,7 @@ describe('watch', () => {
 
   it('ends on a 401 as on a 403', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 401 })))
-    await expect(sessions.watch(T, 'sess_1', {}, new AbortController().signal)).rejects.toMatchObject({ status: 401, message: 'This account cannot follow this run' })
+    await expect(sessions.watch(T, 'sess_1', {}, new AbortController().signal)).rejects.toMatchObject({ status: 401, message: 'signed out — sign in' })
   })
 })
 

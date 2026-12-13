@@ -108,9 +108,7 @@ export const readLocalHanzoIdentities = Effect.fn("hanzoLocalIdentity.readLocalH
 export const resolveHanzoProviderAuth = Effect.fn("hanzoLocalIdentity.resolveHanzoProviderAuth")(
   function* () {
     const snapshot = yield* readLocalHanzoIdentities();
-    const active =
-      snapshot.accounts.find((entry) => entry.id === snapshot.activeAccountId) ??
-      snapshot.accounts[0];
+    const active = snapshot.accounts.find((entry) => entry.id === snapshot.activeAccountId);
     if (!active) {
       return {
         status: "unknown",

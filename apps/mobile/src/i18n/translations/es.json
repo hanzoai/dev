@@ -1909,7 +1909,6 @@
   "50780e3107827bf1": "Buenas tardes",
   "e11028a2f8da48ae": "Buenas noches",
   "5406883f8b854a55": "¿Qué hacemos ahora?",
-  "f5960d2706bc858d": "Sign in again to keep chatting.",
   "373d09256255222b": "Can't reach Hanzo. Check your connection.",
   "bdcb8814a336fd30": "Tu Mac está sin conexión. Elige un modelo en la nube o vuelve a conectar tu Mac.",
   "c24193302eaa48f1": "That reply failed. Try again.",
@@ -4185,7 +4184,6 @@
   "7c1fee250333bb01": "Copiar ID",
   "0c4a586b87769025": "Hacer una foto",
   "d27dbd4352ea8ee3": "Usar la cámara",
-  "361ea0d216079cc1": "Inicia sesión en Hanzo para usar esto.",
   "ff545ba23dc2c350": "Leyendo",
   "674b90487043826a": "Aún no hay nada aquí",
   "e2b89b7d0d89beb5": "Plugins could not be read. No supported agent CLI was found on this machine.",
@@ -5516,5 +5514,6 @@
   "ad208e3e32c85029": "Ocultar todo",
   "3328503592789bed": "Zen",
   "856812e7e1fc445e": "Llamadas a herramientas en el chat",
-  "8d545d54c0a9e950": "Oculta los comandos, ediciones y búsquedas que ejecutan los agentes. Ocultar las correctas mantiene los fallos. Zen solo muestra las respuestas finales. Las aprobaciones, preguntas y errores siempre se muestran."
+  "8d545d54c0a9e950": "Oculta los comandos, ediciones y búsquedas que ejecutan los agentes. Ocultar las correctas mantiene los fallos. Zen solo muestra las respuestas finales. Las aprobaciones, preguntas y errores siempre se muestran.",
+  "77fa347008042e27": "sesión cerrada — inicia sesión"
 }

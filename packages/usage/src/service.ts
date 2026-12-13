@@ -1,6 +1,6 @@
 import { snapshotKey } from "./account.ts";
 import { AUTO_DETECT_PROVIDERS, CATALOG, DEFAULT_ENABLED, providerById } from "./catalog.ts";
-import type { UsageEnv } from "./env.ts";
+import type { HanzoIdentityReading, UsageEnv } from "./env.ts";
 import { NotConfigured, type Instance } from "./fetchers.ts";
 import { CONNECTORS, FETCHERS } from "./readers.ts";
 import { evaluate, type LimitAlert, type NotifyState } from "./notify.ts";
@@ -27,8 +27,8 @@ export interface HostReadings {
   readonly cost: ReadonlyArray<CostDay>;
   /** Provider API keys resolved from configured instance environments and secrets. */
   readonly env?: Readonly<Record<string, string | undefined>>;
-  /** Fresh Hanzo IAM access token from hanzod's ZAP identity socket. */
-  readonly hanzoToken?: () => Promise<string | undefined>;
+  /** The machine's live Hanzo identities with a token for each: the one reader, never a second parse of the CLI's store. */
+  readonly hanzoIdentities?: () => Promise<ReadonlyArray<HanzoIdentityReading>>;
 }
 
 const failure = (env: UsageEnv, provider: string, error: string): ProviderSnapshot => ({
@@ -134,11 +134,11 @@ export const createUsageService = (
     const entries = host.env
       ? Object.entries(host.env).filter(([, v]) => typeof v === "string" && v.trim())
       : [];
-    if (entries.length === 0 && !host.hanzoToken) return env;
+    if (entries.length === 0 && !host.hanzoIdentities) return env;
     return {
       ...env,
       ...(entries.length > 0 ? { env: { ...env.env, ...Object.fromEntries(entries) } } : {}),
-      ...(host.hanzoToken ? { readHanzoToken: host.hanzoToken } : {}),
+      ...(host.hanzoIdentities ? { readHanzoIdentities: host.hanzoIdentities } : {}),
     };
   };
 

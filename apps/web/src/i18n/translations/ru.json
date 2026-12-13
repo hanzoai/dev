@@ -2222,7 +2222,6 @@
   "ae659281075cedc6": "Компьютер не подключён",
   "45890971ada2be9b": "Подключите компьютер в настройках.",
   "f52bf7f2a9ebed1f": "Что будем создавать?",
-  "21672d0810c966b9": "Войдите снова, чтобы продолжить чат.",
   "7a0fef2eb86a5003": "Не удалось связаться с Hanzo. Повторите попытку.",
   "3432cf298707334b": "Где это запускать?",
   "df8c3eab519234f5": "Для сборки нужна машина.",
@@ -2873,7 +2872,6 @@
   "491e8bd53c6361e0": "Добрый день, {name}.",
   "0249ae895c80f3ca": "Добрый вечер, {name}.",
   "1b6bf4c220c62116": "The linked Mac is not reachable.",
-  "d8312d9b508ac730": "Sign in to chat.",
   "06082ec10b02a4b0": "That did not go through. Try again.",
   "813140b5e6895116": "Submission status is uncertain. Check your conversation before retrying.",
   "f351989f2c7389e4": "{label} is currently unavailable.",
@@ -3783,7 +3781,6 @@
   "9a180058b66093a5": "Installing",
   "7c61dd782b5a39b0": "{count} more. Search to narrow.",
   "c2c06f0516847090": "The list could not be read.",
-  "361ea0d216079cc1": "Sign in to Hanzo to use this.",
   "7bf03bd919185339": "No connectors yet",
   "21c75717bc385bb7": "No design systems yet",
   "ff545ba23dc2c350": "Reading",
@@ -12569,5 +12566,6 @@
   "27d76249d09eb69f": "Гид по ревью готов",
   "faa3bb26abb39c93": "Не удалось создать гид по ревью",
   "b7df38b7d8792d78": "Открыть гид",
-  "9e91e9a77b664e4e": "Не удалось запустить гид по ревью"
+  "9e91e9a77b664e4e": "Не удалось запустить гид по ревью",
+  "77fa347008042e27": "вы вышли — войдите"
 }

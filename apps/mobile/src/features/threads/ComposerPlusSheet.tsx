@@ -1,4 +1,5 @@
 import {
+  CloudChatError,
   listConnectors,
   listDesignSystems,
   shelfDraftText,
@@ -106,10 +107,16 @@ function CloudPage(props: {
           orgId: hanzoMobileAuthStore.getSnapshot().activeOrgId,
         });
         if (live) setRows(next);
-      } catch {
+      } catch (cause) {
         if (!live) return;
         setRows([]);
-        setError(gt("Sign in to Hanzo to use this."));
+        if (
+          cause instanceof CloudChatError &&
+          (cause.kind === "signed-out" || cause.kind === "unauthorized")
+        ) {
+          // oxlint-disable-next-line hanzo/no-em-dash-copy -- the one sentence an unsigned-in account says is specified with this dash
+          setError(gt("signed out — sign in"));
+        }
       }
     })();
     return () => {

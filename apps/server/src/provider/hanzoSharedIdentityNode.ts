@@ -6,11 +6,13 @@ import * as NodePath from "node:path";
 import {
   buildHanzoIamAccountFromTokens,
   DEFAULT_HANZO_IAM_ISSUER,
+  type HanzoIamAccount,
 } from "@hanzo/dev-shared/hanzoIamAuth";
 import {
   EMPTY_SHARED_IDENTITY,
   isSharedTokenUsable,
   parseSharedIdentity,
+  sharedIdentityConfigDirectory,
   sharedIdentityDirectory,
   type SharedIdentitySnapshot,
 } from "@hanzo/dev-shared/hanzoSharedIdentity";
@@ -30,22 +32,21 @@ export interface SharedIdentityHost {
 const read = (file: string) => NodeFSP.readFile(file, "utf8").catch(() => undefined);
 
 /**
- * The machine's identities: prefers hanzod's ZAP identity socket when present, falling back to
+ * The machine's live identities: prefers hanzod's ZAP identity socket when present, falling back to
  * reading the vault files read-only. Uses `signin_origin` from `hanzod.json` when configured.
  */
 export async function readSharedIdentity(
   host: SharedIdentityHost,
 ): Promise<SharedIdentitySnapshot> {
-  const dir = sharedIdentityDirectory(host);
   const [credentials, config, zapIdentity, zapToken, signinOrigin] = await Promise.all([
-    read(NodePath.join(dir, "credentials")),
-    read(NodePath.join(dir, "config.toml")),
+    read(NodePath.join(sharedIdentityDirectory(host), "credentials")),
+    read(NodePath.join(sharedIdentityConfigDirectory(host), "config.toml")),
     readHanzodIdentity(host),
     readHanzodIdentityToken(host),
     readHanzodSigninOrigin(host),
   ]);
   const vaultSnapshot = credentials
-    ? parseSharedIdentity({ credentials, config })
+    ? parseSharedIdentity({ credentials, config, now: Date.now() })
     : EMPTY_SHARED_IDENTITY;
   if (zapIdentity.kind !== "ok") return vaultSnapshot;
 
@@ -146,12 +147,42 @@ export async function hanzoAccessToken(host: SharedIdentityHost): Promise<string
 
   const snapshot = await readSharedIdentity(host);
   const active = snapshot.accounts.find((account) => account.id === snapshot.activeAccountId);
-  if (!active) return undefined;
-  if (isSharedTokenUsable(active, Date.now())) return active.accessToken;
-  const refreshed = await runHanzoAuth(host, ["token", "--as", active.id], 20_000).catch(
+  return active ? identityAccessToken(host, active) : undefined;
+}
+
+/** An identity's token while the vault's is usable, else what the CLI renews it to; undefined when it cannot. */
+const identityAccessToken = async (
+  host: SharedIdentityHost,
+  account: HanzoIamAccount,
+): Promise<string | undefined> => {
+  if (isSharedTokenUsable(account, Date.now())) return account.accessToken;
+  const refreshed = await runHanzoAuth(host, ["token", "--as", account.id], 20_000).catch(
     () => undefined,
   );
   return refreshed || undefined;
+};
+
+/** Every live identity of this machine with a token to send for it; `token` is undefined when the CLI could not renew it. */
+export async function hanzoIdentityTokens(host: SharedIdentityHost): Promise<
+  ReadonlyArray<{
+    readonly id: string;
+    readonly active: boolean;
+    readonly email: string | null;
+    readonly token: string | undefined;
+  }>
+> {
+  const snapshot = await readSharedIdentity(host);
+  return Promise.all(
+    snapshot.accounts.map(async (account) => {
+      const active = account.id === snapshot.activeAccountId;
+      return {
+        id: account.id,
+        active,
+        email: account.email,
+        token: active ? await hanzoAccessToken(host) : await identityAccessToken(host, account),
+      };
+    }),
+  );
 }
 
 /** The longest a client waits for the CLI to refresh the active identity before it is shown as is. */

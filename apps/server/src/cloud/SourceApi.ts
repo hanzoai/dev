@@ -1,4 +1,5 @@
 import { DesktopLinkError } from "@hanzo/dev-contracts";
+import { SIGNED_OUT } from "@hanzo/dev-usage/account";
 import * as Duration from "effect/Duration";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
@@ -21,7 +22,7 @@ const unreachable = (cause: unknown) =>
 
 export const reject = (status: number) =>
   status === 401
-    ? fail("sign_in_required", "Hanzo did not accept this sign-in. Sign in again.")
+    ? fail("sign_in_required", SIGNED_OUT)
     : status === 409
       ? fail("limit", "Hanzo refused this: a limit is reached or the item already exists.")
       : fail("rejected", `Hanzo refused the request (${status}).`);
@@ -75,10 +76,10 @@ export const makeSourceApi = Effect.gen(function* () {
   });
 
   const requireToken = tokens.getExisting.pipe(
-    Effect.mapError(() => fail("sign_in_required", "Sign in to Hanzo first.")),
+    Effect.mapError(() => fail("sign_in_required", SIGNED_OUT)),
     Effect.flatMap(
       Option.match({
-        onNone: () => Effect.fail(fail("sign_in_required", "Sign in to Hanzo first.")),
+        onNone: () => Effect.fail(fail("sign_in_required", SIGNED_OUT)),
         onSome: Effect.succeed,
       }),
     ),

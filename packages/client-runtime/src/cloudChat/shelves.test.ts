@@ -4,10 +4,12 @@ import {
   formatMemoriesSystemContext,
   listConnectors,
   listDesignSystems,
+  listOrgSkills,
   loadMemoriesSystemContext,
   parseConnectors,
   parseDesignSystems,
   parseMemories,
+  parseSkills,
   shelfDraftText,
 } from "./shelves.ts";
 
@@ -96,5 +98,58 @@ describe("cloud shelves", () => {
     await expect(listDesignSystems({ accessToken: "t" }, { fetch: denied })).rejects.toMatchObject({
       kind: "unauthorized",
     });
+  });
+
+  it("reads the org's skills, a bare list or wrapped", () => {
+    expect(
+      parseSkills({
+        skills: [
+          { name: "triage", description: "Sort issues", path: "skills/triage" },
+          { name: "  " },
+          { name: "bare" },
+        ],
+      }),
+    ).toEqual([
+      {
+        name: "triage",
+        description: "Sort issues",
+        path: "skills/triage",
+        scope: "user",
+        enabled: true,
+      },
+      { name: "bare", path: "cloud:bare", scope: "user", enabled: true },
+    ]);
+    expect(parseSkills([{ name: "a", shortDescription: "A" }])[0]?.shortDescription).toBe("A");
+    expect(parseSkills(null)).toEqual([]);
+  });
+
+  it("lists the org's skills for a signed-in person from /v1/tool/skills", async () => {
+    const seen: Array<{ url: string; auth: string | null; org: string | null }> = [];
+    const fetch = async (url: string, init?: RequestInit) => {
+      const headers = new Headers(init?.headers);
+      seen.push({ url, auth: headers.get("authorization"), org: headers.get("x-org-id") });
+      return new Response(JSON.stringify({ skills: [{ name: "triage" }] }), { status: 200 });
+    };
+    const rows = await listOrgSkills({ accessToken: "tok", orgId: "hanzo" }, { fetch });
+    expect(rows.map((row) => row.name)).toEqual(["triage"]);
+    expect(seen).toEqual([
+      { url: "https://api.hanzo.ai/v1/tool/skills", auth: "Bearer tok", org: "hanzo" },
+    ]);
+  });
+
+  it("lists no org skills, and says nothing, when nobody is signed in or the org list is refused", async () => {
+    let asked = 0;
+    const fetch = async () => {
+      asked += 1;
+      return new Response('{"detail":"a validated principal is required"}', { status: 401 });
+    };
+    expect(await listOrgSkills({ accessToken: null }, { fetch })).toEqual([]);
+    expect(asked).toBe(0);
+    expect(await listOrgSkills({ accessToken: "stale" }, { fetch })).toEqual([]);
+    expect(asked).toBe(1);
+    const offline = async () => {
+      throw new TypeError("Failed to fetch");
+    };
+    expect(await listOrgSkills({ accessToken: "tok" }, { fetch: offline })).toEqual([]);
   });
 });

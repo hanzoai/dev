@@ -73,6 +73,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Confirm } from './ask.tsx'
 import { copy as toClipboard } from './clipboard.ts'
+import { isSignedOut } from './api/call.ts'
 import { approve, followUp, headline, retry, start, steer, type Ask, type Earlier } from './api/coding.ts'
 import { parseGitHubRepo } from './api/github.ts'
 import { limits as readLimits } from './api/models.ts'
@@ -813,8 +814,8 @@ function Job({ id, activeId, chain, state: read }: { id: string; activeId: strin
       live={running}
       menu={[...manage, ...sharing]}
       refused={signed ? refused || (detail.error ? say(detail.error.message) : '') : say('Sign in to follow this session.')}
-      retry={signed ? say('Retry') : say('Sign in')}
-      onRetry={signed ? detail.reload : () => host.signIn?.()}
+      retry={signed && !isSignedOut(detail.error) ? say('Retry') : say('Sign in')}
+      onRetry={signed && !isSignedOut(detail.error) ? detail.reload : () => host.signIn?.()}
       side={side}
       sheet={sheet}
       topRightInset={inset}

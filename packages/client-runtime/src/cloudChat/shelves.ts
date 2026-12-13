@@ -5,6 +5,7 @@
  *   design systems  GET /v1/studio/brands      {data: [{id, name, tokens}]}
  *   memories        GET /v1/ai/memory/list     [{id, content}]  what Hanzo remembers, newest first
  */
+import type { ServerProviderSkill } from "@hanzo/dev-contracts";
 import { mFallback, msg } from "gt-i18n";
 import type { MFunctionType } from "gt-i18n/types";
 import { buildHanzoApiHeaders } from "@hanzo/dev-shared/hanzoIamAuth";
@@ -65,6 +66,30 @@ export function parseDesignSystems(body: unknown): ReadonlyArray<CloudShelfRow> 
   });
 }
 
+export function parseSkills(body: unknown): ReadonlyArray<ServerProviderSkill> {
+  const list = Array.isArray(body)
+    ? body
+    : typeof body === "object" && body !== null
+      ? ((body as { skills?: unknown }).skills ?? (body as { data?: unknown }).data)
+      : undefined;
+  return rowsOf(list).flatMap((row) => {
+    const name = text(row.name);
+    if (!name) return [];
+    const description = text(row.description);
+    const shortDescription = text(row.shortDescription);
+    return [
+      {
+        name,
+        ...(shortDescription ? { shortDescription } : {}),
+        ...(description ? { description } : {}),
+        path: text(row.path) || `cloud:${name}`,
+        scope: "user",
+        enabled: true,
+      },
+    ];
+  });
+}
+
 /** The most memories listed. */
 const MEMORY_LIMIT = 20;
 
@@ -110,6 +135,22 @@ export async function listConnectors(auth: CloudChatAuth, options: CloudChatOpti
 
 export async function listDesignSystems(auth: CloudChatAuth, options: CloudChatOptions = {}) {
   return parseDesignSystems(await read("/v1/studio/brands", auth, options));
+}
+
+/**
+ * The org's skills. Nobody signed in, or a refusal, is no skills and no error: the public catalog
+ * is what a person sees then, and "signed out" is said where they sign in, not where skills list.
+ */
+export async function listOrgSkills(
+  auth: CloudChatAuth,
+  options: CloudChatOptions = {},
+): Promise<ReadonlyArray<ServerProviderSkill>> {
+  if (!auth.accessToken?.trim()) return [];
+  try {
+    return parseSkills(await read("/v1/tool/skills", auth, options));
+  } catch {
+    return [];
+  }
 }
 
 async function listMemories(auth: CloudChatAuth, options: CloudChatOptions = {}) {

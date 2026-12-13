@@ -8,12 +8,10 @@ import {
 } from "@hanzo/dev-client-runtime/cloud-chat";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-import { getHanzoWebAuthController, useAuth } from "./hanzoWebAuth";
+import { readCloudAuth } from "./cloudAuth";
+import { useAuth } from "./hanzoWebAuth";
 
-const getAuth = async () => {
-  const auth = getHanzoWebAuthController();
-  return { accessToken: await auth.getToken(), orgId: auth.activeOrgId };
-};
+const getAuth = readCloudAuth;
 
 let controller: CloudChatController | null = null;
 const shared = (): CloudChatController => {

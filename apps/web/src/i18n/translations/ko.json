@@ -2221,7 +2221,6 @@
   "ae659281075cedc6": "연결된 컴퓨터 없음",
   "45890971ada2be9b": "설정에서 컴퓨터를 페어링하세요.",
   "f52bf7f2a9ebed1f": "무엇을 만들까요?",
-  "21672d0810c966b9": "채팅을 계속하려면 다시 로그인하세요.",
   "7a0fef2eb86a5003": "Hanzo에 연결할 수 없습니다. 다시 시도하세요.",
   "3432cf298707334b": "어디에서 실행할까요?",
   "df8c3eab519234f5": "빌드에는 머신이 필요합니다.",
@@ -2872,7 +2871,6 @@
   "491e8bd53c6361e0": "좋은 오후예요, {name}님.",
   "0249ae895c80f3ca": "좋은 저녁이에요, {name}님.",
   "1b6bf4c220c62116": "The linked Mac is not reachable.",
-  "d8312d9b508ac730": "Sign in to chat.",
   "06082ec10b02a4b0": "That did not go through. Try again.",
   "813140b5e6895116": "Submission status is uncertain. Check your conversation before retrying.",
   "f351989f2c7389e4": "{label} is currently unavailable.",
@@ -3776,7 +3774,6 @@
   "9a180058b66093a5": "Installing",
   "7c61dd782b5a39b0": "{count} more. Search to narrow.",
   "c2c06f0516847090": "The list could not be read.",
-  "361ea0d216079cc1": "Sign in to Hanzo to use this.",
   "7bf03bd919185339": "No connectors yet",
   "21c75717bc385bb7": "No design systems yet",
   "ff545ba23dc2c350": "Reading",
@@ -12513,5 +12510,6 @@
   "27d76249d09eb69f": "검토 가이드 준비됨",
   "faa3bb26abb39c93": "검토 가이드 실패",
   "b7df38b7d8792d78": "가이드 열기",
-  "9e91e9a77b664e4e": "검토 가이드를 시작할 수 없습니다"
+  "9e91e9a77b664e4e": "검토 가이드를 시작할 수 없습니다",
+  "77fa347008042e27": "로그아웃됨 — 로그인"
 }

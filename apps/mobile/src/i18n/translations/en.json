@@ -1909,7 +1909,6 @@
   "50780e3107827bf1": "Good afternoon",
   "e11028a2f8da48ae": "Good evening",
   "5406883f8b854a55": "What's next?",
-  "f5960d2706bc858d": "Sign in again to keep chatting.",
   "373d09256255222b": "Can't reach Hanzo. Check your connection.",
   "bdcb8814a336fd30": "Your Mac is offline. Pick a cloud model, or reconnect your Mac.",
   "c24193302eaa48f1": "That reply failed. Try again.",
@@ -4191,7 +4190,6 @@
   "7c1fee250333bb01": "Copy ID",
   "0c4a586b87769025": "Take a photo",
   "d27dbd4352ea8ee3": "Use the camera",
-  "361ea0d216079cc1": "Sign in to Hanzo to use this.",
   "ff545ba23dc2c350": "Reading",
   "674b90487043826a": "Nothing here yet",
   "e2b89b7d0d89beb5": "Plugins could not be read. No supported agent CLI was found on this machine.",
@@ -5523,5 +5521,6 @@
   "ad208e3e32c85029": "Hide all",
   "3328503592789bed": "Zen",
   "856812e7e1fc445e": "Tool calls in chat",
-  "8d545d54c0a9e950": "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show."
+  "8d545d54c0a9e950": "Hide the commands, edits, and searches agents run. Hide successful keeps failures. Zen shows only final answers. Approvals, questions, and errors always show.",
+  "77fa347008042e27": "signed out — sign in"
 }

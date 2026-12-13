@@ -7,7 +7,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import * as agents from './agents.ts'
-import type { Target } from './call.ts'
+import { Refusal, type Target } from './call.ts'
 import * as connectors from './connectors.ts'
 import * as plugins from './plugins.ts'
 import * as skills from './skills.ts'
@@ -278,5 +278,29 @@ describe('agents', () => {
     const seen = answer(204, undefined)
     await agents.remove(T, 'agent_1')
     expect(seen[0]).toMatchObject({ method: 'DELETE', url: 'https://api.hanzo.ai/v1/agent/agent_1' })
+  })
+})
+
+describe('skills always list', () => {
+  const NOBODY: Target = { api: 'https://api.hanzo.ai', token: () => null, org: null }
+
+  it('lists the brand’s public catalogue for nobody signed in, with no bearer sent', async () => {
+    const seen = answer(200, { skills: [{ name: 'ui', description: 'd', service: 'hanzo' }], products: [] })
+    expect((await skills.brand(NOBODY)).skills.map((s) => s.name)).toEqual(['ui'])
+    expect(seen[0].url).toBe('https://api.hanzo.ai/.well-known/agent-skills/index.json')
+    expect(seen[0].headers.get('authorization')).toBeNull()
+  })
+
+  it('answers the org’s list with a refusal that says only that nobody is signed in', async () => {
+    answer(401, { detail: 'a validated principal is required: send Authorization: Bearer <API key>' }, 'application/problem+json')
+    await expect(skills.active(NOBODY)).rejects.toMatchObject({ status: 401, message: 'signed out — sign in' })
+  })
+
+  it('lists the public catalogue when nobody is signed in or the org’s list is refused, and the org’s otherwise', () => {
+    expect(skills.publicOnly(false)).toBe(true)
+    expect(skills.publicOnly(true, new Refusal(401, 'raw body'))).toBe(true)
+    expect(skills.publicOnly(true, undefined, new Refusal(401, 'raw body'))).toBe(true)
+    expect(skills.publicOnly(true, undefined, new Refusal(500, 'boom'))).toBe(false)
+    expect(skills.publicOnly(true)).toBe(false)
   })
 })

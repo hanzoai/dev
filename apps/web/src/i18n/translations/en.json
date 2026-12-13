@@ -2222,7 +2222,6 @@
   "ae659281075cedc6": "No computer connected",
   "45890971ada2be9b": "Pair a computer from Settings.",
   "f52bf7f2a9ebed1f": "What are we building?",
-  "21672d0810c966b9": "Sign in again to keep chatting.",
   "7a0fef2eb86a5003": "Could not reach Hanzo. Try again.",
   "3432cf298707334b": "Where should this run?",
   "df8c3eab519234f5": "Building needs a machine.",
@@ -2873,7 +2872,6 @@
   "491e8bd53c6361e0": "Good afternoon, {name}.",
   "0249ae895c80f3ca": "Good evening, {name}.",
   "1b6bf4c220c62116": "The linked Mac is not reachable.",
-  "d8312d9b508ac730": "Sign in to chat.",
   "06082ec10b02a4b0": "That did not go through. Try again.",
   "813140b5e6895116": "Submission status is uncertain. Check your conversation before retrying.",
   "f351989f2c7389e4": "{label} is currently unavailable.",
@@ -3783,7 +3781,6 @@
   "9a180058b66093a5": "Installing",
   "7c61dd782b5a39b0": "{count} more. Search to narrow.",
   "c2c06f0516847090": "The list could not be read.",
-  "361ea0d216079cc1": "Sign in to Hanzo to use this.",
   "7bf03bd919185339": "No connectors yet",
   "21c75717bc385bb7": "No design systems yet",
   "ff545ba23dc2c350": "Reading",
@@ -12579,5 +12576,6 @@
   "27d76249d09eb69f": "Review guide ready",
   "faa3bb26abb39c93": "Review guide failed",
   "b7df38b7d8792d78": "Open guide",
-  "9e91e9a77b664e4e": "Could not start a review guide"
+  "9e91e9a77b664e4e": "Could not start a review guide",
+  "77fa347008042e27": "signed out — sign in"
 }

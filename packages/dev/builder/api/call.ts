@@ -32,17 +32,26 @@ export interface Target {
   org: string | null
 }
 
-/** A refusal: the status, the platform's own sentence for it, and the code it names the refusal by ('' for none). */
+/** What nobody signed in is told, whoever refused and whatever the refusal said. English, marked (`phrase`). */
+export const SIGNED_OUT = phrase('signed out — sign in')
+
+/**
+ * A refusal: the status, the platform's own sentence for it, and the code it names the refusal by
+ * ('' for none). A 401 carries `SIGNED_OUT` and not the platform's words, so no screen shows them.
+ */
 export class Refusal extends Error {
   constructor(
     readonly status: number,
     message: string,
     readonly code = '',
   ) {
-    super(message)
+    super(status === 401 ? SIGNED_OUT : message)
     this.name = 'Refusal'
   }
 }
+
+/** Whether a failure is the platform not knowing who is asking. */
+export const isSignedOut = (e: unknown): boolean => e instanceof Refusal && e.status === 401
 
 /**
  * A sentence this client wrote with something of the moment in it (a file's

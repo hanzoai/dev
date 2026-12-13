@@ -10,9 +10,10 @@ import type { EnvironmentId, Plugin } from "@hanzo/dev-contracts";
 import { useGT, useMessages } from "gt-react";
 import { useEffect, useRef, useState } from "react";
 
-import { getHanzoWebAuthController } from "../../cloud/hanzoWebAuth";
+import { readCloudAuth } from "../../cloud/cloudAuth";
 import { serverEnvironment } from "../../state/server";
 import { useAtomCommand } from "../../state/use-atom-command";
+import { SignedOut } from "../account/SignedOut";
 import { Button } from "../ui/button";
 import { Dialog, DialogHeader, DialogPanel, DialogPopup, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
@@ -21,12 +22,8 @@ import { composerFloatingLayerProps } from "./composerEventScope";
 
 export type ComposerShelf = "plugins" | "connectors" | "design";
 
-const failureText = (cause: unknown, fallback: string): string =>
-  cause instanceof CloudChatError && cause.kind === "signed-out"
-    ? ""
-    : cause instanceof Error
-      ? cause.message
-      : fallback;
+const isSignedOut = (cause: unknown): boolean =>
+  cause instanceof CloudChatError && (cause.kind === "signed-out" || cause.kind === "unauthorized");
 
 function Row({
   title,
@@ -230,67 +227,39 @@ function CloudShelf({
   const gt = useGT();
   const m = useMessages();
   const [rows, setRows] = useState<ReadonlyArray<CloudShelfRow> | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<"signed-out" | "failed" | null>(null);
 
   // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- reads the cloud list when the shelf opens
   useEffect(() => {
     let live = true;
-    const auth = getHanzoWebAuthController();
     void (async () => {
       try {
-        let accessToken = "";
-        let orgId: string | null = null;
-        try {
-          accessToken = (await auth.getToken()) ?? "";
-          orgId = auth.activeOrgId;
-        } catch {
-          // Embedded inside @hanzo/app: fall back to IAM session in localStorage
-        }
-        if (!accessToken && typeof window !== "undefined") {
-          try {
-            const win = window as unknown as {
-              __hanzoGetAccessToken?: () => string | null | Promise<string | null>;
-            };
-            accessToken =
-              (await win.__hanzoGetAccessToken?.()) ||
-              window.localStorage.getItem("hanzo_iam_access_token") ||
-              window.sessionStorage.getItem("hanzo_iam_access_token") ||
-              window.localStorage.getItem("hanzo_access_token") ||
-              "";
-            orgId =
-              window.localStorage.getItem("hanzo_iam_org") ||
-              window.sessionStorage.getItem("hanzo_iam_org") ||
-              orgId;
-          } catch {
-            // ignore storage errors
-          }
-        }
-        const credentials = { accessToken, orgId };
         const read = shelf === "connectors" ? listConnectors : listDesignSystems;
-        const next = await read(credentials);
+        const next = await read(await readCloudAuth());
         if (live) setRows(next);
       } catch (cause) {
         if (!live) return;
         setRows([]);
-        setError(
-          failureText(cause, gt("The list could not be read.")) ||
-            gt("Sign in to Hanzo to use this."),
-        );
+        setError(isSignedOut(cause) ? "signed-out" : "failed");
       }
     })();
     return () => {
       live = false;
     };
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- `gt` and `m` only word the result
   }, [shelf]);
 
   const empty = shelf === "connectors" ? gt("No connectors yet") : gt("No design systems yet");
   return (
     <DialogPanel>
       <div data-testid={`${shelf}-list`}>
-        {error ? (
+        {error === "signed-out" ? (
+          <div className="px-2">
+            <SignedOut />
+          </div>
+        ) : null}
+        {error === "failed" ? (
           <p role="alert" className="px-2 text-sm text-muted-foreground">
-            {error}
+            {gt("The list could not be read.")}
           </p>
         ) : null}
         {rows === null ? (

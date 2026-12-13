@@ -1,11 +1,12 @@
 import type { ServerProvider, ServerProviderUsageWindow } from "@hanzo/dev-contracts";
-import { accountName } from "@hanzo/dev-usage/account";
+import { accountName, isSignedOut } from "@hanzo/dev-usage/account";
 import { providerById } from "@hanzo/dev-usage/catalog";
 import type { ProviderSnapshot } from "@hanzo/dev-usage/schema";
 import { useGT } from "gt-react";
 import { useSyncExternalStore } from "react";
 
 import { connectUsageProvider, getUsageState, subscribeUsage } from "../../usage/usageStore";
+import { SignedOut } from "../account/SignedOut";
 import { Button } from "../ui/button";
 import { AddAccountButton } from "./AddAccountButton";
 import { LimitWindows } from "./UsageLimits";
@@ -96,7 +97,11 @@ export function UsageAccounts({
                 })}
               </p>
             ) : null}
-            {s.error ? <p className="text-xs text-muted-foreground">{s.error}</p> : null}
+            {isSignedOut(s) ? (
+              <SignedOut action={s.provider === "hanzo"} />
+            ) : s.error ? (
+              <p className="text-xs text-muted-foreground">{s.error}</p>
+            ) : null}
           </div>
         );
       })}

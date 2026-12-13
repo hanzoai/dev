@@ -47,7 +47,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { copy as toClipboard } from './clipboard.ts'
 import { RING, RING_INSET } from './pane.ts'
 import { ago } from './ago.ts'
-import { Refusal, told } from './api/call.ts'
+import { isSignedOut, told } from './api/call.ts'
 import { codebases, remove as removeRepo, type Codebase } from './api/codebases.ts'
 import { unlink as removeLink } from './api/links.ts'
 import { remove as removeProject, name as repoName } from './api/projects.ts'
@@ -356,12 +356,10 @@ function Projects() {
         {list.error ? (
           <YStack width="100%" minW={0} borderWidth={1} borderColor="$borderColor" rounded="$4" bg="$panel" px="$5" py="$8" gap="$3" items="center" $max-md={{ px: '$4', py: '$6' }}>
             <SizableText size="$2" color="var(--state-error)" text="center" maxW="100%" style={{ overflowWrap: 'anywhere' }}>
-              {list.error instanceof Refusal && list.error.status === 401 && host.signIn
-                ? t('Your session expired. Sign in again to see your projects.')
-                : list.error.message}
+              {t(list.error.message)}
             </SizableText>
             <XStack gap="$2" items="center" justify="center" flexWrap="wrap">
-              {list.error instanceof Refusal && list.error.status === 401 && host.signIn ? (
+              {isSignedOut(list.error) && host.signIn ? (
                 <Button size="sm" variant="primary" onPress={() => host.signIn?.()}>
                   {t('Sign in')}
                 </Button>

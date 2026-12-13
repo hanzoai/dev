@@ -561,8 +561,7 @@ export class HanzoWebAuthController implements CloudAccountSource {
     this.shared = true;
     const accounts = Array.isArray(snapshot.accounts) ? snapshot.accounts : [];
     const orgByAccountId = { ...readStoredOrgs(), ...this.vault.orgByAccountId };
-    const active =
-      accounts.find((entry) => entry.id === snapshot.activeAccountId) ?? accounts[0] ?? null;
+    const active = accounts.find((entry) => entry.id === snapshot.activeAccountId) ?? null;
     this.persistVault({
       activeAccountId: active?.id ?? null,
       accounts,

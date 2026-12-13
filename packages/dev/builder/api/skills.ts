@@ -15,7 +15,7 @@
  */
 import { phrase } from '@hanzo/i18n'
 
-import { call, reason, Refusal, seg, type Target } from './call.ts'
+import { call, isSignedOut, reason, Refusal, seg, type Target } from './call.ts'
 import { toolsOf, type Tool } from './tools.ts'
 
 /** An org's own skill. */
@@ -95,6 +95,12 @@ export function catalogue(raw: unknown): Catalogue {
       .filter((p) => p.name),
   }
 }
+
+/**
+ * Skills always list: nobody signed in, or a sign-in the platform refuses (a 401 from the org's
+ * lists), is shown the brand's public catalogue (`brand`) and not an error.
+ */
+export const publicOnly = (signed: boolean, ...errors: unknown[]): boolean => !signed || errors.some(isSignedOut)
 
 /** The org's skills that are on, brand and own. */
 export async function active(t: Target): Promise<Tool[]> {

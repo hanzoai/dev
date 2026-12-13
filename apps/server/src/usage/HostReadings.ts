@@ -20,7 +20,7 @@ import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 
 import { sharedIdentityHost } from "../provider/hanzoLocalIdentity.ts";
-import { hanzoAccessToken } from "../provider/hanzoSharedIdentityNode.ts";
+import { hanzoIdentityTokens } from "../provider/hanzoSharedIdentityNode.ts";
 import { ProviderRegistry } from "../provider/ProviderRegistry.ts";
 import { ServerSettingsService } from "../serverSettings.ts";
 import * as UsageService from "./UsageService.ts";
@@ -193,6 +193,6 @@ export const readHostReadings = Effect.gen(function* () {
     }),
     cost: summary ? costDays(summary.buckets) : [],
     ...(Object.keys(env).length > 0 ? { env } : {}),
-    hanzoToken: () => hanzoAccessToken(identityHost),
+    hanzoIdentities: () => hanzoIdentityTokens(identityHost),
   } satisfies HostReadings;
 });

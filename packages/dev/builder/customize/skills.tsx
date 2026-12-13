@@ -17,7 +17,8 @@ import { Button, DropdownMenu, Input, Skeleton, Switch, Textarea } from '@hanzo/
 import { Code } from '@hanzo/ui/chat'
 import { useEffect, useMemo, useState } from 'react'
 
-import { active, authored, brand, document, nameOf, remove, tool, write, type Catalogue, type Entry, type Skill } from '../api/skills.ts'
+import { SIGNED_OUT } from '../api/call.ts'
+import { active, authored, brand, publicOnly, document, nameOf, remove, tool, write, type Catalogue, type Entry, type Skill } from '../api/skills.ts'
 import { toggle, type Tool } from '../api/tools.ts'
 import { useHost, useTarget } from '../host.tsx'
 import { useLoad } from './load.ts'
@@ -76,7 +77,10 @@ export function Skills({ view, q, adding, onAdding, onView, onCount }: Pane) {
   const may = signed && host.admin
   const own = useLoad(signed ? () => authored(target) : null, [] as Skill[], [target, signed])
   const on = useLoad(signed ? () => active(target) : null, [] as Tool[], [target, signed])
-  const shelf = useLoad(view === 'discover' ? () => brand(target) : null, null as Catalogue | null, [target.api, view])
+  // Nobody signed in, or a sign-in the platform refuses, lists the brand's public catalogue: skills always list.
+  const signedOut = publicOnly(signed, own.error, on.error)
+  const browsing = view === 'discover' || signedOut
+  const shelf = useLoad(browsing ? () => brand(target) : null, null as Catalogue | null, [target.api, browsing])
   const [editing, setEditing] = useState<Skill | null>(null)
   const [reading, setReading] = useState<Reading | null>(null)
   const [deleting, setDeleting] = useState<Skill | null>(null)
@@ -169,13 +173,14 @@ export function Skills({ view, q, adding, onAdding, onView, onCount }: Pane) {
     />
   ) : null
 
-  if (view === 'discover') {
+  if (browsing) {
     const all = shelf.value?.skills ?? []
     const found = all.filter((e) => (!product || e.product === product) && matches(q, e.name, e.description, e.product))
     return (
       <YStack gap="$3">
         <StatusBanner notice={notice} />
-        {signed && !q.trim() ? <Roles /> : null}
+        {signedOut ? <Visitor>{t(SIGNED_OUT)}</Visitor> : null}
+        {!signedOut && !q.trim() ? <Roles /> : null}
         <Part title={t('From Hanzo')} detail={t('Add one and every run in your organization can use it.')}>
           {shelf.error && !shelf.value ? (
             <Failed error={shelf.error} onRetry={shelf.reload} />
@@ -238,9 +243,6 @@ export function Skills({ view, q, adding, onAdding, onView, onCount }: Pane) {
     )
   }
 
-  if (!signed) {
-    return <Visitor>{t('Sign in to see your skills.')}</Visitor>
-  }
   const ownShown = own.value.filter((s) => matches(q, s.name, s.description))
   const addedShown = added.filter((x) => matches(q, nameOf(x.name), x.description))
   const error = own.error ?? on.error

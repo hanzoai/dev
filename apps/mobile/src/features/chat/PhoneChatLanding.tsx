@@ -56,7 +56,8 @@ export function PhoneChatLanding() {
   const { messages, error, sending, sync } = cloudChat.state;
   const errorText =
     error === "signed-out" || error === "unauthorized"
-      ? gt("Sign in again to keep chatting.")
+      ? // oxlint-disable-next-line hanzo/no-em-dash-copy -- the one sentence an unsigned-in account says is specified with this dash
+        gt("signed out — sign in")
       : error === "unavailable"
         ? gt("Can't reach Hanzo. Check your connection.")
         : error === "offline"

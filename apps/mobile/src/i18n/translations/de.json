@@ -1909,7 +1909,6 @@
   "50780e3107827bf1": "Guten Tag",
   "e11028a2f8da48ae": "Guten Abend",
   "5406883f8b854a55": "Was kommt als Nächstes?",
-  "f5960d2706bc858d": "Sign in again to keep chatting.",
   "373d09256255222b": "Can't reach Hanzo. Check your connection.",
   "bdcb8814a336fd30": "Dein Mac ist offline. Wähle ein Cloud-Modell oder verbinde deinen Mac erneut.",
   "c24193302eaa48f1": "That reply failed. Try again.",
@@ -4190,7 +4189,6 @@
   "7c1fee250333bb01": "ID kopieren",
   "0c4a586b87769025": "Foto aufnehmen",
   "d27dbd4352ea8ee3": "Kamera verwenden",
-  "361ea0d216079cc1": "Melde dich bei Hanzo an, um dies zu nutzen.",
   "ff545ba23dc2c350": "Wird gelesen",
   "674b90487043826a": "Hier ist noch nichts",
   "e2b89b7d0d89beb5": "Plugins could not be read. No supported agent CLI was found on this machine.",
@@ -5522,5 +5520,6 @@
   "ad208e3e32c85029": "Alle ausblenden",
   "3328503592789bed": "Zen",
   "856812e7e1fc445e": "Tool-Aufrufe im Chat",
-  "8d545d54c0a9e950": "Die Befehle, Bearbeitungen und Suchen ausblenden, die Agenten ausführen. „Erfolgreiche ausblenden“ behält Fehler. „Zen“ zeigt nur endgültige Antworten. Genehmigungen, Fragen und Fehler werden immer angezeigt."
+  "8d545d54c0a9e950": "Die Befehle, Bearbeitungen und Suchen ausblenden, die Agenten ausführen. „Erfolgreiche ausblenden“ behält Fehler. „Zen“ zeigt nur endgültige Antworten. Genehmigungen, Fragen und Fehler werden immer angezeigt.",
+  "77fa347008042e27": "abgemeldet — anmelden"
 }

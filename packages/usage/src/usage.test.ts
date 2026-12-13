@@ -4,7 +4,7 @@ import * as Schema from "effect/Schema";
 
 import { CATALOG } from "./catalog.ts";
 import type { UsageEnv } from "./env.ts";
-import { accountName } from "./account.ts";
+import { accountName, isSignedOut, SIGNED_OUT } from "./account.ts";
 import {
   parseAntigravity,
   parseClaude,
@@ -94,62 +94,115 @@ describe("parsers", () => {
 });
 
 describe("fetchers", () => {
-  it("hanzo reads every identity in the CLI store; the expired one says to sign in again", async () => {
-    const files = {
-      "/h/Library/Application Support/hanzo/credentials": JSON.stringify({
-        "hanzo/admin/z": JSON.stringify({
-          access_token: jwt({ iss: "https://hanzo.ai", exp: IN_AN_HOUR, email: "z@example.com" }),
-        }),
-        "hanzo/hanzo/z": JSON.stringify({
-          access_token: jwt({ iss: "https://hanzo.ai", exp: 1, email: "z@example.com" }),
-        }),
-      }),
-      "/h/Library/Application Support/hanzo/config.toml":
-        '[auth]\nprovider = "hanzo"\n\n[auth.active]\nhanzo = "admin/z"\n',
-    };
-    const env = fakeEnv(files, {
-      "https://hanzo.ai/.well-known/openid-configuration": { issuer: "https://hanzo.ai" },
-      "https://api.hanzo.ai/v1/billing/balance": {
-        currency: "usd",
-        balance: 1000,
-        holds: 0,
-        available: 1000,
+  const tokenOf = (claims: Record<string, unknown>) =>
+    jwt({ iss: "https://hanzo.ai", exp: IN_AN_HOUR, ...claims });
+  const hanzoRoutes = {
+    "https://hanzo.ai/.well-known/openid-configuration": { issuer: "https://hanzo.ai" },
+    "https://api.hanzo.ai/v1/billing/balance": {
+      currency: "usd",
+      balance: 1000,
+      holds: 0,
+      available: 1000,
+    },
+    "https://api.hanzo.ai/v1/billing/tier": {
+      tier: { displayName: "Pro" },
+      planName: "Unlimited",
+    },
+  };
+  it("hanzo reads each identity the host lists, and nothing from the CLI's files", async () => {
+    const env = fakeEnv(
+      {},
+      hanzoRoutes,
+      {},
+      {
+        readHanzoIdentities: async () => [
+          { id: "admin/z", active: true, email: "z@example.com", token: tokenOf({}) },
+        ],
       },
-      "https://api.hanzo.ai/v1/billing/tier": {
-        tier: { displayName: "Pro" },
-        planName: "Unlimited",
+    );
+    const rows = await FETCHERS.hanzo!(env, []);
+    assert.strictEqual(rows.length, 1);
+    assert.strictEqual(rows[0]!.label, "admin/z · active");
+    assert.strictEqual(rows[0]!.account, "z@example.com");
+    assert.strictEqual(rows[0]!.credits?.balance, 10);
+    assert.strictEqual(rows[0]!.plan, "Pro · Unlimited");
+    assert.isTrue(isSnapshot(rows[0]));
+  });
+  it("hanzo says signed out for an identity the CLI could not renew, beside the one that reads", async () => {
+    const env = fakeEnv(
+      {},
+      hanzoRoutes,
+      {},
+      {
+        readHanzoIdentities: async () => [
+          { id: "admin/z", active: true, email: null, token: tokenOf({}) },
+          { id: "hanzo/z", active: false, email: null, token: undefined },
+        ],
       },
-    });
+    );
     const [active, stale] = await FETCHERS.hanzo!(env, []);
-    assert.strictEqual(active!.label, "admin/z · active");
-    assert.strictEqual(active!.account, "z@example.com");
     assert.strictEqual(active!.credits?.balance, 10);
-    assert.strictEqual(active!.plan, "Pro · Unlimited");
-    assert.strictEqual(stale!.error, "Sign in again.");
-    assert.isTrue(isSnapshot(active) && isSnapshot(stale));
+    assert.strictEqual(stale!.error, SIGNED_OUT);
+    assert.isTrue(isSignedOut(stale!));
+  });
+  it("hanzo shows a machine with no live identity as one signed-out row, not a row per identity", async () => {
+    const none = fakeEnv({}, hanzoRoutes, {}, { readHanzoIdentities: async () => [] });
+    const noneRows = await FETCHERS.hanzo!(none, []).catch((e: Error) => e.message);
+    assert.strictEqual(noneRows, SIGNED_OUT);
+    const dead = fakeEnv(
+      {},
+      hanzoRoutes,
+      {},
+      {
+        readHanzoIdentities: async () => [
+          { id: "admin/z", active: true, email: null, token: undefined },
+          { id: "hanzo/z", active: false, email: null, token: undefined },
+        ],
+      },
+    );
+    assert.strictEqual(await FETCHERS.hanzo!(dead, []).catch((e: Error) => e.message), SIGNED_OUT);
+  });
+  it("hanzo answers a 401 from the API as signed out, never the status or the server's words", async () => {
+    const env = fakeEnv(
+      {},
+      {},
+      {},
+      {
+        readHanzoIdentities: async () => [
+          { id: "hanzo/z", active: true, email: null, token: tokenOf({}) },
+        ],
+        fetch: (async (url: string | URL | Request) =>
+          String(url).includes("openid-configuration")
+            ? new Response(JSON.stringify({ issuer: "https://hanzo.ai" }), { status: 200 })
+            : new Response('{"detail":"a validated principal is required"}', {
+                status: 401,
+              })) as typeof fetch,
+      },
+    );
+    assert.strictEqual(await FETCHERS.hanzo!(env, []).catch((e: Error) => e.message), SIGNED_OUT);
   });
   it("hanzo never sends a token the discovered issuer did not issue", async () => {
     const calls: string[] = [];
-    const files = {
-      "/h/Library/Application Support/hanzo/credentials": JSON.stringify({
-        "hanzo/admin/z": {
-          access_token: jwt({ iss: "https://elsewhere.example", exp: IN_AN_HOUR }),
-        },
-      }),
-    };
     const env = fakeEnv(
-      files,
-      { "https://hanzo.ai/.well-known/openid-configuration": { issuer: "https://hanzo.ai" } },
+      {},
+      {},
       {},
       {
+        readHanzoIdentities: async () => [
+          {
+            id: "admin/z",
+            active: true,
+            email: null,
+            token: jwt({ iss: "https://elsewhere.example", exp: IN_AN_HOUR }),
+          },
+        ],
         fetch: (async (url: string | URL | Request) => {
           calls.push(String(url));
           return new Response(JSON.stringify({ issuer: "https://hanzo.ai" }), { status: 200 });
         }) as typeof fetch,
       },
     );
-    const [r] = await FETCHERS.hanzo!(env, []);
-    assert.match(r!.error ?? "", /not issued by Hanzo/);
+    assert.strictEqual(await FETCHERS.hanzo!(env, []).catch((e: Error) => e.message), SIGNED_OUT);
     assert.deepStrictEqual(calls, ["https://hanzo.ai/.well-known/openid-configuration"]);
   });
   it("fails loudly when no credential is present", async () => {
@@ -276,15 +329,10 @@ describe("service and report", () => {
     },
   ];
   it("merges host limits with fetched ones, alerts on crossings, and reports metadata only", async () => {
-    const files = {
-      "/h/Library/Application Support/hanzo/credentials": JSON.stringify({
-        "hanzo/a/b": { access_token: jwt({ exp: IN_AN_HOUR }) },
-      }),
-    };
     const routes = {
       "https://api.hanzo.ai/v1/billing/balance": { currency: "usd", available: 1000 },
     };
-    const svc = createUsageService(fakeEnv(files, routes), () => ({
+    const svc = createUsageService(fakeEnv({}, routes), () => ({
       providers: {},
       trayMode: "merged",
       showInMenuBar: false,
@@ -300,6 +348,9 @@ describe("service and report", () => {
       instances: [{ provider: "claude", id: "claudeAgent", name: "Claude" }],
       local: [local, { ...hot, instance: "codex" }],
       cost,
+      hanzoIdentities: async () => [
+        { id: "a/b", active: true, email: null, token: jwt({ exp: IN_AN_HOUR }) },
+      ],
     });
     assert.strictEqual(summary.snapshots.find((x) => x.provider === "hanzo")!.credits?.balance, 10);
     assert.strictEqual(
@@ -631,7 +682,7 @@ describe("accounts", () => {
     assert.isUndefined(work!.unconfigured);
     assert.deepStrictEqual(
       [extra!.instance, extra!.account, extra!.unconfigured, extra!.error],
-      ["dir:/h/.claude-extra", "extra@example.com", { path: "/h/.claude-extra" }, "Sign in again."],
+      ["dir:/h/.claude-extra", "extra@example.com", { path: "/h/.claude-extra" }, SIGNED_OUT],
     );
     assert.isTrue(isSnapshot(work) && isSnapshot(extra));
   });
@@ -680,7 +731,7 @@ describe("accounts", () => {
     );
     const rows = await FETCHERS.claude!(env, [{ id: "claudeAgent", name: "Default" }]);
     const byId = new Map(rows.map((r) => [r.instance, r]));
-    // Default Free account: detected locally without going dark or throwing Sign in again.
+    // Default Free account: detected locally without going dark or throwing signed out.
     const freeRow = byId.get("claudeAgent")!;
     assert.strictEqual(freeRow.source, "local");
     assert.strictEqual(freeRow.account, "free@example.com");
@@ -691,7 +742,7 @@ describe("accounts", () => {
     assert.strictEqual(hanzoRow.source, "local");
     assert.strictEqual(hanzoRow.account, "z@hanzo.ai");
     assert.strictEqual(hanzoRow.plan, "Max 20x");
-    assert.strictEqual(hanzoRow.error, "Sign in again.");
+    assert.strictEqual(hanzoRow.error, SIGNED_OUT);
     // Sibling dir with only projects/ (no .claude.json) is discovered; .claude-flow is ignored.
     assert.isDefined(byId.get("dir:/h/.claude-localonly"));
     assert.strictEqual(byId.get("dir:/h/.claude-localonly")!.source, "local");
@@ -1066,7 +1117,7 @@ describe("accounts", () => {
     assert.strictEqual(or?.windows[0]?.usedPercent, 20);
     assert.strictEqual(or?.credits?.balance, 40);
   });
-  it("reads Hanzo usage using HostReadings.hanzoToken from hanzod", async () => {
+  it("reads Hanzo usage with the token HostReadings.hanzoIdentities hands over", async () => {
     let authHeader = "";
     const freshJwt = `${btoa(JSON.stringify({ alg: "RS256" }))}.${btoa(
       JSON.stringify({
@@ -1113,12 +1164,38 @@ describe("accounts", () => {
       instances: [],
       local: [],
       cost: [],
-      hanzoToken: async () => freshJwt,
+      hanzoIdentities: async () => [
+        { id: "hanzo/alice", active: true, email: "alice@hanzo.ai", token: freshJwt },
+      ],
     });
     const h = summary.snapshots.find((x) => x.provider === "hanzo");
     assert.strictEqual(authHeader, `Bearer ${freshJwt}`);
     assert.strictEqual(h?.source, "oauth");
     assert.strictEqual(h?.account, "alice@hanzo.ai");
     assert.strictEqual(h?.credits?.balance, 12.5);
+  });
+  it("shows a signed-out machine as one Hanzo row that says so", async () => {
+    const svc = createUsageService(fakeEnv({}, {}), () => ({
+      providers: {
+        hanzo: { enabled: true },
+        claude: { enabled: false },
+        codex: { enabled: false },
+        copilot: { enabled: false },
+      },
+      trayMode: "merged",
+      showInMenuBar: false,
+      notifyAtPercent: [],
+      refreshSeconds: 300,
+    }));
+    const { summary } = await svc.refresh({
+      instances: [],
+      local: [],
+      cost: [],
+      hanzoIdentities: async () => [],
+    });
+    const rows = summary.snapshots.filter((x) => x.provider === "hanzo");
+    assert.strictEqual(rows.length, 1);
+    assert.isTrue(isSignedOut(rows[0]!));
+    assert.deepStrictEqual(rows[0]!.windows, []);
   });
 });

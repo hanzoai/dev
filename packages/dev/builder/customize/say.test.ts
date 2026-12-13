@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { Refusal } from '../api/call.ts'
+import { isSignedOut, Refusal } from '../api/call.ts'
 import { within } from './load.ts'
 import { Slow } from '../data.ts'
 import { say } from './say.ts'
@@ -9,7 +9,8 @@ afterEach(() => vi.useRealTimers())
 
 describe('what a failure tells a person', () => {
   it.each([
-    [new Refusal(401, 'token expired: exp 1790000000'), 'Your sign-in has expired. Sign in again.'],
+    [new Refusal(401, 'token expired: exp 1790000000'), 'signed out — sign in'],
+    [new Refusal(401, 'a validated principal is required'), 'signed out — sign in'],
     [new Refusal(403, 'a validated principal is required'), 'Your account can’t do this here. Ask an org admin.'],
     [new Refusal(404, 'mount /v1/tool: no instance running'), 'Not found. It may have been removed.'],
     [new Refusal(429, 'rate limited: bucket org:acme'), 'Too many requests. Wait a moment and try again.'],
@@ -54,5 +55,15 @@ describe('a read with a deadline', () => {
     const hung = within(new Promise<number>(() => {}), 15_000)
     vi.advanceTimersByTime(15_000)
     await expect(hung).rejects.toBeInstanceOf(Slow)
+  })
+})
+
+describe('a refusal that nobody signed in is', () => {
+  it('carries the one sentence, whoever refused and whatever the body said', () => {
+    const e = new Refusal(401, 'a validated principal is required: send Authorization: Bearer <API key>')
+    expect(e.message).toBe('signed out — sign in')
+    expect(isSignedOut(e)).toBe(true)
+    expect(isSignedOut(new Refusal(403, 'x'))).toBe(false)
+    expect(new Refusal(403, 'forbidden').message).toBe('forbidden')
   })
 })

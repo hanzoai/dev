@@ -18,7 +18,7 @@ import { phrase } from '@hanzo/i18n'
 import type { Say } from '@hanzo/i18n/react'
 
 import { english } from '../say.ts'
-import { call, Refusal, seg, told, type Target } from './call.ts'
+import { call, Refusal, seg, SIGNED_OUT, told, type Target } from './call.ts'
 
 export type State = 'none' | 'proposed' | 'ready'
 
@@ -83,7 +83,7 @@ export function plain(e: unknown, repo: string, act: 'save' | 'start' | 'run', t
   if (e instanceof Error && !(e instanceof Refusal) && e.name === 'Error' && e.message) return told(e, t)
   if (e instanceof Refusal) {
     const why = e.message
-    if (e.status === 401) return t('Your session ended. Sign in again, then try again.')
+    if (e.status === 401) return t(SIGNED_OUT)
     if (e.status === 403 && act === 'save') return t('Only an organization admin saves an environment. Start the agent instead; an admin reviews what it proposes.')
     if (e.status === 402) return t('This run needs a plan with runs left. See Plans to change it.')
     if (e.status === 403) return t('This account cannot start a run on {repo}. Ask an organization admin for access.', { repo })

@@ -54,6 +54,7 @@ export interface ConnectedMachineRuntime {
 
 export function parseDeviceModelId(id: string | null | undefined): ParsedDeviceModel | null;
 export function readWebBearerToken(headers?: HeadersInit): string | null;
+export function readWebAccessToken(headers?: HeadersInit): Promise<string | null>;
 export function readWebOrgId(headers?: HeadersInit): string | null;
 export function synthesizeWebDeviceModels(
   devices: readonly WebTeamDevice[],

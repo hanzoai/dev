@@ -1,5 +1,6 @@
 import "./embedded";
 import { formatA2UIActionMessage, type A2UIActionEvent } from "@hanzo/ui/a2ui";
+import { readWebBearerToken } from "@hanzo/dev-client-runtime/team-ai";
 import { said, type CloudChatAttachment } from "@hanzo/dev-client-runtime/cloud-chat";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import {
@@ -72,7 +73,7 @@ function readSignedInFirstName(): string | null {
       const first = full.trim().split(/\s+/)[0];
       if (first) return first;
     }
-    const token = window.localStorage.getItem("hanzo_iam_access_token");
+    const token = readWebBearerToken();
     if (token) {
       const part = token.split(".")[1];
       if (part) {
@@ -270,7 +271,8 @@ function Home(props: DevHomeProps): ReactNode {
     ? state.error === "offline"
       ? gt("The linked Mac is not reachable.")
       : state.error === "signed-out" || state.error === "unauthorized"
-        ? gt("Sign in to chat.")
+        ? // oxlint-disable-next-line hanzo/no-em-dash-copy -- the one sentence an unsigned-in account says is specified with this dash
+          gt("signed out — sign in")
         : gt("That did not go through. Try again.")
     : null;
 

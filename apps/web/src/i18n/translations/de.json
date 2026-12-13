@@ -2222,7 +2222,6 @@
   "ae659281075cedc6": "Kein Computer verbunden",
   "45890971ada2be9b": "Koppele einen Computer in den Einstellungen.",
   "f52bf7f2a9ebed1f": "Was bauen wir?",
-  "21672d0810c966b9": "Melde dich erneut an, um weiter zu chatten.",
   "7a0fef2eb86a5003": "Hanzo ist nicht erreichbar. Versuche es erneut.",
   "3432cf298707334b": "Wo soll das laufen?",
   "df8c3eab519234f5": "Zum Bauen wird ein Rechner benötigt.",
@@ -2874,7 +2873,6 @@
   "491e8bd53c6361e0": "Guten Tag, {name}.",
   "0249ae895c80f3ca": "Guten Abend, {name}.",
   "1b6bf4c220c62116": "The linked Mac is not reachable.",
-  "d8312d9b508ac730": "Sign in to chat.",
   "06082ec10b02a4b0": "That did not go through. Try again.",
   "813140b5e6895116": "Submission status is uncertain. Check your conversation before retrying.",
   "f351989f2c7389e4": "{label} is currently unavailable.",
@@ -3783,7 +3781,6 @@
   "9a180058b66093a5": "Installing",
   "7c61dd782b5a39b0": "{count} more. Search to narrow.",
   "c2c06f0516847090": "The list could not be read.",
-  "361ea0d216079cc1": "Sign in to Hanzo to use this.",
   "7bf03bd919185339": "No connectors yet",
   "21c75717bc385bb7": "No design systems yet",
   "ff545ba23dc2c350": "Reading",
@@ -12570,5 +12567,6 @@
   "27d76249d09eb69f": "Review-Leitfaden bereit",
   "faa3bb26abb39c93": "Review-Leitfaden fehlgeschlagen",
   "b7df38b7d8792d78": "Leitfaden öffnen",
-  "9e91e9a77b664e4e": "Review-Leitfaden konnte nicht gestartet werden"
+  "9e91e9a77b664e4e": "Review-Leitfaden konnte nicht gestartet werden",
+  "77fa347008042e27": "abgemeldet — anmelden"
 }

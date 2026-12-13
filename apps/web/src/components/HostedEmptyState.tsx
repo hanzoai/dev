@@ -1,6 +1,7 @@
 import { useCloudChat } from "../cloud/cloudChat";
 import { HanzoLoginMasthead, HanzoSignInPanel } from "../cloud/HanzoSignInPanel";
 import { getHanzoWebAuthController, useAuth } from "../cloud/hanzoWebAuth";
+import { SignedOut } from "./account/SignedOut";
 import type { EnvironmentId } from "@hanzo/dev-contracts";
 import { Link, useRouter } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
@@ -196,13 +197,10 @@ function ChatLanding() {
             </div>
           ))
         )}
-        {error !== null ? (
+        {error === "signed-out" || error === "unauthorized" ? <SignedOut /> : null}
+        {error !== null && error !== "signed-out" && error !== "unauthorized" ? (
           <p className="text-center text-xs text-destructive" role="alert">
-            {error === "signed-out" || error === "unauthorized" ? (
-              <T>Sign in again to keep chatting.</T>
-            ) : (
-              <T>Could not reach Hanzo. Try again.</T>
-            )}
+            <T>Could not reach Hanzo. Try again.</T>
           </p>
         ) : null}
         {choosing ? (

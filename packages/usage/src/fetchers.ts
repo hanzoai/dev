@@ -6,6 +6,7 @@
  *
  * Request shapes are ported from CodexBar (MIT, Copyright (c) 2026 Peter Steinberger); see NOTICE.
  */
+import { SIGNED_OUT } from "./account.ts";
 import type { UsageEnv } from "./env.ts";
 import type { ProviderSnapshot, UsageWindow } from "./schema.ts";
 
@@ -43,7 +44,7 @@ export const iso = (v: unknown, epochSeconds = false): string | undefined => {
   return n === undefined ? undefined : new Date(epochSeconds ? n * 1000 : n).toISOString();
 };
 export const json = async (res: Response): Promise<Record<string, unknown>> => {
-  if (res.status === 401 || res.status === 403) throw new Error("Sign in again.");
+  if (res.status === 401 || res.status === 403) throw new Error(SIGNED_OUT);
   if (res.status === 429) throw new Error("Rate limited by the provider; will retry.");
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return obj(await res.json());

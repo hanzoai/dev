@@ -2226,7 +2226,6 @@
   "ae659281075cedc6": "尚未连接电脑",
   "45890971ada2be9b": "请在设置中配对一台电脑。",
   "f52bf7f2a9ebed1f": "我们要构建什么？",
-  "21672d0810c966b9": "请重新登录以继续聊天。",
   "7a0fef2eb86a5003": "无法连接 Hanzo。请重试。",
   "3432cf298707334b": "在哪里运行？",
   "df8c3eab519234f5": "构建需要一台机器。",
@@ -2877,7 +2876,6 @@
   "491e8bd53c6361e0": "下午好，{name}。",
   "0249ae895c80f3ca": "晚上好，{name}。",
   "1b6bf4c220c62116": "The linked Mac is not reachable.",
-  "d8312d9b508ac730": "Sign in to chat.",
   "06082ec10b02a4b0": "That did not go through. Try again.",
   "813140b5e6895116": "Submission status is uncertain. Check your conversation before retrying.",
   "f351989f2c7389e4": "{label} is currently unavailable.",
@@ -3787,7 +3785,6 @@
   "9a180058b66093a5": "Installing",
   "7c61dd782b5a39b0": "{count} more. Search to narrow.",
   "c2c06f0516847090": "The list could not be read.",
-  "361ea0d216079cc1": "Sign in to Hanzo to use this.",
   "7bf03bd919185339": "No connectors yet",
   "21c75717bc385bb7": "No design systems yet",
   "ff545ba23dc2c350": "Reading",
@@ -12595,5 +12592,6 @@
   "27d76249d09eb69f": "审查导览已就绪",
   "faa3bb26abb39c93": "审查导览生成失败",
   "b7df38b7d8792d78": "打开导览",
-  "9e91e9a77b664e4e": "无法开始生成审查导览"
+  "9e91e9a77b664e4e": "无法开始生成审查导览",
+  "77fa347008042e27": "已退出登录 — 请登录"
 }

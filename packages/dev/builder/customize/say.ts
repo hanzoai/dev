@@ -11,7 +11,7 @@
  */
 import type { Say } from '@hanzo/i18n/react'
 
-import { Refusal, told } from '../api/call.ts'
+import { Refusal, SIGNED_OUT, told } from '../api/call.ts'
 import { Slow } from '../data.ts'
 import { english } from '../say.ts'
 
@@ -21,7 +21,7 @@ const BARE = /^(GET|POST|PUT|PATCH|DELETE) \S* answered \d+$/
 export function say(e: unknown, t: Say = english): string {
   if (e instanceof Slow) return t('Hanzo is taking too long to answer. Try again.')
   if (e instanceof Refusal) {
-    if (e.status === 401) return t('Your sign-in has expired. Sign in again.')
+    if (e.status === 401) return t(SIGNED_OUT)
     if (e.status === 403) return t('Your account can’t do this here. Ask an org admin.')
     if (e.status === 404) return t('Not found. It may have been removed.')
     if (e.status === 429) return t('Too many requests. Wait a moment and try again.')
