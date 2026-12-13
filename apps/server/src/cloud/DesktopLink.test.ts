@@ -92,8 +92,19 @@ const usageSummary: UsageSummary = {
       source: "oauth",
       plan: "max",
       account: SECRET_EMAIL,
+      instance: "claude",
+      label: "Work",
       windows: [{ kind: "weekly", label: "Weekly", usedPercent: 42 }],
       error: `401 Unauthorized for ${SECRET_EMAIL}`,
+    },
+    {
+      provider: "claude",
+      fetchedAt: "2026-11-20T10:00:00.000Z",
+      source: "oauth",
+      instance: "dir:/home/other",
+      label: "Home",
+      unconfigured: { path: "/home/other" },
+      windows: [],
     },
   ],
 };
@@ -421,6 +432,11 @@ it.effect("a usage report drops the account, codes the error, and is signed over
       assert.equal(report.version, 1);
       assert.equal(report.snapshots[0].account, undefined);
       assert.equal(report.snapshots[0].error, "auth_failed");
+      // Cloud takes one snapshot per provider and refuses fields that name an account.
+      assert.equal(report.snapshots.length, 1);
+      for (const field of ["instance", "label", "unconfigured"]) {
+        assert.equal(report.snapshots[0][field], undefined);
+      }
       assert.notInclude(usage.body, SECRET_EMAIL);
 
       const verifyKey = yield* Effect.promise(() =>
