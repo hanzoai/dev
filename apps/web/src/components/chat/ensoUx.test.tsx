@@ -15,7 +15,13 @@ initializeGT({ defaultLocale: "en", locales: ["en"] });
 import { describeComposerEffort } from "./ComposerModelEffort";
 import { EnsoRing } from "./EnsoRing";
 import { TimelineRowActivityCtx, TimelineRowCtx, type TimelineRow } from "./timelineRowContext";
-import { LiveWorkEntryTimelineRow, ThinkingTimelineRow } from "./TimelineWorkGroupRows";
+import {
+  LiveWorkEntryTimelineRow,
+  ThinkingTimelineRow,
+  WorkGroupToggleTimelineRow,
+} from "./TimelineWorkGroupRows";
+import { SimpleWorkEntryRow } from "./TimelineWorkEntryRow";
+import { toolGroupSummaryIconName, workEntryIconName } from "./TimelineWorkEntryRow.logic";
 import { WorkLogRow } from "./WorkLog";
 
 const HANZO = ProviderDriverKind.make("hanzo");
@@ -241,5 +247,57 @@ describe("Thinking & reasoning timeline rows hide brain icon and align with Work
     const html = renderToStaticMarkup(withTimelineContext(<LiveWorkEntryTimelineRow row={row} />));
     expect(html).toContain("Running tests");
     expect(html).toContain("<svg");
+  });
+
+  it("renders WorkGroupToggleTimelineRow reasoning summary text-only with no brain SVG", () => {
+    const row: Extract<TimelineRow, { kind: "work-toggle" }> = {
+      kind: "work-toggle",
+      id: "toggle-reasoning",
+      createdAt: "2026-11-28T00:00:00.000Z",
+      groupId: "g-reasoning",
+      hiddenCount: 1,
+      summary: "Thought for 12s",
+      summaryKind: "reasoning",
+      hasFailure: false,
+      expanded: false,
+    };
+    const html = renderToStaticMarkup(withTimelineContext(<WorkGroupToggleTimelineRow row={row} />));
+    expect(html).toContain("Thought for 12s");
+    expect(html).toContain("px-1");
+    expect(html).not.toContain("<svg");
+  });
+
+  it("renders expanded reasoning SimpleWorkEntryRow text-only and keeps action/subagent icons", () => {
+    const reasoningEntry = {
+      id: "entry-r2",
+      createdAt: "2026-11-28T00:00:00.000Z",
+      label: "Thinking",
+      detail: "Checking repository state",
+      tone: "thinking" as const,
+      itemType: "reasoning" as const,
+    };
+    const html = renderToStaticMarkup(
+      withTimelineContext(
+        <SimpleWorkEntryRow workEntry={reasoningEntry} workspaceRoot={undefined} />,
+      ),
+    );
+    expect(html).toContain("Checking repository state");
+    expect(html).toContain("px-1");
+    expect(html).not.toContain("lucide-brain");
+    expect(html).not.toContain("relative w-6 shrink-0");
+
+    expect(toolGroupSummaryIconName("reasoning")).toBeUndefined();
+    expect(toolGroupSummaryIconName("read")).toBe("eye");
+    expect(toolGroupSummaryIconName("edit")).toBe("square-pen");
+    expect(toolGroupSummaryIconName("agent-tool")).toBe("bot");
+    expect(
+      workEntryIconName({
+        id: "entry-subagent",
+        createdAt: "2026-11-28T00:00:00.000Z",
+        label: "Delegated task",
+        tone: "tool",
+        itemType: "subagent",
+      }),
+    ).toBe("bot");
   });
 });

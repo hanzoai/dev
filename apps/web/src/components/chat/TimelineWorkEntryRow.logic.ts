@@ -13,7 +13,7 @@ import { type WorkEntryIconName } from "./TimelineToolActivityIcon";
 
 export function toolGroupSummaryIconName(
   kind: Extract<TimelineRow, { kind: "work-toggle" }>["summaryKind"],
-): WorkEntryIconName {
+): WorkEntryIconName | undefined {
   switch (kind) {
     case "pull-request":
     case "link-pr":
@@ -43,7 +43,7 @@ export function toolGroupSummaryIconName(
     case "dynamic-tool":
       return "hammer";
     case "reasoning":
-      return "brain";
+      return undefined;
     case "agent-tool":
       return "bot";
     case "tone-tool":
@@ -55,7 +55,7 @@ export function toolGroupSummaryIconName(
 }
 
 export function workToneIcon(tone: TimelineWorkEntry["tone"]): {
-  iconName: WorkEntryIconName;
+  iconName: WorkEntryIconName | undefined;
   className: string;
 } {
   if (tone === "error") {
@@ -66,7 +66,7 @@ export function workToneIcon(tone: TimelineWorkEntry["tone"]): {
   }
   if (tone === "thinking") {
     return {
-      iconName: "brain",
+      iconName: undefined,
       className: "text-icon-muted",
     };
   }
@@ -151,7 +151,7 @@ export function buildToolCallExpandedBody(
   return blocks.length > 0 ? blocks.join("\n\n") : null;
 }
 
-export function workEntryIconName(workEntry: TimelineWorkEntry): WorkEntryIconName {
+export function workEntryIconName(workEntry: TimelineWorkEntry): WorkEntryIconName | undefined {
   if (workEntry.structuredPayload?.type === "notification") {
     if (workEntry.structuredPayload.outcome === "failed") return "circle-alert";
     const source = workEntry.structuredPayload.source;
