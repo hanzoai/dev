@@ -106,9 +106,31 @@ const errorCode = (text: string): string =>
         ? "network_error"
         : "refresh_failed";
 
+/**
+ * A report snapshot is the provider's reading and nothing that names an account: no
+ * account, instance, label or local-only flag (cloud refuses unknown fields whole), and
+ * the error as a fixed code.
+ */
 const reportSnapshot = (snapshot: ProviderSnapshot): ProviderSnapshot => {
-  const { account: _account, error, ...rest } = snapshot;
+  const {
+    account: _account,
+    instance: _instance,
+    label: _label,
+    unconfigured: _unconfigured,
+    error,
+    ...rest
+  } = snapshot;
   return error === undefined ? rest : { ...rest, error: errorCode(error) };
+};
+
+/** Cloud keeps one snapshot per provider; the first of a provider's instances speaks for it. */
+const reportSnapshots = (snapshots: ReadonlyArray<ProviderSnapshot>): ProviderSnapshot[] => {
+  const seen = new Set<string>();
+  return snapshots.flatMap((snapshot) => {
+    if (seen.has(snapshot.provider)) return [];
+    seen.add(snapshot.provider);
+    return [reportSnapshot(snapshot)];
+  });
 };
 
 /** The usage model's summary as a report: no account, error as a code. */
@@ -119,7 +141,7 @@ const usageReport = (id: string, summary: UsageSummary, fromMs: number, toMs: nu
     from: DateTime.formatIso(DateTime.makeUnsafe(fromMs)),
     to: DateTime.formatIso(DateTime.makeUnsafe(toMs)),
     cost: summary.cost,
-    snapshots: summary.snapshots.map(reportSnapshot),
+    snapshots: reportSnapshots(summary.snapshots),
   }) satisfies UsageReport;
 
 /** What `x-hanzo-sig` covers on a usage report; cloud builds the same string. */
