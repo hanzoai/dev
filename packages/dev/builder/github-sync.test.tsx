@@ -122,7 +122,7 @@ vi.mock('@hanzo/voice', () => ({ useDictation: () => ({}), useVoice: () => ({}) 
 vi.mock('@hanzogui/lucide-icons-2', () =>
   Object.fromEntries(
     [
-      'AlertCircle', 'ArrowRight', 'ArrowUpRight', 'Check', 'ChevronDown', 'ChevronRight', 'Clock', 'ExternalLink',
+      'AlertCircle', 'ArrowRight', 'ArrowUpRight', 'Check', 'ChevronDown', 'ChevronLeft', 'ChevronRight', 'Clock', 'Database', 'ExternalLink',
       'FileText', 'GitBranch', 'GitFork', 'Github', 'GitPullRequest', 'Globe', 'Link2', 'Lock', 'MessageSquare',
       'MousePointerClick', 'PanelLeft', 'Plus', 'RefreshCcw', 'RefreshCw', 'RotateCcw', 'Search', 'Share2',
       'Sparkles', 'Square', 'Upload', 'X',

@@ -46,13 +46,17 @@ import { useI18n } from '@hanzo/i18n/react'
 import {
   AlertCircle,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock,
+  Database,
   ExternalLink,
   Github,
   Globe,
   MousePointerClick,
   PanelLeft,
   RefreshCcw,
+  RotateCcw,
   Search,
   Share2,
   Square,
@@ -97,7 +101,18 @@ import { githubRepoFrom, type GitHubRepoBadgeInfo } from './api/github.ts'
 import { links as readLinks, type Link } from './api/links.ts'
 import { limits as readLimits } from './api/models.ts'
 import { declare } from './api/platform.ts'
-import { address, deployments, name as repoName, ours, templates, type Project as Row } from './api/projects.ts'
+import { collections as readBaseCollections, siteBaseEndpoints, type BaseCollection } from './api/base.ts'
+import {
+  activateRelease,
+  address,
+  deployments,
+  name as repoName,
+  ours,
+  releases as readReleases,
+  templates,
+  type Project as Row,
+  type Release,
+} from './api/projects.ts'
 import { ports as listening, preview as sandboxPreview, stay } from './api/sandbox.ts'
 import { list, message, stop, type Session } from './api/sessions.ts'
 import { decode, followed, outcome, pull, said, scrub, who } from './api/turn.ts'
@@ -428,6 +443,38 @@ export function Project({ at }: { at: Where }) {
   const proposing = proposal.value?.run === current && proposal.value.pull?.state === 'open'
   // Files is drawn again after a merge, from what the forge holds now.
   const [round, setRound] = useState(0)
+  // Immutable published revisions (releases) for instant Back / Forward / Restore.
+  const [releaseTick, setReleaseTick] = useState(0)
+  const [restoring, setRestoring] = useState(false)
+  const siteReleases = useRead(
+    signed && slug ? () => readReleases(target, slug).catch(() => [] as Release[]) : null,
+    [] as Release[],
+    [target, signed, slug, project?.updated, releaseTick, previewRev],
+  )
+  const activeReleaseIdx = siteReleases.value.findIndex((r) => r.active)
+  const olderRelease = activeReleaseIdx >= 0 ? (siteReleases.value[activeReleaseIdx + 1] ?? null) : null
+  const newerRelease = activeReleaseIdx > 0 ? (siteReleases.value[activeReleaseIdx - 1] ?? null) : null
+  const restoreRevision = async (rel: Release) => {
+    if (!slug || restoring) return
+    setRestoring(true)
+    try {
+      await activateRelease(target, slug, rel.id)
+      setReleaseTick((n) => n + 1)
+      fresh()
+      all.reload()
+      toast.success(t('Restored revision {id}', { id: rel.id.slice(0, 12) }))
+    } catch (e) {
+      toast.error((e as Error).message)
+    } finally {
+      setRestoring(false)
+    }
+  }
+  const baseCollections = useRead(
+    signed && history ? () => readBaseCollections(target).catch(() => [] as BaseCollection[]) : null,
+    [] as BaseCollection[],
+    [target, signed, history],
+  )
+  const baseEndpoints = useMemo(() => siteBaseEndpoints(project?.live ?? ''), [project?.live])
 
   // Files and Code: native git, at the branch the open run pushed (or the project's own).
   const repo = named ? named.name : project?.repo ? repoName(project.repo) : ''
@@ -1064,6 +1111,38 @@ export function Project({ at }: { at: Where }) {
               <HanzoMark size={20} />
             </XStack>
             <ProjectChip name={title} onPress={() => setSwitcher(true)} />
+            {siteReleases.value.length > 1 ? (
+              <XStack items="center" gap="$0.5" shrink={0}>
+                <XStack
+                  render="button"
+                  aria-label={t('Previous revision')}
+                  {...({ title: t('Previous revision'), disabled: !olderRelease || restoring } as object)}
+                  onPress={() => olderRelease && void restoreRevision(olderRelease)}
+                  opacity={!olderRelease || restoring ? 0.35 : 1}
+                  p="$1.5"
+                  rounded="$3"
+                  shrink={0}
+                  hoverStyle={{ bg: '$hover' }}
+                  focusVisibleStyle={RING}
+                >
+                  <ChevronLeft size={15} />
+                </XStack>
+                <XStack
+                  render="button"
+                  aria-label={t('Next revision')}
+                  {...({ title: t('Next revision'), disabled: !newerRelease || restoring } as object)}
+                  onPress={() => newerRelease && void restoreRevision(newerRelease)}
+                  opacity={!newerRelease || restoring ? 0.35 : 1}
+                  p="$1.5"
+                  rounded="$3"
+                  shrink={0}
+                  hoverStyle={{ bg: '$hover' }}
+                  focusVisibleStyle={RING}
+                >
+                  <ChevronRight size={15} />
+                </XStack>
+              </XStack>
+            ) : null}
             <XStack
               render="button"
               aria-label={t('History')}
@@ -1183,9 +1262,79 @@ export function Project({ at }: { at: Where }) {
       </Workspace>
 
       <Dialog open={history} onOpenChange={setHistory}>
-        <DialogContent maxW={480}>
-          <DialogTitle>{t('Sessions on {title}', { title })}</DialogTitle>
+        <DialogContent maxW={520} gap="$3">
+          <DialogTitle>{t('Revisions & sessions on {title}', { title })}</DialogTitle>
+          {siteReleases.value.length > 0 ? (
+            <YStack gap="$1.5">
+              <SizableText size="$1" color="$soft" fontWeight="600">
+                {t('Published revisions ({count})', { count: siteReleases.value.length })}
+              </SizableText>
+              <YStack gap="$1" maxH={200} overflow="scroll">
+                {siteReleases.value.map((rel, idx) => (
+                  <XStack
+                    key={rel.id}
+                    justify="space-between"
+                    items="center"
+                    gap="$2"
+                    px="$2.5"
+                    py="$2"
+                    rounded="$3"
+                    borderWidth={1}
+                    borderColor={rel.active ? 'var(--border-strong)' : '$borderColor'}
+                    bg={rel.active ? '$panel' : 'transparent'}
+                  >
+                    <YStack flex={1} minW={0}>
+                      <SizableText size="$2" color="$ink" fontWeight={rel.active ? '600' : '400'} numberOfLines={1}>
+                        {`v${siteReleases.value.length - idx}`} · {rel.id.slice(0, 14)}
+                      </SizableText>
+                      <SizableText size="$1" color="$soft" numberOfLines={1}>
+                        {rel.objects} {t('files')}
+                        {rel.created ? ` · ${new Date(rel.created * 1000).toLocaleString()}` : ''}
+                      </SizableText>
+                    </YStack>
+                    {rel.active ? (
+                      <SizableText size="$1" color="$ink" fontWeight="600" shrink={0}>
+                        {t('Live')}
+                      </SizableText>
+                    ) : (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={restoring}
+                        onPress={() => {
+                          void restoreRevision(rel)
+                          setHistory(false)
+                        }}
+                      >
+                        <RotateCcw size={12} /> {t('Restore')}
+                      </Button>
+                    )}
+                  </XStack>
+                ))}
+              </YStack>
+            </YStack>
+          ) : null}
+          {baseEndpoints ? (
+            <YStack gap="$1" px="$2.5" py="$2" rounded="$3" borderWidth={1} borderColor="$borderColor" bg="$panel">
+              <XStack items="center" gap="$1.5">
+                <Database size={13} color="$soft" />
+                <SizableText size="$1" color="$ink" fontWeight="600">
+                  {t('Hanzo Cloud · Base & IAM')}
+                </SizableText>
+              </XStack>
+              <SizableText size="$1" color="$soft" fontFamily="$mono" numberOfLines={1}>
+                Base API: {baseEndpoints.api}
+              </SizableText>
+              <SizableText size="$1" color="$soft" fontFamily="$mono" numberOfLines={1}>
+                Base Admin: {baseEndpoints.admin} · {baseCollections.value.length} {t('collections')}
+                {host.org ? ` · IAM org: ${host.org}` : ''}
+              </SizableText>
+            </YStack>
+          ) : null}
           <YStack gap="$1">
+            <SizableText size="$1" color="$soft" fontWeight="600">
+              {t('Sessions')}
+            </SizableText>
             {runs.value.length === 0 ? (
               <SizableText size="$2" color="$soft">
                 {t('No sessions yet.')}

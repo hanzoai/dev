@@ -1,10 +1,12 @@
 /**
  * The org's projects: what it has built, and where each one is served.
  *
- *   GET    /v1/project                     → Project[]
- *   PATCH  /v1/project/{slug}              rename it, make it public or private, or change its repository
- *   DELETE /v1/project/{slug}              delete it and take its site down
- *   GET    /v1/project/{slug}/deployments  → Deployment[], newest first
+ *   GET    /v1/project                            → Project[]
+ *   PATCH  /v1/project/{slug}                     rename it, make it public or private, or change its repository
+ *   DELETE /v1/project/{slug}                     delete it and take its site down
+ *   GET    /v1/project/{slug}/deployments         → Deployment[], newest first
+ *   GET    /v1/project/{slug}/releases            → Release[], newest first (immutable rollback history)
+ *   POST   /v1/project/{slug}/releases/{id}/activate  atomic instant rollback / roll-forward to any release
  *
  * `slug` is the one key every surface shares — the address under /dev, the
  * site's name, the `project` a run is tagged with. A project belongs to the org,
@@ -164,6 +166,44 @@ export async function deployments(t: Target, slug: string): Promise<Deployment[]
     .map(deployment)
     .filter((d) => d.id)
     .sort((a, b) => b.version - a.version)
+}
+
+/** One immutable published release of a site: activating an older or newer id flips live atomically. */
+export interface Release {
+  id: string
+  slug: string
+  objects: number
+  bytes: number
+  source: string
+  active: boolean
+  url: string
+  created: number
+}
+
+export function release(raw: unknown): Release {
+  const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
+  return {
+    id: str(r.releaseId) || str(r.id),
+    slug: str(r.slug),
+    objects: num(r.objects),
+    bytes: num(r.bytes),
+    source: str(r.source),
+    active: Boolean(r.active),
+    url: safe(str(r.url)),
+    created: num(r.createdAt),
+  }
+}
+
+/** A project's immutable releases, newest first: `active` marks the live revision. */
+export async function releases(t: Target, slug: string): Promise<Release[]> {
+  const raw = await call<unknown>(t, 'GET', `/v1/project/${seg(slug)}/releases`)
+  const rows = Array.isArray(raw) ? raw : Array.isArray((raw as { data?: unknown })?.data) ? (raw as { data: unknown[] }).data : []
+  return rows.map(release).filter((r) => r.id)
+}
+
+/** Atomically switch the live site to an existing release (back or forward). */
+export async function activateRelease(t: Target, slug: string, releaseId: string): Promise<Release> {
+  return release(await call<unknown>(t, 'POST', `/v1/project/${seg(slug)}/releases/${seg(releaseId)}/activate`, {}))
 }
 
 /** The repository name a project's clone URL names — the last path segment, without `.git`. */
