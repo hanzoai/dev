@@ -259,9 +259,9 @@ export function Project({ at }: { at: Where }) {
   const stalled = building && ran > STALL
   // Publish again: the project's repository, built at its branch, the way Publish builds it.
   const [redo, setRedo] = useState<{ busy: boolean; error: string }>({ busy: false, error: '' })
-  // The repository's clone address: the forge's for a repository, the site's own otherwise.
-  const clone = named ? (forge.value?.clone ?? '') : (project?.repo ?? '')
-  const home = named ? (forge.value?.branch ?? 'main') : project?.branch || 'main'
+  // The repository's clone address: the forge's for a repository, falling back to the site's own.
+  const clone = named ? (forge.value?.clone || project?.repo || '') : (project?.repo ?? '')
+  const home = named ? (forge.value?.branch || project?.branch || 'main') : project?.branch || 'main'
   const retry = async () => {
     if (!clone || redo.busy) return
     // Built again in a cloud sandbox: asked first.
@@ -609,7 +609,7 @@ export function Project({ at }: { at: Where }) {
           // A repository with no site yet runs on the repository alone.
           project: project?.slug,
           repo,
-          base: named ? forge.value?.branch : project?.branch,
+          base: named ? (forge.value?.branch || project?.branch || undefined) : project?.branch,
           after: current ?? undefined,
           mode,
           // Enso named as itself: a turn that names none takes the person's saved coding default.
