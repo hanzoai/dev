@@ -135,9 +135,14 @@ interface Renewal {
 
 const NO_TOKEN: Renewal = { token: undefined, ended: false };
 
-/** The CLI says an ended session as `signed out — sign in (owner/name): ...`, never IAM's own words. */
+/** The CLI says an ended session on a line of its own, `signed out — sign in (owner/name): ...`, never IAM's own words. */
 const endedBy = (message: string): boolean =>
-  message.replace(/^Error:\s*/u, "").startsWith(SIGNED_OUT);
+  message.split("\n").some((line) =>
+    line
+      .trim()
+      .replace(/^Error:\s*/u, "")
+      .startsWith(SIGNED_OUT),
+  );
 
 const renewing = new Map<string, Promise<Renewal>>();
 

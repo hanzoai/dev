@@ -203,7 +203,7 @@ describe("machine Hanzo identity", () => {
     // The CLI's own words for an ended session, as it prints them.
     await NodeFSP.writeFile(
       NodePath.join(m.bin, "hanzo"),
-      `#!/bin/sh\necho 'Error: signed out — sign in (hanzo/z): hanzo auth login --account hanzo/z' >&2\nexit 1\n`,
+      `#!/bin/sh\necho 'stale delegate: a note before the answer' >&2\necho 'Error: signed out — sign in (hanzo/z): hanzo auth login --account hanzo/z' >&2\nexit 1\n`,
       { mode: 0o755 },
     );
     expect(await readFreshSharedIdentity(m.host)).toMatchObject({
