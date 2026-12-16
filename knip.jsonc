@@ -86,6 +86,8 @@
         "vite.embed.config.ts",
         "src/embed/index.ts",
         "src/embed/keymap.ts",
+        "src/embed/unifiedRuntime.ts",
+        "src/embed/cloudChatEntry.ts",
       ],
       // UI component modules are copied and adapted as cohesive sets. Keep their
       // named subcomponents even before they have callers; the file audit still
@@ -147,8 +149,8 @@
     "packages/dev": {
       // @hanzo/dev ships both the apps/web embed build (core + keymap) and the absorbed Builder
       // modules (compiled from packages/dev/builder via tsconfig.builder.json).
-      // Hand-authored core.d.ts and keymap.d.ts are copied into dist/ by scripts/assemble.mjs.
-      "ignore": ["core.d.ts", "keymap.d.ts"],
+      // Hand-authored declarations are copied into dist/ by scripts/assemble.mjs.
+      "ignore": ["core.d.ts", "keymap.d.ts", "runtime.d.ts", "cloud-chat.d.ts"],
       "entry": [
         "builder/index.ts!",
         "builder/plan.ts!",

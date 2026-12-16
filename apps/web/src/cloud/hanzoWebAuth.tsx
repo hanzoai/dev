@@ -22,6 +22,7 @@ import {
   type HanzoIamBrandId,
   type HanzoIamOrganization,
   type HanzoIamVaultState,
+  HanzoIamRefreshError,
   isHanzoIamTokenExpiringSoon,
   normalizeHanzoIssuer,
   parseHanzoIamCallbackUrl,
@@ -31,6 +32,7 @@ import {
   resolveAccountOrganizations,
   resolveActiveHanzoAccount,
   resolveActiveHanzoOrgId,
+  revokeHanzoIamAccount,
   serializeHanzoIamVaultJson,
   switchHanzoIamVaultOrg,
   upsertHanzoIamVaultAccount,
@@ -46,7 +48,6 @@ import {
   LogOutIcon,
   PlusIcon,
   RefreshCwIcon,
-  ShieldCheckIcon,
   Trash2Icon,
   XIcon,
 } from "lucide-react";
@@ -109,28 +110,13 @@ function isDesktopSession(): boolean {
   return typeof window !== "undefined" && window.desktopBridge !== undefined;
 }
 
+/** The signed-in browser's own session. The desktop app holds none: its identity is the machine's, and a vault an older build left behind is dropped. */
 function readBrowserVault(): HanzoIamVaultState {
   if (typeof window === "undefined") return EMPTY_HANZO_IAM_VAULT;
   try {
     if (isDesktopSession()) {
-      const sessionRaw = window.sessionStorage?.getItem(HANZO_IAM_VAULT_STORAGE_KEY);
-      const legacyRaw = window.localStorage?.getItem(HANZO_IAM_VAULT_STORAGE_KEY);
-      if (legacyRaw !== null && legacyRaw !== undefined) {
-        window.localStorage?.removeItem(HANZO_IAM_VAULT_STORAGE_KEY);
-      }
-      if (sessionRaw) {
-        return parseHanzoIamVaultJson(sessionRaw);
-      }
-      if (legacyRaw) {
-        const migrated = parseHanzoIamVaultJson(legacyRaw);
-        if (migrated.accounts.length > 0) {
-          window.sessionStorage?.setItem(
-            HANZO_IAM_VAULT_STORAGE_KEY,
-            serializeHanzoIamVaultJson(migrated),
-          );
-        }
-        return migrated;
-      }
+      window.localStorage?.removeItem(HANZO_IAM_VAULT_STORAGE_KEY);
+      window.sessionStorage?.removeItem(HANZO_IAM_VAULT_STORAGE_KEY);
       return EMPTY_HANZO_IAM_VAULT;
     }
     return parseHanzoIamVaultJson(window.localStorage.getItem(HANZO_IAM_VAULT_STORAGE_KEY));
@@ -142,19 +128,7 @@ function readBrowserVault(): HanzoIamVaultState {
 function writeBrowserVault(vault: HanzoIamVaultState): void {
   if (typeof window === "undefined") return;
   try {
-    if (isDesktopSession()) {
-      window.localStorage?.removeItem(HANZO_IAM_VAULT_STORAGE_KEY);
-      if (vault.accounts.length === 0) {
-        window.sessionStorage?.removeItem(HANZO_IAM_VAULT_STORAGE_KEY);
-      } else {
-        window.sessionStorage?.setItem(
-          HANZO_IAM_VAULT_STORAGE_KEY,
-          serializeHanzoIamVaultJson(vault),
-        );
-      }
-      return;
-    }
-    if (vault.accounts.length === 0) {
+    if (isDesktopSession() || vault.accounts.length === 0) {
       window.sessionStorage?.removeItem(HANZO_IAM_VAULT_STORAGE_KEY);
       window.localStorage.removeItem(HANZO_IAM_VAULT_STORAGE_KEY);
     } else {
@@ -248,7 +222,6 @@ export class HanzoWebAuthController implements CloudAccountSource {
   private vault: HanzoIamVaultState = EMPTY_HANZO_IAM_VAULT;
   private loaded = false;
   private busy = false;
-  private kmsBacked = false;
   private shared = false;
   private localServer = false;
   private lastError: string | null = null;
@@ -262,6 +235,7 @@ export class HanzoWebAuthController implements CloudAccountSource {
     (resources: { readonly user?: { readonly id: string } | null }) => void
   >();
   private hydratePromise: Promise<void> | null = null;
+  private refreshInFlight = new Map<string, Promise<HanzoIamAccount>>();
 
   get isLoaded(): boolean {
     return this.loaded;
@@ -269,10 +243,6 @@ export class HanzoWebAuthController implements CloudAccountSource {
 
   get isBusy(): boolean {
     return this.busy;
-  }
-
-  get isKmsBacked(): boolean {
-    return this.kmsBacked;
   }
 
   get pendingOAuthAuthorizeUrl(): string | null {
@@ -365,44 +335,13 @@ export class HanzoWebAuthController implements CloudAccountSource {
     } else {
       writeBrowserVault(next);
     }
-    if (!this.shared && typeof window !== "undefined" && window.desktopBridge?.setIamVault) {
-      const payload = next.accounts.length > 0 ? serializeHanzoIamVaultJson(next) : null;
-      void window.desktopBridge
-        .setIamVault(payload)
-        .then((saved) => {
-          if (saved !== this.kmsBacked) {
-            this.kmsBacked = saved;
-            this.emit();
-          }
-        })
-        .catch(() => undefined);
-    }
     this.emit();
   }
 
   hydrate(): Promise<void> {
     if (this.hydratePromise) return this.hydratePromise;
     this.hydratePromise = (async () => {
-      let initialVault = readBrowserVault();
-      if (typeof window !== "undefined" && window.desktopBridge?.getIamVault) {
-        try {
-          const cloudVaultRaw = await window.desktopBridge.getIamVault();
-          if (cloudVaultRaw) {
-            const cloudVault = parseHanzoIamVaultJson(cloudVaultRaw);
-            if (cloudVault.accounts.length > 0) {
-              initialVault = cloudVault;
-              this.kmsBacked = true;
-              writeBrowserVault(initialVault);
-            }
-          } else if (initialVault.accounts.length > 0 && window.desktopBridge.setIamVault) {
-            this.kmsBacked = await window.desktopBridge.setIamVault(
-              serializeHanzoIamVaultJson(initialVault),
-            );
-          }
-        } catch {
-          // Fall back to in-memory session storage when Hanzo KMS vault bridge is unavailable
-        }
-      }
+      const initialVault = readBrowserVault();
       this.vault = initialVault;
       await this.completePendingPkceCallback();
       await this.syncLocalCliIdentities();
@@ -571,7 +510,17 @@ export class HanzoWebAuthController implements CloudAccountSource {
     });
   }
 
-  async syncLocalCliIdentities(): Promise<void> {
+  private syncing: Promise<void> | null = null;
+
+  /** One read of the machine at a time: a caller that arrives meanwhile takes that read's answer. */
+  syncLocalCliIdentities(): Promise<void> {
+    this.syncing ??= this.readMachineIdentities().finally(() => {
+      this.syncing = null;
+    });
+    return this.syncing;
+  }
+
+  private async readMachineIdentities(): Promise<void> {
     if (typeof window === "undefined" || isHostedStaticApp()) {
       return;
     }
@@ -656,9 +605,9 @@ export class HanzoWebAuthController implements CloudAccountSource {
   }): Promise<void> {
     if (typeof window === "undefined") return;
     if (this.localServer && (options?.brandId ?? "hanzo") === "hanzo") {
-      if (await this.runSharedIdentity("/login")) return;
-      // No CLI on this machine: sign in at hanzo.ai below, held by this client.
-      this.lastError = null;
+      // The machine's identity is the CLI's; this client holds no sign-in of its own beside it.
+      await this.runSharedIdentity("/login");
+      return;
     }
     const config = resolveCloudPublicConfig();
     const brandId = options?.brandId ?? "hanzo";
@@ -802,8 +751,16 @@ export class HanzoWebAuthController implements CloudAccountSource {
       void this.runSharedIdentity("/logout", accountId);
       return;
     }
+    const target = this.vault.accounts.find((account) => account.id === accountId) ?? null;
+    const wasActive = this.activeAccount?.id === accountId;
     this.organizationsByAccount.delete(accountId);
+    if (wasActive) {
+      this.billingSummary = null;
+    }
     this.persistVault(removeHanzoIamVaultAccount(this.vault, accountId));
+    if (target) {
+      void revokeHanzoIamAccount(target).catch(() => undefined);
+    }
     void this.refreshOrganizationsAndBilling();
   };
 
@@ -815,32 +772,56 @@ export class HanzoWebAuthController implements CloudAccountSource {
       return;
     }
     this.organizationsByAccount.delete(active.id);
+    this.billingSummary = null;
     this.persistVault(removeHanzoIamVaultAccount(this.vault, active.id));
+    await revokeHanzoIamAccount(active).catch(() => undefined);
     void this.refreshOrganizationsAndBilling();
   };
 
   getToken = async (_options?: { readonly template?: string }): Promise<string | null> => {
-    const active = this.activeAccount;
-    if (!active) return null;
     if (this.shared) {
-      // The refresh token is the CLI's to spend; ask this machine for the identity again.
-      if (isHanzoIamTokenExpiringSoon(active)) await this.syncLocalCliIdentities();
+      // The CLI renews and revokes; ask this machine before a token is used, so a sign-in or sign-out elsewhere is seen.
+      await this.syncLocalCliIdentities();
       return this.activeAccount?.accessToken ?? null;
     }
+    const active = this.activeAccount;
+    if (!active) return null;
     if (!isHanzoIamTokenExpiringSoon(active) || !active.refreshToken) {
       return active.accessToken;
     }
+    let pending = this.refreshInFlight.get(active.id);
+    if (!pending) {
+      pending = refreshHanzoIamAccount(active).finally(() => {
+        this.refreshInFlight.delete(active.id);
+      });
+      this.refreshInFlight.set(active.id, pending);
+    }
     try {
-      const updated = await refreshHanzoIamAccount(active);
-      this.persistVault(upsertHanzoIamVaultAccount(this.vault, updated, true));
+      const updated = await pending;
+      // Do not resurrect an account that was signed out while refresh was in flight.
+      if (!this.vault.accounts.some((entry) => entry.id === active.id)) {
+        return null;
+      }
+      this.persistVault(
+        upsertHanzoIamVaultAccount(this.vault, updated, this.activeAccount?.id === active.id),
+      );
       return updated.accessToken;
-    } catch {
+    } catch (error) {
+      if (error instanceof HanzoIamRefreshError && error.isSpent) {
+        this.organizationsByAccount.delete(active.id);
+        if (this.activeAccount?.id === active.id) {
+          this.billingSummary = null;
+        }
+        this.persistVault(removeHanzoIamVaultAccount(this.vault, active.id));
+        return null;
+      }
       return active.accessToken;
     }
   };
 
   resetForTesting(vault: HanzoIamVaultState = EMPTY_HANZO_IAM_VAULT): void {
     this.hydratePromise = Promise.resolve();
+    this.refreshInFlight.clear();
     this.vault = vault;
     this.loaded = true;
     this.busy = false;
@@ -903,11 +884,6 @@ function HanzoAccountModal({ controller }: { readonly controller: HanzoWebAuthCo
   const isBusy = useSyncExternalStore(
     controller.subscribe,
     () => controller.isBusy,
-    () => false,
-  );
-  const isKmsBacked = useSyncExternalStore(
-    controller.subscribe,
-    () => controller.isKmsBacked,
     () => false,
   );
   const pendingAuthorizeUrl = useSyncExternalStore(
@@ -1308,17 +1284,6 @@ function HanzoAccountModal({ controller }: { readonly controller: HanzoWebAuthCo
                           <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-2xs text-muted-foreground">
                             {activeAccount.id}
                           </span>
-                          {isKmsBacked ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-success/15 px-2 py-0.5 text-3xs font-medium text-success-foreground">
-                              <ShieldCheckIcon className="size-3" />
-                              <T>Hanzo KMS</T>
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-3xs font-medium text-muted-foreground">
-                              <ShieldCheckIcon className="size-3" />
-                              <T>Cloud session</T>
-                            </span>
-                          )}
                         </div>
                         <div className="text-xs text-muted-foreground">
                           {activeAccount.email

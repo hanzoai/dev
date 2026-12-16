@@ -11,8 +11,11 @@ import {
   getHanzoIamBrand,
   HANZO_SUBSCRIPTION_PLANS,
   parseHanzoIamCallbackUrl,
+  refreshHanzoIamAccount,
   removeHanzoIamVaultAccount,
   resolveActiveHanzoOrgId,
+  resolveIamRevocationEndpoint,
+  revokeHanzoIamAccount,
   switchHanzoIamVaultOrg,
   upsertHanzoIamVaultAccount,
   IAM_DISCOVERY_TTL_MS,
@@ -270,5 +273,100 @@ describe("hanzoIamAuth", () => {
         accountId: "hanzo/z",
       }),
     ).toBe("https://platform.hanzo.ai/?org=hanzo&account=hanzo%2Fz");
+  });
+
+  it("rotates refresh tokens and flags spent credentials on 400/401/403", async () => {
+    const rotatedJwt = makeJwt({ owner: "hanzo", name: "z", sub: "z", exp: 2_000_000_000 });
+    const fetchOk = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.endsWith("/.well-known/openid-configuration")) {
+        return Response.json({
+          issuer: "https://rotate.example",
+          token_endpoint: "https://rotate.example/v1/iam/oauth/token",
+          userinfo_endpoint: "https://rotate.example/v1/iam/oauth/userinfo",
+          revocation_endpoint: "https://rotate.example/v1/iam/oauth/revoke",
+        });
+      }
+      expect(url).toBe("https://rotate.example/v1/iam/oauth/token");
+      const params = new URLSearchParams(String(init?.body ?? ""));
+      expect(params.get("grant_type")).toBe("refresh_token");
+      expect(params.get("refresh_token")).toBe("rt-1");
+      expect(params.get("client_id")).toBe("hanzo-app");
+      return Response.json({
+        access_token: rotatedJwt,
+        refresh_token: "rt-2",
+        expires_in: 3600,
+      });
+    }) as unknown as typeof fetch;
+
+    const acct = buildHanzoIamAccountFromTokens({
+      issuer: "https://rotate.example",
+      clientId: "hanzo-app",
+      accessToken: makeJwt({ owner: "hanzo", name: "z", sub: "z", exp: 1_000 }),
+      refreshToken: "rt-1",
+    });
+    const refreshed = await refreshHanzoIamAccount(acct, fetchOk);
+    expect(refreshed.accessToken).toBe(rotatedJwt);
+    expect(refreshed.refreshToken).toBe("rt-2");
+
+    const fetchDenied = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith("/.well-known/openid-configuration")) {
+        return new Response("no", { status: 404 });
+      }
+      return new Response("invalid_grant", { status: 400 });
+    }) as unknown as typeof fetch;
+    await expect(
+      refreshHanzoIamAccount({ ...acct, issuer: "https://denied.example" }, fetchDenied),
+    ).rejects.toMatchObject({ name: "HanzoIamRefreshError", status: 400, isSpent: true });
+  });
+
+  it("revokes refresh tokens using discovery revocation_endpoint or HIP-0111 fallback", async () => {
+    const calls: Array<{ url: string; body: string }> = [];
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.endsWith("/.well-known/openid-configuration")) {
+        if (url.startsWith("https://disco-revoke.example")) {
+          return Response.json({
+            issuer: "https://disco-revoke.example",
+            token_endpoint: "https://disco-revoke.example/v1/iam/oauth/token",
+            userinfo_endpoint: "https://disco-revoke.example/v1/iam/oauth/userinfo",
+            revocation_endpoint: "https://disco-revoke.example/custom/revoke",
+          });
+        }
+        return new Response("no", { status: 404 });
+      }
+      calls.push({ url, body: String(init?.body ?? "") });
+      return new Response("", { status: 200 });
+    }) as unknown as typeof fetch;
+
+    expect(await resolveIamRevocationEndpoint("https://disco-revoke.example", fetchMock)).toBe(
+      "https://disco-revoke.example/custom/revoke",
+    );
+    expect(await resolveIamRevocationEndpoint("https://fallback-revoke.example", fetchMock)).toBe(
+      "https://fallback-revoke.example/v1/iam/oauth/revoke",
+    );
+
+    const revoked = await revokeHanzoIamAccount(
+      {
+        issuer: "https://disco-revoke.example",
+        clientId: "hanzo-app",
+        refreshToken: "rt-revoke-1",
+      },
+      fetchMock,
+    );
+    expect(revoked).toBe(true);
+    expect(calls[0]?.url).toBe("https://disco-revoke.example/custom/revoke");
+    const params = new URLSearchParams(calls[0]?.body ?? "");
+    expect(params.get("token")).toBe("rt-revoke-1");
+    expect(params.get("token_type_hint")).toBe("refresh_token");
+    expect(params.get("client_id")).toBe("hanzo-app");
+
+    expect(
+      await revokeHanzoIamAccount(
+        { issuer: "https://disco-revoke.example", clientId: "hanzo-app", refreshToken: null },
+        fetchMock,
+      ),
+    ).toBe(false);
   });
 });

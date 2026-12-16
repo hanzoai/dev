@@ -593,15 +593,6 @@ const make = Effect.gen(function* () {
   const link = Effect.fn("DesktopLink.link")(function* (input: DesktopLinkInput) {
     return yield* lock.withPermits(1)(
       Effect.gen(function* () {
-        if (input.token !== undefined) {
-          yield* tokens
-            .store({
-              accessToken: input.token.accessToken,
-              refreshToken: input.token.refreshToken,
-              expiresAtEpochMs: input.token.expiresAtEpochMs,
-            })
-            .pipe(Effect.mapError(storageFailure));
-        }
         const held = yield* tokens.getExisting.pipe(Effect.orElseSucceed(() => Option.none()));
         if (Option.isNone(held) && input.signIn === "browser") {
           yield* tokens.signInWithBrowser.pipe(

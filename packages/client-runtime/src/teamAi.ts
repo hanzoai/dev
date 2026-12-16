@@ -1,4 +1,4 @@
-// @effect-diagnostics globalDate:off globalFetch:off -- Cross-platform client runtime shared across Web, Desktop, Mobile, and CLI.
+// @effect-diagnostics globalDate:off globalFetch:off globalTimers:off -- Cross-platform client runtime shared across Web, Desktop, Mobile, and CLI.
 /**
  * Unified host bridge for linked devices, local private AI, org-connected providers,
  * and team-shared AI models (`GET /v1/devices?scope=team`, `GET /v1/ai/connections`,
@@ -507,9 +507,9 @@ export async function probeCloudLinkedDeviceRuntime(
       .map((d) => ({
         id: d.id,
         label: d.owned === false && d.owner_label ? `${d.name} (${d.owner_label})` : d.name,
-        kind: "remote",
+        kind: "remote" as const,
         online: d.state === "online",
-        origin: d.zap,
+        ...(d.zap === undefined ? {} : { origin: d.zap }),
       }));
     if (envs.length > 0) {
       (window as unknown as Record<string, unknown>).__hanzoConnectedEnvs = envs;
@@ -524,8 +524,8 @@ export async function probeCloudLinkedDeviceRuntime(
       d.zap.trim().length > 0 &&
       (d.owned !== false || d.share_scope === "team" || d.share_scope === "org"),
   );
-  if (routableOnline.length === 0) return null;
   const chosen = routableOnline.find((d) => d.owned !== false) ?? routableOnline[0];
+  if (chosen === undefined) return null;
   const label =
     chosen.owned === false && chosen.owner_label
       ? `${chosen.name} (${chosen.owner_label})`
@@ -594,7 +594,7 @@ export async function dispatchDeviceChatCompletion(
         method: "POST",
         headers: authHeaders,
         body: JSON.stringify({ provider: parsed.provider, instance: parsed.model }),
-        signal: opts.signal ?? undefined,
+        signal: opts.signal ?? null,
       },
     );
     if (!res.ok) {
@@ -656,7 +656,7 @@ export async function dispatchDeviceChatCompletion(
         provider: leaseResp.provider ?? parsed.provider,
         instance: leaseResp.instance ?? parsed.model,
       }),
-      signal: opts.signal ?? undefined,
+      signal: opts.signal ?? null,
     });
   } catch {
     releaseLease();

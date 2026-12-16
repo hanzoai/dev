@@ -216,8 +216,6 @@ pub fn build_initialization_script(config: &BackendRuntimeConfig, local_enabled:
   }}
 
   window.desktopBridge = {{
-    getIamVault: () => invoke("desktop_get_iam_vault"),
-    setIamVault: (vaultJson) => invoke("desktop_set_iam_vault", {{ vaultJson }}),
     discoverLanEngines: () => invoke("desktop_discover_lan_engines"),
     getAppBranding: () => __STATE__.branding,
     getRelayTelemetryEnabled: () => false,

@@ -18,7 +18,6 @@ import {
 import { useGT, useMessages } from "gt-react";
 import { useState } from "react";
 
-import { useAuth, useHanzoWebAccounts } from "~/cloud/hanzoWebAuth";
 import { requestConfirmDialog } from "~/confirmDialog";
 import { useLiveRefresh } from "~/hooks/useLiveRefresh";
 import { useNowMinute } from "~/hooks/useNowMinute";
@@ -129,8 +128,6 @@ function StatusRow({
   const canLink = useAtomValue(desktopEnvironment.link.permissionAtom(environmentId));
   const canUnlink = useAtomValue(desktopEnvironment.unlink.permissionAtom(environmentId));
   const canRename = useAtomValue(desktopEnvironment.rename.permissionAtom(environmentId));
-  const { activeAccount } = useHanzoWebAccounts();
-  const { getToken } = useAuth();
   const [busy, setBusy] = useState(false);
   const [draftName, setDraftName] = useState<string | null>(null);
   const desktop = status.desktop;
@@ -154,27 +151,9 @@ function StatusRow({
       await settle(() => link({ environmentId, input: {} }), gt("Could not link this machine"));
       return;
     }
-    const accessToken = activeAccount === null ? null : await getToken();
-    if (activeAccount === null || accessToken === null) {
-      // No sign-in anywhere: this server opens the browser at Hanzo's authorization endpoint.
-      await settle(
-        () => link({ environmentId, input: { signIn: "browser" } }),
-        gt("Could not link this machine"),
-      );
-      return;
-    }
+    // No credential on this machine: this server signs in itself, and no token travels from here.
     await settle(
-      () =>
-        link({
-          environmentId,
-          input: {
-            token: {
-              accessToken,
-              refreshToken: activeAccount.refreshToken ?? "",
-              expiresAtEpochMs: activeAccount.expiresAt ?? Number.MAX_SAFE_INTEGER,
-            },
-          },
-        }),
+      () => link({ environmentId, input: { signIn: "browser" } }),
       gt("Could not link this machine"),
     );
   };

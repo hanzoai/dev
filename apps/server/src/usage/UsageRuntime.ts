@@ -19,6 +19,8 @@ import {
   type UsageSummary,
 } from "@hanzo/dev-usage";
 
+import { readSharedIdentity } from "../provider/hanzoSharedIdentityNode.ts";
+
 const STALE_MS = 60_000;
 
 export interface UsageTray {
@@ -35,6 +37,8 @@ export const createUsageRuntime = (stateDir: string, host: HostFacts) => {
   let settings: UsageSettings = defaultUsageSettings;
   let loaded = false;
   let summary: UsageSummary | undefined;
+  /** Who was signed in when `summary` was read: a summary is not served across a change in that. */
+  let summaryWho: string | undefined;
   let pending: LimitAlert[] = [];
   let inflight: Promise<UsageSummary> | undefined;
   /** What the user's "Connect" read once, by provider: a reading, never the login it came from. */
@@ -42,6 +46,11 @@ export const createUsageRuntime = (stateDir: string, host: HostFacts) => {
   let connected: Record<string, ReadonlyArray<ProviderSnapshot>> | undefined;
 
   const service = createUsageService(nodeEnv(host), () => settings);
+
+  const signedInNow = async (): Promise<string> => {
+    const { activeAccountId, accounts } = await readSharedIdentity(host);
+    return JSON.stringify([activeAccountId, accounts.map((account) => account.id)]);
+  };
 
   const load = async () => {
     if (loaded) return;
@@ -70,11 +79,13 @@ export const createUsageRuntime = (stateDir: string, host: HostFacts) => {
   const refresh = (host: () => Promise<HostReadings>): Promise<UsageSummary> => {
     inflight ??= (async () => {
       await load();
+      const who = await signedInNow();
       const readings = await host();
       // A connected provider's last reading stands in until a reader of its own succeeds.
       const kept = Object.values(await loadConnected()).flat();
       const r = await service.refresh({ ...readings, local: [...readings.local, ...kept] });
       summary = r.summary;
+      summaryWho = who;
       pending.push(...r.alerts);
       return r.summary;
     })().finally(() => {
@@ -84,7 +95,11 @@ export const createUsageRuntime = (stateDir: string, host: HostFacts) => {
   };
 
   const current = async (host: () => Promise<HostReadings>): Promise<UsageSummary> =>
-    summary && Date.now() - Date.parse(summary.generatedAt) < STALE_MS ? summary : refresh(host);
+    summary &&
+    Date.now() - Date.parse(summary.generatedAt) < STALE_MS &&
+    summaryWho === (await signedInNow())
+      ? summary
+      : refresh(host);
 
   return {
     settings: async () => {

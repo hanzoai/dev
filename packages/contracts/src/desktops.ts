@@ -88,17 +88,6 @@ export const DesktopLinkInput = Schema.Struct({
    * With no credential yet, how this install signs in: the browser (loopback PKCE) or a device code.
    */
   signIn: Schema.optionalKey(Schema.Literals(["browser", "device"])),
-  /**
-   * Hanzo IAM tokens from a web sign-in, stored as `hanzo connect login` stores them.
-   * Omitted when the server already holds a credential.
-   */
-  token: Schema.optionalKey(
-    Schema.Struct({
-      accessToken: TrimmedNonEmptyString,
-      refreshToken: Schema.String,
-      expiresAtEpochMs: Schema.Number,
-    }),
-  ),
 });
 export type DesktopLinkInput = typeof DesktopLinkInput.Type;
 

@@ -1,4 +1,4 @@
-// @effect-diagnostics globalDate:off -- OAuth token expiry and PKCE sessions compare wall-clock JWT exp epochs outside an Effect runtime.
+// @effect-diagnostics globalDate:off extendsNativeError:off -- OAuth token expiry and PKCE sessions compare wall-clock JWT exp epochs outside an Effect runtime.
 import { sha256 } from "@noble/hashes/sha2.js";
 
 export type HanzoIamBrandId = "hanzo" | "lux" | "zoo" | "pars";
@@ -247,6 +247,8 @@ const IAM_DISCOVERY_RETRY_MS = 30 * 1000;
 interface DiscoveryEntry {
   /** The last successful document. */
   readonly good: IamEndpoints;
+  /** Optional RFC 7009 revocation endpoint from discovery. */
+  readonly revocation: string | null;
   /** When to read it again. */
   readonly refreshAt: number;
 }
@@ -288,6 +290,8 @@ export function resolveIamEndpoints(
       const doc = (await response.json()) as Record<string, unknown>;
       const token = typeof doc.token_endpoint === "string" ? doc.token_endpoint : null;
       const userinfo = typeof doc.userinfo_endpoint === "string" ? doc.userinfo_endpoint : null;
+      const revocation =
+        typeof doc.revocation_endpoint === "string" ? doc.revocation_endpoint : null;
       const good: IamEndpoints = {
         issuer: typeof doc.issuer === "string" ? doc.issuer : null,
         authorize:
@@ -296,12 +300,17 @@ export function resolveIamEndpoints(
         userinfo: userinfo ?? classic.userinfo,
         jwks: typeof doc.jwks_uri === "string" ? doc.jwks_uri : null,
       };
-      discoveryCache.set(origin, { good, refreshAt: Date.now() + IAM_DISCOVERY_TTL_MS });
+      discoveryCache.set(origin, {
+        good,
+        revocation,
+        refreshAt: Date.now() + IAM_DISCOVERY_TTL_MS,
+      });
       return good;
     } catch {
       if (entry) {
         discoveryCache.set(origin, {
           good: entry.good,
+          revocation: entry.revocation,
           refreshAt: Date.now() + IAM_DISCOVERY_RETRY_MS,
         });
         return entry.good;
@@ -313,6 +322,21 @@ export function resolveIamEndpoints(
   })();
   discoveryInFlight.set(origin, pending);
   return pending;
+}
+
+/**
+ * Resolves the RFC 7009 revocation endpoint from OIDC discovery, falling back to the
+ * canonical HIP-0111 `/v1/iam/oauth/revoke` path on `issuer`.
+ */
+export async function resolveIamRevocationEndpoint(
+  issuer: string,
+  fetchImpl: typeof globalThis.fetch = globalThis.fetch,
+): Promise<string> {
+  const origin = normalizeIamIssuer(issuer);
+  await resolveIamEndpoints(origin, fetchImpl);
+  return (
+    discoveryCache.get(origin)?.revocation ?? new URL("/v1/iam/oauth/revoke", origin).toString()
+  );
 }
 
 export function parseHanzoIamVaultJson(raw: string | null | undefined): HanzoIamVaultState {
@@ -923,6 +947,18 @@ export async function exchangeHanzoIamAuthorizationCode(input: {
   });
 }
 
+export class HanzoIamRefreshError extends Error {
+  readonly status: number;
+  readonly isSpent: boolean;
+
+  constructor(status: number, message = `Hanzo IAM token refresh failed (${status}).`) {
+    super(message);
+    this.name = "HanzoIamRefreshError";
+    this.status = status;
+    this.isSpent = status === 400 || status === 401 || status === 403;
+  }
+}
+
 export async function refreshHanzoIamAccount(
   account: HanzoIamAccount,
   fetchImpl: typeof globalThis.fetch = globalThis.fetch,
@@ -944,7 +980,7 @@ export async function refreshHanzoIamAccount(
     body: body.toString(),
   });
   if (!response.ok) {
-    throw new Error(`Hanzo IAM token refresh failed (${response.status}).`);
+    throw new HanzoIamRefreshError(response.status);
   }
   const tokenPayload = (await response.json()) as {
     readonly access_token?: string;
@@ -977,6 +1013,38 @@ export async function refreshHanzoIamAccount(
     ...refreshed,
     id: account.id,
   };
+}
+
+/**
+ * Ends an OAuth session at IAM (RFC 7009) by revoking the account's refresh token, which
+ * invalidates its entire rotation family server-side.
+ */
+export async function revokeHanzoIamAccount(
+  account: Pick<HanzoIamAccount, "issuer" | "clientId" | "refreshToken">,
+  fetchImpl: typeof globalThis.fetch = globalThis.fetch,
+): Promise<boolean> {
+  const refreshToken = account.refreshToken?.trim();
+  if (!refreshToken) {
+    return false;
+  }
+  const revocationUrl = await resolveIamRevocationEndpoint(account.issuer, fetchImpl);
+  const body = new URLSearchParams({
+    token: refreshToken,
+    token_type_hint: "refresh_token",
+    client_id: account.clientId,
+  });
+  const response = await fetchImpl(revocationUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      Accept: "application/json",
+    },
+    body: body.toString(),
+  });
+  if (!response.ok) {
+    throw new Error(`Hanzo IAM token revocation failed (${response.status}).`);
+  }
+  return true;
 }
 
 export function isHanzoIamTokenExpiringSoon(

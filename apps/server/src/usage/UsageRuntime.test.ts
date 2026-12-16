@@ -4,7 +4,7 @@ import * as NodeFSP from "node:fs/promises";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-import { defaultUsageSettings } from "@hanzo/dev-usage";
+import { defaultUsageSettings, isSignedOut } from "@hanzo/dev-usage";
 
 import { createUsageRuntime } from "./UsageRuntime.ts";
 
@@ -38,5 +38,52 @@ describe("UsageRuntime", () => {
     assert.deepStrictEqual(alerts, []);
     assert.match(tray.lines[0] ?? "", /^Hanzo: /);
     assert.strictEqual(tray.title, "");
+  });
+
+  it("does not serve a summary across a sign-out the CLI did in a terminal", async () => {
+    const stateDir = await tmp();
+    const home = await tmp();
+    const facts = { platform: "linux", home, env: {} };
+    const dir = NodePath.join(home, ".local", "share", "hanzo");
+    await NodeFSP.mkdir(dir, { recursive: true });
+    const vault = NodePath.join(dir, "credentials");
+    const token = [
+      "h",
+      Buffer.from(JSON.stringify({ owner: "hanzo", name: "z", exp: 4_102_444_800 })).toString(
+        "base64url",
+      ),
+      "s",
+    ].join(".");
+    await NodeFSP.writeFile(
+      vault,
+      JSON.stringify({
+        "hanzo/hanzo/z": JSON.stringify({ access_token: token, refresh_token: "r" }),
+      }),
+    );
+    const runtime = createUsageRuntime(stateDir, facts);
+    await runtime.saveSettings({
+      ...defaultUsageSettings,
+      providers: {
+        hanzo: { enabled: true },
+        claude: { enabled: false },
+        codex: { enabled: false },
+        copilot: { enabled: false },
+      },
+    });
+    let reads = 0;
+    const readings = async () => {
+      reads += 1;
+      return { instances: [], local: [], cost: [], hanzoIdentities: async () => [] };
+    };
+    await runtime.summary(readings);
+    await runtime.summary(readings);
+    assert.strictEqual(reads, 1);
+
+    await NodeFSP.unlink(vault);
+    const after = await runtime.summary(readings);
+    assert.strictEqual(reads, 2);
+    const rows = after.snapshots.filter((row) => row.provider === "hanzo");
+    assert.strictEqual(rows.length, 1);
+    assert.isTrue(isSignedOut(rows[0]!));
   });
 });

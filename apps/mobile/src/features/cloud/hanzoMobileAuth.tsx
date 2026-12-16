@@ -21,6 +21,7 @@ import {
   type HanzoIamBrandId,
   type HanzoIamOrganization,
   type HanzoIamVaultState,
+  HanzoIamRefreshError,
   isHanzoIamTokenExpiringSoon,
   parseHanzoIamCallbackUrl,
   parseHanzoIamVaultJson,
@@ -29,6 +30,7 @@ import {
   resolveAccountOrganizations,
   resolveActiveHanzoAccount,
   resolveActiveHanzoOrgId,
+  revokeHanzoIamAccount,
   serializeHanzoIamVaultJson,
   switchHanzoIamVaultOrg,
   upsertHanzoIamVaultAccount,
@@ -218,6 +220,9 @@ class HanzoMobileAuthController implements CloudAccountSource {
     }
     try {
       const refreshed = await pending;
+      if (!this.vault.accounts.some((entry) => entry.id === target.id)) {
+        return null;
+      }
       const nextVault = upsertHanzoIamVaultAccount(
         this.vault,
         refreshed,
@@ -225,7 +230,15 @@ class HanzoMobileAuthController implements CloudAccountSource {
       );
       await this.persistVault(nextVault);
       return refreshed.accessToken;
-    } catch {
+    } catch (error) {
+      if (error instanceof HanzoIamRefreshError && error.isSpent) {
+        this.organizationsByAccount.delete(target.id);
+        if (this.snapshot.activeAccount?.id === target.id) {
+          this.billingSummary = null;
+        }
+        await this.persistVault(removeHanzoIamVaultAccount(this.vault, target.id));
+        return null;
+      }
       return target.accessToken;
     }
   };
@@ -360,8 +373,16 @@ class HanzoMobileAuthController implements CloudAccountSource {
 
   readonly removeAccount = async (accountId: string): Promise<void> => {
     await this.hydrate();
+    const target = this.vault.accounts.find((entry) => entry.id === accountId) ?? null;
+    const wasActive = this.snapshot.activeAccount?.id === accountId;
     this.organizationsByAccount.delete(accountId);
+    if (wasActive) {
+      this.billingSummary = null;
+    }
     await this.persistVault(removeHanzoIamVaultAccount(this.vault, accountId));
+    if (target) {
+      await revokeHanzoIamAccount(target).catch(() => undefined);
+    }
     void this.refreshOrganizationsAndBilling();
   };
 
@@ -375,9 +396,12 @@ class HanzoMobileAuthController implements CloudAccountSource {
   };
 
   readonly signOutAll = async (): Promise<void> => {
+    await this.hydrate();
+    const accounts = [...this.vault.accounts];
     this.organizationsByAccount.clear();
     this.billingSummary = null;
     await this.persistVault(EMPTY_HANZO_IAM_VAULT);
+    await Promise.allSettled(accounts.map((account) => revokeHanzoIamAccount(account)));
   };
 
   /** Test helper to reset in-memory state deterministically. */
@@ -387,6 +411,7 @@ class HanzoMobileAuthController implements CloudAccountSource {
     },
   ): void => {
     this.hydratePromise = Promise.resolve();
+    this.refreshInFlight.clear();
     this.organizationsByAccount.clear();
     this.billingSummary = initial?.billing ?? null;
     this.pendingPkce = initial?.pendingPkce ?? null;

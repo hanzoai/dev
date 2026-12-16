@@ -9,6 +9,7 @@ import {
   hanzoIdentityTokens,
   readFreshSharedIdentity,
   readSharedIdentity,
+  runHanzoAuth,
 } from "./hanzoSharedIdentityNode.ts";
 
 const b64 = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
@@ -137,5 +138,51 @@ describe("machine Hanzo identity", () => {
     ]);
     const empty = await NodeFSP.mkdtemp(NodePath.join(NodeOS.tmpdir(), "hanzo-identity-"));
     expect(await hanzoIdentityTokens({ platform: "linux", home: empty, env: {} })).toEqual([]);
+  });
+
+  it("runs one `hanzo auth token` for any number of concurrent reads of an expired identity", async () => {
+    // oxlint-disable-next-line hanzo/no-wall-clock-in-tests -- readSharedIdentity judges expiry against the real clock, so fixtures must be relative to it.
+    const m = await machine(Math.floor(Date.now() / 1000) - 600);
+    const log = NodePath.join(m.home, "calls.log");
+    await NodeFSP.writeFile(
+      NodePath.join(m.bin, "hanzo"),
+      `#!/bin/sh\necho "$@" >> '${log}'\nsleep 0.3\nprintf renewed\n`,
+      { mode: 0o755 },
+    );
+    const reads = await Promise.all([
+      ...Array.from({ length: 6 }, () => hanzoAccessToken(m.host)),
+      ...Array.from({ length: 3 }, () =>
+        hanzoIdentityTokens(m.host).then((rows) => rows[0]?.token),
+      ),
+    ]);
+    expect(new Set(reads)).toEqual(new Set(["renewed"]));
+    expect((await NodeFSP.readFile(log, "utf8")).trim().split("\n")).toEqual([
+      "auth token --as hanzo/z",
+    ]);
+  });
+
+  it("is signed out on the next read after the CLI signs the identity out, from Dev or from a terminal", async () => {
+    const m = await machine(FRESH_EXP);
+    const vault = NodePath.join(m.dir, "credentials");
+    const log = NodePath.join(m.home, "calls.log");
+    // The stand-in CLI revokes and forgets, as `hanzo auth logout` does.
+    await NodeFSP.writeFile(
+      NodePath.join(m.bin, "hanzo"),
+      `#!/bin/sh\necho "$@" >> '${log}'\nprintf '{}' > '${vault}'\n`,
+      { mode: 0o755 },
+    );
+    expect((await readFreshSharedIdentity(m.host)).activeAccountId).toBe("hanzo/z");
+    await runHanzoAuth(m.host, ["logout", "hanzo/z"], 5_000);
+    expect((await NodeFSP.readFile(log, "utf8")).trim()).toBe("auth logout hanzo/z");
+    expect(await readFreshSharedIdentity(m.host)).toEqual({ activeAccountId: null, accounts: [] });
+    expect(await hanzoAccessToken(m.host)).toBeUndefined();
+    expect(await hanzoIdentityTokens(m.host)).toEqual([]);
+
+    await NodeFSP.writeFile(vault, JSON.stringify({ "hanzo/hanzo/z": tokenSet(FRESH_EXP) }));
+    expect((await readSharedIdentity(m.host)).activeAccountId).toBe("hanzo/z");
+    // A sign-out in a terminal edits the same file; no Dev copy outlives it.
+    await NodeFSP.unlink(vault);
+    expect(await readSharedIdentity(m.host)).toEqual({ activeAccountId: null, accounts: [] });
+    expect(await hanzoAccessToken(m.host)).toBeUndefined();
   });
 });

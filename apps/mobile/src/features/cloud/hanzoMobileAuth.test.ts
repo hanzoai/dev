@@ -131,4 +131,63 @@ describe("hanzoMobileAuthStore & deep-link routing", () => {
     expect(shouldHandleAppLink("hanzo://settings/auth", true)).toBe(true);
     expect(shouldHandleAppLink("hanzodev://settings/auth", true)).toBe(true);
   });
+
+  it("revokes refresh tokens on signOut/signOutAll and clears spent sessions on 401 refresh", async () => {
+    const revokes: Array<string> = [];
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.endsWith("/.well-known/openid-configuration")) {
+        return Response.json({
+          issuer: "https://mob-auth.example",
+          token_endpoint: "https://mob-auth.example/v1/iam/oauth/token",
+          userinfo_endpoint: "https://mob-auth.example/v1/iam/oauth/userinfo",
+          revocation_endpoint: "https://mob-auth.example/v1/iam/oauth/revoke",
+        });
+      }
+      if (url.endsWith("/v1/iam/oauth/revoke")) {
+        revokes.push(new URLSearchParams(String(init?.body ?? "")).get("token") ?? "");
+        return new Response("", { status: 200 });
+      }
+      if (url.endsWith("/v1/iam/oauth/token")) {
+        return new Response("invalid_grant", { status: 401 });
+      }
+      return new Response("[]", { status: 200 });
+    }) as typeof fetch;
+
+    hanzoMobileAuthStore.resetForTesting({
+      activeAccount: makeAccount({
+        issuer: "https://mob-auth.example",
+        refreshToken: "mob_ref_1",
+      }),
+      accounts: [
+        makeAccount({ issuer: "https://mob-auth.example", refreshToken: "mob_ref_1" }),
+        makeAccount({
+          id: "lux/z",
+          brand: "lux",
+          owner: "lux",
+          issuer: "https://mob-auth.example",
+          refreshToken: "mob_ref_2",
+        }),
+      ],
+    });
+
+    await hanzoMobileAuthStore.signOut();
+    expect(revokes).toEqual(["mob_ref_1"]);
+    expect(hanzoMobileAuthStore.getSnapshot().activeAccount?.id).toBe("lux/z");
+
+    await hanzoMobileAuthStore.signOutAll();
+    expect(revokes).toEqual(["mob_ref_1", "mob_ref_2"]);
+    expect(hanzoMobileAuthStore.getSnapshot().accounts).toHaveLength(0);
+    expect(secureStoreState.get("hanzo.dev.iam.vault.v1")).toBeUndefined();
+
+    hanzoMobileAuthStore.resetForTesting({
+      activeAccount: makeAccount({
+        issuer: "https://mob-auth.example",
+        refreshToken: "mob_ref_spent",
+        expiresAt: 1_000,
+      }),
+    });
+    expect(await hanzoMobileAuthStore.getToken()).toBeNull();
+    expect(hanzoMobileAuthStore.getSnapshot().activeAccount).toBeNull();
+  });
 });

@@ -126,6 +126,34 @@ export async function runHanzoAuth(
 /** `owner/name` of an identity as the CLI addresses it; anything else is refused before it reaches argv. */
 export const IDENTITY_ID = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/u;
 
+const renewing = new Map<string, Promise<string | undefined>>();
+
+/**
+ * Asks the CLI for a fresh token (`hanzo auth token [--as id]`), one call at a time per identity in
+ * this process: every caller that arrives while one runs takes its answer. The CLI's refresh lock
+ * orders the other processes. Undefined when the CLI cannot renew it.
+ */
+const renewToken = (host: SharedIdentityHost, id: string | null): Promise<string | undefined> => {
+  const key = `${host.home}\0${id ?? ""}`;
+  let run = renewing.get(key);
+  if (!run) {
+    run = runHanzoAuth(host, id === null ? ["token"] : ["token", "--as", id], 20_000)
+      .then(
+        (token) => token || undefined,
+        () => undefined,
+      )
+      .finally(() => renewing.delete(key));
+    renewing.set(key, run);
+  }
+  return run;
+};
+
+/** The identity hanzod's socket says is active, as the CLI addresses it; none when it names none. */
+const hanzodActiveId = async (host: SharedIdentityHost): Promise<string | null> => {
+  const identity = await readHanzodIdentity(host);
+  return identity.kind === "ok" && IDENTITY_ID.test(identity.id) ? identity.id : null;
+};
+
 /**
  * The active identity's access token: prefers hanzod's ZAP socket (`GET /v1/identity/token`;
  * `401 spent` runs `hanzo auth token` to refresh), falling back to the vault file + CLI refresh
@@ -135,15 +163,7 @@ export async function hanzoAccessToken(host: SharedIdentityHost): Promise<string
   const zapToken = await readHanzodIdentityToken(host);
   if (zapToken.kind === "ok") return zapToken.accessToken;
   if (zapToken.kind === "signed_out") return undefined;
-  if (zapToken.kind === "spent") {
-    const zapIdentity = await readHanzodIdentity(host);
-    const args =
-      zapIdentity.kind === "ok" && IDENTITY_ID.test(zapIdentity.id)
-        ? ["token", "--as", zapIdentity.id]
-        : ["token"];
-    const refreshed = await runHanzoAuth(host, args, 20_000).catch(() => undefined);
-    return refreshed || undefined;
-  }
+  if (zapToken.kind === "spent") return renewToken(host, await hanzodActiveId(host));
 
   const snapshot = await readSharedIdentity(host);
   const active = snapshot.accounts.find((account) => account.id === snapshot.activeAccountId);
@@ -156,10 +176,7 @@ const identityAccessToken = async (
   account: HanzoIamAccount,
 ): Promise<string | undefined> => {
   if (isSharedTokenUsable(account, Date.now())) return account.accessToken;
-  const refreshed = await runHanzoAuth(host, ["token", "--as", account.id], 20_000).catch(
-    () => undefined,
-  );
-  return refreshed || undefined;
+  return renewToken(host, account.id);
 };
 
 /** Every live identity of this machine with a token to send for it; `token` is undefined when the CLI could not renew it. */
@@ -194,6 +211,18 @@ const withoutRefreshTokens = (snapshot: SharedIdentitySnapshot): SharedIdentityS
   accounts: snapshot.accounts.map((account) => ({ ...account, refreshToken: null })),
 });
 
+/** The CLI may stop on a keychain approval; the account must still show from the vault file. */
+const renewWithin = async (renewal: Promise<unknown>): Promise<void> => {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  await Promise.race([
+    renewal,
+    new Promise((resolve) => {
+      timer = setTimeout(resolve, IDENTITY_REFRESH_WAIT_MS);
+    }),
+  ]);
+  clearTimeout(timer);
+};
+
 /** The snapshot clients receive: prefers hanzod's socket and refreshes through the CLI when spent/expired. */
 export async function readFreshSharedIdentity(
   host: SharedIdentityHost,
@@ -203,33 +232,13 @@ export async function readFreshSharedIdentity(
     return withoutRefreshTokens(await readSharedIdentity(host));
   }
   if (zapToken.kind === "spent") {
-    const zapIdentity = await readHanzodIdentity(host);
-    const args =
-      zapIdentity.kind === "ok" && IDENTITY_ID.test(zapIdentity.id)
-        ? ["token", "--as", zapIdentity.id]
-        : ["token"];
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    await Promise.race([
-      runHanzoAuth(host, args, 20_000).catch(() => undefined),
-      new Promise((resolve) => {
-        timer = setTimeout(resolve, IDENTITY_REFRESH_WAIT_MS);
-      }),
-    ]);
-    clearTimeout(timer);
+    await renewWithin(renewToken(host, await hanzodActiveId(host)));
     return withoutRefreshTokens(await readSharedIdentity(host));
   }
 
   const snapshot = await readSharedIdentity(host);
   const active = snapshot.accounts.find((account) => account.id === snapshot.activeAccountId);
   if (!active || isSharedTokenUsable(active, Date.now())) return withoutRefreshTokens(snapshot);
-  // The CLI may stop on a keychain approval; the account must still show from the vault file.
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  await Promise.race([
-    runHanzoAuth(host, ["token", "--as", active.id], 20_000).catch(() => undefined),
-    new Promise((resolve) => {
-      timer = setTimeout(resolve, IDENTITY_REFRESH_WAIT_MS);
-    }),
-  ]);
-  clearTimeout(timer);
+  await renewWithin(renewToken(host, active.id));
   return withoutRefreshTokens(await readSharedIdentity(host));
 }

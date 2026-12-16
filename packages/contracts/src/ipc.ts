@@ -1077,8 +1077,6 @@ export const DesktopDiscoveredLanEngineSchema = Schema.Struct({
 export type DesktopDiscoveredLanEngine = typeof DesktopDiscoveredLanEngineSchema.Type;
 
 export interface DesktopBridge {
-  getIamVault?: () => Promise<string | null>;
-  setIamVault?: (vaultJson: string | null) => Promise<boolean>;
   discoverLanEngines?: () => Promise<readonly DesktopDiscoveredLanEngine[]>;
   getAppBranding: () => DesktopAppBranding | null;
   /** `null` until the desktop host has read the login shell's environment; ask again later. */

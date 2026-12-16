@@ -127,22 +127,8 @@ describe("HanzoWebAuthController IAM, Org Switcher & Local AI guard", () => {
     vi.restoreAllMocks();
   });
 
-  it("persists active X-Org-Id per account, syncs via Hanzo KMS desktopBridge, and keeps desktop tokens out of localStorage", async () => {
-    let vaultPayload: string | null = null;
-    (
-      globalThis.window as unknown as {
-        desktopBridge?: {
-          getIamVault: () => Promise<string | null>;
-          setIamVault: (payload: string | null) => Promise<boolean>;
-        };
-      }
-    ).desktopBridge = {
-      getIamVault: vi.fn(async () => vaultPayload),
-      setIamVault: vi.fn(async (payload: string | null) => {
-        vaultPayload = payload;
-        return payload !== null;
-      }),
-    };
+  it("persists active X-Org-Id per account and holds no tokens in any desktop store", async () => {
+    (globalThis.window as unknown as { desktopBridge?: object }).desktopBridge = {};
 
     // Seed a legacy plaintext localStorage entry to ensure desktop mode purges it
     window.localStorage.setItem(HANZO_IAM_VAULT_STORAGE_KEY, '{"accounts":[{"id":"legacy"}]}');
@@ -174,11 +160,8 @@ describe("HanzoWebAuthController IAM, Org Switcher & Local AI guard", () => {
     controller.switchOrganization("lux");
     expect(controller.activeOrgId).toBe("lux");
     expect(controller.getApiHeaders()["X-Org-Id"]).toBe("lux");
-    expect(vaultPayload).toContain('"activeOrgId":"lux"');
     expect(window.localStorage.getItem(HANZO_IAM_VAULT_STORAGE_KEY)).toBeNull();
-    expect(window.sessionStorage.getItem(HANZO_IAM_VAULT_STORAGE_KEY)).toContain(
-      '"activeOrgId":"lux"',
-    );
+    expect(window.sessionStorage.getItem(HANZO_IAM_VAULT_STORAGE_KEY)).toBeNull();
 
     controller.switchAccount("zoo/research");
     expect(controller.activeOrgId).toBe("zoo");
@@ -189,7 +172,6 @@ describe("HanzoWebAuthController IAM, Org Switcher & Local AI guard", () => {
     await controller.signOut();
     expect(window.localStorage.getItem(HANZO_IAM_VAULT_STORAGE_KEY)).toBeNull();
     expect(window.sessionStorage.getItem(HANZO_IAM_VAULT_STORAGE_KEY)).toBeNull();
-    expect(vaultPayload).toBeNull();
   });
 
   it("completes desktop PKCE sign-in from hanzo://oauth/callback and hanzodev://oauth/callback deep links", async () => {
@@ -282,5 +264,178 @@ describe("HanzoWebAuthController IAM, Org Switcher & Local AI guard", () => {
 
     await controller.getToken();
     expect(requests.some((request) => request.includes("/oauth/token"))).toBe(false);
+  });
+
+  it("deduplicates concurrent refreshes, clears spent credentials, and revokes on standalone signOut", async () => {
+    const calls: Array<{ url: string; body: string }> = [];
+    let refreshMode: "ok" | "spent" = "ok";
+    const freshJwt = `${Buffer.from(JSON.stringify({ alg: "RS256" })).toString("base64url")}.${Buffer.from(
+      JSON.stringify({
+        owner: "hanzo",
+        name: "z",
+        sub: "z",
+        exp: 4_102_444_800,
+      }),
+    ).toString("base64url")}.sig`;
+
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (url.endsWith("/.well-known/openid-configuration")) {
+        return Response.json({
+          issuer: "https://web-auth.example",
+          token_endpoint: "https://web-auth.example/v1/iam/oauth/token",
+          userinfo_endpoint: "https://web-auth.example/v1/iam/oauth/userinfo",
+          revocation_endpoint: "https://web-auth.example/v1/iam/oauth/revoke",
+        });
+      }
+      calls.push({ url, body: String(init?.body ?? "") });
+      if (url.endsWith("/v1/iam/oauth/token")) {
+        if (refreshMode === "spent") {
+          return new Response("invalid_grant", { status: 400 });
+        }
+        return Response.json({
+          access_token: freshJwt,
+          refresh_token: "ref_rotated_2",
+          expires_in: 3600,
+        });
+      }
+      if (url.endsWith("/v1/iam/oauth/revoke")) {
+        return new Response("", { status: 200 });
+      }
+      return new Response("[]", { status: 200 });
+    }) as typeof fetch;
+
+    const controller = new HanzoWebAuthController();
+    controller.resetForTesting(
+      upsertHanzoIamVaultAccount(
+        EMPTY_HANZO_IAM_VAULT,
+        sampleAccount({
+          issuer: "https://web-auth.example",
+          clientId: "hanzo-app",
+          refreshToken: "ref_initial_1",
+          expiresAt: 1_000,
+        }),
+        true,
+      ),
+    );
+
+    const [t1, t2] = await Promise.all([controller.getToken(), controller.getToken()]);
+    expect(t1).toBe(freshJwt);
+    expect(t2).toBe(freshJwt);
+    const tokenCalls = calls.filter((c) => c.url.endsWith("/v1/iam/oauth/token"));
+    expect(tokenCalls).toHaveLength(1);
+    expect(controller.activeAccount?.refreshToken).toBe("ref_rotated_2");
+
+    await controller.signOut();
+    const revokeCalls = calls.filter((c) => c.url.endsWith("/v1/iam/oauth/revoke"));
+    expect(revokeCalls).toHaveLength(1);
+    expect(new URLSearchParams(revokeCalls[0]?.body ?? "").get("token")).toBe("ref_rotated_2");
+    expect(controller.activeAccount).toBeNull();
+    expect(window.localStorage.getItem(HANZO_IAM_VAULT_STORAGE_KEY)).toBeNull();
+
+    // Spent refresh token (400 invalid_grant) wipes the dead session and returns null.
+    refreshMode = "spent";
+    controller.resetForTesting(
+      upsertHanzoIamVaultAccount(
+        EMPTY_HANZO_IAM_VAULT,
+        sampleAccount({
+          issuer: "https://web-auth.example",
+          clientId: "hanzo-app",
+          refreshToken: "ref_dead",
+          expiresAt: 1_000,
+        }),
+        true,
+      ),
+    );
+    expect(await controller.getToken()).toBeNull();
+    expect(controller.activeAccount).toBeNull();
+  });
+
+  it("goes signed out on the next read after the machine signs the identity out, without a reload", async () => {
+    const shared = sampleAccount({ id: "hanzo/z", accessToken: "tok_machine" });
+    let machine: { activeAccountId: string | null; accounts: unknown[] } = {
+      activeAccountId: "hanzo/z",
+      accounts: [shared],
+    };
+    globalThis.fetch = (async (input: RequestInfo | URL) =>
+      String(input).endsWith("/v1/hanzo/identities")
+        ? new Response(JSON.stringify(machine), { status: 200 })
+        : new Response("[]", { status: 200 })) as typeof fetch;
+
+    const controller = new HanzoWebAuthController();
+    controller.resetForTesting();
+    await controller.syncLocalCliIdentities();
+    expect(await controller.getToken()).toBe("tok_machine");
+
+    // `hanzo auth logout` in a terminal: the vault no longer holds it.
+    machine = { activeAccountId: null, accounts: [] };
+    expect(await controller.getToken()).toBeNull();
+    expect(controller.activeAccount).toBeNull();
+    expect(controller.accounts).toEqual([]);
+
+    // And a sign-in in a terminal shows on the next read as well.
+    machine = { activeAccountId: "hanzo/z", accounts: [shared] };
+    expect(await controller.getToken()).toBe("tok_machine");
+  });
+
+  it("takes one machine read for readers that arrive together", async () => {
+    let reads = 0;
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      if (String(input).endsWith("/v1/hanzo/identities")) reads += 1;
+      return new Response(
+        JSON.stringify({ activeAccountId: "hanzo/z", accounts: [sampleAccount()] }),
+        { status: 200 },
+      );
+    }) as typeof fetch;
+    const controller = new HanzoWebAuthController();
+    controller.resetForTesting();
+    await controller.syncLocalCliIdentities();
+    reads = 0;
+    await Promise.all([controller.getToken(), controller.getToken(), controller.getToken()]);
+    expect(reads).toBe(1);
+  });
+
+  it("signs in through the machine's CLI only, never beside it with its own token", async () => {
+    const posts: string[] = [];
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      if (init?.method === "POST") {
+        posts.push(new URL(url).pathname);
+        return new Response("no hanzo CLI on this machine", { status: 502 });
+      }
+      return new Response(JSON.stringify({ activeAccountId: null, accounts: [] }), { status: 200 });
+    }) as typeof fetch;
+    const controller = new HanzoWebAuthController();
+    controller.resetForTesting();
+    await controller.syncLocalCliIdentities();
+    await controller.startOAuthSignIn({ brandId: "hanzo" });
+    expect(posts).toEqual(["/v1/hanzo/identities/login"]);
+    expect(window.location.assign).not.toHaveBeenCalled();
+    expect(controller.activeAccount).toBeNull();
+  });
+
+  it("signs the machine's identity out through the CLI, which revokes it, and calls no IAM endpoint itself", async () => {
+    const calls: string[] = [];
+    let machine: { activeAccountId: string | null; accounts: unknown[] } = {
+      activeAccountId: "hanzo/z",
+      accounts: [sampleAccount({ id: "hanzo/z", accessToken: "tok_machine" })],
+    };
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input));
+      calls.push(`${init?.method ?? "GET"} ${url.pathname}`);
+      if (init?.method === "POST" && url.pathname === "/v1/hanzo/identities/logout") {
+        machine = { activeAccountId: null, accounts: [] };
+      }
+      return url.pathname.startsWith("/v1/hanzo/identities")
+        ? new Response(JSON.stringify(machine), { status: 200 })
+        : new Response("[]", { status: 200 });
+    }) as typeof fetch;
+    const controller = new HanzoWebAuthController();
+    controller.resetForTesting();
+    await controller.syncLocalCliIdentities();
+    await controller.signOut();
+    expect(controller.activeAccount).toBeNull();
+    expect(calls).toContain("POST /v1/hanzo/identities/logout");
+    expect(calls.filter((call) => /oauth|revoke/u.test(call))).toEqual([]);
   });
 });

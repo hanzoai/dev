@@ -256,7 +256,6 @@ fn main() {
             app.manage(AppState {
                 supervisor,
                 bearer_token: tokio::sync::Mutex::new(None),
-                iam_vault: tokio::sync::Mutex::new(None),
                 local_env_enabled: Mutex::new(local_enabled),
                 exposure_mode: Mutex::new("local-only".to_string()),
                 update_tracker: Mutex::new(UpdateTrackerState::default()),
@@ -357,8 +356,6 @@ fn main() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            commands::desktop_get_iam_vault,
-            commands::desktop_set_iam_vault,
             commands::desktop_get_local_environment_bearer_token,
             commands::desktop_set_local_environment_enabled,
             commands::desktop_get_host_environment_id,
