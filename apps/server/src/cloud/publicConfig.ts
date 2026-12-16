@@ -180,7 +180,7 @@ const loginUrlConfig = makePublicValueConfig("HANZO_DEV_LOGIN_URL", DEFAULT_HANZ
 );
 
 /** Hanzo's public device-grant client, the one `hanzo auth login --device` signs in with. */
-export const DEFAULT_HANZO_IAM_DEVICE_CLIENT_ID = "hanzo-cli";
+const DEFAULT_HANZO_IAM_DEVICE_CLIENT_ID = "hanzo-cli";
 
 const deviceClientIdConfig = makePublicValueConfig(
   "HANZO_DEV_IAM_DEVICE_CLIENT_ID",

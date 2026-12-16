@@ -77,7 +77,7 @@ export function summaryOf(thread: StoredThread): ThreadSummary {
 }
 
 /** Whether a stored thread holds a rename or pin the remote store has not been told about. */
-export function hasPendingFlags(thread: StoredThread): boolean {
+function hasPendingFlags(thread: StoredThread): boolean {
   if (thread.flagsSynced !== undefined) return !thread.flagsSynced;
   return thread.renamed === true || thread.pinned === true;
 }

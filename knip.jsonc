@@ -146,6 +146,12 @@
       // These workspace packages are private to this monorepo.
       "includeEntryExports": true,
     },
+    "packages/client-runtime": {
+      "includeEntryExports": true,
+      // teamAi.ts is the published `@hanzo/dev/runtime` surface (packages/dev/runtime.d.ts); its
+      // consumers are other repositories.
+      "ignoreIssues": { "src/teamAi.ts": ["exports", "duplicates"] },
+    },
     "packages/dev": {
       // @hanzo/dev ships both the apps/web embed build (core + keymap) and the absorbed Builder
       // modules (compiled from packages/dev/builder via tsconfig.builder.json).

@@ -24,7 +24,7 @@ const BLOCKED_SVG_TAGS = new Set([
  * Sanitizes an inline SVG string using the browser's XML parser so it can be rendered
  * safely inside chat messages without script execution or event handler injection.
  */
-export function sanitizeInlineSvg(raw: string): string | null {
+function sanitizeInlineSvg(raw: string): string | null {
   const trimmed = raw.trim();
   if (!trimmed || !/<svg[\s>]/i.test(trimmed) || typeof DOMParser === "undefined") {
     return null;
@@ -301,9 +301,18 @@ export function MarkdownHtmlCodeBlock({
     if (!showPreview) return;
     const onMessage = (ev: MessageEvent) => {
       if (iframeRef.current && ev.source !== iframeRef.current.contentWindow) return;
-      const data = ev.data as { type?: unknown; id?: unknown; height?: unknown; href?: unknown } | null;
+      const data = ev.data as {
+        type?: unknown;
+        id?: unknown;
+        height?: unknown;
+        href?: unknown;
+      } | null;
       if (!data || data.id !== frameId) return;
-      if (data.type === "hanzo:html-height" && typeof data.height === "number" && Number.isFinite(data.height)) {
+      if (
+        data.type === "hanzo:html-height" &&
+        typeof data.height === "number" &&
+        Number.isFinite(data.height)
+      ) {
         setHeight(Math.max(64, Math.min(720, Math.ceil(data.height) + 4)));
       } else if (
         data.type === "hanzo:html-open-link" &&
