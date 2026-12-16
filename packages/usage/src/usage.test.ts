@@ -128,7 +128,7 @@ describe("fetchers", () => {
     assert.strictEqual(rows[0]!.plan, "Pro · Unlimited");
     assert.isTrue(isSnapshot(rows[0]));
   });
-  it("hanzo says signed out for an identity the CLI could not renew, beside the one that reads", async () => {
+  it("hanzo says an identity the CLI could not renew just now will retry, beside the one that reads", async () => {
     const env = fakeEnv(
       {},
       hanzoRoutes,
@@ -142,27 +142,15 @@ describe("fetchers", () => {
     );
     const [active, stale] = await FETCHERS.hanzo!(env, []);
     assert.strictEqual(active!.credits?.balance, 10);
-    assert.strictEqual(stale!.error, SIGNED_OUT);
-    assert.isTrue(isSignedOut(stale!));
+    assert.strictEqual(stale!.error, "Could not renew this sign-in; will retry.");
+    assert.isFalse(isSignedOut(stale!));
   });
   it("hanzo shows a machine with no live identity as one signed-out row, not a row per identity", async () => {
     const none = fakeEnv({}, hanzoRoutes, {}, { readHanzoIdentities: async () => [] });
     const noneRows = await FETCHERS.hanzo!(none, []).catch((e: Error) => e.message);
     assert.strictEqual(noneRows, SIGNED_OUT);
-    const dead = fakeEnv(
-      {},
-      hanzoRoutes,
-      {},
-      {
-        readHanzoIdentities: async () => [
-          { id: "admin/z", active: true, email: null, token: undefined },
-          { id: "hanzo/z", active: false, email: null, token: undefined },
-        ],
-      },
-    );
-    assert.strictEqual(await FETCHERS.hanzo!(dead, []).catch((e: Error) => e.message), SIGNED_OUT);
   });
-  it("hanzo answers a 401 from the API as signed out, never the status or the server's words", async () => {
+  it("hanzo answers a 401 for every identity as one signed-out row, never the status or the server's words", async () => {
     const env = fakeEnv(
       {},
       {},
@@ -170,6 +158,7 @@ describe("fetchers", () => {
       {
         readHanzoIdentities: async () => [
           { id: "hanzo/z", active: true, email: null, token: tokenOf({}) },
+          { id: "admin/z", active: false, email: null, token: tokenOf({}) },
         ],
         fetch: (async (url: string | URL | Request) =>
           String(url).includes("openid-configuration")

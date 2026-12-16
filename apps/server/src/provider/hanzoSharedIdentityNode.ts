@@ -3,6 +3,7 @@ import * as NodeChildProcess from "node:child_process";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
+import { SIGNED_OUT } from "@hanzo/dev-usage/account";
 import {
   buildHanzoIamAccountFromTokens,
   DEFAULT_HANZO_IAM_ISSUER,
@@ -126,21 +127,36 @@ export async function runHanzoAuth(
 /** `owner/name` of an identity as the CLI addresses it; anything else is refused before it reaches argv. */
 export const IDENTITY_ID = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/u;
 
-const renewing = new Map<string, Promise<string | undefined>>();
+/** What asking the CLI for a token came to: the token, or that the identity's session is over. */
+interface Renewal {
+  readonly token: string | undefined;
+  readonly ended: boolean;
+}
+
+const NO_TOKEN: Renewal = { token: undefined, ended: false };
+
+/** The CLI says an ended session as `signed out — sign in (owner/name): ...`, never IAM's own words. */
+const endedBy = (message: string): boolean =>
+  message.replace(/^Error:\s*/u, "").startsWith(SIGNED_OUT);
+
+const renewing = new Map<string, Promise<Renewal>>();
 
 /**
  * Asks the CLI for a fresh token (`hanzo auth token [--as id]`), one call at a time per identity in
  * this process: every caller that arrives while one runs takes its answer. The CLI's refresh lock
- * orders the other processes. Undefined when the CLI cannot renew it.
+ * orders the other processes.
  */
-const renewToken = (host: SharedIdentityHost, id: string | null): Promise<string | undefined> => {
+const renewToken = (host: SharedIdentityHost, id: string | null): Promise<Renewal> => {
   const key = `${host.home}\0${id ?? ""}`;
   let run = renewing.get(key);
   if (!run) {
     run = runHanzoAuth(host, id === null ? ["token"] : ["token", "--as", id], 20_000)
       .then(
-        (token) => token || undefined,
-        () => undefined,
+        (token): Renewal => ({ token: token || undefined, ended: false }),
+        (error: unknown): Renewal => ({
+          token: undefined,
+          ended: error instanceof Error && endedBy(error.message),
+        }),
       )
       .finally(() => renewing.delete(key));
     renewing.set(key, run);
@@ -154,32 +170,40 @@ const hanzodActiveId = async (host: SharedIdentityHost): Promise<string | null> 
   return identity.kind === "ok" && IDENTITY_ID.test(identity.id) ? identity.id : null;
 };
 
+/** An identity's token while the vault's is usable, else what the CLI renews it to. */
+const identityRenewal = async (
+  host: SharedIdentityHost,
+  account: HanzoIamAccount,
+): Promise<Renewal> =>
+  isSharedTokenUsable(account, Date.now())
+    ? { token: account.accessToken, ended: false }
+    : renewToken(host, account.id);
+
 /**
- * The active identity's access token: prefers hanzod's ZAP socket (`GET /v1/identity/token`;
- * `401 spent` runs `hanzo auth token` to refresh), falling back to the vault file + CLI refresh
- * when hanzod is not running.
+ * The active identity's token: prefers hanzod's ZAP socket (`GET /v1/identity/token`; `401 spent`
+ * runs `hanzo auth token` to refresh), falling back to the vault file + CLI refresh when hanzod is
+ * not running.
  */
-export async function hanzoAccessToken(host: SharedIdentityHost): Promise<string | undefined> {
+const activeRenewal = async (host: SharedIdentityHost): Promise<Renewal> => {
   const zapToken = await readHanzodIdentityToken(host);
-  if (zapToken.kind === "ok") return zapToken.accessToken;
-  if (zapToken.kind === "signed_out") return undefined;
+  if (zapToken.kind === "ok") return { token: zapToken.accessToken, ended: false };
+  if (zapToken.kind === "signed_out") return NO_TOKEN;
   if (zapToken.kind === "spent") return renewToken(host, await hanzodActiveId(host));
 
   const snapshot = await readSharedIdentity(host);
   const active = snapshot.accounts.find((account) => account.id === snapshot.activeAccountId);
-  return active ? identityAccessToken(host, active) : undefined;
-}
-
-/** An identity's token while the vault's is usable, else what the CLI renews it to; undefined when it cannot. */
-const identityAccessToken = async (
-  host: SharedIdentityHost,
-  account: HanzoIamAccount,
-): Promise<string | undefined> => {
-  if (isSharedTokenUsable(account, Date.now())) return account.accessToken;
-  return renewToken(host, account.id);
+  return active ? identityRenewal(host, active) : NO_TOKEN;
 };
 
-/** Every live identity of this machine with a token to send for it; `token` is undefined when the CLI could not renew it. */
+/** The active identity's access token; undefined when nobody is signed in or the CLI cannot renew it. */
+export async function hanzoAccessToken(host: SharedIdentityHost): Promise<string | undefined> {
+  return (await activeRenewal(host)).token;
+}
+
+/**
+ * Every live identity of this machine with a token to send for it. An identity whose session the CLI
+ * says is over is not listed; `token` is undefined when the CLI could not renew it for another reason.
+ */
 export async function hanzoIdentityTokens(host: SharedIdentityHost): Promise<
   ReadonlyArray<{
     readonly id: string;
@@ -189,20 +213,19 @@ export async function hanzoIdentityTokens(host: SharedIdentityHost): Promise<
   }>
 > {
   const snapshot = await readSharedIdentity(host);
-  return Promise.all(
+  const rows = await Promise.all(
     snapshot.accounts.map(async (account) => {
       const active = account.id === snapshot.activeAccountId;
-      return {
-        id: account.id,
-        active,
-        email: account.email,
-        token: active ? await hanzoAccessToken(host) : await identityAccessToken(host, account),
-      };
+      const { token, ended } = active
+        ? await activeRenewal(host)
+        : await identityRenewal(host, account);
+      return { id: account.id, active, email: account.email, token, ended };
     }),
   );
+  return rows.flatMap(({ ended, ...row }) => (ended ? [] : [row]));
 }
 
-/** The longest a client waits for the CLI to refresh the active identity before it is shown as is. */
+/** The longest a client waits for the CLI to refresh an identity before it is shown as is. */
 const IDENTITY_REFRESH_WAIT_MS = 3_000;
 
 /** Refresh tokens are single-use and the CLI's; a client gets access tokens only. */
@@ -212,33 +235,46 @@ const withoutRefreshTokens = (snapshot: SharedIdentitySnapshot): SharedIdentityS
 });
 
 /** The CLI may stop on a keychain approval; the account must still show from the vault file. */
-const renewWithin = async (renewal: Promise<unknown>): Promise<void> => {
+const renewWithin = async (renewal: Promise<Renewal>): Promise<Renewal> => {
   let timer: ReturnType<typeof setTimeout> | undefined;
-  await Promise.race([
+  const answer = await Promise.race([
     renewal,
-    new Promise((resolve) => {
-      timer = setTimeout(resolve, IDENTITY_REFRESH_WAIT_MS);
+    new Promise<Renewal>((resolve) => {
+      timer = setTimeout(() => resolve(NO_TOKEN), IDENTITY_REFRESH_WAIT_MS);
     }),
   ]);
   clearTimeout(timer);
+  return answer;
 };
 
-/** The snapshot clients receive: prefers hanzod's socket and refreshes through the CLI when spent/expired. */
+/**
+ * The snapshot clients receive: prefers hanzod's socket and renews through the CLI what is spent or
+ * expired. An identity the CLI says is signed out is not in it, and the active identity never falls
+ * to another.
+ */
 export async function readFreshSharedIdentity(
   host: SharedIdentityHost,
 ): Promise<SharedIdentitySnapshot> {
   const zapToken = await readHanzodIdentityToken(host);
-  if (zapToken.kind === "ok") {
-    return withoutRefreshTokens(await readSharedIdentity(host));
-  }
-  if (zapToken.kind === "spent") {
-    await renewWithin(renewToken(host, await hanzodActiveId(host)));
-    return withoutRefreshTokens(await readSharedIdentity(host));
-  }
-
-  const snapshot = await readSharedIdentity(host);
-  const active = snapshot.accounts.find((account) => account.id === snapshot.activeAccountId);
-  if (!active || isSharedTokenUsable(active, Date.now())) return withoutRefreshTokens(snapshot);
-  await renewWithin(renewToken(host, active.id));
-  return withoutRefreshTokens(await readSharedIdentity(host));
+  let snapshot = await readSharedIdentity(host);
+  const ended = new Set<string>();
+  const renew = async (ids: ReadonlyArray<string | null>) => {
+    const answers = await Promise.all(ids.map((id) => renewWithin(renewToken(host, id))));
+    ids.forEach((id, index) => {
+      const owner = id ?? snapshot.activeAccountId;
+      if (answers[index]?.ended && owner !== null) ended.add(owner);
+    });
+    snapshot = await readSharedIdentity(host);
+  };
+  if (zapToken.kind === "spent") await renew([await hanzodActiveId(host)]);
+  const stale = snapshot.accounts.filter(
+    (account) => !ended.has(account.id) && !isSharedTokenUsable(account, Date.now()),
+  );
+  if (stale.length > 0) await renew(stale.map((account) => account.id));
+  const accounts = snapshot.accounts.filter((account) => !ended.has(account.id));
+  const stillActive = accounts.some((account) => account.id === snapshot.activeAccountId);
+  return withoutRefreshTokens({
+    activeAccountId: stillActive ? snapshot.activeAccountId : null,
+    accounts,
+  });
 }

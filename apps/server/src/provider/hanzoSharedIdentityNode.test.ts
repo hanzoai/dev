@@ -185,4 +185,46 @@ describe("machine Hanzo identity", () => {
     expect(await readSharedIdentity(m.host)).toEqual({ activeAccountId: null, accounts: [] });
     expect(await hanzoAccessToken(m.host)).toBeUndefined();
   });
+
+  it("does not list an identity the CLI says is signed out, and never falls to another", async () => {
+    const m = await machine(FRESH_EXP);
+    // oxlint-disable-next-line hanzo/no-wall-clock-in-tests -- readSharedIdentity judges expiry against the real clock, so fixtures must be relative to it.
+    const stale = Math.floor(Date.now() / 1000) - 600;
+    await NodeFSP.writeFile(
+      NodePath.join(m.dir, "credentials"),
+      JSON.stringify({
+        "hanzo/hanzo/z": tokenSet(stale),
+        "hanzo/admin/a": JSON.stringify({
+          access_token: jwt({ owner: "admin", name: "a", exp: FRESH_EXP }),
+          refresh_token: "r",
+        }),
+      }),
+    );
+    // The CLI's own words for an ended session, as it prints them.
+    await NodeFSP.writeFile(
+      NodePath.join(m.bin, "hanzo"),
+      `#!/bin/sh\necho 'Error: signed out — sign in (hanzo/z): hanzo auth login --account hanzo/z' >&2\nexit 1\n`,
+      { mode: 0o755 },
+    );
+    expect(await readFreshSharedIdentity(m.host)).toMatchObject({
+      activeAccountId: null,
+      accounts: [{ id: "admin/a" }],
+    });
+    expect(await hanzoAccessToken(m.host)).toBeUndefined();
+    expect((await hanzoIdentityTokens(m.host)).map((row) => row.id)).toEqual(["admin/a"]);
+  });
+
+  it("keeps an identity the CLI could not renew for any other reason, with no token", async () => {
+    // oxlint-disable-next-line hanzo/no-wall-clock-in-tests -- readSharedIdentity judges expiry against the real clock, so fixtures must be relative to it.
+    const m = await machine(Math.floor(Date.now() / 1000) - 600);
+    await NodeFSP.writeFile(
+      NodePath.join(m.bin, "hanzo"),
+      "#!/bin/sh\necho 'could not reach hanzo.id' >&2\nexit 1\n",
+      { mode: 0o755 },
+    );
+    expect((await readFreshSharedIdentity(m.host)).activeAccountId).toBe("hanzo/z");
+    expect(await hanzoIdentityTokens(m.host)).toEqual([
+      { id: "hanzo/z", active: true, email: "z@hanzo.ai", token: undefined },
+    ]);
+  });
 });

@@ -43,7 +43,7 @@ export interface UsageEnv {
   readonly readHanzoIdentities?: () => Promise<ReadonlyArray<HanzoIdentityReading>>;
 }
 
-/** One live Hanzo identity of this machine. `token` is undefined when the CLI could not renew it. */
+/** One live Hanzo identity of this machine. `token` is undefined when the CLI could not renew it just now. */
 export interface HanzoIdentityReading {
   /** `owner/name`. */
   readonly id: string;

@@ -425,8 +425,9 @@ export const hanzo: Fetcher = async (env) => {
       label: `${id.id}${id.active ? " · active" : ""}`,
       ...(id.email ? { account: id.email } : {}),
     };
+    if (!id.token) out.push(failed(env, "hanzo", who, "Could not renew this sign-in; will retry."));
     // A token is sent to api.hanzo.ai only when Hanzo's own issuer issued it.
-    if (!id.token || (issuer && claims.iss && claims.iss !== issuer))
+    else if (issuer && claims.iss && claims.iss !== issuer)
       out.push(failed(env, "hanzo", who, SIGNED_OUT));
     else out.push(await read(who, id.token, "oauth"));
   }
