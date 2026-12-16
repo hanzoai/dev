@@ -467,6 +467,7 @@ export class HanzoWebAuthController implements CloudAccountSource {
 
     const pending = this.pendingDesktopPkce ?? readPendingPkce();
     this.pendingDesktopPkce = null;
+    this.pendingAuthorizeUrl = null;
     writePendingPkce(null);
 
     if (callback.error) {
