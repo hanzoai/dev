@@ -491,10 +491,7 @@ export function HomeComposer(props: {
   const seedPrompt = useStableCallback((nextPrompt: string) => {
     promptRef.current = nextPrompt;
     useComposerDraftStore.getState().setPrompt(draftTarget, nextPrompt);
-    composerRef.current?.resetCursorState({
-      cursor: nextPrompt.length,
-      expandedCursor: nextPrompt.length,
-    });
+    composerRef.current?.resetCursorState({ cursor: nextPrompt.length });
     if (typeof window !== "undefined") {
       window.requestAnimationFrame(() => {
         composerRef.current?.focusAtEnd();
