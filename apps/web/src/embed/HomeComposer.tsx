@@ -1,6 +1,7 @@
 import {
   cloudChatProviders,
   cloudChatSelection,
+  listOrgSkills,
   type CloudChatAttachment,
   type CloudChatDispatchMode,
   type CloudChatModel,
