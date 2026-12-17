@@ -582,8 +582,7 @@ function disabledManagedRelayClient(
 }
 
 const SourcesResponse = Schema.Union([
-  Schema.Struct({ machines: Schema.Array(Schema.Unknown) }),
-  Schema.Struct({ sources: Schema.Array(Schema.Unknown) }),
+  Schema.Struct({ devices: Schema.Array(Schema.Unknown) }),
   Schema.Struct({ data: Schema.Array(Schema.Unknown) }),
   Schema.Array(Schema.Unknown),
 ]);
@@ -599,7 +598,7 @@ const sourceEndpoint = (machine: LinkedMachine): RelayClientEnvironmentRecord["e
 
 const decodeRelayClientEnvironmentRecord = Schema.decodeSync(RelayClientEnvironmentRecord);
 
-/** A linked machine of the `/v1/sources` registry as a Hanzo Link environment. */
+/** A linked machine of the `/v1/devices` registry as a Hanzo Link environment. */
 const sourceEnvironment = (machine: LinkedMachine): RelayClientEnvironmentRecord =>
   decodeRelayClientEnvironmentRecord({
     environmentId: machine.id,
@@ -612,13 +611,13 @@ const sourceEnvironment = (machine: LinkedMachine): RelayClientEnvironmentRecord
 const SOURCE_CONNECT_TTL_MS = 5 * 60_000;
 
 /**
- * Hanzo Link's list and connect, from the `/v1/sources` registry. They need no relay: a
+ * Hanzo Link's list and connect, from the `/v1/devices` registry. They need no relay: a
  * machine is reached at the ZAP address it reports, with the person's IAM token.
  */
 const sourceOperations = (http: HttpClient.HttpClient) => ({
   listEnvironments: Effect.fnUntraced(
     function* (input: { readonly iamToken: string }) {
-      return yield* HttpClientRequest.get(`${DEFAULT_HANZO_API_BASE_URL}/v1/machines`).pipe(
+      return yield* HttpClientRequest.get(`${DEFAULT_HANZO_API_BASE_URL}/v1/devices`).pipe(
         HttpClientRequest.bearerToken(input.iamToken),
         http.execute,
         Effect.flatMap(HttpClientResponse.filterStatusOk),
@@ -638,7 +637,7 @@ const sourceOperations = (http: HttpClient.HttpClient) => ({
       readonly environmentId: RelayClientEnvironmentRecord["environmentId"];
     }) {
       const source = yield* HttpClientRequest.get(
-        `${DEFAULT_HANZO_API_BASE_URL}/v1/machines/${encodeURIComponent(input.environmentId)}`,
+        `${DEFAULT_HANZO_API_BASE_URL}/v1/devices/${encodeURIComponent(input.environmentId)}`,
       ).pipe(
         HttpClientRequest.bearerToken(input.iamToken),
         http.execute,
@@ -648,10 +647,10 @@ const sourceOperations = (http: HttpClient.HttpClient) => ({
         timeoutRelayRequest("Relay environment connection"),
       );
       const unwrapped =
-        typeof source === "object" && source !== null && "source" in source
-          ? (source as { source?: unknown }).source
+        typeof source === "object" && source !== null && "device" in source
+          ? (source as { device?: unknown }).device
           : source;
-      const machine = parseSources({ sources: [unwrapped] })?.[0];
+      const machine = parseSources({ devices: [unwrapped] })?.[0];
       if (machine === undefined || machine.zap === "") {
         return yield* new ManagedRelayRequestFailedError({
           action: "connect relay environment",

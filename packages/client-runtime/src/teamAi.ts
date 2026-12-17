@@ -2,7 +2,7 @@
 /**
  * Unified host bridge for linked devices, local private AI, org-connected providers,
  * and team-shared AI models (`GET /v1/devices?scope=team`, `GET /v1/ai/connections`,
- * `GET /v1/machines/accounts?scope=team`, `POST /v1/devices/{id}/dispatch`).
+ * `GET /v1/devices/accounts?scope=team`, `POST /v1/devices/{id}/dispatch`).
  */
 
 export interface ConnectedEnvironmentInfo {
@@ -403,7 +403,7 @@ async function loadTeamAiCache(
         headers,
       ),
       readJsonSafe<unknown>(fetcher, `${base}/v1/ai/connections`, headers),
-      readJsonSafe<unknown>(fetcher, `${base}/v1/machines/accounts?scope=team`, headers),
+      readJsonSafe<unknown>(fetcher, `${base}/v1/devices/accounts?scope=team`, headers),
     ]);
     const rawDevices = devicesRes?.devices ?? devicesRes?.machines ?? [];
     const devices = Array.isArray(rawDevices) ? rawDevices.map(normalizeDevice) : [];

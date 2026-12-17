@@ -129,7 +129,7 @@ function ConfiguredSettingsRouteScreen() {
       ? gt("Sign in")
       : (user?.primaryEmailAddress?.emailAddress ?? gt("Signed in"));
 
-  // Count unique connected/saved environments + discovered /v1/sources machines + Hanzo Cloud when signed in.
+  // Count unique connected/saved environments + discovered /v1/devices machines + Hanzo Cloud when signed in.
   const uniqueEnvironmentIds = new Set<string>(Object.keys(savedConnectionsById));
   for (const id of discovery.environments.keys()) {
     uniqueEnvironmentIds.add(id);

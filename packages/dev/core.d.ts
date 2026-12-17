@@ -86,7 +86,7 @@ export interface DevCloud {
 export function DevHome(props: {
   cloud: DevCloud;
   mode: "chat" | "dev";
-  /** Cloud first, then the person's linked Macs (from `GET /v1/sources`). */
+  /** Cloud first, then the person's linked Macs (from `GET /v1/devices`). */
   environments: readonly DevEnvironment[];
   /** The chosen environment id; the host keeps it. */
   environment: string | null;

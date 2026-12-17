@@ -198,10 +198,8 @@ const WireDesktop = Schema.Struct({
   linked_at: Schema.String,
   providers: Schema.optional(Schema.Array(WireProvider)),
 });
-const WireDesktopList = Schema.Struct({
-  machines: Schema.optional(Schema.Array(WireDesktop)),
-  sources: Schema.optional(Schema.Array(WireDesktop)),
-});
+const WireDesktopList = Schema.Struct({ devices: Schema.Array(Schema.Unknown) });
+const decodeWireDesktop = Schema.decodeUnknownOption(WireDesktop);
 
 const decodeLinkReply = Schema.decodeUnknownEffect(LinkReply);
 const decodeBeatReply = Schema.decodeUnknownEffect(BeatReply);
@@ -286,28 +284,12 @@ const principalMatches = (linkedUser: string, accessToken: string): boolean => {
   );
 };
 
-/** The bytes a heartbeat's `sig` covers; cloud's `beatMessage` builds the same string. */
-export const beatMessage = (beat: {
-  readonly id: string;
-  readonly at: string;
-  readonly version: string;
-  readonly zap: string;
-  readonly busy: number;
-  readonly providers: ReadonlyArray<DesktopProviderState>;
-}) =>
-  [
-    "hanzo-source-heartbeat/1",
-    beat.id,
-    beat.at,
-    beat.version,
-    beat.zap,
-    String(beat.busy),
-    ...beat.providers.map((p) =>
-      [p.provider, p.instance, p.kind, p.state, p.plan ?? "", String(p.shared)].join(","),
-    ),
-  ]
-    .map((line) => `${line}\n`)
-    .join("");
+/**
+ * The bytes a heartbeat's `sig` covers: the device id and the hex SHA-256 of the exact
+ * document sent. Cloud's `beatMessage` builds the same string.
+ */
+export const beatMessage = (id: string, digest: string) =>
+  `hanzo-source-heartbeat/2\n${id}\n${digest}\n`;
 
 const iso = (epochMs: number) => DateTime.formatIso(DateTime.makeUnsafe(epochMs));
 // Pretty-printed so the Settings view shows the very bytes that are sent.
@@ -425,6 +407,12 @@ const make = Effect.gen(function* () {
     return key.value;
   }).pipe(Effect.withSpan("DesktopLink.readDeviceKey"));
 
+  const digestOf = (text: string) =>
+    Effect.tryPromise({
+      try: async () => bytesToHex(await subtle().digest("SHA-256", new TextEncoder().encode(text))),
+      catch: storageFailure,
+    });
+
   const signBeat = Effect.fn("DesktopLink.signBeat")(function* (
     key: typeof DeviceKeyJwk.Type,
     message: string,
@@ -460,7 +448,7 @@ const make = Effect.gen(function* () {
     });
   });
 
-  // Before the first heartbeat there is no id or signature, so the preview shows the rest.
+  // The preview is the document the first heartbeat will sign.
   const beatPreview = (rows: ReadonlyArray<DesktopProviderRow>) =>
     Clock.currentTimeMillis.pipe(
       Effect.map((now) =>
@@ -476,9 +464,9 @@ const make = Effect.gen(function* () {
     const providers = rows.map(wireProvider);
     announceLink(hanzoSourceZapUrl(id));
     const at = iso(yield* Clock.currentTimeMillis);
-    const beat = { id, at, version, zap: hanzoSourceZapUrl(id), busy: 0, providers };
-    const sig = yield* signBeat(key, beatMessage(beat));
-    return encodeBody({ ...beat, sig });
+    const doc = encodeBody({ at, version, zap: hanzoSourceZapUrl(id), busy: 0, providers });
+    const sig = yield* signBeat(key, beatMessage(id, yield* digestOf(doc)));
+    return { doc, body: encodeBody({ beat: doc, sig }) };
   });
 
   const buildStatus = Effect.gen(function* () {
@@ -524,10 +512,10 @@ const make = Effect.gen(function* () {
     const stored = yield* tokens.getExisting.pipe(Effect.orElseSucceed(() => Option.none()));
     if (Option.isNone(stored)) return;
     const key = yield* readDeviceKey;
-    const body = yield* signedBeat(record.value.id, key, yield* reportedProviders);
+    const { doc, body } = yield* signedBeat(record.value.id, key, yield* reportedProviders);
     const response = yield* call({
       method: "POST",
-      path: `/v1/machines/${encodeURIComponent(record.value.id)}/heartbeat`,
+      path: `/v1/devices/${encodeURIComponent(record.value.id)}/heartbeat`,
       accessToken: stored.value.accessToken,
       body,
     });
@@ -541,7 +529,7 @@ const make = Effect.gen(function* () {
     // 409 and 429 mean this beat was not newer or came too soon; the next one is fine.
     if (response.status === 409 || response.status === 429) return;
     if (response.status !== 200) return yield* reject(response.status);
-    yield* Ref.update(runtime, (state) => ({ ...state, lastHeartbeatAtMs: now, lastBody: body }));
+    yield* Ref.update(runtime, (state) => ({ ...state, lastHeartbeatAtMs: now, lastBody: doc }));
     const reply = yield* decodeBeatReply(response.json).pipe(
       Effect.mapError((cause) => fail("rejected", "Hanzo sent an unreadable reply.", cause)),
     );
@@ -560,7 +548,7 @@ const make = Effect.gen(function* () {
     const key = yield* readDeviceKey;
     const response = yield* call({
       method: "POST",
-      path: "/v1/machines",
+      path: "/v1/devices",
       accessToken,
       body: encodeBody({
         kind: "desktop",
@@ -645,7 +633,7 @@ const make = Effect.gen(function* () {
     const stored = yield* requireToken;
     const response = yield* call({
       method: "DELETE",
-      path: `/v1/machines/${encodeURIComponent(id)}`,
+      path: `/v1/devices/${encodeURIComponent(id)}`,
       accessToken: stored.accessToken,
     });
     // A desktop that is already revoked or gone is the state the caller asked for.
@@ -690,14 +678,18 @@ const make = Effect.gen(function* () {
     const stored = yield* requireToken;
     const response = yield* call({
       method: "GET",
-      path: "/v1/machines",
+      path: "/v1/devices",
       accessToken: stored.accessToken,
     });
     if (response.status !== 200) return yield* reject(response.status);
     const wire = yield* decodeDesktopList(response.json).pipe(
       Effect.mapError((cause) => fail("rejected", "Hanzo sent an unreadable reply.", cause)),
     );
-    return (wire.machines ?? wire.sources ?? []).map(toDesktop);
+    // The list also carries phones, browsers and fleet nodes; this view shows desktops.
+    return wire.devices.flatMap((entry) => {
+      const decoded = decodeWireDesktop(entry);
+      return Option.isSome(decoded) ? [toDesktop(decoded.value)] : [];
+    });
   });
 
   const revoke = Effect.fn("DesktopLink.revoke")(function* (id: string) {
@@ -751,15 +743,11 @@ const make = Effect.gen(function* () {
     batch: OutboxFile["batches"][number],
   ) {
     const key = yield* readDeviceKey;
-    const digest = yield* Effect.tryPromise({
-      try: async () =>
-        bytesToHex(await subtle().digest("SHA-256", new TextEncoder().encode(batch.body))),
-      catch: storageFailure,
-    });
+    const digest = yield* digestOf(batch.body);
     const sig = yield* signBeat(key, usageMessage(id, digest));
     return yield* call({
       method: "POST",
-      path: `/v1/machines/${encodeURIComponent(id)}/usage`,
+      path: `/v1/devices/${encodeURIComponent(id)}/usage`,
       accessToken,
       body: batch.body,
       headers: { "x-hanzo-sig": sig },
