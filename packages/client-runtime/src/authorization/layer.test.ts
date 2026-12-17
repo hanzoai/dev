@@ -652,7 +652,7 @@ describe("RemoteEnvironmentAuthorization", () => {
     }),
   );
 
-  it.effect("reaches a /v1/sources machine over ZAP with the IAM bearer and no DPoP proof", () =>
+  it.effect("reaches a /v1/devices machine over ZAP with the IAM bearer and no DPoP proof", () =>
     Effect.gen(function* () {
       const zapAddress = "https://zap.example.test/v1/dev/zap/environment-1";
       const asked: Array<{ method: number; cap: string }> = [];

@@ -54,7 +54,7 @@ export const EMPTY_HANZO_IAM_VAULT: HanzoIamVaultState = {
 const DEFAULT_HANZO_IAM_BRAND: HanzoIamBrandConfig = HANZO_IAM_BRANDS[0]!;
 export const DEFAULT_HANZO_IAM_ISSUER = DEFAULT_HANZO_IAM_BRAND.issuer;
 export const DEFAULT_HANZO_IAM_CLIENT_ID = DEFAULT_HANZO_IAM_BRAND.clientId;
-/** Where a linked machine is reached: ZAP over WebTransport, keyed by its `/v1/sources` id. */
+/** Where a linked machine is reached: ZAP over WebTransport, keyed by its `/v1/devices` id. */
 const DEFAULT_HANZO_ZAP_URL = "https://zap.hanzo.ai";
 export const hanzoSourceZapUrl = (sourceId: string): string =>
   `${DEFAULT_HANZO_ZAP_URL}/v1/dev/zap/${encodeURIComponent(sourceId)}`;

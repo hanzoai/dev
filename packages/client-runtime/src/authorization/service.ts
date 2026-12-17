@@ -693,7 +693,7 @@ export const make = Effect.gen(function* () {
     },
   });
 
-  // A machine linked in /v1/sources is reached over ZAP, and the ZAP session is its proof: the
+  // A machine linked in /v1/devices is reached over ZAP, and the ZAP session is its proof: the
   // IAM bearer rides the first envelope, the cloud checks it is the source's owner, and the Mac
   // checks it again. There is no DPoP token to sign for, so no request needs a proof.
   const authorizeZap = Effect.fn("clientRuntime.connection.remote.authorizeZap")(function* (

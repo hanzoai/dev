@@ -169,7 +169,7 @@ export const make = Effect.fn("RelayEnvironmentDiscovery.make")(function* () {
     environment: RelayClientEnvironmentRecord,
   ) {
     if (environment.state !== undefined) {
-      // The /v1/sources registry already reported this machine's state.
+      // The /v1/devices registry already reported this machine's state.
       yield* updateEnvironment(generation, environment.environmentId, (current) => ({
         ...current,
         availability: environment.state ?? "offline",

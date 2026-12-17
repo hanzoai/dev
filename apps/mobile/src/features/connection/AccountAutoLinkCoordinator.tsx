@@ -13,7 +13,7 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { useAuth } from "../cloud/hanzoMobileAuth";
 
 /**
- * Keeps `/v1/sources` discovery active for the signed-in Hanzo account (at launch, sign-in, and
+ * Keeps `/v1/devices` discovery active for the signed-in Hanzo account (at launch, sign-in, and
  * foreground return) and automatically links & connects every online desktop session (`Hanzo.app`,
  * `Hanzo Dev.app`, `hanzod`) under the same account without requiring manual pairing.
  */
@@ -36,7 +36,7 @@ export function AccountAutoLinkCoordinator() {
     ids: new Set(),
   });
 
-  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- ensures /v1/sources runs when already signed in at startup or when returning to foreground
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- ensures /v1/devices runs when already signed in at startup or when returning to foreground
   useEffect(() => {
     if (!isSignedIn || !userId || !relaySession) {
       initialRefreshRef.current = null;
@@ -68,7 +68,7 @@ export function AccountAutoLinkCoordinator() {
     };
   }, [isSignedIn, userId, relaySession, refreshRelayEnvironments]);
 
-  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- auto-connects signed-in account's online desktop sessions as /v1/sources discovers them
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- auto-connects signed-in account's online desktop sessions as /v1/devices discovers them
   useEffect(() => {
     if (!isSignedIn || !userId) {
       attemptedByAccountRef.current = { accountId: null, ids: new Set() };

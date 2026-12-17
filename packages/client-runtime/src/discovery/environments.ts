@@ -1,6 +1,6 @@
 // @effect-diagnostics globalFetch:off -- Discovery is a plain promise client shared with React Native and the browser.
 /**
- * Environment discovery after Hanzo IAM sign-in: linked machines (`/v1/sources`),
+ * Environment discovery after Hanzo IAM sign-in: linked machines (`/v1/devices`),
  * an offered cloud session (`/v1/dev/sessions`), and saved/relay environments.
  * Cloud sessions are only created by an explicit `createCloudSession` call.
  */
@@ -160,17 +160,15 @@ function parseMachine(value: unknown): LinkedMachine | null {
   };
 }
 
-/** The live machines of a `/v1/sources` response body, or null when the body is not one. */
+/** The live machines of a `/v1/devices` response body, or null when the body is not one. */
 export function parseSources(body: unknown): ReadonlyArray<LinkedMachine> | null {
   const raw = Array.isArray(body)
     ? (body as ReadonlyArray<unknown>)
-    : isRecord(body) && Array.isArray(body.machines)
-      ? (body.machines as ReadonlyArray<unknown>)
-      : isRecord(body) && Array.isArray(body.sources)
-        ? (body.sources as ReadonlyArray<unknown>)
-        : isRecord(body) && Array.isArray(body.data)
-          ? (body.data as ReadonlyArray<unknown>)
-          : null;
+    : isRecord(body) && Array.isArray(body.devices)
+      ? (body.devices as ReadonlyArray<unknown>)
+      : isRecord(body) && Array.isArray(body.data)
+        ? (body.data as ReadonlyArray<unknown>)
+        : null;
   if (raw === null) return null;
   return raw
     .map(parseMachine)
@@ -230,7 +228,7 @@ async function listLinkedMachines(
   const { fetch, baseUrl } = resolve(options);
   let response: Response;
   try {
-    response = await fetch(`${baseUrl}/v1/machines`, {
+    response = await fetch(`${baseUrl}/v1/devices`, {
       method: "GET",
       headers: headers({ ...auth, accessToken: auth.accessToken }),
     });

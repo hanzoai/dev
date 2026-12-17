@@ -18,7 +18,7 @@ describe("drawerMacs", () => {
   it("lists linked desktops, online first, skipping browsers and revoked", async () => {
     const discovery = await discover(() =>
       json(200, {
-        sources: [
+        devices: [
           machine("a", "desktop", "offline"),
           machine("b", "desktop", "online"),
           machine("c", "browser", "online"),
@@ -32,7 +32,7 @@ describe("drawerMacs", () => {
     ]);
   });
 
-  it.each([404, 501, 500])("is quietly empty when /v1/machines answers %i", async (status) => {
+  it.each([404, 501, 500])("is quietly empty when /v1/devices answers %i", async (status) => {
     expect(drawerMacs(await discover(() => json(status, {})))).toEqual([]);
   });
 
@@ -42,7 +42,7 @@ describe("drawerMacs", () => {
   });
 
   it("does not offer a cloud session as a Mac", async () => {
-    expect(drawerMacs(await discover(() => json(200, { sources: [] })))).toEqual([]);
+    expect(drawerMacs(await discover(() => json(200, { devices: [] })))).toEqual([]);
   });
 });
 
@@ -59,7 +59,7 @@ describe("drawerCloud", () => {
   it("lists Cloud as available when the sessions route is deployed", async () => {
     const discovery = await discoverEnvironments({ accessToken: "t" }, [], {
       fetch: async (url) =>
-        url.endsWith("/v1/machines") ? json(200, { sources: [] }) : json(405, {}),
+        url.endsWith("/v1/devices") ? json(200, { devices: [] }) : json(405, {}),
     });
     expect(drawerCloud(discovery)).toEqual({ available: true });
   });
@@ -67,7 +67,7 @@ describe("drawerCloud", () => {
   it("lists Cloud as not available yet when the route is missing", async () => {
     const discovery = await discoverEnvironments({ accessToken: "t" }, [], {
       fetch: async (url) =>
-        url.endsWith("/v1/machines") ? json(200, { sources: [] }) : json(404, {}),
+        url.endsWith("/v1/devices") ? json(200, { devices: [] }) : json(404, {}),
     });
     expect(drawerCloud(discovery)).toEqual({ available: false });
   });

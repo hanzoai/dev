@@ -80,7 +80,7 @@ export function SettingsEnvironmentsRouteScreen() {
     setIsRefreshingCloud(false);
   }
 
-  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- ensures /v1/sources discovery runs when opening Environments while signed in
+  // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- ensures /v1/devices discovery runs when opening Environments while signed in
   useEffect(() => {
     if (relaySession && !discovery.listed && !discovery.refreshing) {
       void refreshCloudEnvironments();

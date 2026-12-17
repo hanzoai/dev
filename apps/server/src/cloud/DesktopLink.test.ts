@@ -28,6 +28,14 @@ interface Recorded {
   readonly body: string;
 }
 
+const sha256Hex = async (text: string) =>
+  Array.from(
+    new Uint8Array(
+      await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)),
+    ),
+    (byte) => byte.toString(16).padStart(2, "0"),
+  ).join("");
+
 const SECRET_EMAIL = "someone@example.test";
 // A JWT-shaped bearer: the desktop's principal is its `owner` and `sub` claims.
 const SECRET_TOKEN = `${Base64Url.encode(new TextEncoder().encode('{"alg":"none"}'))}.${Base64Url.encode(
@@ -163,7 +171,7 @@ const makeHarness = (options: { readonly signedIn?: boolean } = {}) =>
                 });
                 const heartbeat = url.pathname.endsWith("/heartbeat");
                 const usage = url.pathname.endsWith("/usage");
-                if (url.pathname.startsWith("/v1/machines/accounts")) {
+                if (url.pathname.startsWith("/v1/devices/accounts")) {
                   const account = {
                     id: "acc_1",
                     provider: "anthropic",
@@ -216,7 +224,7 @@ it.effect("relinking the same install keeps one device key and one id", () =>
       const linkBodies: Array<{ readonly key: string }> = [];
       for (let index = 0; index < 4; index += 1) {
         const request = yield* Queue.take(requests);
-        if (request.path === "/v1/machines") linkBodies.push(JSON.parse(request.body));
+        if (request.path === "/v1/devices") linkBodies.push(JSON.parse(request.body));
       }
       assert.equal(linkBodies.length, 2);
       assert.equal((linkBodies[0] as { readonly kind?: string }).kind, "desktop");
@@ -236,18 +244,18 @@ it.effect("a heartbeat reports provider state only and is signed by the device k
       const status = yield* desktopLink.link({});
       const registration = yield* Queue.take(requests);
       const heartbeat = yield* Queue.take(requests);
-      assert.equal(heartbeat.path, "/v1/machines/src_1/heartbeat");
-      assert.deepEqual(Object.keys(JSON.parse(heartbeat.body)).toSorted(), [
+      assert.equal(heartbeat.path, "/v1/devices/src_1/heartbeat");
+      assert.deepEqual(Object.keys(JSON.parse(heartbeat.body)).toSorted(), ["beat", "sig"]);
+      const doc = JSON.parse(heartbeat.body).beat as string;
+      assert.deepEqual(Object.keys(JSON.parse(doc)).toSorted(), [
         "at",
         "busy",
-        "id",
         "providers",
-        "sig",
         "version",
         "zap",
       ]);
-      assert.equal(JSON.parse(heartbeat.body).zap, "https://zap.hanzo.ai/v1/dev/zap/src_1");
-      assert.deepEqual(JSON.parse(heartbeat.body).providers, [
+      assert.equal(JSON.parse(doc).zap, "https://zap.hanzo.ai/v1/dev/zap/src_1");
+      assert.deepEqual(JSON.parse(doc).providers, [
         {
           provider: "claude",
           instance: "claude",
@@ -266,7 +274,7 @@ it.effect("a heartbeat reports provider state only and is signed by the device k
       ]);
       assert.notInclude(heartbeat.body, SECRET_EMAIL);
       assert.notInclude(heartbeat.body, SECRET_TOKEN);
-      assert.equal(status.report.body, heartbeat.body);
+      assert.equal(status.report.body, doc);
       assert.equal(status.report.sent, true);
 
       const publicKey = JSON.parse(registration.body).key as string;
@@ -284,16 +292,10 @@ it.effect("a heartbeat reports provider state only and is signed by the device k
       const decoded = Base64Url.decode(sig);
       assert.equal(decoded._tag, "Success");
       const signature = decoded._tag === "Success" ? decoded.success : new Uint8Array();
-      // Cloud's beatMessage (apps/source/source.go), written out by hand for these fields.
-      const expected =
-        "hanzo-source-heartbeat/1\n" +
-        "src_1\n" +
-        "1970-01-01T00:00:00.000Z\n" +
-        `${JSON.parse(heartbeat.body).version}\n` +
-        "https://zap.hanzo.ai/v1/dev/zap/src_1\n" +
-        "0\n" +
-        "claude,claude,login,ready,max,true\n" +
-        "codex,codex,login,needs_login,,true\n";
+      const expected = DesktopLink.beatMessage(
+        "src_1",
+        yield* Effect.promise(() => sha256Hex(doc)),
+      );
       const verified = yield* Effect.promise(() =>
         globalThis.crypto.subtle.verify(
           "Ed25519",
@@ -320,7 +322,7 @@ it.effect("a 410 on the next heartbeat unlinks and clears the local state", () =
       replies.heartbeat = 410;
       yield* TestClock.adjust("30 seconds");
       const heartbeat = yield* Queue.take(requests);
-      assert.equal(heartbeat.path, "/v1/machines/src_1/heartbeat");
+      assert.equal(heartbeat.path, "/v1/devices/src_1/heartbeat");
       const status = yield* desktopLink.status;
       assert.equal(status.desktop, null);
       assert.equal(secrets.has("desktop-link"), false);
@@ -341,9 +343,9 @@ it.effect("a 404 on a heartbeat registers the desktop again and keeps the link",
       replies.heartbeat = 404;
       yield* TestClock.adjust("30 seconds");
       const heartbeat = yield* Queue.take(requests);
-      assert.equal(heartbeat.path, "/v1/machines/src_1/heartbeat");
+      assert.equal(heartbeat.path, "/v1/devices/src_1/heartbeat");
       const register = yield* Queue.take(requests);
-      assert.equal(register.path, "/v1/machines");
+      assert.equal(register.path, "/v1/devices");
       const status = yield* desktopLink.status;
       assert.notEqual(status.desktop, null);
       assert.equal(secrets.has("desktop-link"), true);
@@ -363,7 +365,7 @@ it.effect("unlinking revokes the desktop at Hanzo and forgets the link", () =>
       yield* Queue.take(requests);
       const status = yield* desktopLink.unlink;
       const revoke = yield* Queue.take(requests);
-      assert.deepInclude(revoke, { method: "DELETE", path: "/v1/machines/src_1" });
+      assert.deepInclude(revoke, { method: "DELETE", path: "/v1/devices/src_1" });
       assert.equal(status.desktop, null);
       assert.equal(secrets.has("desktop-link"), false);
     }).pipe(Effect.provide(layer));
@@ -376,9 +378,9 @@ it.effect("a signed-in desktop links itself on start", () =>
     yield* Effect.gen(function* () {
       const desktopLink = yield* DesktopLink.DesktopLink;
       const register = yield* Queue.take(requests);
-      assert.deepInclude(register, { method: "POST", path: "/v1/machines" });
+      assert.deepInclude(register, { method: "POST", path: "/v1/devices" });
       const heartbeat = yield* Queue.take(requests);
-      assert.equal(heartbeat.path, "/v1/machines/src_1/heartbeat");
+      assert.equal(heartbeat.path, "/v1/devices/src_1/heartbeat");
       const status = yield* desktopLink.status;
       assert.equal(status.desktop?.id, "src_1");
       assert.equal(secrets.has("desktop-link"), true);
@@ -391,19 +393,19 @@ it.effect("a desktop unlinked on purpose stays unlinked while signed in", () =>
     const { requests, secrets, layer } = yield* makeHarness({ signedIn: true });
     yield* Effect.gen(function* () {
       const desktopLink = yield* DesktopLink.DesktopLink;
-      assert.equal((yield* Queue.take(requests)).path, "/v1/machines");
-      assert.equal((yield* Queue.take(requests)).path, "/v1/machines/src_1/heartbeat");
+      assert.equal((yield* Queue.take(requests)).path, "/v1/devices");
+      assert.equal((yield* Queue.take(requests)).path, "/v1/devices/src_1/heartbeat");
       yield* desktopLink.unlink;
       assert.deepInclude(yield* Queue.take(requests), {
         method: "DELETE",
-        path: "/v1/machines/src_1",
+        path: "/v1/devices/src_1",
       });
       assert.equal(secrets.has("desktop-link-declined"), true);
       // The next passes of the loop find the declined marker and do not register again.
       yield* TestClock.adjust("30 seconds");
       yield* TestClock.adjust("30 seconds");
       const later = yield* Queue.clear(requests);
-      assert.isFalse(later.some((request) => request.path === "/v1/machines"));
+      assert.isFalse(later.some((request) => request.path === "/v1/devices"));
       assert.equal((yield* desktopLink.status).desktop, null);
       // Linking again by hand clears the marker.
       yield* desktopLink.link({});
@@ -426,7 +428,7 @@ it.effect("a usage report drops the account, codes the error, and is signed over
       yield* TestClock.adjust("30 seconds");
       yield* Queue.take(requests);
       const usage = yield* Queue.take(requests);
-      assert.equal(usage.path, "/v1/machines/src_1/usage");
+      assert.equal(usage.path, "/v1/devices/src_1/usage");
       const report = JSON.parse(usage.body);
       assert.equal(report.deviceId, "src_1");
       assert.equal(report.version, 1);
@@ -536,7 +538,7 @@ it.effect("an API key's value is sent to Hanzo once and is in no file this deskt
       const sent = [];
       while ((yield* Queue.size(requests)) > 0) sent.push(yield* Queue.take(requests));
       const post = sent.find(
-        (request) => request.path === "/v1/machines/accounts" && request.method === "POST",
+        (request) => request.path === "/v1/devices/accounts" && request.method === "POST",
       );
       assert.equal(JSON.parse(post?.body ?? "{}").value, SECRET_KEY_VALUE);
       for (const [, bytes] of secrets) {
@@ -553,27 +555,12 @@ it.effect("an API key's value is sent to Hanzo once and is in no file this deskt
   }).pipe(Effect.provide(NodeServices.layer)),
 );
 
-it("a heartbeat's signed bytes are the ones cloud's beatMessage builds", () => {
+it("a heartbeat's signed bytes are the ones cloud's beatMessage builds", async () => {
+  // cloud apps/device/dispatch_test.go TestHeartbeatMessageIsByteExact.
+  const doc = '{"at":"2026-11-20T10:00:00Z","version":"1.8.4","zap":"","providers":[],"busy":0}';
   assert.equal(
-    DesktopLink.beatMessage({
-      id: "src_0123456789abcdef0123456789abcdef",
-      at: "2026-11-20T10:00:00Z",
-      version: "1.8.4",
-      zap: "https://mac.example/zap",
-      busy: 0,
-      providers: [
-        {
-          provider: "claude",
-          instance: "claude-1",
-          kind: "login",
-          state: "ready",
-          plan: "max",
-          shared: true,
-        },
-        { provider: "openai", instance: "key-1", kind: "key", state: "limited", shared: false },
-      ],
-    }),
-    "hanzo-source-heartbeat/1\nsrc_0123456789abcdef0123456789abcdef\n2026-11-20T10:00:00Z\n1.8.4\nhttps://mac.example/zap\n0\nclaude,claude-1,login,ready,max,true\nopenai,key-1,key,limited,,false\n",
+    DesktopLink.beatMessage("dev_0123456789abcdef0123456789abcdef", await sha256Hex(doc)),
+    "hanzo-source-heartbeat/2\ndev_0123456789abcdef0123456789abcdef\n4981f45477ae97110fc33cc7ef4e46190ce3030f2c3c136beafd9c8b4b508ab2\n",
   );
 });
 
@@ -589,17 +576,17 @@ it.effect(
         yield* Queue.take(requests);
         const first = yield* Queue.take(requests);
         // Nothing stored yet: a claude login is shared with the owner's own surfaces by default.
-        assert.equal(JSON.parse(first.body).providers[0].shared, true);
+        assert.equal(JSON.parse(JSON.parse(first.body).beat).providers[0].shared, true);
 
         const off = yield* desktopLink.setShared("claude", false);
         assert.equal(off.providers.find((row) => row.instance === "claude")?.shared, false);
         const beatOff = yield* Queue.take(requests);
-        assert.equal(JSON.parse(beatOff.body).providers[0].shared, false);
-        assert.equal(JSON.parse(beatOff.body).providers[0].shareable, undefined);
+        assert.equal(JSON.parse(JSON.parse(beatOff.body).beat).providers[0].shared, false);
+        assert.equal(JSON.parse(JSON.parse(beatOff.body).beat).providers[0].shareable, undefined);
 
         yield* desktopLink.setShared("claude", true);
         const beatOn = yield* Queue.take(requests);
-        assert.equal(JSON.parse(beatOn.body).providers[0].shared, true);
+        assert.equal(JSON.parse(JSON.parse(beatOn.body).beat).providers[0].shared, true);
 
         const refused = yield* desktopLink.setShared("not-an-instance", true).pipe(Effect.flip);
         assert.equal(refused.reason, "rejected");
