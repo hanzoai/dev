@@ -250,6 +250,53 @@ describe("extractTerminalLinks", () => {
     ]);
   });
 
+  it.each([
+    [
+      "README.rst:4: (WARNING/2) Inline interpreted text or phrase reference start-string without end-string.",
+      "README.rst:4",
+    ],
+    [
+      'notes.txt:3: (ERROR/3) Content block expected for the "note" directive; none found.',
+      "notes.txt:3",
+    ],
+    ["README.rst:4: D001 Line too long", "README.rst:4"],
+    ["notes.txt:5: D005 No newline at end of file", "notes.txt:5"],
+    ["bad.c:2:  [5] (buffer) gets:", "bad.c:2"],
+    ["bad.md:3: MD001 Header levels should only increment by one level at a time", "bad.md:3"],
+  ])("opens diagnostic file link %j at its line", (line, text) => {
+    expect(extractTerminalLinks(line)).toContainEqual({
+      kind: "path",
+      text,
+      start: 0,
+      end: text.length,
+    });
+  });
+
+  it.each([
+    [
+      "possible bashism in build.sh line 3 (exponentiation is not POSIX):",
+      "build.sh",
+      "build.sh:3",
+    ],
+    [
+      "possible bashism in postinst line 3 (exponentiation is not POSIX):",
+      "postinst",
+      "postinst:3",
+    ],
+    ["./deploy.fish (line 12): ", "./deploy.fish", "./deploy.fish:12"],
+    [
+      "~/.config/fish/config.fish (line 12): ",
+      "~/.config/fish/config.fish",
+      "~/.config/fish/config.fish:12",
+    ],
+    ["see ./deploy.fish (line 12", "./deploy.fish", "./deploy.fish"],
+  ])("opens trailing-line diagnostic %j", (line, path, text) => {
+    const start = line.indexOf(path);
+    expect(extractTerminalLinks(line)).toEqual([
+      { kind: "path", text, start, end: start + path.length },
+    ]);
+  });
+
   it("keeps a question mark inside a filesystem path", () => {
     const path = "/tmp/report?draft";
     expect(extractTerminalLinks(`wrote ${path}`)).toEqual([

@@ -3424,7 +3424,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "på datorn som öppnade den här sidan"]
+      "c": [
+        " ",
+        "på datorn som öppnade den här sidan"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3436,7 +3439,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· den som kör den får den här åtkomsten"]
+      "c": [
+        " ",
+        "· den som kör den får den här åtkomsten"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Godkänn bara en inloggning som du själv precis har startat.",
@@ -12573,5 +12579,13 @@
   "faa3bb26abb39c93": "Granskningsguiden misslyckades",
   "b7df38b7d8792d78": "Öppna guiden",
   "9e91e9a77b664e4e": "Kunde inte starta en granskningsguide",
-  "77fa347008042e27": "utloggad — logga in"
+  "77fa347008042e27": "utloggad — logga in",
+  "58bb48988d5d5c9c": "Använd samma bredd för högerpanelen i varje tråd. När avstängt behåller varje tråd sin egen bredd.",
+  "692c57ea47ecfac8": "Återställ delad panelbredd till standard",
+  "b910f8e02f202295": "Använd samma bredd för högerpanelen i varje tråd",
+  "5dd9a426b6af4fc3": "Delad panelbredd",
+  "302953e0c6e1da31": "höger sida panel diff ändringar webbläsare ändra storlek storlek varje alla trådar",
+  "271a9e10a4c60ee6": "Dölj identifierade e-postadresser, IP-adresser och API-nycklar på skärmen. Vissa uppgifter kan fortfarande synas. Text som skickas och kopieras förblir oförändrad.",
+  "cb25497699a78e69": "Sändningsläge",
+  "5b413206473938d2": "strömning skärmdelning integritet hemligheter"
 }

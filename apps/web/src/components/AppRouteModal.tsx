@@ -43,6 +43,13 @@ export function AppRouteModal({ label, children }: { label: string; children: Re
       disablePointerDismissal
       onOpenChange={(nextOpen, eventDetails) => {
         if (nextOpen) return;
+        // Some IMEs cancel composition with an Escape that reports keyCode 229.
+        if (
+          eventDetails.reason === "escape-key" &&
+          (eventDetails.event.isComposing || eventDetails.event.keyCode === 229)
+        ) {
+          return eventDetails.cancel();
+        }
         // Esc from a layer outside Base UI (the account modal) is that layer's to handle.
         const target = eventDetails.event.target;
         if (

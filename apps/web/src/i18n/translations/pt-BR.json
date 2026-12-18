@@ -3424,7 +3424,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "no computador que abriu esta página"]
+      "c": [
+        " ",
+        "no computador que abriu esta página"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3436,7 +3439,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· quem executar recebe este acesso"]
+      "c": [
+        " ",
+        "· quem executar recebe este acesso"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Aprove apenas um login que você acabou de iniciar.",
@@ -12565,5 +12571,13 @@
   "faa3bb26abb39c93": "O guia de revisão falhou",
   "b7df38b7d8792d78": "Abrir guia",
   "9e91e9a77b664e4e": "Não foi possível iniciar um guia de revisão",
-  "77fa347008042e27": "desconectado — entrar"
+  "77fa347008042e27": "desconectado — entrar",
+  "58bb48988d5d5c9c": "Usa uma única largura do painel direito em todas as threads. Quando desativado, cada thread mantém sua própria largura.",
+  "692c57ea47ecfac8": "Redefinir a largura de painel compartilhada para o padrão",
+  "b910f8e02f202295": "Usar a mesma largura do painel direito em todas as threads",
+  "5dd9a426b6af4fc3": "Largura de painel compartilhada",
+  "302953e0c6e1da31": "direito lateral painel diff alterações navegador redimensionar tamanho cada todas threads",
+  "271a9e10a4c60ee6": "Oculta na tela os e-mails, endereços IP e chaves de API detectados. Alguns detalhes podem continuar visíveis. O texto enviado e copiado permanece inalterado.",
+  "cb25497699a78e69": "Modo de transmissão",
+  "5b413206473938d2": "streaming compartilhamento de tela privacidade segredos"
 }

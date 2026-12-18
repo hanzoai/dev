@@ -3424,7 +3424,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "auf dem Computer, der diese Seite geöffnet hat"]
+      "c": [
+        " ",
+        "auf dem Computer, der diese Seite geöffnet hat"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3436,7 +3439,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· wer es ausführt, erhält diesen Zugriff"]
+      "c": [
+        " ",
+        "· wer es ausführt, erhält diesen Zugriff"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Genehmige nur eine Anmeldung, die du gerade selbst gestartet hast.",
@@ -12566,5 +12572,13 @@
   "faa3bb26abb39c93": "Review-Leitfaden fehlgeschlagen",
   "b7df38b7d8792d78": "Leitfaden öffnen",
   "9e91e9a77b664e4e": "Review-Leitfaden konnte nicht gestartet werden",
-  "77fa347008042e27": "abgemeldet — anmelden"
+  "77fa347008042e27": "abgemeldet — anmelden",
+  "58bb48988d5d5c9c": "In jedem Thread dieselbe Breite für das rechte Panel verwenden. Wenn deaktiviert, behält jeder Thread seine eigene Breite.",
+  "692c57ea47ecfac8": "Gemeinsame Panelbreite auf Standard zurücksetzen",
+  "b910f8e02f202295": "In jedem Thread dieselbe Breite für das rechte Panel verwenden",
+  "5dd9a426b6af4fc3": "Gemeinsame Panelbreite",
+  "302953e0c6e1da31": "rechts Seite Panel Diff Änderungen Browser Größe anpassen alle jeder Threads",
+  "271a9e10a4c60ee6": "Erkannte E-Mail-Adressen, IP-Adressen und API-Schlüssel auf dem Bildschirm ausblenden. Einige Details können sichtbar bleiben. Gesendeter und kopierter Text bleibt unverändert.",
+  "cb25497699a78e69": "Übertragungsmodus",
+  "5b413206473938d2": "Streaming Bildschirmfreigabe Datenschutz Geheimnisse"
 }
