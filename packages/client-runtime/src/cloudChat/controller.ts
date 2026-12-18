@@ -801,8 +801,37 @@ export function createCloudChatController(input: {
         emit();
         return;
       }
+      const auth = await input.getAuth().catch(() => ({ accessToken: null }) as CloudChatAuth);
+      if (nav !== navigationSeq) return;
+      const localList = (await input.store?.load(ownerOf(auth)).catch(() => [])) ?? [];
+      if (nav !== navigationSeq) return;
+      const stored =
+        localList.find((t) => t.key === threadId || t.remoteId === threadId) ?? null;
+      if (stored !== null && stored.messages.length > 0) {
+        const session = makeSession(stored.key, {
+          remoteId: stored.remoteId,
+          messages: stored.messages,
+          synced: stored.synced,
+          sync: stored.remoteId ? "synced" : "local",
+          ghost: false,
+        });
+        sessions.set(stored.key, session);
+        selectedKey = stored.key;
+        draftGhost = false;
+        draftError = null;
+        emit();
+        return;
+      }
+      // Client-local thread keys (`t-<base36>`, `local-*`) are never backend conversation IDs.
+      if (/^(?:local-|t-[a-z0-9]{10,}$)/i.test(threadId)) {
+        selectedKey = null;
+        draftGhost = false;
+        draftError = null;
+        emit();
+        return;
+      }
       try {
-        const messages = await loadChatThread(await input.getAuth(), threadId, input.options);
+        const messages = await loadChatThread(auth, threadId, input.options);
         if (nav !== navigationSeq) return;
         const alreadyLive = findLiveSession(threadId);
         if (
@@ -833,15 +862,23 @@ export function createCloudChatController(input: {
         emit();
       } catch (cause) {
         if (nav !== navigationSeq) return;
+        const kind = kindOf(cause);
+        if (kind === "unavailable") {
+          selectedKey = null;
+          draftGhost = false;
+          draftError = null;
+          emit();
+          return;
+        }
         if (selectedKey !== null) {
           const current = sessions.get(selectedKey);
           if (current) {
-            current.error = kindOf(cause);
+            current.error = kind;
             emit();
             return;
           }
         }
-        draftError = kindOf(cause);
+        draftError = kind;
         emit();
       }
     },
