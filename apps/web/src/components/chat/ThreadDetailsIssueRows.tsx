@@ -1,5 +1,6 @@
 import { threadIssueKeyOf, type ScopedThreadRef, type ThreadIssueLink } from "@hanzo/dev-contracts";
-import { useGT } from "gt-react";
+import { formatCount } from "@hanzo/dev-shared/usageFormat";
+import { useGT, useLocale } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 import type { MouseEvent } from "react";
 
@@ -36,6 +37,7 @@ function LinkedIssueRow({
   onOpen: (() => void) | undefined;
 }) {
   const gt = useGT();
+  const locale = useLocale();
   const configs = useServerConfigs();
   const detail = useLinkedIssueDetail(threadRef.environmentId, link, mountScope);
   const trackerPresentation = issueTrackerPresentation(link.tracker);
@@ -74,7 +76,7 @@ function LinkedIssueRow({
         className="inline-flex shrink-0 items-center gap-0.5 tabular-nums"
       >
         <MessageSquareIcon aria-hidden className="size-3" />
-        <span aria-hidden>{detail.commentCount}</span>
+        <span aria-hidden>{formatCount(detail.commentCount, locale)}</span>
       </span>
     ) : null;
   const trackerIcon = (

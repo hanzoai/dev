@@ -30,12 +30,34 @@ export interface WrappedTerminalLinkLine {
 const URL_PATTERN = /https?:\/\/[^\s"'`<>]+/giu;
 // The default PowerShell prompt delimits its unquoted path with `PS ` and `>`.
 const POWERSHELL_PROMPT_PATH_PATTERN = /^PS ((?:[A-Za-z]:[\\/]|\\\\|\/)[^>\r\n]*)>/u;
+const BARE_CHAR = String.raw`[\p{L}\p{M}\p{N}._$+@-]`;
+// Docutils (rst2html, rstcheck) names a reStructuredText file as given, with the level after the line,
+// e.g. `README.rst:4: (WARNING/2) Inline interpreted text ...`, and doc8 the same with its code,
+// e.g. `README.rst:4: D001 Line too long`.
+const DOCUTILS_LOCATION_PATTERN = new RegExp(
+  String.raw`^(?!-:)${BARE_CHAR}+:\d+(?=: (?:\((?:DEBUG|INFO|WARNING|ERROR|SEVERE)\/[0-4]\)|D00[0-5]) )`,
+  "gu",
+);
+// checkbashisms names a shell script as given, e.g. `possible bashism in build.sh line 3 (...):`.
+const CHECKBASHISMS_FILE_PATTERN = new RegExp(
+  String.raw`(?<=^possible bashism in )${BARE_CHAR}+(?= line \d+ \()`,
+  "gu",
+);
+// flawfinder names a C or C++ file as given, with the risk level and category after the line,
+// e.g. `bad.c:2:  [5] (buffer) gets:`.
+const FLAWFINDER_LOCATION_PATTERN = new RegExp(
+  String.raw`^(?!-:)${BARE_CHAR}+:\d+(?=:  \[[0-5]\] \([a-z]+\) )`,
+  "gu",
+);
+// Trailing line references after a path: ` line 3` (checkbashisms) or ` (line 12)` (fish).
+const LINE_AFTER_PATH_PATTERN = /^(?: line | \((?=line \d+\))line )(\d+)\b/u;
+
 // Bare paths start only at a segment boundary: hover detection runs this on
 // every frame, so separator-free output must not be rescanned at every suffix.
 // Parenthesized path segments need a following slash to distinguish compiler locations.
-// A bare `name.ext` needs `:line:col` or a TS location after it, so prose and `host:port` stay text.
+// A bare `name.ext` needs `:line:col`, a TS location, or an mdl `:line: MDnnn ` rule after it, so prose and `host:port` stay text.
 const FILE_PATH_PATTERN =
-  /(?:~[\\/]|\.{1,2}[\\/]|\/|[A-Za-z]:[\\/]|\\\\)[^\s"'`<>]+|(?<![\p{L}\p{M}\p{N}._$+@-])[\p{L}\p{M}\p{N}._$+@-]+(?:(?:[\\/](?:[\p{L}\p{M}\p{N}._$+@-]|\[{1,2}[\p{L}\p{M}\p{N}._-]+\]{1,2}|\([\p{L}\p{M}\p{N}._-]+\)(?=[\\/]))+)+|\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=:\d+:\d|\(\d+,\d+\):\s+(?:error|warning) TS\d+:))(?:(?::\d+){1,2}|\(\d+,\d+\)(?=:\s+(?:error|warning) TS\d+:))?/gu;
+  /(?:~[\\/]|\.{1,2}[\\/]|\/|[A-Za-z]:[\\/]|\\\\)[^\s"'`<>]+|(?<![\p{L}\p{M}\p{N}._$+@-])[\p{L}\p{M}\p{N}._$+@-]+(?:(?:[\\/](?:[\p{L}\p{M}\p{N}._$+@-]|\[{1,2}[\p{L}\p{M}\p{N}._-]+\]{1,2}|\([\p{L}\p{M}\p{N}._-]+\)(?=[\\/]))+)+|\.\p{L}[\p{L}\p{M}\p{N}_-]*(?=:\d+:\d|\(\d+,\d+\):\s+(?:error|warning) TS\d+:|(?<=\.(?:md|markdown)):\d+: MD\d{3} ))(?:(?::\d+){1,2}|\(\d+,\d+\)(?=:\s+(?:error|warning) TS\d+:))?/gu;
 const QUOTED_FILE_PATH_PATTERN =
   /(["'`])(?<path>(?:~[\\/]|\.{1,2}[\\/]|\/|[A-Za-z]:[\\/]|\\\\|[\p{L}\p{M}\p{N}._ -]+[\\/])[^\r\n]*?|[\p{L}\p{M}\p{N}._ -]+\.[\p{L}\p{M}\p{N}_-]+(?::\d+){0,2})\1(?<position>(?::\d+){0,2})/gu;
 const TRAILING_PUNCTUATION_PATTERN = /[.,;!?]+$/;
@@ -98,12 +120,19 @@ function collectMatches(
     if (trimmed.length === 0) continue;
     if (kind === "path" && isTerminalUrl(trimmed)) continue;
 
+    const trailing = line.slice(start + trimmed.length);
+    const trailingLine =
+      kind === "path" && !/:\d+(?::\d+)?$/u.test(trimmed)
+        ? LINE_AFTER_PATH_PATTERN.exec(trailing)?.[1]
+        : undefined;
     const candidate: TerminalLinkMatch = {
       kind,
       text:
-        kind === "path" && /^:\s+(?:error|warning) TS\d+:/u.test(line.slice(start + trimmed.length))
+        kind === "path" && /^:\s+(?:error|warning) TS\d+:/u.test(trailing)
           ? trimmed.replace(/\((\d+),(\d+)\)$/, ":$1:$2")
-          : trimmed,
+          : trailingLine
+            ? `${trimmed}:${trailingLine}`
+            : trimmed,
       start,
       // A position outside quotes spans the closing quote in the terminal buffer.
       end: start + trimmed.length + (rawMatch.groups?.position ? 1 : 0),
@@ -136,12 +165,41 @@ export function extractTerminalLinks(line: string): TerminalLinkMatch[] {
     ...promptMatches,
     ...urlMatches,
   ]);
-  const pathMatches = collectMatches(line, "path", FILE_PATH_PATTERN, [
+  const docutilsMatches = collectMatches(line, "path", DOCUTILS_LOCATION_PATTERN, [
     ...promptMatches,
     ...urlMatches,
     ...quotedMatches,
   ]);
-  return [...promptMatches, ...urlMatches, ...quotedMatches, ...pathMatches]
+  const checkbashismsMatches = collectMatches(line, "path", CHECKBASHISMS_FILE_PATTERN, [
+    ...promptMatches,
+    ...urlMatches,
+    ...quotedMatches,
+    ...docutilsMatches,
+  ]);
+  const flawfinderMatches = collectMatches(line, "path", FLAWFINDER_LOCATION_PATTERN, [
+    ...promptMatches,
+    ...urlMatches,
+    ...quotedMatches,
+    ...docutilsMatches,
+    ...checkbashismsMatches,
+  ]);
+  const pathMatches = collectMatches(line, "path", FILE_PATH_PATTERN, [
+    ...promptMatches,
+    ...urlMatches,
+    ...quotedMatches,
+    ...docutilsMatches,
+    ...checkbashismsMatches,
+    ...flawfinderMatches,
+  ]);
+  return [
+    ...promptMatches,
+    ...urlMatches,
+    ...quotedMatches,
+    ...docutilsMatches,
+    ...checkbashismsMatches,
+    ...flawfinderMatches,
+    ...pathMatches,
+  ]
     .filter(
       (match) =>
         match.kind === "url" ||

@@ -1,4 +1,6 @@
 import type { EnvironmentIssueEntry } from "@hanzo/dev-client-runtime/issue-list";
+import { formatCount } from "@hanzo/dev-shared/usageFormat";
+import { useLocale } from "gt-react";
 import { MessageSquareIcon } from "lucide-react";
 import { memo } from "react";
 
@@ -40,6 +42,7 @@ function IssueRowImpl({
   environmentLabel?: string | undefined;
   onSelect: (entry: IssueRowTarget) => void;
 }) {
+  const locale = useLocale();
   const tracker = issueTrackerPresentation(entry.tracker);
   return (
     <div
@@ -74,7 +77,7 @@ function IssueRowImpl({
               {entry.commentCount > 0 ? (
                 <span className="inline-flex items-center gap-0.5 tabular-nums">
                   <MessageSquareIcon aria-hidden className="size-3" />
-                  {entry.commentCount}
+                  {formatCount(entry.commentCount, locale)}
                 </span>
               ) : null}
             </>

@@ -11,6 +11,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 import { afterEach, describe, expect, vi } from "vite-plus/test";
 
+import * as ProcessRunner from "../processRunner.ts";
 import * as RemoteOpenTargets from "./RemoteOpenTargets.ts";
 
 afterEach(() => {
@@ -77,15 +78,35 @@ const resolveTargets = (input: {
   readonly sshd: { readonly ipv4: boolean; readonly ipv6: boolean; readonly tailnet?: boolean };
   readonly tailscale: { readonly status: CommandResult; readonly prefs: CommandResult };
   readonly hostname: string;
+  readonly platform?: NodeJS.Platform;
+  readonly localHostName?: string;
   readonly username?: string | null;
 }) => {
+  const processRunnerLayer = Layer.succeed(ProcessRunner.ProcessRunner, {
+    run: (options) =>
+      Effect.succeed({
+        code: ChildProcessSpawner.ExitCode(
+          options.command === "scutil" && input.localHostName !== undefined ? 0 : 1,
+        ),
+        stdout: input.localHostName ?? "",
+        stderr: "",
+        stdoutTruncated: false,
+        stderrTruncated: false,
+        stdoutInvalidUtf8: false,
+        stderrInvalidUtf8: false,
+        timedOut: false,
+      }),
+  });
   const resolve = Effect.flatMap(RemoteOpenTargets.RemoteOpenTargets, (service) =>
     service.resolveTargets(),
   ).pipe(
     Effect.provideService(HostProcess.Hostname, input.hostname),
+    Effect.provideService(HostProcess.Platform, input.platform ?? "linux"),
     Effect.provide(
       RemoteOpenTargets.layer.pipe(
-        Layer.provide(Layer.mergeAll(layerNet(input.sshd), layerSpawner(input.tailscale))),
+        Layer.provide(
+          Layer.mergeAll(layerNet(input.sshd), layerSpawner(input.tailscale), processRunnerLayer),
+        ),
       ),
     ),
   );
@@ -197,6 +218,20 @@ describe("RemoteOpenTargets", () => {
         username: "hanzo-user",
       });
       expect(targets).toEqual([{ kind: "mdns", host: "bb-1.local", username: "hanzo-user" }]);
+    }),
+  );
+
+  it.effect("advertises a Mac's Bonjour Local Hostname when it differs from hostname", () =>
+    Effect.gen(function* () {
+      const targets = yield* resolveTargets({
+        sshd: { ipv4: true, ipv6: false },
+        tailscale: TAILSCALE_DOWN,
+        platform: "darwin",
+        hostname: "buildbox",
+        localHostName: "studio",
+        username: "hanzo-user",
+      });
+      expect(targets).toEqual([{ kind: "mdns", host: "studio.local", username: "hanzo-user" }]);
     }),
   );
 });

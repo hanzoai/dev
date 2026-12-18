@@ -6,6 +6,7 @@ import {
 } from "@hanzo/dev-shared/model";
 import type { SharedIdentitySnapshot } from "@hanzo/dev-shared/hanzoSharedIdentity";
 import * as HostProcess from "@hanzo/dev-shared/HostProcess";
+import { resolveCommandPath } from "@hanzo/dev-shared/shell";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
@@ -163,76 +164,180 @@ export const mergeCuratedHanzoModels = (
   return Array.from(bySlug.values());
 };
 
-export const resolveDefaultHanzoGenBinary = Effect.fn(
-  "hanzoLocalIdentity.resolveDefaultHanzoGenBinary",
-)(function* () {
+const isScriptShimPath = (resolvedPath: string): boolean => /\.(?:m|c)?js$/iu.test(resolvedPath);
+
+const existingNativeCandidate = Effect.fn("hanzoLocalIdentity.existingNativeCandidate")(function* (
+  candidates: ReadonlyArray<string>,
+) {
   const fs = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  const home = yield* HostProcess.HomeDirectory;
-  const candidates = [
-    path.join(home, ".local", "bin", "gen"),
-    path.join(home, ".local", "bin", "hanzo-gen"),
-    path.join(home, ".hanzo", "bin", "gen"),
-    "/opt/homebrew/bin/gen",
-    "/opt/homebrew/bin/hanzo-gen",
-    "/usr/local/bin/gen",
-    "/usr/local/bin/hanzo-gen",
-  ];
   for (const candidate of candidates) {
     if (yield* fs.exists(candidate).pipe(Effect.orElseSucceed(() => false))) {
+      const resolved = yield* fs.realPath(candidate).pipe(Effect.orElseSucceed(() => candidate));
+      if (isScriptShimPath(resolved)) {
+        continue;
+      }
       return candidate;
     }
   }
   return null;
 });
 
-export const resolveDefaultHanzoBinary = Effect.fn("hanzoLocalIdentity.resolveDefaultHanzoBinary")(
+export const resolveDefaultHanzoGenBinary = Effect.fn(
+  "hanzoLocalIdentity.resolveDefaultHanzoGenBinary",
+)(function* () {
+  const path = yield* Path.Path;
+  const home = yield* HostProcess.HomeDirectory;
+  const platform = yield* HostProcess.Platform;
+  const env = yield* HostProcess.Environment;
+  const exe = platform === "win32" ? ".exe" : "";
+  const candidates = [
+    path.join(home, ".local", "bin", `gen${exe}`),
+    path.join(home, ".local", "bin", `hanzo-gen${exe}`),
+    path.join(home, ".hanzo", "bin", `gen${exe}`),
+    path.join(home, ".hanzo", "bin", `hanzo-gen${exe}`),
+    ...(platform === "win32"
+      ? []
+      : [
+          "/opt/homebrew/bin/gen",
+          "/opt/homebrew/bin/hanzo-gen",
+          "/usr/local/bin/gen",
+          "/usr/local/bin/hanzo-gen",
+        ]),
+  ];
+  const fromKnown = yield* existingNativeCandidate(candidates);
+  if (fromKnown) return fromKnown;
+  for (const command of ["gen", "hanzo-gen"]) {
+    const resolved = yield* resolveCommandPath(command, { env }).pipe(
+      Effect.orElseSucceed(() => null),
+    );
+    if (resolved) {
+      return resolved;
+    }
+  }
+  return null;
+});
+
+const resolveDefaultHanzoBinary = Effect.fn("hanzoLocalIdentity.resolveDefaultHanzoBinary")(
   function* () {
-    const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const home = yield* HostProcess.HomeDirectory;
+    const platform = yield* HostProcess.Platform;
+    const exe = platform === "win32" ? ".exe" : "";
     const candidates = [
-      path.join(home, ".local", "bin", "hanzo"),
-      path.join(home, ".hanzo", "bin", "hanzo"),
-      "/opt/homebrew/bin/hanzo",
-      "/usr/local/bin/hanzo",
+      path.join(home, ".local", "bin", `hanzo${exe}`),
+      path.join(home, ".hanzo", "bin", `hanzo${exe}`),
+      ...(platform === "win32" ? [] : ["/opt/homebrew/bin/hanzo", "/usr/local/bin/hanzo"]),
     ];
-    for (const candidate of candidates) {
-      if (yield* fs.exists(candidate).pipe(Effect.orElseSucceed(() => false))) {
-        const resolved = yield* fs.realPath(candidate).pipe(Effect.orElseSucceed(() => candidate));
-        if (/\.(?:m|c)?js$/iu.test(resolved)) {
-          continue;
-        }
-        return candidate;
-      }
-    }
-    return "hanzo";
+    return (yield* existingNativeCandidate(candidates)) ?? "hanzo";
   },
 );
 
-export const resolveDefaultHanzoDevBinary = Effect.fn(
-  "hanzoLocalIdentity.resolveDefaultHanzoDevBinary",
-)(function* () {
-  const fs = yield* FileSystem.FileSystem;
+interface ResolvedNativeHanzoGenRuntime {
+  readonly appServerBinary: string;
+  readonly genBinary: string | null;
+  readonly hanzoCliBinary: string | null;
+}
+
+const DEFAULT_HANZO_BINARY_NAMES = new Set([
+  "",
+  "hanzo",
+  "hanzo.exe",
+  "gen",
+  "gen.exe",
+  "hanzo-gen",
+  "hanzo-gen.exe",
+  "dev",
+  "dev.exe",
+  "hanzo-dev",
+  "hanzo-dev.exe",
+]);
+
+/**
+ * Resolves the native `gen` (`hanzo-gen`) runtime for HanzoDriver and HanzoGenDriver.
+ * Prefers standalone `gen` (`["app-server"]`) and falls back to `hanzo` CLI (`["gen", "app-server"]`)
+ * when `gen` is not installed standalone on PATH.
+ */
+export const resolveNativeHanzoGenRuntime = Effect.fn(
+  "hanzoLocalIdentity.resolveNativeHanzoGenRuntime",
+)(function* (configuredBinaryPath?: string) {
   const path = yield* Path.Path;
-  const home = yield* HostProcess.HomeDirectory;
-  const candidates = [
-    path.join(home, ".local", "bin", "dev"),
-    path.join(home, ".hanzo", "bin", "dev"),
-    path.join(home, ".local", "bin", "hanzo-dev"),
-    "/opt/homebrew/bin/dev",
-    "/opt/homebrew/bin/hanzo-dev",
-    "/usr/local/bin/dev",
-    "/usr/local/bin/hanzo-dev",
-  ];
-  for (const candidate of candidates) {
-    if (yield* fs.exists(candidate).pipe(Effect.orElseSucceed(() => false))) {
-      const resolved = yield* fs.realPath(candidate).pipe(Effect.orElseSucceed(() => candidate));
-      if (/\.(?:m|c)?js$/iu.test(resolved)) {
-        continue;
-      }
-      return candidate;
+  const platform = yield* HostProcess.Platform;
+  const exe = platform === "win32" ? ".exe" : "";
+  const configured = configuredBinaryPath?.trim() ?? "";
+  const hasPathSeparator = configured.includes("/") || configured.includes("\\");
+  const baseName = configured.replace(/\\/g, "/").split("/").pop()?.toLowerCase() ?? "";
+
+  if (configured && !DEFAULT_HANZO_BINARY_NAMES.has(baseName)) {
+    return {
+      appServerBinary: configured,
+      genBinary: null,
+      hanzoCliBinary: null,
+    } satisfies ResolvedNativeHanzoGenRuntime;
+  }
+
+  if (
+    hasPathSeparator &&
+    (baseName === "gen" ||
+      baseName === "gen.exe" ||
+      baseName === "hanzo-gen" ||
+      baseName === "hanzo-gen.exe")
+  ) {
+    const hanzoCliBinary = yield* resolveDefaultHanzoBinary();
+    return {
+      appServerBinary: configured,
+      genBinary: configured,
+      hanzoCliBinary,
+    } satisfies ResolvedNativeHanzoGenRuntime;
+  }
+
+  if (hasPathSeparator && (baseName === "hanzo" || baseName === "hanzo.exe")) {
+    const dir = path.dirname(configured);
+    const siblingGen = yield* existingNativeCandidate([
+      path.join(dir, `gen${exe}`),
+      path.join(dir, `hanzo-gen${exe}`),
+    ]);
+    if (siblingGen) {
+      return {
+        appServerBinary: siblingGen,
+        genBinary: siblingGen,
+        hanzoCliBinary: configured,
+      } satisfies ResolvedNativeHanzoGenRuntime;
+    }
+    return {
+      appServerBinary: configured,
+      genBinary: null,
+      hanzoCliBinary: configured,
+    } satisfies ResolvedNativeHanzoGenRuntime;
+  }
+
+  const hanzoCliBinary = yield* resolveDefaultHanzoBinary();
+  const genBinary = yield* resolveDefaultHanzoGenBinary();
+  if (genBinary) {
+    return {
+      appServerBinary: genBinary,
+      genBinary,
+      hanzoCliBinary,
+    } satisfies ResolvedNativeHanzoGenRuntime;
+  }
+
+  if (hanzoCliBinary.includes("/") || hanzoCliBinary.includes("\\")) {
+    const dir = path.dirname(hanzoCliBinary);
+    const siblingGen = yield* existingNativeCandidate([
+      path.join(dir, `gen${exe}`),
+      path.join(dir, `hanzo-gen${exe}`),
+    ]);
+    if (siblingGen) {
+      return {
+        appServerBinary: siblingGen,
+        genBinary: siblingGen,
+        hanzoCliBinary,
+      } satisfies ResolvedNativeHanzoGenRuntime;
     }
   }
-  return "dev";
+
+  return {
+    appServerBinary: hanzoCliBinary,
+    genBinary: null,
+    hanzoCliBinary,
+  } satisfies ResolvedNativeHanzoGenRuntime;
 });

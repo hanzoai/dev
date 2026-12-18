@@ -3424,7 +3424,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "on the computer that opened this page"]
+      "c": [
+        " ",
+        "on the computer that opened this page"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3436,7 +3439,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· whoever runs it gets this access"]
+      "c": [
+        " ",
+        "· whoever runs it gets this access"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Only approve a sign-in you just started.",
@@ -12575,5 +12581,13 @@
   "faa3bb26abb39c93": "Review guide failed",
   "b7df38b7d8792d78": "Open guide",
   "9e91e9a77b664e4e": "Could not start a review guide",
-  "77fa347008042e27": "signed out — sign in"
+  "77fa347008042e27": "signed out — sign in",
+  "58bb48988d5d5c9c": "Use one right panel width in every thread. When off, each thread keeps its own width.",
+  "692c57ea47ecfac8": "Reset shared panel width to default",
+  "b910f8e02f202295": "Use the same right panel width in every thread",
+  "5dd9a426b6af4fc3": "Shared panel width",
+  "302953e0c6e1da31": "right side panel diff changes browser resize size every all threads",
+  "271a9e10a4c60ee6": "Hide detected emails, IP addresses and API keys on screen. Some details may still be visible. Sent and copied text stays unchanged.",
+  "cb25497699a78e69": "Broadcast mode",
+  "5b413206473938d2": "streaming screen sharing privacy secrets"
 }
