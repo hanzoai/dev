@@ -238,4 +238,52 @@ describe("threads", () => {
     expect(await loadChatThread(auth, "t1", { fetch })).toHaveLength(2);
     expect(seen).toContain("https://api.hanzo.ai/v1/agents/chat/conversations/t1");
   });
+
+  it("never fetches client-local t-* thread keys from cloud and degrades 404s cleanly", async () => {
+    const seen: string[] = [];
+    const fetch = async (url: string) => {
+      seen.push(url);
+      return json(404, { error: "not found" });
+    };
+    const controller = createCloudChatController({ getAuth: async () => auth, options: { fetch } });
+    await controller.open("t-mxp7ba1mm3bvaize");
+    expect(seen).toEqual([]);
+    expect(controller.getState().error).toBeNull();
+    expect(controller.getState().messages).toEqual([]);
+
+    await controller.open("stale-remote-id");
+    expect(seen).toEqual(["https://api.hanzo.ai/v1/agents/chat/conversations/stale-remote-id"]);
+    expect(controller.getState().error).toBeNull();
+    expect(controller.getState().messages).toEqual([]);
+  });
+
+  it("restores stored local t-* threads from store without calling cloud", async () => {
+    const seen: string[] = [];
+    const fetch = async (url: string) => {
+      seen.push(url);
+      return json(404, {});
+    };
+    const store = {
+      load: async () => [
+        {
+          key: "t-mxp7ba1mm3bvaize",
+          remoteId: null,
+          title: "Local draft",
+          updatedAt: "2026-12-18T00:00:00Z",
+          messages: [{ role: "user" as const, content: "hello" }],
+          synced: 0,
+        },
+      ],
+      save: async () => {},
+    };
+    const controller = createCloudChatController({
+      getAuth: async () => auth,
+      store,
+      options: { fetch },
+    });
+    await controller.open("t-mxp7ba1mm3bvaize");
+    expect(seen).toEqual([]);
+    expect(controller.getState().messages).toEqual([{ role: "user", content: "hello" }]);
+    expect(controller.getState().sync).toBe("local");
+  });
 });
