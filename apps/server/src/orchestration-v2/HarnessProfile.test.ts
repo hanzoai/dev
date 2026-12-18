@@ -220,7 +220,7 @@ describe("Dev control plane effective minimal harness profile (hanzoai/dev#137)"
 
         assert.equal(spawned.length, 3);
         // Native hanzo-gen with explicit minimal (CLI --profile only; no HANZO_GEN_PROFILE env)
-        assert.include(spawned[0]!.args, "serve");
+        assert.include(spawned[0]!.args, "app-server");
         assert.include(spawned[0]!.args, "--profile");
         assert.equal(spawned[0]!.args[spawned[0]!.args.indexOf("--profile") + 1], "minimal");
         assert.isUndefined(spawned[0]!.env.HANZO_GEN_PROFILE);
