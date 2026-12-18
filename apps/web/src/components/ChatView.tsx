@@ -4071,7 +4071,12 @@ export default function ChatView(props: ChatViewProps) {
         <ChatRightPanel
           sheet={shouldUsePlanSidebarSheet}
           workspaceLayoutElement={workspaceLayoutElement}
-          widthStorageKey={`hanzodev:preview-panel-width:${activeThreadKey}`}
+          // `undefined` selects the hook's single app-wide key.
+          widthStorageKey={
+            settings.sharedPanelWidth
+              ? undefined
+              : `hanzodev:preview-panel-width:${activeThreadKey}`
+          }
           sheetAnimationDurationMs={panelAnimationsActive ? panelAnimationDurationMs : 0}
           onCloseSheet={closePreviewPanelStable}
           open={rightPanelOpen}

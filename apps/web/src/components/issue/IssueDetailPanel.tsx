@@ -11,7 +11,10 @@ import {
   noIssuePicks,
 } from "@hanzo/dev-client-runtime/issue-selection";
 import { isSelected, toggleSelection } from "@hanzo/dev-client-runtime/pull-request-selection";
-import { executeAtomQuery, squashAtomCommandFailure } from "@hanzo/dev-client-runtime/state/runtime";
+import {
+  executeAtomQuery,
+  squashAtomCommandFailure,
+} from "@hanzo/dev-client-runtime/state/runtime";
 import type {
   EnvironmentId,
   IssueAssigneeCandidate,
@@ -26,6 +29,7 @@ import type {
   PullRequestRef,
   ScopedThreadRef,
 } from "@hanzo/dev-contracts";
+import { formatCount } from "@hanzo/dev-shared/usageFormat";
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -34,7 +38,7 @@ import {
   UserPlusIcon,
   UsersIcon,
 } from "lucide-react";
-import { msg, T, useGT, useMessages, Var } from "gt-react";
+import { msg, T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { useContext, useState, type ReactNode } from "react";
 
 import { RefreshIcon } from "~/components/ui/refresh-icon";
@@ -392,6 +396,7 @@ export function IssueDetailPanel({
   onSelectPullRequest?: ((reference: PullRequestRef) => void) | undefined;
 }) {
   const gt = useGT();
+  const locale = useLocale();
   const messages = useMessages();
   const detailAtom = issueEnvironment.detail({ environmentId, input: reference });
   const detailQuery = useEnvironmentQuery(detailAtom);
@@ -801,7 +806,7 @@ export function IssueDetailPanel({
           key={`activity:${detail.url}`}
           title={
             detail.commentCount > 0
-              ? gt("Activity ({count})", { count: detail.commentCount })
+              ? gt("Activity ({count})", { count: formatCount(detail.commentCount, locale) })
               : gt("Activity")
           }
         >

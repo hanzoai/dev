@@ -3424,7 +3424,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "sur l’ordinateur qui a ouvert cette page"]
+      "c": [
+        " ",
+        "sur l’ordinateur qui a ouvert cette page"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3436,7 +3439,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· quiconque l’exécute obtient cet accès"]
+      "c": [
+        " ",
+        "· quiconque l’exécute obtient cet accès"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "N’approuvez qu’une connexion que vous venez de lancer.",
@@ -12566,5 +12572,13 @@
   "faa3bb26abb39c93": "Échec du guide de revue",
   "b7df38b7d8792d78": "Ouvrir le guide",
   "9e91e9a77b664e4e": "Impossible de démarrer un guide de revue",
-  "77fa347008042e27": "déconnecté — se connecter"
+  "77fa347008042e27": "déconnecté — se connecter",
+  "58bb48988d5d5c9c": "Utilise la même largeur de panneau de droite dans chaque fil. Si désactivé, chaque fil conserve sa propre largeur.",
+  "692c57ea47ecfac8": "Réinitialiser la largeur de panneau partagée à la valeur par défaut",
+  "b910f8e02f202295": "Utiliser la même largeur de panneau de droite dans chaque fil",
+  "5dd9a426b6af4fc3": "Largeur de panneau partagée",
+  "302953e0c6e1da31": "droite latéral panneau diff modifications navigateur redimensionner taille chaque tous fils",
+  "271a9e10a4c60ee6": "Masquer à l’écran les adresses e-mail, les adresses IP et les clés API détectées. Certaines informations peuvent rester visibles. Le texte envoyé et copié reste inchangé.",
+  "cb25497699a78e69": "Mode diffusion",
+  "5b413206473938d2": "streaming partage écran confidentialité secrets"
 }

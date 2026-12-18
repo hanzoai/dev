@@ -14,6 +14,7 @@ type Token =
   | { readonly type: "folders" };
 
 interface Pattern {
+  readonly prefix: string;
   readonly tokens: ReadonlyArray<Token>;
   readonly negated: boolean;
   readonly folderOnly: boolean;
@@ -98,7 +99,13 @@ function parseLine(rawLine: string): Pattern | undefined {
       tokens.push({ type: "char", char: chars[++index]! });
     } else tokens.push({ type: "char", char });
   }
-  return { tokens, negated, folderOnly };
+  let prefix = "";
+  // Only leading ASCII literals compare identically before UTF-8 encoding.
+  for (const token of tokens) {
+    if (token.type !== "char" || token.char.charCodeAt(0) > 0x7f) break;
+    prefix += token.char;
+  }
+  return { prefix, tokens, negated, folderOnly };
 }
 
 /**
@@ -164,11 +171,14 @@ export function parseIgnoreFile(contents: string): IgnoreFile {
   const patterns = contents.split("\n").flatMap((line) => parseLine(line) ?? []);
   return {
     decide: (relativePath, isFolder) => {
-      const path = globBytes(relativePath);
+      let path: ReadonlyArray<string> | undefined;
       for (let index = patterns.length - 1; index >= 0; index -= 1) {
         const pattern = patterns[index]!;
         if (pattern.folderOnly && !isFolder) continue;
-        if (matches(pattern.tokens, path)) return pattern.negated ? "included" : "ignored";
+        if (pattern.prefix && !relativePath.startsWith(pattern.prefix)) continue;
+        if (matches(pattern.tokens, (path ??= globBytes(relativePath)))) {
+          return pattern.negated ? "included" : "ignored";
+        }
       }
       return undefined;
     },
