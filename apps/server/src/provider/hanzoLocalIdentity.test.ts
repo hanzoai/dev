@@ -15,6 +15,7 @@ import {
   mergeCuratedHanzoModels,
   readLocalHanzoIdentities,
   resolveHanzoProviderAuth,
+  resolveNativeHanzoGenRuntime,
 } from "./hanzoLocalIdentity.ts";
 import { orderProviderSnapshots } from "./providerStatusCache.ts";
 
@@ -201,6 +202,67 @@ describe("Native Hanzo Agent & Local IAM Multi-Account Identity", () => {
         email: "z@hanzo.ai",
         workspaceId: "hanzo",
       });
+    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+  );
+
+  effectIt.effect("prefers standalone gen over legacy dev and falls back to hanzo CLI", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const tmpHome = yield* fs.makeTempDirectoryScoped({ prefix: "hanzo-gen-runtime-test-" });
+      const binDir = path.join(tmpHome, ".local", "bin");
+      yield* fs.makeDirectory(binDir, { recursive: true });
+      const genPath = path.join(binDir, "gen");
+      const hanzoPath = path.join(binDir, "hanzo");
+      const legacyDevPath = path.join(binDir, "dev");
+      yield* fs.writeFileString(hanzoPath, "#!/bin/sh\n");
+      yield* fs.writeFileString(legacyDevPath, "#!/bin/sh\n");
+
+      const isolatedLayer = Layer.mergeAll(
+        Layer.succeed(HostProcess.HomeDirectory, tmpHome),
+        Layer.succeed(HostProcess.Platform, "linux"),
+        Layer.succeed(HostProcess.Environment, { PATH: binDir }),
+      );
+      const isolatedFs = {
+        ...fs,
+        exists: (target: string) =>
+          target.startsWith(tmpHome) ? fs.exists(target) : Effect.succeed(false),
+      };
+
+      // Without standalone `gen`, falls back to `hanzo` CLI (`hanzo gen app-server`), never `dev`.
+      const fallback = yield* resolveNativeHanzoGenRuntime("hanzo").pipe(
+        Effect.provide(isolatedLayer),
+        Effect.provideService(FileSystem.FileSystem, isolatedFs),
+      );
+      expect(fallback.appServerBinary).toBe(hanzoPath);
+      expect(fallback.genBinary).toBeNull();
+      expect(fallback.hanzoCliBinary).toBe(hanzoPath);
+
+      // Legacy `"dev"` config also upgrades to `hanzo` fallback instead of launching forked `dev`.
+      const upgradedLegacy = yield* resolveNativeHanzoGenRuntime("dev").pipe(
+        Effect.provide(isolatedLayer),
+        Effect.provideService(FileSystem.FileSystem, isolatedFs),
+      );
+      expect(upgradedLegacy.appServerBinary).toBe(hanzoPath);
+      expect(upgradedLegacy.genBinary).toBeNull();
+
+      // Once standalone `gen` exists, both default `hanzo` and `gen` resolve directly to `gen`.
+      yield* fs.writeFileString(genPath, "#!/bin/sh\n");
+      const standalone = yield* resolveNativeHanzoGenRuntime("hanzo").pipe(
+        Effect.provide(isolatedLayer),
+        Effect.provideService(FileSystem.FileSystem, isolatedFs),
+      );
+      expect(standalone.appServerBinary).toBe(genPath);
+      expect(standalone.genBinary).toBe(genPath);
+      expect(standalone.hanzoCliBinary).toBe(hanzoPath);
+
+      // Explicit non-Hanzo override is preserved verbatim.
+      const custom = yield* resolveNativeHanzoGenRuntime("/custom/bin/my-agent").pipe(
+        Effect.provide(isolatedLayer),
+        Effect.provideService(FileSystem.FileSystem, isolatedFs),
+      );
+      expect(custom.appServerBinary).toBe("/custom/bin/my-agent");
+      expect(custom.genBinary).toBeNull();
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );
 });

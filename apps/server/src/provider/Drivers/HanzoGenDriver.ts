@@ -18,9 +18,8 @@ import { hanzoUsageReader } from "./HanzoDriver.ts";
 import {
   CURATED_HANZO_MODELS,
   mergeCuratedHanzoModels,
-  resolveDefaultHanzoDevBinary,
-  resolveDefaultHanzoGenBinary,
   resolveHanzoProviderAuth,
+  resolveNativeHanzoGenRuntime,
 } from "../hanzoLocalIdentity.ts";
 
 const decodeHanzoGenSettings = Schema.decodeSync(HanzoGenSettings);
@@ -92,10 +91,11 @@ export const HanzoGenDriver: ProviderDriver<
     const path = yield* Path.Path;
     const home = yield* HostProcess.HomeDirectory;
 
-    const genBinary = yield* resolveDefaultHanzoGenBinary();
-    // `gen` (hanzoai/gen) wraps `dev` as its native JSON-RPC app-server backend; run `dev serve`
-    // with HANZO_GEN_BINARY set so Hanzo Gen sessions share the 1M gateway & MCP toolset.
-    const appServerBinary = yield* resolveDefaultHanzoDevBinary();
+    // Launch native `gen` (`hanzo-gen`) directly via `gen app-server`, falling back to
+    // `hanzo gen app-server` when standalone `gen` is not on PATH.
+    const { appServerBinary, genBinary, hanzoCliBinary } = yield* resolveNativeHanzoGenRuntime(
+      config.binaryPath,
+    );
     const resolvedHome = config.homePath.trim() || path.join(home, ".hanzo", "dev");
 
     const codexCompatibleConfig: CodexSettings = {
@@ -120,6 +120,9 @@ export const HanzoGenDriver: ProviderDriver<
         environment: [
           ...(environment ?? []),
           { name: "HANZO_GEN", value: "1", sensitive: false },
+          ...(hanzoCliBinary
+            ? [{ name: "HANZO_BINARY", value: hanzoCliBinary, sensitive: false }]
+            : []),
           ...(genBinary ? [{ name: "HANZO_GEN_BINARY", value: genBinary, sensitive: false }] : []),
         ],
         enabled,

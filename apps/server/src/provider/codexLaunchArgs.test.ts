@@ -99,13 +99,27 @@ describe("harness profile launch arguments", () => {
     NodeAssert.strictEqual(isHanzoDevBinary("/usr/local/bin/codex"), false);
   });
 
-  it("propagates requested --profile to native hanzo-gen/hanzod and overrides conflicting user profile flags", () => {
+  it("uses native app-server for gen/hanzo-gen, gen app-server for hanzo CLI, and serve for hanzod", () => {
     NodeAssert.deepStrictEqual(
       codexAppServerArgs("--profile old -p legacy -c foo=bar", "/usr/local/bin/hanzo-gen", {
         harnessProfile: "minimal",
       }),
-      ["serve", "-c", "thread_unload_delay_secs=0", "--profile", "minimal", "-c", "foo=bar"],
+      ["app-server", "-c", "thread_unload_delay_secs=0", "--profile", "minimal", "-c", "foo=bar"],
     );
+    NodeAssert.deepStrictEqual(
+      codexAppServerArgs("", "/usr/local/bin/gen", { harnessProfile: "adaptive" }),
+      ["app-server", "-c", "thread_unload_delay_secs=0", "--profile", "adaptive"],
+    );
+    NodeAssert.deepStrictEqual(
+      codexAppServerArgs("", "/usr/local/bin/hanzo", { harnessProfile: "structured" }),
+      ["gen", "app-server", "-c", "thread_unload_delay_secs=0", "--profile", "structured"],
+    );
+    NodeAssert.deepStrictEqual(codexAppServerArgs("", "hanzo.exe"), [
+      "gen",
+      "app-server",
+      "-c",
+      "thread_unload_delay_secs=0",
+    ]);
     NodeAssert.deepStrictEqual(
       codexAppServerArgs("", "/usr/local/bin/hanzod", { harnessProfile: "structured" }),
       ["serve", "-c", "thread_unload_delay_secs=0", "--profile", "structured"],
