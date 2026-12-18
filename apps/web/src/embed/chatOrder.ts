@@ -20,3 +20,8 @@ export function threadFor(
 export function refOfThread(entry: ThreadSummary): string {
   return entry.remoteId ?? entry.key;
 }
+
+/** The controller generates t- keys locally before the first cloud sync. */
+export function isDeviceThreadKey(ref: string): boolean {
+  return /^t-[a-z0-9]{8,16}$/.test(ref);
+}

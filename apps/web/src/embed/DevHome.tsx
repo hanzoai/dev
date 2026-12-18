@@ -28,7 +28,7 @@ import {
   type HomeComposerSendMeta,
   type HomeComposerSendResult,
 } from "./HomeComposer";
-import { threadFor } from "./chatOrder";
+import { isDeviceThreadKey, threadFor } from "./chatOrder";
 import { TalkMode } from "./TalkMode";
 import { useHomeChat } from "./homeChat";
 import { prepareTurn } from "./homeSend";
@@ -243,6 +243,10 @@ function Home(props: DevHomeProps): ReactNode {
     return () => window.removeEventListener("keydown", onKey);
   }, [personaMenuOpen]);
 
+  // A deep link can arrive before loadThreads populates the device store.
+  // Revisit only that pending key, not every change to the thread list.
+  const deviceKey = conversation && isDeviceThreadKey(conversation) ? conversation : null;
+  const deviceReady = deviceKey !== null && threadFor(state.threads, deviceKey) !== null;
   // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- drives the shared cloud-chat controller to the conversation the host's address names without blocking active background streams
   useEffect(() => {
     const prev = prevConversationRef.current;
@@ -251,14 +255,14 @@ function Home(props: DevHomeProps): ReactNode {
     const known = threadFor(state.threads, conversation);
     if (conversation && conversation !== state.threadId && conversation !== state.threadKey) {
       if (known !== null) void controller.openThread(known.key);
-      else void controller.open(conversation);
+      else if (!deviceKey) void controller.open(conversation);
       return;
     }
     if (conversation === null && prev !== null && prev !== undefined) {
       controller.reset();
     }
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- follows the host's address only.
-  }, [conversation]);
+  }, [conversation, deviceReady]);
 
   // oxlint-disable-next-line hanzo/no-unreasoned-state-sync -- tells the host's router the controller's new thread so the address follows the conversation
   useEffect(() => {

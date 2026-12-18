@@ -1,7 +1,7 @@
 import type { ThreadSummary } from "@hanzo/dev-client-runtime/cloud-chat";
 import { describe, expect, it } from "vite-plus/test";
 
-import { orderThreads, refOfThread, threadFor } from "./chatOrder";
+import { isDeviceThreadKey, orderThreads, refOfThread, threadFor } from "./chatOrder";
 
 const t = (key: string, over: Partial<ThreadSummary> = {}): ThreadSummary => ({
   key,
@@ -15,6 +15,10 @@ const t = (key: string, over: Partial<ThreadSummary> = {}): ThreadSummary => ({
 });
 
 describe("cloud chat list", () => {
+  it("recognizes local keys before the store populates", () => {
+    expect(isDeviceThreadKey("t-mxp7ba1mm3bvaize")).toBe(true);
+    expect(isDeviceThreadKey("c-123")).toBe(false);
+  });
   it("lists pinned first, then newest", () => {
     const order = orderThreads([
       t("old", { updatedAt: 1 }),
