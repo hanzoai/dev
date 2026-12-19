@@ -93,9 +93,11 @@ export function body(s: Say): Record<string, string | number | boolean> {
 export async function say(t: Target, s: Say): Promise<Said> {
   if (!s.input.trim()) throw new Refusal(400, phrase('Say something'))
   const r = await call<Partial<Record<string, unknown>>>(t, 'POST', '/v1/agent/turns', body(s))
-  const session = typeof r?.sessionId === 'string' ? r.sessionId : ''
+  const session = typeof r?.sessionId === 'string' ? r.sessionId.trim() : ''
+  const run = typeof r?.runId === 'string' ? r.runId.trim() : ''
   if (!session) throw new Refusal(502, phrase('The conversation answered with no session'))
-  return { session, run: typeof r?.runId === 'string' ? r.runId : '' }
+  if (!run) throw new Refusal(502, phrase('The conversation answered with no run'))
+  return { session, run }
 }
 
 /** What a conversation's turn is doing now: its latest progress line, or ''. */

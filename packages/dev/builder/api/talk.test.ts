@@ -16,6 +16,11 @@ const CONV = `sess_${'c'.repeat(32)}`
 afterEach(() => vi.unstubAllGlobals())
 
 describe('saying something', () => {
+  it.each([{}, { runId: '' }, { runId: ' ' }, { runId: 123 }])('rejects an incomplete turn receipt: %j', async (missing) => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ sessionId: CONV, ...missing }, { status: 202 })))
+    await expect(say(T, { input: 'make a page' })).rejects.toMatchObject({ status: 502 })
+  })
+
   it('sends only what was said and chosen, with no empty values', () => {
     expect(body({ input: '  hello  ' })).toEqual({ input: 'hello' })
     expect(body({ input: 'fix it', session: CONV, repo: ' site ', base: '', target: '', model: 'zen6', effort: '', issue: 0 })).toEqual({
