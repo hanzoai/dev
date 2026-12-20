@@ -23,8 +23,8 @@ import (
 	"math"
 	"sync/atomic"
 
-	"hanzo.ai/wasm"
 	"github.com/tetratelabs/wazero/sys"
+	"hanzo.ai/wasm"
 )
 
 // ABI is the version of the C ABI, and of the payload encoding behind it,
