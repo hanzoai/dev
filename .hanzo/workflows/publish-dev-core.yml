@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   publish:
-    runs-on: linux-amd64
+    runs-on: linux
     steps:
       - uses: actions/checkout@v4
 
