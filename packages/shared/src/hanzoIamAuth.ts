@@ -1069,14 +1069,35 @@ export function resolveAccountOrganizations(
   return normalizeOrganizationEntries(account.organizations ?? [], account.owner);
 }
 
+/** The orgs an access token's signed `orgs` claim names, home first; none when it signs none. */
+function signedOrgs(accessToken: string): ReadonlyArray<string> {
+  try {
+    const payload = accessToken.split(".")[1]!.replace(/-/g, "+").replace(/_/g, "/");
+    const claims = JSON.parse(atob(payload)) as { orgs?: unknown };
+    if (!Array.isArray(claims.orgs)) return [];
+    return claims.orgs.flatMap((entry) => {
+      const org = (entry as { org?: unknown } | null)?.org;
+      return typeof org === "string" && org ? [org] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * The org to state as `X-Org-Id`, or null to state none: the one the person chose,
+ * while their token still signs it. The API refuses an org the person does not act
+ * in and uses their own when none is stated. `account.owner` is never a default: it
+ * can be the signing application's org. A SuperAdmin (home `admin`) may choose any.
+ */
 export function resolveActiveHanzoOrgId(vault: HanzoIamVaultState): string | null {
   const active = resolveActiveHanzoAccount(vault);
   if (!active) return null;
-  const savedForAccount = vault.orgByAccountId?.[active.id]?.trim();
-  if (savedForAccount) return savedForAccount;
-  const explicit = vault.activeOrgId?.trim();
-  if (explicit) return explicit;
-  return active.owner;
+  const chosen = vault.orgByAccountId?.[active.id]?.trim();
+  if (!chosen) return null;
+  const signed = signedOrgs(active.accessToken);
+  if (signed.length === 0 || signed[0] === "admin") return chosen;
+  return signed.includes(chosen) ? chosen : null;
 }
 
 export function switchHanzoIamVaultOrg(
@@ -1108,14 +1129,11 @@ export function upsertHanzoIamVaultAccount(
       : vault.accounts.map((entry, idx) => (idx === existingIndex ? account : entry));
   const nextActiveAccountId = makeActive ? account.id : (vault.activeAccountId ?? account.id);
   const nextActive = accounts.find((entry) => entry.id === nextActiveAccountId) ?? account;
-  const orgByAccountId = {
-    ...vault.orgByAccountId,
-    [account.id]: vault.orgByAccountId?.[account.id] ?? account.owner,
-  };
+  const orgByAccountId = { ...vault.orgByAccountId };
   return {
     activeAccountId: nextActiveAccountId,
     accounts,
-    activeOrgId: orgByAccountId[nextActive.id] ?? nextActive.owner,
+    activeOrgId: orgByAccountId[nextActive.id] ?? null,
     orgByAccountId,
   };
 }
@@ -1137,7 +1155,7 @@ export function removeHanzoIamVaultAccount(
   return {
     activeAccountId,
     accounts,
-    activeOrgId: nextActive ? (nextOrgMap[nextActive.id] ?? nextActive.owner) : null,
+    activeOrgId: nextActive ? (nextOrgMap[nextActive.id] ?? null) : null,
     orgByAccountId: nextOrgMap,
   };
 }

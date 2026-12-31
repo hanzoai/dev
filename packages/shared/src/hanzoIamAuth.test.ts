@@ -206,7 +206,7 @@ describe("hanzoIamAuth", () => {
     expect(acctB.id).toBe("admin/z");
 
     let vault = upsertHanzoIamVaultAccount({ activeAccountId: null, accounts: [] }, acctA);
-    expect(resolveActiveHanzoOrgId(vault)).toBe("hanzo");
+    expect(resolveActiveHanzoOrgId(vault)).toBeNull();
 
     vault = switchHanzoIamVaultOrg(vault, "zoo-labs");
     expect(resolveActiveHanzoOrgId(vault)).toBe("zoo-labs");
@@ -223,7 +223,7 @@ describe("hanzoIamAuth", () => {
 
     vault = upsertHanzoIamVaultAccount(vault, acctB);
     expect(vault.activeAccountId).toBe("admin/z");
-    expect(resolveActiveHanzoOrgId(vault)).toBe("admin");
+    expect(resolveActiveHanzoOrgId(vault)).toBeNull();
 
     vault = removeHanzoIamVaultAccount(vault, "admin/z");
     expect(vault.activeAccountId).toBe("hanzo/z");
@@ -368,5 +368,36 @@ describe("hanzoIamAuth", () => {
         fetchMock,
       ),
     ).toBe(false);
+  });
+});
+
+describe("the org stated to the API", () => {
+  const accountFor = (claims: Record<string, unknown>) =>
+    buildHanzoIamAccountFromTokens({
+      issuer: "https://hanzo.ai",
+      clientId: "hanzo-app",
+      accessToken: makeJwt({ sub: "u-1", name: "ada", owner: "hanzo", ...claims }),
+    });
+  const vaultFor = (claims: Record<string, unknown>) =>
+    upsertHanzoIamVaultAccount({ activeAccountId: null, accounts: [] }, accountFor(claims));
+  const member = { orgs: [{ org: "acme", role: "owner" }, { org: "beta", role: "member" }] };
+
+  it("is none until the person chooses one, whatever the application's org is", () => {
+    const vault = vaultFor(member);
+    expect(resolveActiveHanzoOrgId(vault)).toBeNull();
+    // the application's org, stored by an earlier default, is not a choice
+    expect(resolveActiveHanzoOrgId({ ...vault, activeOrgId: "hanzo" })).toBeNull();
+  });
+
+  it("is the chosen org while the token signs it", () => {
+    const vault = vaultFor(member);
+    expect(resolveActiveHanzoOrgId(switchHanzoIamVaultOrg(vault, "beta"))).toBe("beta");
+    expect(resolveActiveHanzoOrgId(switchHanzoIamVaultOrg(vault, "hanzo"))).toBeNull();
+  });
+
+  it("is any chosen org for a SuperAdmin, and for a token that signs no memberships", () => {
+    const root = vaultFor({ orgs: [{ org: "admin", role: "admin" }] });
+    expect(resolveActiveHanzoOrgId(switchHanzoIamVaultOrg(root, "customer"))).toBe("customer");
+    expect(resolveActiveHanzoOrgId(switchHanzoIamVaultOrg(vaultFor({}), "acme"))).toBe("acme");
   });
 });
