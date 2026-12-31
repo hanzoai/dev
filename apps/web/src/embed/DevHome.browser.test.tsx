@@ -70,7 +70,7 @@ describe("DevHome", () => {
     await expect.element(page.getByTestId("active-persona-banner")).toBeVisible();
   });
 
-  it("offers a web-search toggle in chat mode, off until pressed", async () => {
+  it("holds no web-search switch of its own in chat mode", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string) =>
@@ -90,13 +90,8 @@ describe("DevHome", () => {
       { router: false },
     );
     await page.getByTestId("composer-editor").click();
-    const webSearch = page.getByTestId("web-search-toggle");
-    await expect.element(webSearch).toBeVisible();
-    await expect.element(webSearch).toHaveAttribute("aria-pressed", "false");
-    await webSearch.click();
-    await expect.element(webSearch).toHaveAttribute("aria-pressed", "true");
-    await webSearch.click();
-    await expect.element(webSearch).toHaveAttribute("aria-pressed", "false");
+    // Web search is in the + menu: the row holds no second switch for it.
+    await expect.element(page.getByTestId("web-search-toggle")).not.toBeInTheDocument();
   });
 
   it("sends a turn in Cloud with no environment: Enter and the Send button POST a chat completion with the bearer, and no environment is discovered", async () => {

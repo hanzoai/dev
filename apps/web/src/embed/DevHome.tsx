@@ -7,7 +7,6 @@ import {
   CheckIcon,
   CloudIcon,
   CopyIcon,
-  GlobeIcon,
   LaptopIcon,
   LockIcon,
   PencilIcon,
@@ -658,26 +657,7 @@ function Home(props: DevHomeProps): ReactNode {
         onSelect={(model, effort) => controller.selectModel(model, effort)}
         onStop={() => controller.abort()}
         preparing={preparing}
-        voiceControl={
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              aria-label={
-                webSearchOn
-                  ? gt("Web search: On for every message")
-                  : gt("Web search: Auto (click to always search)")
-              }
-              aria-pressed={webSearchOn}
-              data-testid="web-search-toggle"
-              disabled={chat.isSelectedSending}
-              onClick={() => setWebSearchOn((on) => !on)}
-              className="inline-flex size-7 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-pressed:bg-accent aria-pressed:text-foreground"
-            >
-              <GlobeIcon className="size-4" />
-            </button>
-            <TalkMode cloud={props.cloud} />
-          </div>
-        }
+        voiceControl={<TalkMode cloud={props.cloud} />}
         isPrivate={state.ghost}
         onTogglePrivate={() => controller.setGhost(!state.ghost)}
         onOpenPersona={() => setPersonaMenuOpen((open) => !open)}
