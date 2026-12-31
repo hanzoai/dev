@@ -77,7 +77,9 @@ describe("hanzoMobileAuthStore & deep-link routing", () => {
     expect(secureStoreState.get("hanzo.dev.iam.vault.v1")).toContain('"activeOrgId":"lux"');
 
     await hanzoMobileAuthStore.switchAccount("zoo/labs");
-    expect(hanzoMobileAuthStore.getSnapshot().activeOrgId).toBe("zoo");
+    // Nothing was chosen for this account and `owner` is no default: none is stated.
+    expect(hanzoMobileAuthStore.getSnapshot().activeOrgId).toBeNull();
+    expect(hanzoMobileAuthStore.getApiHeaders()).not.toHaveProperty("X-Org-Id");
 
     await hanzoMobileAuthStore.switchAccount("hanzo/z");
     expect(hanzoMobileAuthStore.getSnapshot().activeOrgId).toBe("lux");
